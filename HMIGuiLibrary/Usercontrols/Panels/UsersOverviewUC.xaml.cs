@@ -38,7 +38,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnDelete.IsEnabled = false;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
-            cbList.SelectedItem = CellSetup.CurrentUser;
+            cbList.SelectedIndex = -1;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -55,9 +55,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.DeleteUsers);
             btnCreate.IsEnabled = CreateAllowed;
             cbList.IsEnabled = true;
-            cbList.SelectedIndex = -1;
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;
+            cbList.SelectedItem = CellSetup.CurrentUser;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {

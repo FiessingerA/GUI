@@ -1,4 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Basic;
+using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
@@ -6,11 +8,15 @@ using System.Windows.Controls;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
-namespace HMIGuiLibrary.Usercontrols.Panels {
+namespace HMIGuiLibrary.Usercontrols.Subelements {
 
     public partial class FrameDetailsUC : UserControl {
         public FrameDetailsUC() {
             InitializeComponent();
+
+            ucRobotInteraction.CallbackTeachCurrentPosition = CallbackTeachCurrentPosition;
+            ucRobotInteraction.CallbackGetMoveToPositionGoal = CallbackGetMoveToPositionGoal;
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);
@@ -19,15 +25,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Load() {
             cbParentFrame.ItemsSource = CellSetup.Frames;
-            cbTakeFromSource.ItemsSource = CellSetup.RobotControllers;
-            if (cbTakeFromSource.Items.Count > 0) cbTakeFromSource.SelectedIndex = 0;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
             lblDisplayNameHeader.Content = Translate.ApplyCore("DISPLAY_NAME") + ":";
             lblIDHeader.Content = Translate.ApplyCore("ID") + ":";
             lblParentFrameHeader.Content = Translate.ApplyCore("PARENT_FRAME") + ":";
-            btnTakeCurrentPosition.Content = Translate.ApplyCore("TEACH_CURRENT_TCP");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -55,8 +58,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             tbId.IsEnabled = false;
             cbParentFrame.IsEnabled = editable;
             ucPose.SetEditable(editable);
-            btnTakeCurrentPosition.IsEnabled = editable;
-            cbTakeFromSource.IsEnabled = editable;
+            ucRobotInteraction.SetEditable(editable);
         }
 
         public void SetTo(Frame? f) {
@@ -70,12 +72,19 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
-        private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController) {
-                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
-                if (cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
-                    ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbParentFrame.SelectedItem, controller.TCP));
-                }
+        private void CallbackTeachCurrentPosition(IRobotController controller) {
+            if (cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
+                ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbParentFrame.SelectedItem, controller.TCP));
+            }
+        }
+
+        private Goal? CallbackGetMoveToPositionGoal(IRobotController controller) {
+            if (cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
+                Pose p = new Pose();
+                ucPose.SetTo(p);
+                return new Goal("Tmp", "tmp", (Frame)cbParentFrame.SelectedItem, p);
+            } else {
+                return null;
             }
         }
     }

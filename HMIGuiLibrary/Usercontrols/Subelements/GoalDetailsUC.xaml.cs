@@ -13,6 +13,10 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
     public partial class GoalDetailsUC : UserControl {
         public GoalDetailsUC() {
             InitializeComponent();
+
+            ucRobotInteraction.CallbackTeachCurrentPosition = CallbackTeachCurrentPosition;
+            ucRobotInteraction.CallbackGetMoveToPositionGoal = CallbackGetMoveToPositionGoal;
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);
@@ -21,8 +25,6 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
 
         private void Load() {
             cbParentFrame.ItemsSource = CellSetup.Frames;
-            cbTakeFromSource.ItemsSource = CellSetup.RobotControllers;
-            if (cbTakeFromSource.Items.Count > 0) cbTakeFromSource.SelectedIndex = 0;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -32,7 +34,6 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             lblParentFrameHeader.Content = Translate.ApplyCore("PARENT_FRAME") + ":";
             rbPose.Content = Translate.ApplyCore("POSE");
             rbJoints.Content = Translate.ApplyCore("JOINTS");
-            btnTakeCurrentPosition.Content = Translate.ApplyCore("TEACH_CURRENT_TCP");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -76,8 +77,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             ucPose.SetEditable(editable);
             ucConfig.SetEditable(editable);
             ucJoints.SetEditable(editable);
-            btnTakeCurrentPosition.IsEnabled = editable;
-            cbTakeFromSource.IsEnabled = editable;
+            ucRobotInteraction.SetEditable(editable);
         }
 
         public void SetTo(Goal? g) {
@@ -114,14 +114,25 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
-        private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController) {
-                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
-                if (rbPose.IsChecked == true && cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
-                    ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbParentFrame.SelectedItem, controller.TCP));
-                } else if (rbJoints.IsChecked == true) {
-                    ucJoints.SetFrom(controller.Joints);
-                }
+        private void CallbackTeachCurrentPosition(IRobotController controller) {
+            if (rbPose.IsChecked == true && cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
+                ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbParentFrame.SelectedItem, controller.TCP));
+            } else if (rbJoints.IsChecked == true) {
+                ucJoints.SetFrom(controller.Joints);
+            }
+        }
+
+        private Goal? CallbackGetMoveToPositionGoal(IRobotController controller) {
+            if (rbPose.IsChecked == true && cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
+                Pose p = new Pose();
+                ucPose.SetTo(p);
+                return new Goal("Tmp", "tmp", (Frame)cbParentFrame.SelectedItem, p);
+            } else if (rbJoints.IsChecked == true) {
+                Joints6R j = new Joints6R();
+                ucJoints.SetTo(j);
+                return new Goal("Tmp", "tmp", j);
+            } else {
+                return null;
             }
         }
     }

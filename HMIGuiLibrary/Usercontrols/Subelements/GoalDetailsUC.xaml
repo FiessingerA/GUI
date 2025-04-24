@@ -41,13 +41,11 @@
             <RadioButton x:Name="rbJoints" Content="Joints" Margin="50,2,0,0" GroupName="GoalType" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
         </StackPanel>
 
-        <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="3" Grid.Column="3" Margin="2" Click="btnTeachCurrentTCP_Click"/>
-        
         <ComboBox x:Name="cbParentFrame" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        <ComboBox x:Name="cbTakeFromSource" Grid.Row="3" Grid.Column="4" Margin="2" VerticalContentAlignment="Center" />
 
-        <local:PoseDataUC x:Name="ucPose" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" Visibility="Visible"/>
-        <local:Joints6RDataUC x:Name="ucJoints" Grid.Row="4" Grid.Column="1" Grid.RowSpan="2" Grid.ColumnSpan="4" Margin="2" Visibility="Hidden"/>
-        <local:ConfigDataUC x:Name="ucConfig" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" Visibility="Visible"/>
+        <local:PoseDataUC x:Name="ucPose" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
+        <local:Joints6RDataUC x:Name="ucJoints" Grid.Row="4" Grid.Column="1" Grid.RowSpan="2" Grid.ColumnSpan="3" Margin="2" Visibility="Hidden"/>
+        <local:ConfigDataUC x:Name="ucConfig" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
+        <local:RobotInteractionUC x:Name="ucRobotInteraction" Grid.Row="5" Grid.RowSpan="2"  Grid.Column="4" Margin="2"/>
     </Grid>
 </UserControl>
