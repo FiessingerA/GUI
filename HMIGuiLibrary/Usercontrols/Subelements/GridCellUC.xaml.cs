@@ -1,4 +1,5 @@
 ﻿using HMIGuiLibrary.Windows;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using System.ComponentModel;
@@ -48,6 +49,15 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             Update();
 
             Cell.PropertyChanged += Cell_PropertyChanged;
+            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
+
+            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
+        }
+
+        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+            bool enabled = e.NewRole != null && e.NewRole.CheckGranted(Permission.ChangeGrids);
+            btnChange.IsEnabled = enabled;
+            btnChange.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void Update() {
@@ -73,6 +83,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             Cell.PropertyChanged -= Cell_PropertyChanged;
+            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
         public void OnPropertyChanged(string property_name) {

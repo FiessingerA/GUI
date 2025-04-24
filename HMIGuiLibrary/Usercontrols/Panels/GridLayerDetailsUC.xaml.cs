@@ -16,13 +16,19 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public GridLayerDetailsUC() {
             InitializeComponent();
             CellSetup.LanguageChangedEvent += LoadTranslation;
+            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
             LoadTranslation(null, EventArgs.Empty);
+            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
 
+        }
+
+        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+            btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(Permission.ChangeGrids);
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -63,6 +69,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
         private void btnSetAllGridCells_Click(object sender, RoutedEventArgs e) {

@@ -6,25 +6,25 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subelements"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800" Width="120" Height="120">
+             d:DesignHeight="450" d:DesignWidth="800" Width="120" Height="90">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="30"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblGridCellId" Grid.Row="0" Grid.Column="0" Content="{Binding ElementName=usercontrol, Path=Cell.Id}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-        <Label x:Name="cmbGridCellState" Grid.Row="1" Grid.Column="0" Content="{Binding ElementName=usercontrol, Path=TranslatedGridCellState.Text}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-        <Label x:Name="lblGridCellContent" Grid.Row="2" Grid.Column="0" Content="{Binding ElementName=usercontrol, Path=Cell.CellContent}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <Label x:Name="lblGridCellId" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=Cell.Id}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <Label x:Name="cmbGridCellState" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=TranslatedGridCellState.Text}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <Label x:Name="lblGridCellContent" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=Cell.CellContent}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
 
-        <Rectangle Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" Stroke="Black"/>
+        <Rectangle Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" Grid.ColumnSpan="2" Stroke="Black"/>
 
-        <Button x:Name="btnChange" Content="..." Grid.Row="3" Margin ="5" Grid.Column="0" Click="btnChange_Click"/>
+        <Button x:Name="btnChange" Content="..." Grid.Row="0" Margin ="5" Grid.Column="1" Click="btnChange_Click"/>
     </Grid>
 </UserControl>

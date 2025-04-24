@@ -1,5 +1,6 @@
 ﻿using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Cell;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,14 +12,20 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public GridsOverviewUC() {
             InitializeComponent();
             CellSetup.LanguageChangedEvent += LoadTranslation;
+            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
             LoadTranslation(null, EventArgs.Empty);
+            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
             cmbGrids.ItemsSource = CellSetup.Grids;
             cmbGrids.SelectedIndex = 0;
+        }
+
+        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+            btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(Permission.ChangeGrids);
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -31,6 +38,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
         private void btnSetAllGridCells_Click(object sender, RoutedEventArgs e) {
