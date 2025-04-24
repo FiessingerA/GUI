@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Panels.FrameDetailsUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
+             xmlns:subelem="clr-namespace:HMIGuiLibrary.Usercontrols.Subelements"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="5.2"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="4.5"/>
+        </Grid.RowDefinitions>
+
+        <Label x:Name="lblDisplayNameHeader"  Grid.Row="1" Grid.Column="1" Content="Display Name:"/>
+        <Label x:Name="lblIDHeader" Grid.Row="2" Grid.Column="1" Content="ID:"/>
+        <Label x:Name="lblParentFrameHeader" Grid.Row="3" Grid.Column="1" Content="Parent Frame:"/>
+
+        <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+
+        <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="3" Grid.Column="3" Margin="2" Click="btnTeachCurrentTCP_Click"/>
+
+        <ComboBox x:Name="cbParentFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <ComboBox x:Name="cbTakeFromSource" Grid.Row="3" Grid.Column="4" Margin="2" VerticalContentAlignment="Center" />
+
+        <subelem:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" />
+    </Grid>
+</UserControl>

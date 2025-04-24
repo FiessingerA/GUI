@@ -1,0 +1,49 @@
+﻿using HMIGuiLibrary.Windows;
+using HMIUtilLibrary.Application;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using Translate = HMIUtilLibrary.Application.CellTranslation;
+
+namespace HMIGuiLibrary.Usercontrols.Panels {
+    public partial class GridsOverviewUC : UserControl {
+
+        public GridsOverviewUC() {
+            InitializeComponent();
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+
+            LoadTranslation(null, EventArgs.Empty);
+            Load();
+        }
+
+        private void Load() {
+            cmbGrids.ItemsSource = CellSetup.Grids;
+            cmbGrids.SelectedIndex = 0;
+        }
+
+        private void LoadTranslation(object? sender, EventArgs e) {
+            btnSetAllGridCells.Content = Translate.ApplyCore("SET_ALL_GRIDS_CELLS");
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e) {
+            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+        }
+
+        private void OnClosing(object? sender, CancelEventArgs e) {
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void btnSetAllGridCells_Click(object sender, RoutedEventArgs e) {
+            ChangeGridCellWindow cgc_w = new ChangeGridCellWindow(CellSetup.Grids);
+            cgc_w.ShowDialog();
+        }
+
+        private void cmbGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (cmbGrids.SelectedItem != null && cmbGrids.SelectedItem is HMIUtilLibrary.Datatypes.Cell.Grid) {
+                ucGrid.SetGrid((HMIUtilLibrary.Datatypes.Cell.Grid)cmbGrids.SelectedItem);
+            } else {
+                ucGrid.SetGrid(null);
+            }
+        }
+    }
+}

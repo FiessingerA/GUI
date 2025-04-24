@@ -1,0 +1,273 @@
+﻿using HelixToolkit.Wpf;
+using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Basic;
+using HMIUtilLibrary.Datatypes.Cell;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Media;
+using System.Windows.Media.Media3D;
+using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
+using Translate = HMIUtilLibrary.Application.CellTranslation;
+
+namespace HMIGuiLibrary.Usercontrols.Panels {
+    public partial class Scene3DOverviewUC : UserControl, INotifyPropertyChanged {
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        private bool frame_cosys_visible = true;
+        private bool frame_arrows_visible = true;
+        private bool goals_cosys_visible = true;
+        private bool goals_arrows_visible = true;
+        private bool grid_cosys_visible = true;
+
+        public bool FrameCosysVisible {
+
+            get {
+                return frame_cosys_visible;
+            }
+
+            private set {
+                frame_cosys_visible = value;
+                OnPropertyChanged(nameof(FrameCosysVisible));
+            }
+        }
+
+        public bool FrameArrowsVisible {
+
+            get {
+                return frame_arrows_visible;
+            }
+
+            private set {
+                frame_arrows_visible = value;
+                OnPropertyChanged(nameof(FrameArrowsVisible));
+            }
+        }
+
+        public bool GoalCosysVisible {
+
+            get {
+                return goals_cosys_visible;
+            }
+
+            private set {
+                goals_cosys_visible = value;
+                OnPropertyChanged(nameof(GoalCosysVisible));
+            }
+        }
+
+        public bool GoalArrowsVisible {
+
+            get {
+                return goals_arrows_visible;
+            }
+
+            private set {
+                goals_arrows_visible = value;
+                OnPropertyChanged(nameof(GoalArrowsVisible));
+            }
+        }
+
+        public bool GridCosysVisible {
+
+            get {
+                return grid_cosys_visible;
+            }
+
+            private set {
+                grid_cosys_visible = value;
+                OnPropertyChanged(nameof(GridCosysVisible));
+            }
+        }
+
+        private IDictionary<Frame, CoordinateSystem3D> frame_cosys = new Dictionary<Frame, CoordinateSystem3D>();
+        private IDictionary<Goal, CoordinateSystem3D> goal_cosys = new Dictionary<Goal, CoordinateSystem3D>();
+
+        private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
+        private IDictionary<Goal, BaseArrow3D> goal_arrows = new Dictionary<Goal, BaseArrow3D>();
+
+        private IDictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D> grids_3d = new Dictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D>();
+
+        public Scene3DOverviewUC() {
+            InitializeComponent();
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+
+            LoadTranslation(null, EventArgs.Empty);
+
+            Load();
+        }
+
+        private void Load() {
+            FillViewport();
+            cbShowFrames.IsChecked = true;
+            cbShowGoals.IsChecked = true;
+            cbShowGrids.IsChecked = true;
+            cbShowParentArrows.IsChecked = true;
+        }
+
+        private void LoadTranslation(object? sender, EventArgs e) {
+            cbOrthographicCamera.Content = Translate.ApplyCore("ORTHOGRAPHIC_CAMERA");
+            cbShowFrames.Content = Translate.ApplyCore("SHOW_FRAMES");
+            cbShowGoals.Content = Translate.ApplyCore("SHOW_GOALS");
+            cbShowGrids.Content = Translate.ApplyCore("SHOW_GRIDS");
+            cbShowParentArrows.Content = Translate.ApplyCore("SHOW_PARENT_ARROWS");
+            FillViewport();
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e) {
+            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+        }
+
+        private void FillViewport() {
+            vpViewport.Children.Clear();
+            frame_cosys.Clear();
+            goal_cosys.Clear();
+            frame_arrows.Clear();
+            goal_arrows.Clear();
+            grids_3d.Clear();
+
+            vpViewport.Children.Add(new DefaultLights());
+            GridLinesVisual3D grid3d = new GridLinesVisual3D() {
+                Width = 5,
+                Normal = new Vector3D(0, 0, 1),
+                Length = 5,
+                MinorDistance = 0.1,
+                MajorDistance = 1.0,
+                Fill = Brushes.Gray,
+                Thickness = 0.005
+            };
+            vpViewport.Children.Add(grid3d);
+
+            foreach (Frame f in CellSetup.Frames) {
+                CoordinateSystem3D cssv3d = CreateCoordinateSystem(f.Pose, f.DisplayName.Text);
+                BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("FrameCosysVisible"), Mode = BindingMode.OneWay });
+                BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = f, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+
+                if (f.ParentFrame != null && frame_cosys.ContainsKey(f.ParentFrame)) {
+                    BaseArrow3D ba3d = CreatePoseParentArrow(f.Pose);
+                    BindingOperations.SetBinding(ba3d, BaseArrow3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("FrameArrowsVisible"), Mode = BindingMode.OneWay });
+                    BindingOperations.SetBinding(ba3d, BaseArrow3D.IsIndividualVisibleProperty, new Binding() { Source = f, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+                    frame_cosys[f.ParentFrame].Children.Add(cssv3d);
+                    frame_cosys[f.ParentFrame].Children.Add(ba3d);
+                    frame_arrows.Add(f, ba3d);
+                } else {
+                    vpViewport.Children.Add(cssv3d);
+                }
+
+                frame_cosys.Add(f, cssv3d);
+            }
+
+            foreach (Goal g in CellSetup.Goals) {
+                if (g.Pose != null && g.ParentFrame != null && frame_cosys.ContainsKey(g.ParentFrame)) {
+                    CoordinateSystem3D cssv3d = CreateCoordinateSystem(g.Pose, g.DisplayName.Text);
+                    BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
+                    BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+                    BaseArrow3D ba3d = CreatePoseParentArrow(g.Pose);
+                    BindingOperations.SetBinding(ba3d, BaseArrow3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalArrowsVisible"), Mode = BindingMode.OneWay });
+                    BindingOperations.SetBinding(ba3d, BaseArrow3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+                    frame_cosys[g.ParentFrame].Children.Add(cssv3d);
+                    frame_cosys[g.ParentFrame].Children.Add(ba3d);
+                    goal_cosys.Add(g, cssv3d);
+                    goal_arrows.Add(g, ba3d);
+                }
+            }
+
+            foreach (HMIUtilLibrary.Datatypes.Cell.Grid g in CellSetup.Grids) {
+                if (g != null && g.GridFrame != null && frame_cosys.ContainsKey(g.GridFrame)) {
+                    if (g.CreateCellMarkers) {
+                        Grid3D grid_3d = CreateGrid3D(g);
+                        frame_cosys[g.GridFrame].Children.Add(grid_3d);
+                        grids_3d.Add(g, grid_3d);
+                    }
+                }
+            }
+        }
+
+        private Transform3DGroup CreateTransform3DGroupWithBinding(Pose pose) {
+            Transform3DGroup t3dg = new Transform3DGroup();
+            TranslateTransform3D tt3d = new TranslateTransform3D(pose.Position.MediaVector);
+            QuaternionRotation3D qr3d = new QuaternionRotation3D(pose.Rotation.MediaQuaternion);
+            RotateTransform3D rt3d = new RotateTransform3D(qr3d);
+            t3dg.Children.Add(rt3d);
+            t3dg.Children.Add(tt3d);
+
+            BindingOperations.SetBinding(tt3d, TranslateTransform3D.OffsetXProperty, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint.X"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(tt3d, TranslateTransform3D.OffsetYProperty, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint.Y"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(tt3d, TranslateTransform3D.OffsetZProperty, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint.Z"), Mode = BindingMode.OneWay });
+
+            BindingOperations.SetBinding(qr3d, QuaternionRotation3D.QuaternionProperty, new Binding() { Source = pose.Rotation, Path = new PropertyPath("MediaQuaternion"), Mode = BindingMode.OneWay });
+
+            return t3dg;
+        }
+
+        private CoordinateSystem3D CreateCoordinateSystem(Pose pose, string? name) {
+            CoordinateSystem3D cssv3d = new CoordinateSystem3D();
+
+            cssv3d.Transform = CreateTransform3DGroupWithBinding(pose);
+            cssv3d.ArrowLength = 0.1;
+            cssv3d.ArrowDiameter = 0.01;
+            cssv3d.ArrowHeadLength = 5;
+            if (name != null) cssv3d.Name = name;
+            return cssv3d;
+        }
+
+        private BaseArrow3D CreatePoseParentArrow(Pose pose) {
+            BaseArrow3D ba3d = new BaseArrow3D {
+                ArrowGoal = pose.Position.MediaPoint,
+                ArrowHeadLength = 5,
+                ArrowDiameter = 0.01
+            };
+
+            BindingOperations.SetBinding(ba3d, ArrowVisual3D.Point2Property, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint"), Mode = BindingMode.OneWay });
+
+            return ba3d;
+        }
+
+        private Grid3D CreateGrid3D(HMIUtilLibrary.Datatypes.Cell.Grid grid) {
+            Grid3D grid3d = new Grid3D();
+            grid3d.Name = grid.DisplayName.Text!;
+            grid3d.ArrowLength = 0.05;
+            grid3d.ArrowDiameter = 0.005;
+            grid3d.ArrowHeadLength = 5;
+
+            BindingOperations.SetBinding(grid3d, Grid3D.IsIndividualVisibleProperty, new Binding() { Source = grid, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(grid3d, Grid3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GridCosysVisible"), Mode = BindingMode.OneWay });
+
+            int i = 1;
+            foreach (string key in grid.GetCellOrder()) {
+                GridCell? gc = grid.GetCell(key);
+                if (gc != null) {
+                    CoordinateSystem3D cell = new CoordinateSystem3D();
+                    cell.Transform = CreateTransform3DGroupWithBinding(gc.CellPose);
+                    cell.Name = i.ToString();
+                    grid3d.AddCell(cell);
+                    i++;
+                }
+            }
+
+            return grid3d;
+        }
+
+        private void Show_Changed(object sender, RoutedEventArgs e) {
+            FrameCosysVisible = (cbShowFrames.IsChecked == true);
+            FrameArrowsVisible = (cbShowFrames.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
+            GoalCosysVisible = (cbShowGoals.IsChecked == true);
+            GoalArrowsVisible = (cbShowGoals.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
+            GridCosysVisible = (cbShowGrids.IsChecked == true);
+        }
+
+        private void OnClosing(object? sender, CancelEventArgs e) {
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void OnPropertyChanged(string property_name) {
+            PropertyChangedEventHandler? handler = PropertyChanged;
+            if (handler != null) {
+                handler(this, new PropertyChangedEventArgs(property_name));
+            }
+        }
+    }
+}
