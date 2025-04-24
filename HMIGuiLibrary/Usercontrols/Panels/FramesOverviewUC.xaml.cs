@@ -34,7 +34,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
             chkVisible.IsEnabled = false;
-            cbList.SelectedIndex = 0;
+            cbList.SelectedIndex = -1;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -47,9 +47,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
             EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.ModifyFrames);
             cbList.IsEnabled = true;
-            cbList.SelectedIndex = -1;
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;
+            cbList.SelectedIndex = 0;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
