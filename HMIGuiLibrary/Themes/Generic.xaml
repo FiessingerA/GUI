@@ -144,4 +144,75 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
+    
+    <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+    <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
+    <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+
+    <SolidColorBrush x:Key="Movebutton.Moving.Background" Color="CornflowerBlue"/>
+    <SolidColorBrush x:Key="Movebutton.Moving.Border" Color="#FF707070"/>
+
+    <SolidColorBrush x:Key="Movebutton.Succeeded.Background" Color="LightGreen"/>
+    <SolidColorBrush x:Key="Movebutton.Succeeded.Border" Color="#FF707070"/>
+
+    <SolidColorBrush x:Key="Movebutton.Aborted.Background" Color="LightYellow"/>
+    <SolidColorBrush x:Key="Movebutton.Aborted.Border" Color="#FF707070"/>
+
+    <SolidColorBrush x:Key="Movebutton.Failed.Background" Color="#FFAFAF"/>
+    <SolidColorBrush x:Key="Movebutton.Failed.Border" Color="#FF707070"/>
+
+    <Style TargetType="{x:Type local:MoveToButtonControl}" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:MoveToButtonControl}">
+                    <Border Name="border" BorderThickness="1" Padding="4,2" BorderBrush="{StaticResource Button.Static.Border}" Background="{TemplateBinding Background}">
+                        <ContentPresenter x:Name="content_presenter" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.NEUTRAL}">
+                            <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrush}}"/>
+                        </Trigger>
+                        <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.PREPARING}">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="prepare_storyboard">
+                                    <Storyboard>
+                                        <ColorAnimation To="CornflowerBlue" Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)" FillBehavior="HoldEnd" Duration="0:0:1.5"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="prepare_storyboard"/>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.MOVING}">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Movebutton.Moving.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Movebutton.Moving.Border}"/>
+                        </Trigger>
+                        <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.SUCCEEDED}">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Movebutton.Succeeded.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Movebutton.Succeeded.Border}"/>
+                        </Trigger>
+                        <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.ABORTED}">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Movebutton.Aborted.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Movebutton.Aborted.Border}"/>
+                        </Trigger>
+                        <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.FAILED}">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Movebutton.Failed.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Movebutton.Failed.Border}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="0.8"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content_presenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

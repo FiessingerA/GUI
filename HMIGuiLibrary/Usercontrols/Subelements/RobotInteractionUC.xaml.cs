@@ -1,12 +1,14 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Robots;
+using HMIUtilLibrary.Exceptions;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
+using HMIGuiLibrary.Customcontrols;
 
 namespace HMIGuiLibrary.Usercontrols.Subelements {
 
@@ -19,11 +21,15 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         public GetMoveToPositionGoal? CallbackGetMoveToPositionGoal;
 
         private bool moving = false;
+        private bool stop_requested = false;
+        private bool moving_failed = false;
 
         public RobotInteractionUC() {
             InitializeComponent();
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
+            CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
+            CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
 
             LoadTranslation(null, EventArgs.Empty);
             Load();
@@ -31,13 +37,15 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
 
         private void Load() {
             cbTakeFromSource.ItemsSource = CellSetup.RobotControllers;
+            rbMoveToPositionPtP.IsChecked = true;
             if (cbTakeFromSource.Items.Count > 0) cbTakeFromSource.SelectedIndex = 0;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
             btnTakeCurrentPosition.Content = Translate.ApplyCore("TEACH_CURRENT_TCP");
-            btnMoveToPositionPtP.Content = Translate.ApplyCore("MOVE_TO_POSITION_PTP");
-            btnMoveToPositionLin.Content = Translate.ApplyCore("MOVE_TO_POSITION_LIN");
+            btnMoveToPosition.Content = Translate.ApplyCore("MOVE_TO_POSITION");
+            rbMoveToPositionLin.Content = Translate.ApplyCore("LINEAR");
+            rbMoveToPositionPtP.Content = Translate.ApplyCore("POINT_TO_POINT");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -51,60 +59,82 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
+            CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;
+        }
+
+        private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
+            this.Dispatcher.Invoke(new Action(() => {
+                btnMoveToPosition.IsEnabled = true;
+            }), DispatcherPriority.Normal);
+        }
+
+        private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
+            this.Dispatcher.Invoke(new Action(() => {
+                btnMoveToPosition.IsEnabled = false;
+            }), DispatcherPriority.Normal);
         }
 
         private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {
-            Debug.WriteLine("Teach Current Position");
             if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null) {
                 CallbackTeachCurrentPosition((IRobotController)cbTakeFromSource.SelectedItem);
             }
         }
 
-        private void btnMoveTCPToPositionPtP_Start(object sender, MouseButtonEventArgs e) {
-            Debug.WriteLine("Ptp Start Enter");
+        private void btnMoveTCPToPosition_Start(object sender, MouseButtonEventArgs e) {
+            bool lin = rbMoveToPositionLin.IsChecked == true;
+            bool ptp = rbMoveToPositionPtP.IsChecked == true;
             if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
                 IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
                 Goal? goal = CallbackGetMoveToPositionGoal(controller);
+                stop_requested = false;
+                SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
                 if (goal != null) {
                     Task task = Task.Factory.StartNew(() => {
-                        moving = true;
-                        Debug.WriteLine("Ptp Start");
-                        controller.MovePtP(goal, 10, 10, 0, false);
-                        moving = false;
-                        Debug.WriteLine("Ptp Reached");
-                    });
-                }                
-            }
-            Debug.WriteLine("Ptp Start Exit");
-        }
+                        SetButtonState(btnMoveToPosition, EMoveToButtonState.PREPARING);
+                        for (int i = 0; i < 15; i++) {
+                            Thread.Sleep(100);
+                            if (stop_requested) {
+                                SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
+                                return;
+                            }
+                        }
+                        SetButtonState(btnMoveToPosition, EMoveToButtonState.MOVING);
+                        try {
+                            moving = true;
+                            if (lin) {
+                                controller.MoveLin(goal, 10, 10, 0, false);
+                            } else if (ptp) {
+                                controller.MovePtP(goal, 10, 10, 0, false);
+                            }
+                            moving = false;
+                            moving_failed = false;
+                        } catch (CellExecutionException) {
+                            moving = false;
+                            moving_failed = true;
+                        }
 
-        private void btnMoveTCPToPositionLin_Start(object sender, MouseButtonEventArgs e) {
-            Debug.WriteLine("Lin Start Enter");
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
-                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
-                Goal? goal = CallbackGetMoveToPositionGoal(controller);
-                if (goal != null) {
-                    Task task = Task.Factory.StartNew(() => {
-                        moving = true;
-                        Debug.WriteLine("Lin Start");
-                        controller.MoveLin(goal, 50, 50, 0, false);
-                        moving = false;
-                        Debug.WriteLine("Lin Reached");
+                        SetButtonState(btnMoveToPosition, moving_failed ? EMoveToButtonState.FAILED : (stop_requested ? EMoveToButtonState.ABORTED : EMoveToButtonState.SUCCEEDED));
+
+                        Thread.Sleep(1500);
+                        SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
                     });
                 }
             }
-            Debug.WriteLine("Lin Start Exit");
+        }
+
+        private void SetButtonState(MoveToButtonControl btn, EMoveToButtonState state) {
+            this.Dispatcher.Invoke(new Action(() => {
+                btn.State = state;
+            }), DispatcherPriority.Normal);
         }
 
         private void btnMoveTCPToPosition_Stop(object sender, MouseButtonEventArgs e) {
-            Debug.WriteLine("Stop Enter");
+            stop_requested = true;
             if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && moving) {
                 IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
-                Debug.WriteLine("Requesting Stop");
                 controller.StopRobot();
-                Debug.WriteLine("Executed Stop");
             }
-            Debug.WriteLine("Stop Exit");
         }
     }
 }

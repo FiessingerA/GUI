@@ -46,6 +46,6 @@
         <local:PoseDataUC x:Name="ucPose" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
         <local:Joints6RDataUC x:Name="ucJoints" Grid.Row="4" Grid.Column="1" Grid.RowSpan="2" Grid.ColumnSpan="3" Margin="2" Visibility="Hidden"/>
         <local:ConfigDataUC x:Name="ucConfig" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
-        <local:RobotInteractionUC x:Name="ucRobotInteraction" Grid.Row="5" Grid.RowSpan="2"  Grid.Column="4" Margin="2"/>
+        <local:RobotInteractionUC x:Name="ucRobotInteraction" Grid.Row="4" Grid.RowSpan="3"  Grid.Column="4" Margin="2"/>
     </Grid>
 </UserControl>
