@@ -168,7 +168,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     running_timer.Start();
                 }
 
-                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && CellSetup.CellRunCondition && !string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(NotificationSeverity.Alert);
+                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && CellSetup.CellRunCondition && !string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.EvaluateNotificationsLimit(NotificationSeverity.Alert);
                 btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask.Id.Equals(ApplicationTaskId);
                 btnCycleStop.Content = Translate.ApplyCore("CYCLE_STOP") + (CycleStopRequest ? " ..." : "");
             }), DispatcherPriority.Normal);

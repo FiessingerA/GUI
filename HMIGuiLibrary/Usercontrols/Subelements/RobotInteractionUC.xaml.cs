@@ -18,12 +18,20 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
 
     public partial class RobotInteractionUC : UserControl {
 
-        public TeachCurrentPosition? CallbackTeachCurrentPosition;
-        public GetMoveToPositionGoal? CallbackGetMoveToPositionGoal;
-
+        private GetMoveToPositionGoal? callback_get_move_to_position_goal = null;
         private bool moving = false;
         private bool stop_requested = false;
         private bool moving_failed = false;
+
+        public TeachCurrentPosition? CallbackTeachCurrentPosition { get; set; } = null;
+        public GetMoveToPositionGoal? CallbackGetMoveToPositionGoal {
+            get { return callback_get_move_to_position_goal; }
+
+            set {
+                callback_get_move_to_position_goal = value;
+                SetMoveToButtonEnabled();
+            }
+        }
 
         public RobotInteractionUC() {
             InitializeComponent();
@@ -38,9 +46,11 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         }
 
         private void Load() {
-            cbTakeFromSource.ItemsSource = CellSetup.RobotControllers;
+            cbRobotController.ItemsSource = CellSetup.RobotControllers;
             rbMoveToPositionPtP.IsChecked = true;
-            if (cbTakeFromSource.Items.Count > 0) cbTakeFromSource.SelectedIndex = 0;
+            if (cbRobotController.Items.Count > 0) cbRobotController.SelectedIndex = 0;
+            
+            SetMoveToButtonEnabled();
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -68,42 +78,42 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         }
 
         private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
-            SetButtonEnabled(btnMoveToPosition);
+            SetMoveToButtonEnabled();
         }
 
         private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
-            SetButtonEnabled(btnMoveToPosition);
+            SetMoveToButtonEnabled();
         }
 
         private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
-            SetButtonEnabled(btnMoveToPosition);
+            SetMoveToButtonEnabled();
         }
 
         private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null) {
-                CallbackTeachCurrentPosition((IRobotController)cbTakeFromSource.SelectedItem);
+            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null) {
+                CallbackTeachCurrentPosition((IRobotController)cbRobotController.SelectedItem);
             }
         }
 
         private void btnMoveTCPToPosition_Start(object sender, MouseButtonEventArgs e) {
             bool lin = rbMoveToPositionLin.IsChecked == true;
             bool ptp = rbMoveToPositionPtP.IsChecked == true;
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
-                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
+            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
+                IRobotController controller = (IRobotController)cbRobotController.SelectedItem;
                 Goal? goal = CallbackGetMoveToPositionGoal(controller);
                 stop_requested = false;
-                SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
+                SetButtonState(EMoveToButtonState.NEUTRAL);
                 if (goal != null && controller.MoveToDynamic != null) {
                     Task task = Task.Factory.StartNew(() => {
-                        SetButtonState(btnMoveToPosition, EMoveToButtonState.PREPARING);
+                        SetButtonState(EMoveToButtonState.PREPARING);
                         for (int i = 0; i < 15; i++) {
                             Thread.Sleep(100);
                             if (stop_requested) {
-                                SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
+                                SetButtonState(EMoveToButtonState.NEUTRAL);
                                 return;
                             }
                         }
-                        SetButtonState(btnMoveToPosition, EMoveToButtonState.MOVING);
+                        SetButtonState(EMoveToButtonState.MOVING);
                         try {
                             moving = true;
                             moving_failed = false;
@@ -117,44 +127,48 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
                             moving = false;
                             moving_failed = true;
                         }
-                        SetButtonState(btnMoveToPosition, moving_failed ? EMoveToButtonState.FAILED : (stop_requested ? EMoveToButtonState.ABORTED : EMoveToButtonState.SUCCEEDED));
+                        SetButtonState(moving_failed ? EMoveToButtonState.FAILED : (stop_requested ? EMoveToButtonState.ABORTED : EMoveToButtonState.SUCCEEDED));
 
                         Thread.Sleep(1500);
-                        SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
+                        SetButtonState(EMoveToButtonState.NEUTRAL);
                     });
                 }
             }
         }
 
-        private void SetButtonState(MoveToButtonControl btn, EMoveToButtonState state) {
+        private void SetButtonState( EMoveToButtonState state) {
             this.Dispatcher.Invoke(new Action(() => {
-                btn.State = state;
+                btnMoveToPosition.State = state;
             }), DispatcherPriority.Normal);
         }
 
-        private void SetButtonEnabled(MoveToButtonControl btn) {
+        private void SetMoveToButtonEnabled() {
             this.Dispatcher.Invoke(new Action(() => {
-                if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null) {
-                    btn.IsEnabled = CellSetup.CurrentTask == null && ((IRobotController)cbTakeFromSource.SelectedItem).RunCondition;
+                if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
+                    btnMoveToPosition.IsEnabled = CellSetup.CurrentTask == null && ((IRobotController)cbRobotController.SelectedItem).RunCondition;
+                } else {
+                    btnMoveToPosition.IsEnabled = false;
                 }
             }), DispatcherPriority.Normal);
         }
 
         private void btnMoveTCPToPosition_Stop(object sender, MouseButtonEventArgs e) {
             stop_requested = true;
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && moving) {
-                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
+            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && moving) {
+                IRobotController controller = (IRobotController)cbRobotController.SelectedItem;
                 controller.StopRobot();
             }
         }
 
         private void cmbRobotController_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController) {
-                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
+            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController) {
+                IRobotController controller = (IRobotController)cbRobotController.SelectedItem;
                 BindingOperations.SetBinding(sldSpeed, Slider.ValueProperty, new Binding() { Source = controller, Path = new PropertyPath("SpeedScalePercent"), Mode = BindingMode.TwoWay });
             } else {
                 BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);
             }
+
+            SetMoveToButtonEnabled();
         }
     }
 }
