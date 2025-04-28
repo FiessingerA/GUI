@@ -32,6 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             lblIDHeader.Content = Translate.ApplyCore("ID") + ":";
             lblGoalTypeHeader.Content = Translate.ApplyCore("GOAL_TYPE") + ":";
             lblParentFrameHeader.Content = Translate.ApplyCore("PARENT_FRAME") + ":";
+            tbkRobotInteraction.Text = Translate.ApplyCore("ROBOT_INTERACTION");
             rbPose.Content = Translate.ApplyCore("POSE");
             rbJoints.Content = Translate.ApplyCore("JOINTS");
         }

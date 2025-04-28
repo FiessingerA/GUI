@@ -12,7 +12,7 @@
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
@@ -36,6 +36,18 @@
         <ComboBox x:Name="cbParentFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
 
         <local:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" />
-        <local:RobotInteractionUC x:Name="ucRobotInteraction" Grid.Row="4" Grid.Column="4" Margin="2"/>
+
+        <Expander Grid.Row="1" Grid.RowSpan="5" Grid.Column="4" Margin="2" ExpandDirection="Left">
+            <Expander.Header>
+                <TextBlock x:Name="tbkRobotInteraction" Text="Robot interaction">
+                    <TextBlock.LayoutTransform>
+                        <RotateTransform Angle="90"/>
+                    </TextBlock.LayoutTransform>
+                </TextBlock>
+            </Expander.Header>
+            <Expander.Content>
+                <local:RobotInteractionUC x:Name="ucRobotInteraction" MinWidth="250"/>
+            </Expander.Content>
+        </Expander>
     </Grid>
 </UserControl>

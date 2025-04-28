@@ -31,6 +31,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             lblDisplayNameHeader.Content = Translate.ApplyCore("DISPLAY_NAME") + ":";
             lblIDHeader.Content = Translate.ApplyCore("ID") + ":";
             lblParentFrameHeader.Content = Translate.ApplyCore("PARENT_FRAME") + ":";
+            tbkRobotInteraction.Text = Translate.ApplyCore("ROBOT_INTERACTION");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
