@@ -29,6 +29,10 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             ellbow_enum_to_str.Clear();
             wrist_enum_to_str.Clear();
 
+            cbShoulder.Items.Clear();
+            cbEllbow.Items.Clear();
+            cbWrist.Items.Clear();
+
             AddKey(cbShoulder, ConfigState.Keep, Translate.ApplyCore("CONFIG_KEEP_CURRENT"), shoulder_enum_to_str);
             AddKey(cbShoulder, ConfigState.First, Translate.ApplyCore("CONFIG_LEFTY"), shoulder_enum_to_str);
             AddKey(cbShoulder, ConfigState.Second, Translate.ApplyCore("CONFIG_RIGHTY"), shoulder_enum_to_str);
