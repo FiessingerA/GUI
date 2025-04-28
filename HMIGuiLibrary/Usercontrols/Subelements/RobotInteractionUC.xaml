@@ -18,15 +18,21 @@
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbTakeFromSource" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center"/>
+        <ComboBox x:Name="cbTakeFromSource" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged"/>
         
         <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center"/>
         <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center"/>
 
         <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnTeachCurrentTCP_Click"/>
 
-        <custom:MoveToButtonControl x:Name="btnMoveToPosition" Content="Move TCP to position" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" PreviewMouseDown="btnMoveTCPToPosition_Start" PreviewMouseUp="btnMoveTCPToPosition_Stop"/>
+        <DockPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
+            <Label x:Name="lblSpeedSliderHeader"  Content="(%):"/>
+            <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
+        </DockPanel>
+
+        <custom:MoveToButtonControl x:Name="btnMoveToPosition" Content="Move TCP to position" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" PreviewMouseDown="btnMoveTCPToPosition_Start" PreviewMouseUp="btnMoveTCPToPosition_Stop"/>
     </Grid>
 </UserControl>

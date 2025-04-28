@@ -5,6 +5,7 @@ using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Threading;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -64,6 +65,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             TranslatedPressed = new TranslateableProperty("PRESSED", this, nameof(TranslatedPressed), false);
             TranslatedReleased = new TranslateableProperty("RELEASED", this, nameof(TranslatedReleased), false);
 
+            lblSpeedSliderHeader.Content = Translate.ApplyCore("SPEED") + " (%):";
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);
@@ -103,6 +106,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 lblConfigHeader.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
                 ucConfig.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
                 Controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
+                BindingOperations.SetBinding(sldSpeed, Slider.ValueProperty, new Binding() { Source = controller, Path = new PropertyPath("SpeedScalePercent"), Mode = BindingMode.TwoWay });
             }
         }
 
@@ -133,6 +137,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnClosing(object? sender, CancelEventArgs e) {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);
         }
 
         /// <inheritdoc/>

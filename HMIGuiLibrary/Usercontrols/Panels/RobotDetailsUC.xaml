@@ -45,6 +45,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto"/>
                         <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
                         <RowDefinition Height="30"/>
                         <RowDefinition Height="30"/>
                     </Grid.RowDefinitions>
@@ -69,10 +70,17 @@
                         IsEnabled="False" 
                         TranslatedOn="{Binding ElementName=usercontrol, Path=TranslatedPressed}" 
                         TranslatedOff="{Binding ElementName=usercontrol, Path=TranslatedReleased}" />
-                    <Label x:Name="lblErrorCodeHeader" Grid.Row="2" Grid.Column="0" Content="Error Code:"/>
-                    <Label x:Name="lblErrorCode" Grid.Row="3" Grid.Column="0" Content=""/>
-                    <Button x:Name="btnClearError" Grid.Row="2" Grid.Column="1" Margin="2" Content="Clear Error" Click="ClearError_Click"/>
-                    <Button x:Name="btnPowerOn" Grid.Row="3" Grid.Column="1" Margin="2" Content="Power On" Click="PowerOn_Click"/>
+                    
+                    <Label x:Name="lblErrorCodeHeader" Grid.Row="3" Grid.Column="0" Content="Error Code:"/>
+                    <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content=""/>
+                    
+                    <Button x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" Content="Clear Error" Click="ClearError_Click"/>
+                    <Button x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" Content="Power On" Click="PowerOn_Click"/>
+
+                    <DockPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+                        <Label x:Name="lblSpeedSliderHeader"  Content="(%):"/>
+                        <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
+                    </DockPanel>
                 </Grid>
             </TabItem>
             <TabItem>

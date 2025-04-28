@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 using HMIGuiLibrary.Customcontrols;
+using System.Windows.Data;
 
 namespace HMIGuiLibrary.Usercontrols.Subelements {
 
@@ -47,6 +48,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             btnMoveToPosition.Content = Translate.ApplyCore("MOVE_TO_POSITION");
             rbMoveToPositionLin.Content = Translate.ApplyCore("LINEAR");
             rbMoveToPositionPtP.Content = Translate.ApplyCore("POINT_TO_POINT");
+            lblSpeedSliderHeader.Content = Translate.ApplyCore("SPEED") + " (%):";
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -62,6 +64,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;
             CellSetup.CellRunConditionChanged -= CellSetup_CellRunConditionChanged;
+            BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);
         }
 
         private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
@@ -142,6 +145,15 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && moving) {
                 IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
                 controller.StopRobot();
+            }
+        }
+
+        private void cmbRobotController_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController) {
+                IRobotController controller = (IRobotController)cbTakeFromSource.SelectedItem;
+                BindingOperations.SetBinding(sldSpeed, Slider.ValueProperty, new Binding() { Source = controller, Path = new PropertyPath("SpeedScalePercent"), Mode = BindingMode.TwoWay });
+            } else {
+                BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);
             }
         }
     }
