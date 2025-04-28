@@ -100,6 +100,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 tbId.Text = Controller.Id;
                 btnClearError.Visibility = Controller.CanClearErrors ? Visibility.Visible : Visibility.Collapsed;
                 btnPowerOn.Visibility = Controller.CanPowerOn ? Visibility.Visible : Visibility.Collapsed;
+                lblConfigHeader.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
                 ucConfig.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
                 Controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
             }
