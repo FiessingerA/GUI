@@ -30,6 +30,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
+            CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
 
             LoadTranslation(null, EventArgs.Empty);
             Load();
@@ -54,25 +55,25 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
 
         public void SetEditable(bool editable) {
             btnTakeCurrentPosition.IsEnabled = editable;
-            cbTakeFromSource.IsEnabled = editable;
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;
+            CellSetup.CellRunConditionChanged -= CellSetup_CellRunConditionChanged;
         }
 
         private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
-            this.Dispatcher.Invoke(new Action(() => {
-                btnMoveToPosition.IsEnabled = true;
-            }), DispatcherPriority.Normal);
+            SetButtonEnabled(btnMoveToPosition);
         }
 
         private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
-            this.Dispatcher.Invoke(new Action(() => {
-                btnMoveToPosition.IsEnabled = false;
-            }), DispatcherPriority.Normal);
+            SetButtonEnabled(btnMoveToPosition);
+        }
+
+        private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
+            SetButtonEnabled(btnMoveToPosition);
         }
 
         private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {
@@ -89,7 +90,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
                 Goal? goal = CallbackGetMoveToPositionGoal(controller);
                 stop_requested = false;
                 SetButtonState(btnMoveToPosition, EMoveToButtonState.NEUTRAL);
-                if (goal != null) {
+                if (goal != null && controller.MoveToDynamic != null) {
                     Task task = Task.Factory.StartNew(() => {
                         SetButtonState(btnMoveToPosition, EMoveToButtonState.PREPARING);
                         for (int i = 0; i < 15; i++) {
@@ -102,18 +103,17 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
                         SetButtonState(btnMoveToPosition, EMoveToButtonState.MOVING);
                         try {
                             moving = true;
+                            moving_failed = false;
                             if (lin) {
-                                controller.MoveLin(goal, 10, 10, 0, false);
+                                controller.MoveLin(goal, controller.MoveToDynamic, false);
                             } else if (ptp) {
-                                controller.MovePtP(goal, 10, 10, 0, false);
+                                controller.MovePtP(goal, controller.MoveToDynamic, false);
                             }
                             moving = false;
-                            moving_failed = false;
                         } catch (CellExecutionException) {
                             moving = false;
                             moving_failed = true;
                         }
-
                         SetButtonState(btnMoveToPosition, moving_failed ? EMoveToButtonState.FAILED : (stop_requested ? EMoveToButtonState.ABORTED : EMoveToButtonState.SUCCEEDED));
 
                         Thread.Sleep(1500);
@@ -126,6 +126,14 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         private void SetButtonState(MoveToButtonControl btn, EMoveToButtonState state) {
             this.Dispatcher.Invoke(new Action(() => {
                 btn.State = state;
+            }), DispatcherPriority.Normal);
+        }
+
+        private void SetButtonEnabled(MoveToButtonControl btn) {
+            this.Dispatcher.Invoke(new Action(() => {
+                if (cbTakeFromSource.SelectedItem != null && cbTakeFromSource.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null) {
+                    btn.IsEnabled = CellSetup.CurrentTask == null && ((IRobotController)cbTakeFromSource.SelectedItem).RunCondition;
+                }
             }), DispatcherPriority.Normal);
         }
 

@@ -21,10 +21,12 @@
         </Grid.RowDefinitions>
 
         <ComboBox x:Name="cbTakeFromSource" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center"/>
-        <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center"/>
-        <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center"/>        
-        <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnTeachCurrentTCP_Click"/>
         
+        <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center"/>
+        <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center"/>
+
+        <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnTeachCurrentTCP_Click"/>
+
         <custom:MoveToButtonControl x:Name="btnMoveToPosition" Content="Move TCP to position" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" PreviewMouseDown="btnMoveTCPToPosition_Start" PreviewMouseUp="btnMoveTCPToPosition_Stop"/>
     </Grid>
 </UserControl>
