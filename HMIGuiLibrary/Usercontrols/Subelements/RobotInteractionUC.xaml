@@ -22,10 +22,20 @@
         </Grid.RowDefinitions>
 
         <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged"/>
-        
-        <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center"/>
-        <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center"/>
 
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+            
+            <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center"/>
+            <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center"/>
+        </Grid>
         <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnTeachCurrentTCP_Click"/>
 
         <DockPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">

@@ -10,6 +10,7 @@ using System.Windows.Threading;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 using HMIGuiLibrary.Customcontrols;
 using System.Windows.Data;
+using System.Diagnostics;
 
 namespace HMIGuiLibrary.Usercontrols.Subelements {
 
@@ -102,18 +103,18 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
                 IRobotController controller = (IRobotController)cbRobotController.SelectedItem;
                 Goal? goal = CallbackGetMoveToPositionGoal(controller);
                 stop_requested = false;
-                SetButtonState(EMoveToButtonState.NEUTRAL);
+                SetMoveToButtonState(EMoveToButtonState.NEUTRAL);
                 if (goal != null && controller.MoveToDynamic != null) {
                     Task task = Task.Factory.StartNew(() => {
-                        SetButtonState(EMoveToButtonState.PREPARING);
-                        for (int i = 0; i < 15; i++) {
+                        SetMoveToButtonState(EMoveToButtonState.PREPARING);
+                        for (int i = 0; i < 10; i++) {
                             Thread.Sleep(100);
                             if (stop_requested) {
-                                SetButtonState(EMoveToButtonState.NEUTRAL);
+                                SetMoveToButtonState(EMoveToButtonState.NEUTRAL);
                                 return;
                             }
                         }
-                        SetButtonState(EMoveToButtonState.MOVING);
+                        SetMoveToButtonState(EMoveToButtonState.MOVING);
                         try {
                             moving = true;
                             moving_failed = false;
@@ -127,16 +128,16 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
                             moving = false;
                             moving_failed = true;
                         }
-                        SetButtonState(moving_failed ? EMoveToButtonState.FAILED : (stop_requested ? EMoveToButtonState.ABORTED : EMoveToButtonState.SUCCEEDED));
+                        SetMoveToButtonState(moving_failed ? EMoveToButtonState.FAILED : (stop_requested ? EMoveToButtonState.ABORTED : EMoveToButtonState.SUCCEEDED));
 
                         Thread.Sleep(1500);
-                        SetButtonState(EMoveToButtonState.NEUTRAL);
+                        SetMoveToButtonState(EMoveToButtonState.NEUTRAL);
                     });
                 }
             }
         }
 
-        private void SetButtonState( EMoveToButtonState state) {
+        private void SetMoveToButtonState( EMoveToButtonState state) {
             this.Dispatcher.Invoke(new Action(() => {
                 btnMoveToPosition.State = state;
             }), DispatcherPriority.Normal);
