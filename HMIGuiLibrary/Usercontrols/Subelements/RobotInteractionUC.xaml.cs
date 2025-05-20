@@ -1,16 +1,15 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using HMIUtilLibrary.Robots;
 using HMIUtilLibrary.Exceptions;
+using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
-using HMIGuiLibrary.Customcontrols;
-using System.Windows.Data;
-using System.Diagnostics;
 
 namespace HMIGuiLibrary.Usercontrols.Subelements {
 
@@ -50,7 +49,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             cbRobotController.ItemsSource = CellSetup.RobotControllers;
             rbMoveToPositionPtP.IsChecked = true;
             if (cbRobotController.Items.Count > 0) cbRobotController.SelectedIndex = 0;
-            
+
             SetMoveToButtonEnabled();
         }
 
@@ -137,7 +136,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
             }
         }
 
-        private void SetMoveToButtonState( EMoveToButtonState state) {
+        private void SetMoveToButtonState(EMoveToButtonState state) {
             this.Dispatcher.Invoke(new Action(() => {
                 btnMoveToPosition.State = state;
             }), DispatcherPriority.Normal);
