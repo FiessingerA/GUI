@@ -17,6 +17,8 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         public ConfigDataUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);

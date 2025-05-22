@@ -14,6 +14,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public StatusBarUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             SetNotificationLevel(CellSetup.GetNotificationsLevel());
             SetRunningTask(CellSetup.CurrentTask);
             lblCurrentUser.Content = CellSetup.CurrentUser?.Username;

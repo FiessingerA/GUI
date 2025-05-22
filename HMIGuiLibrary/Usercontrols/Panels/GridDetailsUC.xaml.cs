@@ -13,6 +13,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public GridDetailsUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
@@ -43,16 +46,18 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         public void SetGrid(HMIUtilLibrary.Datatypes.Cell.Grid? grid_) {
-            Grid = grid_;
+            if (CellSetup.LicenceCheckLazy(false)){
+                Grid = grid_;
 
-            cmbGridLayer.Items.Clear();
-            if (Grid != null) {
-                for (int i = 0; i < Grid.GridLayers.Count; i++) {
-                    cmbGridLayer.Items.Add(Grid.GridLayers[i]);
+                cmbGridLayer.Items.Clear();
+                if (Grid != null) {
+                    for (int i = 0; i < Grid.GridLayers.Count; i++) {
+                        cmbGridLayer.Items.Add(Grid.GridLayers[i]);
+                    }
+                    cmbGridLayer.SelectedIndex = 0;
+                } else {
+                    cmbGridLayer.SelectedIndex = -1;
                 }
-                cmbGridLayer.SelectedIndex = 0;
-            } else {
-                cmbGridLayer.SelectedIndex = -1;
             }
         }
 

@@ -40,6 +40,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public RobotDetailsUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
             ucPose.SetEditable(false);
@@ -97,16 +99,18 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         public void SetRobotController(IRobotController controller) {
-            Controller = controller;
-            if (Controller != null) {
-                tbDisplayName.Text = Controller.DisplayName.Text;
-                tbId.Text = Controller.Id;
-                btnClearError.Visibility = Controller.CanClearErrors ? Visibility.Visible : Visibility.Collapsed;
-                btnPowerOn.Visibility = Controller.CanPowerOn ? Visibility.Visible : Visibility.Collapsed;
-                lblConfigHeader.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
-                ucConfig.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
-                Controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
-                BindingOperations.SetBinding(sldSpeed, Slider.ValueProperty, new Binding() { Source = controller, Path = new PropertyPath("SpeedScalePercent"), Mode = BindingMode.TwoWay });
+            if (CellSetup.LicenceCheckLazy(false)){
+                Controller = controller;
+                if (Controller != null) {
+                    tbDisplayName.Text = Controller.DisplayName.Text;
+                    tbId.Text = Controller.Id;
+                    btnClearError.Visibility = Controller.CanClearErrors ? Visibility.Visible : Visibility.Collapsed;
+                    btnPowerOn.Visibility = Controller.CanPowerOn ? Visibility.Visible : Visibility.Collapsed;
+                    lblConfigHeader.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
+                    ucConfig.Visibility = Controller.ProvidesConfig ? Visibility.Visible : Visibility.Collapsed;
+                    Controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
+                    BindingOperations.SetBinding(sldSpeed, Slider.ValueProperty, new Binding() { Source = controller, Path = new PropertyPath("SpeedScalePercent"), Mode = BindingMode.TwoWay });
+                }
             }
         }
 

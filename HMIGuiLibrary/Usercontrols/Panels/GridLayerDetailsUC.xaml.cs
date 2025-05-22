@@ -15,6 +15,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public GridLayerDetailsUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
@@ -36,28 +39,30 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         public void SetGridLayer(GridLayer? grid_layer) {
-            GridLayer = grid_layer;
+            if (CellSetup.LicenceCheckLazy(false)){
+                GridLayer = grid_layer;
 
-            gGrid.ColumnDefinitions.Clear();
-            gGrid.RowDefinitions.Clear();
-            gGrid.Children.Clear();
+                gGrid.ColumnDefinitions.Clear();
+                gGrid.RowDefinitions.Clear();
+                gGrid.Children.Clear();
 
-            if (GridLayer != null) {
-                for (int y = 0; y < GridLayer.CellsY; y++) {
-                    gGrid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto) });
-                }
+                if (GridLayer != null) {
+                    for (int y = 0; y < GridLayer.CellsY; y++) {
+                        gGrid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto) });
+                    }
 
-                for (int x = 0; x < GridLayer.CellsX; x++) {
-                    gGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
-                }
-
-                for (int y = 0; y < GridLayer.CellsY; y++) {
                     for (int x = 0; x < GridLayer.CellsX; x++) {
-                        GridCellUC gcucCellState = new GridCellUC(GridLayer.Cells[GridCell.CreateId(GridLayer.Id, x, y)]);
-                        gcucCellState.Margin = new Thickness(1);
-                        gGrid.Children.Add(gcucCellState);
-                        System.Windows.Controls.Grid.SetRow(gcucCellState, x);
-                        System.Windows.Controls.Grid.SetColumn(gcucCellState, y);
+                        gGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
+                    }
+
+                    for (int y = 0; y < GridLayer.CellsY; y++) {
+                        for (int x = 0; x < GridLayer.CellsX; x++) {
+                            GridCellUC gcucCellState = new GridCellUC(GridLayer.Cells[GridCell.CreateId(GridLayer.Id, x, y)]);
+                            gcucCellState.Margin = new Thickness(1);
+                            gGrid.Children.Add(gcucCellState);
+                            System.Windows.Controls.Grid.SetRow(gcucCellState, x);
+                            System.Windows.Controls.Grid.SetColumn(gcucCellState, y);
+                        }
                     }
                 }
             }

@@ -10,6 +10,9 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
     public partial class MovementDynamicsDetailsUC : UserControl {
         public MovementDynamicsDetailsUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);

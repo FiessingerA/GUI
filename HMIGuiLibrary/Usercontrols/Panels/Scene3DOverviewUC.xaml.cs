@@ -93,6 +93,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public Scene3DOverviewUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);
@@ -128,6 +131,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             frame_arrows.Clear();
             goal_arrows.Clear();
             grids_3d.Clear();
+
+            if (!CellSetup.LicenceCheckLazy(false)) return;
 
             vpViewport.Children.Add(new DefaultLights());
             GridLinesVisual3D grid3d = new GridLinesVisual3D() {

@@ -19,6 +19,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public RolesOverviewUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             TranslatedTrue = new TranslateableProperty("YES", this, nameof(TranslatedTrue), false);
             TranslatedFalse = new TranslateableProperty("NO", this, nameof(TranslatedFalse), false);
 

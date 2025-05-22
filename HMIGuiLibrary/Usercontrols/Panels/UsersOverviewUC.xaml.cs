@@ -15,6 +15,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public UsersOverviewUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             ucDetails.SetEditable(false);
             btnCreate.IsEnabled = false;
             btnEdit.IsEnabled = false;
@@ -65,19 +68,23 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Create_Click(object sender, RoutedEventArgs e) {
-            CreateUserWindow cu_w = new CreateUserWindow();
-            cu_w.ShowDialog();
+            if (CellSetup.LicenceCheckLazy(true)){
+                CreateUserWindow cu_w = new CreateUserWindow();
+                cu_w.ShowDialog();
+            }
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem != null) {
-                cbList.IsEnabled = false;
-                ucDetails.SetEditable(true);
-                btnCreate.IsEnabled = false;
-                btnEdit.IsEnabled = false;
-                btnDelete.IsEnabled = false;
-                btnApply.IsEnabled = true;
-                btnCancel.IsEnabled = true;
+            if (CellSetup.LicenceCheckLazy(true)) {
+                if (cbList.SelectedItem != null) {
+                    cbList.IsEnabled = false;
+                    ucDetails.SetEditable(true);
+                    btnCreate.IsEnabled = false;
+                    btnEdit.IsEnabled = false;
+                    btnDelete.IsEnabled = false;
+                    btnApply.IsEnabled = true;
+                    btnCancel.IsEnabled = true;
+                }
             }
         }
 
@@ -125,7 +132,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
+            if (cbList.SelectedItem != null && cbList.SelectedItem is User && CellSetup.LicenceCheckLazy(true)) {
                 MessageBoxResult result = MessageBox.Show(Translate.ApplyCore("DELETE_USER_CONFIRM_{user}", "{user}", (cbList.SelectedItem as User)!.Username.Text), "Delete User", MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
                     CellSetup.DeleteUser((cbList.SelectedItem as User)!);

@@ -1,4 +1,5 @@
-﻿using HMIUtilLibrary.Datatypes.Basic;
+﻿using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Basic;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Subelements {
@@ -6,6 +7,9 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
     public partial class PoseDataUC : UserControl {
         public PoseDataUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             SetFrom(null);
         }
 

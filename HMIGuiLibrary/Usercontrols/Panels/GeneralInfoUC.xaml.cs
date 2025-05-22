@@ -11,6 +11,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public GeneralInfoUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);
@@ -31,10 +33,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbLanguages.SelectedItem != null && cbLanguages.SelectedItem is string) {
-                Translate.LoadTranslation((string)cbLanguages.SelectedItem);
-            } else {
-                Translate.LoadTranslation("en");
+            if (CellSetup.LicenceCheckLazy(true)){
+                if (cbLanguages.SelectedItem != null && cbLanguages.SelectedItem is string) {
+                    Translate.LoadTranslation((string)cbLanguages.SelectedItem);
+                } else {
+                    Translate.LoadTranslation("en");
+                }
             }
         }
 

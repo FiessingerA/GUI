@@ -11,6 +11,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public GridsOverviewUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
@@ -20,8 +23,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            cmbGrids.ItemsSource = CellSetup.Grids;
-            cmbGrids.SelectedIndex = 0;
+            if (CellSetup.LicenceCheckLazy(false)){
+                cmbGrids.ItemsSource = CellSetup.Grids;
+                cmbGrids.SelectedIndex = 0;
+            }
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {

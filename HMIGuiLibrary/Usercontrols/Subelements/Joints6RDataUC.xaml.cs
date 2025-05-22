@@ -1,4 +1,5 @@
-﻿using HMIUtilLibrary.Datatypes.Basic;
+﻿using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Basic;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Subelements {
@@ -6,6 +7,8 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
     public partial class Joints6RDataUC : UserControl {
         public Joints6RDataUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
 
             SetFrom(null);
         }

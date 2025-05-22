@@ -12,6 +12,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public GoalsOverviewUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             ucDetails.SetEditable(false);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;
@@ -26,7 +29,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            cbList.ItemsSource = CellSetup.Goals;
+            if (CellSetup.LicenceCheckLazy(false)) cbList.ItemsSource = CellSetup.Goals;
             ucDetails.SetFrom(null);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;

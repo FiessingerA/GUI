@@ -19,6 +19,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public NotificationsOverviewUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             AcknowledgeButtonText = new TranslateableProperty("ACKNOWLEDGE", this, nameof(AcknowledgeButtonText), false);
             SeverityHeader = new TranslateableProperty("SEVERITY", this, nameof(SeverityHeader), false);
             DisplayNameHeader = new TranslateableProperty("DISPLAY_NAME", this, nameof(DisplayNameHeader), false);
@@ -30,7 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            dgList.ItemsSource = CellSetup.Notifications;
+            if (CellSetup.LicenceCheckLazy(false)) dgList.ItemsSource = CellSetup.Notifications;
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {

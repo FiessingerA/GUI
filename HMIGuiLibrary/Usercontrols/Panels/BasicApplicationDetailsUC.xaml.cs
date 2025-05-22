@@ -71,6 +71,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public BasicApplicationDetailsUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             running_timer = new System.Timers.Timer(50);
             running_timer.Elapsed += Timer_Tick!;
             running_timer.AutoReset = true;
@@ -117,7 +120,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (!string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId)) {
+            if (!string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.LicenceCheckLazy(true)) {
                 CellSetup.GetCellTask(ApplicationTaskId).StartExecution();
                 Update();
             }

@@ -13,6 +13,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public FramesOverviewUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             ucDetails.SetEditable(false);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;
@@ -28,7 +31,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            cbList.ItemsSource = CellSetup.Frames;
+            if (CellSetup.LicenceCheckLazy(false)) cbList.ItemsSource = CellSetup.Frames;
             ucDetails.SetFrom(null);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;

@@ -14,6 +14,8 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         public FrameDetailsUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             ucRobotInteraction.CallbackTeachCurrentPosition = CallbackTeachCurrentPosition;
             ucRobotInteraction.CallbackGetMoveToPositionGoal = CallbackGetMoveToPositionGoal;
 

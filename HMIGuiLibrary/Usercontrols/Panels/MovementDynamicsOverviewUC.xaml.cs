@@ -12,6 +12,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public MovementDynamicsOverviewUC() {
             InitializeComponent();
+
+            CellSetup.LicenceCheckLazy(false);
+
             ucDetails.SetEditable(false);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;
@@ -26,7 +29,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            cbList.ItemsSource = CellSetup.MovementDynamics;
+            if (CellSetup.LicenceCheckLazy(false)) cbList.ItemsSource = CellSetup.MovementDynamics;
             ucDetails.SetFrom(null);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;

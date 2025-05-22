@@ -68,11 +68,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 try {
                     LicenceData licence_data = LicenceManagement.ValidateClearance(open_file_dialog.FileName);
                     LicenceManagement.ActivateClearance(open_file_dialog.FileName);
-                    MessageBox.Show(Translate.ApplyCore("LICENCE_ACTIVATED_FOR_KEY_{key}", "{key}", licence_data.LicenceId), Translate.ApplyCore("LICENCE_ACTIVATION"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(Translate.ApplyCore("LICENCE_ACTIVATED_FOR_KEY_{key}", "{key}", licence_data.LicenceId) + Environment.NewLine + Translate.ApplyCore("RESTART_APPLICATION"), Translate.ApplyCore("LICENCE_ACTIVATION"), MessageBoxButton.OK, MessageBoxImage.Information);
                 } catch (LicenceException le) {
                     MessageBox.Show(le.Message, "Licence Exception", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 Load();
+                CellSetup.LicenceCheckStrict(true);
             }
         }
 
@@ -82,6 +83,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 LicenceManagement.DeleteLicence(ld.LicenceId);
                 Load();
                 MessageBox.Show(Translate.ApplyCore("LICENCE_DELETED"), Translate.ApplyCore("LICENCE_DELETION"), MessageBoxButton.OK, MessageBoxImage.Information);
+                CellSetup.LicenceCheckStrict(true);
             } catch {
                 tbLicenceKey.Text = Translate.ApplyCore("NO_ACTIVATED_LICENCE");
             }

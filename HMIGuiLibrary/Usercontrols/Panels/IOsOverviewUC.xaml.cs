@@ -19,6 +19,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public IOsOverviewUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             TranslatedOn = new TranslateableProperty("ON", this, nameof(TranslatedOn), false);
             TranslatedOff = new TranslateableProperty("OFF", this, nameof(TranslatedOff), false);
             TranslatedSimulated = new TranslateableProperty("SIMULATED", this, nameof(TranslatedSimulated), false);
@@ -32,11 +34,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            cbIODevice.ItemsSource = CellSetup.IOControllers;
-            if (cbIODevice.Items.Count > 0) cbIODevice.SelectedIndex = 0;
-            cbIOGroup.ItemsSource = null;
-            icIOPins.ItemsSource = null;
-            SelectIODevice();
+            if (CellSetup.LicenceCheckLazy(false)){
+                cbIODevice.ItemsSource = CellSetup.IOControllers;
+                if (cbIODevice.Items.Count > 0) cbIODevice.SelectedIndex = 0;
+                cbIOGroup.ItemsSource = null;
+                icIOPins.ItemsSource = null;
+                SelectIODevice();
+            }
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {

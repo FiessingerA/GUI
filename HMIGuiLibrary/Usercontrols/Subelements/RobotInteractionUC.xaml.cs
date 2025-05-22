@@ -36,6 +36,8 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         public RobotInteractionUC() {
             InitializeComponent();
 
+            CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
@@ -90,7 +92,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         }
 
         private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {
-            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null) {
+            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackTeachCurrentPosition != null && CellSetup.LicenceCheckLazy(true)) {
                 CallbackTeachCurrentPosition((IRobotController)cbRobotController.SelectedItem);
             }
         }
@@ -98,7 +100,7 @@ namespace HMIGuiLibrary.Usercontrols.Subelements {
         private void btnMoveTCPToPosition_Start(object sender, MouseButtonEventArgs e) {
             bool lin = rbMoveToPositionLin.IsChecked == true;
             bool ptp = rbMoveToPositionPtP.IsChecked == true;
-            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
+            if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null && CellSetup.LicenceCheckLazy(true)) {
                 IRobotController controller = (IRobotController)cbRobotController.SelectedItem;
                 Goal? goal = CallbackGetMoveToPositionGoal(controller);
                 stop_requested = false;
