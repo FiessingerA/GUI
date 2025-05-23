@@ -11,7 +11,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
-namespace HMIGuiLibrary.Usercontrols.Subelements {
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public delegate void TeachCurrentPosition(IRobotController controller);
     public delegate Goal? GetMoveToPositionGoal(IRobotController controller);

@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-namespace HMIGuiLibrary.Usercontrols.Subelements {
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public static class GridCellColoring {
         public static IDictionary<EGridCellState, Brush> BackgroundBrush { get; private set; } = new Dictionary<EGridCellState, Brush>();

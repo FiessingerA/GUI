@@ -2,7 +2,7 @@
 using HMIUtilLibrary.Datatypes.Basic;
 using System.Windows.Controls;
 
-namespace HMIGuiLibrary.Usercontrols.Subelements {
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class PoseDataUC : UserControl {
         public PoseDataUC() {

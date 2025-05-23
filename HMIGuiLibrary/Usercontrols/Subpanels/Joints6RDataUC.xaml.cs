@@ -2,7 +2,7 @@
 using HMIUtilLibrary.Datatypes.Basic;
 using System.Windows.Controls;
 
-namespace HMIGuiLibrary.Usercontrols.Subelements {
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class Joints6RDataUC : UserControl {
         public Joints6RDataUC() {

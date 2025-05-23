@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
-namespace HMIGuiLibrary.Usercontrols.Subelements {
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class UserDetailsUC : UserControl {
 
