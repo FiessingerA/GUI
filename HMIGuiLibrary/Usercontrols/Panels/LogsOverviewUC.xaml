@@ -12,6 +12,7 @@
             <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
@@ -27,6 +28,8 @@
 
         <wpfext:IntegerUpDown x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
         
-        <ListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
+        <ListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
+
+        <Button x:Name="btnExportLogs" Content="Export Logs" Grid.Row="1" Grid.Column="3" Margin="2" Click="btnExportLogs_Click"/>
     </Grid>
 </UserControl>
