@@ -59,7 +59,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public void SetEditable(bool editable) {
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
-            cbParentFrame.IsEnabled = editable;
+            cbParentFrame.IsEnabled = false;
             ucPose.SetEditable(editable);
             ucRobotInteraction.SetEditable(editable);
         }

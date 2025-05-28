@@ -107,8 +107,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
             if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
-                ucDetails.SetFrom(cbList.SelectedItem as User);
-                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser((cbList.SelectedItem as User)!);
+                User user = (User)cbList.SelectedItem;
+                ucDetails.SetFrom(user);
+                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
             }
             btnCreate.IsEnabled = CreateAllowed;
             btnEdit.IsEnabled = EditAllowed;
@@ -118,9 +119,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
-                ucDetails.SetFrom(cbList.SelectedItem as User);
+                User user = (User)cbList.SelectedItem;
+                ucDetails.SetFrom(user);
                 btnEdit.IsEnabled = EditAllowed;
-                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser((cbList.SelectedItem as User)!);
+                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
             } else {
                 ucDetails.SetFrom(null);
                 btnCreate.IsEnabled = CreateAllowed;
