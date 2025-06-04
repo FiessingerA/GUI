@@ -1,5 +1,5 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Globalization;
 using System.Timers;
@@ -103,7 +103,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.StartTasks);
+            PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.StartTasks);
             Update();
         }
 
@@ -171,7 +171,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     running_timer.Start();
                 }
 
-                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && CellSetup.CellRunCondition && !string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.EvaluateNotificationsLimit(NotificationSeverity.Alert);
+                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && CellSetup.CellRunCondition && !string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
                 btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask.Id.Equals(ApplicationTaskId);
                 btnCycleStop.Content = Translate.ApplyCore("CYCLE_STOP") + (CycleStopRequest ? " ..." : "");
             }), DispatcherPriority.Normal);

@@ -1,6 +1,6 @@
 ﻿using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using LicencingLib;
 using Microsoft.Win32;
 using System.ComponentModel;
@@ -26,7 +26,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(Permission.ManageLicence);
+            IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ManageLicence);
         }
 
         private void Load() {

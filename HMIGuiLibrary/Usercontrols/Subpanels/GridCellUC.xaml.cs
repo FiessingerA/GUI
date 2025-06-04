@@ -2,6 +2,8 @@
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,21 +17,21 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public static IDictionary<EGridCellState, Brush> ForegroundBrush { get; private set; } = new Dictionary<EGridCellState, Brush>();
 
         static GridCellColoring() {
-            BackgroundBrush.Add(EGridCellState.EMPTY, new SolidColorBrush(Colors.LightGray));
-            BackgroundBrush.Add(EGridCellState.RAW, new SolidColorBrush(Colors.LightBlue));
-            BackgroundBrush.Add(EGridCellState.PROCESSED, new SolidColorBrush(Colors.LightGreen));
-            BackgroundBrush.Add(EGridCellState.GOOD, new SolidColorBrush(Colors.LightGreen));
-            BackgroundBrush.Add(EGridCellState.BAD, new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFAFAF")));
-            BackgroundBrush.Add(EGridCellState.DEACTIVATED, new SolidColorBrush(Colors.DarkGray));
-            BackgroundBrush.Add(EGridCellState.CUSTOM, new SolidColorBrush(Colors.LightBlue));
+            BackgroundBrush.Add(EGridCellState.Empty, new SolidColorBrush(Colors.LightGray));
+            BackgroundBrush.Add(EGridCellState.Raw, new SolidColorBrush(Colors.LightBlue));
+            BackgroundBrush.Add(EGridCellState.Processed, new SolidColorBrush(Colors.LightGreen));
+            BackgroundBrush.Add(EGridCellState.Good, new SolidColorBrush(Colors.LightGreen));
+            BackgroundBrush.Add(EGridCellState.Bad, new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFAFAF")));
+            BackgroundBrush.Add(EGridCellState.Deactivated, new SolidColorBrush(Colors.DarkGray));
+            BackgroundBrush.Add(EGridCellState.Custom, new SolidColorBrush(Colors.LightBlue));
 
-            ForegroundBrush.Add(EGridCellState.EMPTY, new SolidColorBrush(Colors.Black));
-            ForegroundBrush.Add(EGridCellState.RAW, new SolidColorBrush(Colors.Black));
-            ForegroundBrush.Add(EGridCellState.PROCESSED, new SolidColorBrush(Colors.Black));
-            ForegroundBrush.Add(EGridCellState.GOOD, new SolidColorBrush(Colors.Black));
-            ForegroundBrush.Add(EGridCellState.BAD, new SolidColorBrush(Colors.Black));
-            ForegroundBrush.Add(EGridCellState.DEACTIVATED, new SolidColorBrush(Colors.Black));
-            ForegroundBrush.Add(EGridCellState.CUSTOM, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Empty, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Raw, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Processed, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Good, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Bad, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Deactivated, new SolidColorBrush(Colors.Black));
+            ForegroundBrush.Add(EGridCellState.Custom, new SolidColorBrush(Colors.Black));
         }
     }
 
@@ -55,7 +57,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            bool enabled = e.NewRole != null && e.NewRole.CheckGranted(Permission.ChangeGrids);
+            bool enabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
             btnChange.IsEnabled = enabled;
             btnChange.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
         }

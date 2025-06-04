@@ -2,6 +2,8 @@
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -49,15 +51,15 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("ID"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
             dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("FIXED_ROLE"), Binding = new Binding(nameof(Role.FixedRole)) { Mode = BindingMode.OneWay, Converter = bool_str_converter } });
 
-            foreach (Permission p in Permission.GetValues<Permission>()) {
+            foreach (EPermission p in EPermission.GetValues<EPermission>()) {
                 dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.ApplyCore(p.GetTranslationKey()), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
             }
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
             if (e.NewRole != null) {
-                SetEditable(e.NewRole.CheckGranted(Permission.ModifyRoles));
-                Visibility = e.NewRole.CheckGranted(Permission.SeeRoles) ? Visibility.Visible : Visibility.Hidden;
+                SetEditable(e.NewRole.CheckGranted(EPermission.ModifyRoles));
+                Visibility = e.NewRole.CheckGranted(EPermission.SeeRoles) ? Visibility.Visible : Visibility.Hidden;
             } else {
                 SetEditable(false);
                 Visibility = Visibility.Hidden;

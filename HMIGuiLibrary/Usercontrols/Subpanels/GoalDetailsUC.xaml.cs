@@ -1,6 +1,7 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
@@ -48,9 +49,9 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 tbDisplayName.Text = g.DisplayName.Text;
                 tbId.Text = g.Id;
 
-                if (g.GoalType == GoalType.Cartesian) {
+                if (g.GoalType == EGoalType.Cartesian) {
                     rbPose.IsChecked = true;
-                } else if (g.GoalType == GoalType.Joints) {
+                } else if (g.GoalType == EGoalType.Joints) {
                     rbJoints.IsChecked = true;
                 }
 
@@ -85,16 +86,16 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetTo(Goal? g) {
             if (g != null) {
-                g.GoalType = rbPose.IsChecked == true ? GoalType.Cartesian : (rbJoints.IsChecked == true ? GoalType.Joints : GoalType.Undefined);
+                g.GoalType = rbPose.IsChecked == true ? EGoalType.Cartesian : (rbJoints.IsChecked == true ? EGoalType.Joints : EGoalType.Undefined);
                 g.ParentFrame = (Frame)cbParentFrame.SelectedItem;
 
-                if (g.GoalType == GoalType.Cartesian) {
+                if (g.GoalType == EGoalType.Cartesian) {
                     if (g.Pose == null) g.Pose = new Pose();
                     if (g.Config == null) g.Config = new Config();
                     ucPose.SetTo(g.Pose);
                     ucConfig.SetTo(g.Config);
                     g.Joints = null;
-                } else if (g.GoalType == GoalType.Joints) {
+                } else if (g.GoalType == EGoalType.Joints) {
                     if (g.Joints == null) g.Joints = new Joints6R();
                     ucJoints.SetTo(g.Joints);
                     g.Pose = null;

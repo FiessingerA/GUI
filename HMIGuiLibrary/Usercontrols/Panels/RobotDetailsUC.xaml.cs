@@ -1,6 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
-using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
@@ -99,7 +99,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         public void SetRobotController(IRobotController controller) {
-            if (CellSetup.LicenceCheckLazy(false)){
+            if (CellSetup.LicenceCheckLazy(false)) {
                 Controller = controller;
                 if (Controller != null) {
                     tbDisplayName.Text = Controller.DisplayName.Text;

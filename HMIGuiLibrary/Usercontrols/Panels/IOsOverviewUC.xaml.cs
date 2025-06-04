@@ -1,6 +1,7 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
-using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.IO;
 using System.ComponentModel;
 using System.Windows;
@@ -34,7 +35,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            if (CellSetup.LicenceCheckLazy(false)){
+            if (CellSetup.LicenceCheckLazy(false)) {
                 cbIODevice.ItemsSource = CellSetup.IOControllers;
                 if (cbIODevice.Items.Count > 0) cbIODevice.SelectedIndex = 0;
                 cbIOGroup.ItemsSource = null;
@@ -49,7 +50,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            icIOPins.IsEnabled = e.NewRole != null ? e.NewRole.CheckGranted(Permission.ToggleIOs) : false;
+            icIOPins.IsEnabled = e.NewRole != null ? e.NewRole.CheckGranted(EPermission.ToggleIOs) : false;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {

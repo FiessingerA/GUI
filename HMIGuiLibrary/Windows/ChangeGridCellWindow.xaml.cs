@@ -1,5 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -109,13 +110,13 @@ namespace HMIGuiLibrary.Windows {
             cmbNewCellState.Items.Clear();
             str_to_enum.Clear();
             enum_to_str.Clear();
-            AddKey(cmbNewCellState, EGridCellState.EMPTY, Translate.ApplyCore(EGridCellState.EMPTY.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.RAW, Translate.ApplyCore(EGridCellState.RAW.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.PROCESSED, Translate.ApplyCore(EGridCellState.PROCESSED.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.GOOD, Translate.ApplyCore(EGridCellState.GOOD.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.BAD, Translate.ApplyCore(EGridCellState.BAD.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.DEACTIVATED, Translate.ApplyCore(EGridCellState.DEACTIVATED.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.CUSTOM, Translate.ApplyCore(EGridCellState.CUSTOM.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Empty, Translate.ApplyCore(EGridCellState.Empty.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Raw, Translate.ApplyCore(EGridCellState.Raw.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Processed, Translate.ApplyCore(EGridCellState.Processed.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Good, Translate.ApplyCore(EGridCellState.Good.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Bad, Translate.ApplyCore(EGridCellState.Bad.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Deactivated, Translate.ApplyCore(EGridCellState.Deactivated.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Custom, Translate.ApplyCore(EGridCellState.Custom.GetTranslationKey()));
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e) {

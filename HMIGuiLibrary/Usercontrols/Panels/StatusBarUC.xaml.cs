@@ -1,5 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -57,11 +58,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             SetNotificationLevel(e.NewLevel);
         }
 
-        private void SetNotificationLevel(NotificationSeverity? level) {
+        private void SetNotificationLevel(ENotificationSeverity? level) {
             this.Dispatcher.Invoke(new Action(() => {
-                lblNotificationLevel.Content = (level != null ? Translate.ApplyCore(((NotificationSeverity)level).GetTranslationKey()) : Translate.ApplyCore("NO_NOTIFICATIONS"));
-                lblNotificationLevel.FontWeight = (level >= NotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
-                lblNotificationLevel.Foreground = (level >= NotificationSeverity.Critical ? Brushes.Red : (level >= NotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
+                lblNotificationLevel.Content = (level != null ? Translate.ApplyCore(((ENotificationSeverity)level).GetTranslationKey()) : Translate.ApplyCore("NO_NOTIFICATIONS"));
+                lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
+                lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? Brushes.Red : (level >= ENotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
             }), DispatcherPriority.Normal);
         }
 

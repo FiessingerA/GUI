@@ -1,6 +1,8 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -36,7 +38,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            AcknowledgeAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.AcknowledgeNotifications);
+            AcknowledgeAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AcknowledgeNotifications);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {

@@ -1,5 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Globalization;
 using System.Timers;
@@ -46,7 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.StartTasks);
+            PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.StartTasks);
             Update();
         }
 
@@ -104,7 +105,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             lbList.IsEnabled = CellSetup.CurrentTask == null;
-            btnPlay.IsEnabled = PlayAllowed && CellSetup.CellRunCondition && lbList.SelectedItem != null && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(NotificationSeverity.Alert);
+            btnPlay.IsEnabled = PlayAllowed && CellSetup.CellRunCondition && lbList.SelectedItem != null && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
             btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
         }
 

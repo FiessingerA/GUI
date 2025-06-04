@@ -2,6 +2,7 @@
 using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -31,7 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(Permission.ChangeGrids);
+            btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -39,7 +40,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         public void SetGridLayer(GridLayer? grid_layer) {
-            if (CellSetup.LicenceCheckLazy(false)){
+            if (CellSetup.LicenceCheckLazy(false)) {
                 GridLayer = grid_layer;
 
                 gGrid.ColumnDefinitions.Clear();

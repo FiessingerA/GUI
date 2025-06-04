@@ -1,6 +1,7 @@
 ﻿using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -53,9 +54,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            CreateAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.AddUsers);
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.EditUsers);
-            DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(Permission.DeleteUsers);
+            CreateAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AddUsers);
+            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.EditUsers);
+            DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.DeleteUsers);
             btnCreate.IsEnabled = CreateAllowed;
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
@@ -68,7 +69,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Create_Click(object sender, RoutedEventArgs e) {
-            if (CellSetup.LicenceCheckLazy(true)){
+            if (CellSetup.LicenceCheckLazy(true)) {
                 CreateUserWindow cu_w = new CreateUserWindow();
                 cu_w.ShowDialog();
             }
