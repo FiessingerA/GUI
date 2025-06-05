@@ -10,12 +10,9 @@ namespace HMIGuiLibrary.Windows {
         public LoginWindow() {
             InitializeComponent();
 
-            tbUsername.Text = "Admin";
-            tbPassword.Password = "admin_pw";
-
             LoadTranslation();
 
-            tbUsername.Focus();
+            SetDefault("", "");
         }
 
         private void LoadTranslation() {
@@ -23,6 +20,12 @@ namespace HMIGuiLibrary.Windows {
             lblUsernameHeader.Content = Translate.ApplyCore("USERNAME") + ":";
             lblPasswordHeader.Content = Translate.ApplyCore("PASSWORD") + ":";
             btnLogin.Content = Translate.ApplyCore("LOGIN");
+        }
+
+        public void SetDefault(string username, string password) {
+            tbUsername.Text = username;
+            tbPassword.Password = password;
+            tbUsername.Focus();
         }
 
         private void btnLogin_Click(object sender, RoutedEventArgs e) {
