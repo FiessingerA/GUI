@@ -45,7 +45,7 @@ namespace HMIGuiLibrary.Windows {
                 return;
             }
 
-            User user = new User(tbUsername.Text, tbPassword.Password, role_id, cbFixedUser.IsChecked == true);
+            User user = new User(tbUsername.Text, tbPassword.Password, role_id);
             try {
                 CellSetup.AddUser(user);
                 MessageBox.Show(Translate.ApplyCore("USER_ADDED_SUCCESS"), Translate.ApplyCore("USER_ADDED_HEADER"), MessageBoxButton.OK, MessageBoxImage.Information);

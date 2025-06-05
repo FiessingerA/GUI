@@ -16,7 +16,6 @@
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
 
         <Label x:Name="lblUsernameHeader" Grid.Row="0" Grid.Column="0" Content="Username:"/>
@@ -27,8 +26,6 @@
         <Button x:Name="btnChangePassword" Content="Change Password" Grid.Row="1" Grid.Column="1" Margin="2" Click="btnChangePassword_Click" />
 
         <ComboBox x:Name="cbRole" Grid.Row="2" Grid.Column="1" Margin="2" />
-
-        <CheckBox x:Name="cbFixedUser" Content="Fixed User" Grid.Row="3" Grid.Column="1" Margin="2" VerticalAlignment="Center" IsEnabled="False" />
 
     </Grid>
 </UserControl>

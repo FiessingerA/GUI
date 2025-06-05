@@ -31,7 +31,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             lblUsernameHeader.Content = Translate.ApplyCore("USERNAME") + ":";
             lblRoleHeader.Content = Translate.ApplyCore("ROLE") + ":";
             btnChangePassword.Content = Translate.ApplyCore("CHANGE_PASSWORD");
-            cbFixedUser.Content = Translate.ApplyCore("FIXED_USER");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -48,8 +47,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                     }
                 }
 
-                cbFixedUser.IsChecked = u.FixedUser;
-
                 user = u;
                 Visibility = Visibility.Visible;
             } else {
@@ -62,7 +59,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetEditable(bool editable) {
             tbUsername.IsEnabled = editable;
-            cbRole.IsEnabled = editable && (user != null && !user.FixedUser);
+            cbRole.IsEnabled = editable;
             btnChangePassword.IsEnabled = editable;
         }
 

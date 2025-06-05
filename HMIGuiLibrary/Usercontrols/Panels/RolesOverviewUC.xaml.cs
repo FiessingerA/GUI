@@ -75,12 +75,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnSaveChanges.IsEnabled = editable;
         }
 
-        private void dgRoles_BeginningEdit(object sender, DataGridBeginningEditEventArgs e) {
-            if (((Role)e.Row.Item).FixedRole) {
-                e.Cancel = true;
-            }
-        }
-
         private void btnSaveChanges_Click(object sender, RoutedEventArgs e) {
             CellSetup.SaveLogin();
         }

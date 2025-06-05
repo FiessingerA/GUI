@@ -33,8 +33,7 @@
                   HeadersVisibility="Column" 
                   SelectionMode="Single" 
                   SelectionUnit="Cell"
-                  CanUserSortColumns="False"
-                  BeginningEdit="dgRoles_BeginningEdit">
+                  CanUserSortColumns="False">
             <DataGrid.LayoutTransform>
                 <TransformGroup>
                     <RotateTransform Angle="90"/>
