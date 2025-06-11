@@ -12,7 +12,7 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
-    public partial class RolesOverviewUC : UserControl, INotifyParentPropertyChanged {
+    public partial class RolesOverviewUC : UserControl, INotifyChildPropertyChanged {
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -49,7 +49,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             dgRoles.Columns.Clear();
             dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("PERMISSION"), Binding = new Binding(nameof(Role.DisplayName)) { Mode = BindingMode.OneWay } });
             dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("ID"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
-            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("FIXED_ROLE"), Binding = new Binding(nameof(Role.FixedRole)) { Mode = BindingMode.OneWay, Converter = bool_str_converter } });
 
             foreach (EPermission p in EPermission.GetValues<EPermission>()) {
                 dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.ApplyCore(p.GetTranslationKey()), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
@@ -76,15 +75,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void btnSaveChanges_Click(object sender, RoutedEventArgs e) {
-            CellSetup.SaveLogin();
+            CellSetup.SaveAccessData();
         }
 
         /// <inheritdoc/>
         public void OnPropertyChanged(string property_name) {
-            PropertyChangedEventHandler? handler = PropertyChanged;
-            if (handler != null) {
-                handler(this, new PropertyChangedEventArgs(property_name));
-            }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {

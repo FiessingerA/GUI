@@ -35,7 +35,7 @@ namespace HMIGuiLibrary.Windows {
 
         private void btnConfirm_Click(object sender, RoutedEventArgs e) {
             if (user.ChangePassword(tbOldPassword.Password, tbNewPassword.Password, tbNewConfirmedPassword.Password)) {
-                CellSetup.SaveLogin();
+                CellSetup.SaveAccessData();
                 MessageBox.Show(Translate.ApplyCore("PASSWORD_CHANGE_SUCCESS"), Translate.ApplyCore("PASSWORD_CHANGE_HEADER"), MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
             } else {

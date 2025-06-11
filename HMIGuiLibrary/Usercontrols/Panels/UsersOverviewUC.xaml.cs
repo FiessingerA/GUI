@@ -95,7 +95,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
                 ucDetails.SetTo(cbList.SelectedItem as User);
                 ucDetails.SetFrom(cbList.SelectedItem as User);
-                CellSetup.SaveLogin();
+                CellSetup.SaveAccessData();
                 btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser((cbList.SelectedItem as User)!);
             }
             btnCreate.IsEnabled = CreateAllowed;

@@ -33,7 +33,7 @@ namespace HMIGuiLibrary.Windows {
             try {
                 CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
                 Close();
-            } catch (WrongUsernameOrPassword) {
+            } catch (InvalidCredentials) {
                 lblMessage.Content = Translate.ApplyCore("INVALID_USERNAME_OR_PASSWORD");
                 tbPassword.Password = "";
                 tbPassword.Focus();

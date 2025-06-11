@@ -12,7 +12,7 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
-    public partial class RobotDetailsUC : UserControl, INotifyParentPropertyChanged {
+    public partial class RobotDetailsUC : UserControl, INotifyChildPropertyChanged {
 
         public event PropertyChangedEventHandler? PropertyChanged;
         private bool powering_on = false;
@@ -67,8 +67,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             TranslatedPressed = new TranslateableProperty("PRESSED", this, nameof(TranslatedPressed), false);
             TranslatedReleased = new TranslateableProperty("RELEASED", this, nameof(TranslatedReleased), false);
 
-            lblSpeedSliderHeader.Content = Translate.ApplyCore("SPEED") + " (%):";
-
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
             LoadTranslation(null, EventArgs.Empty);
@@ -85,6 +83,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             lblIDHeader.Content = Translate.ApplyCore("ID") + ":";
             lblCurrentJointsHeader.Content = Translate.ApplyCore("CURRENT_JOINTS") + ":";
             lblCurrentTCPInRefFrameHeader.Content = Translate.ApplyCore("CURRENT_TCP_IN_REF_FRAME");
+            lblSpeedSliderHeader.Content = Translate.ApplyCore("SPEED") + " (%):";
             lblConfigHeader.Content = Translate.ApplyCore("CURRENT_CONFIG") + ":";
             lblErrorCodeHeader.Content = Translate.ApplyCore("ERROR_CODE") + ":";
             btnClearError.Content = Translate.ApplyCore("CLEAR_ERROR");
@@ -117,7 +116,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
                 this.Dispatcher.Invoke(new Action(() => {
-                    tsMode.IsChecked = Controller.Mode == RobotMode.Auto;
+                    tsMode.IsChecked = Controller.Mode == ERobotMode.Auto;
                     tsMotorsState.IsChecked = Controller.MotorOn;
                     tsMotionPossibleState.IsChecked = Controller.MotionPossible;
                     tsMotionState.IsChecked = Controller.InMotion;
@@ -146,10 +145,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         /// <inheritdoc/>
         public void OnPropertyChanged(string property_name) {
-            PropertyChangedEventHandler? handler = PropertyChanged;
-            if (handler != null) {
-                handler(this, new PropertyChangedEventArgs(property_name));
-            }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
         private void ClearError_Click(object sender, RoutedEventArgs e) {

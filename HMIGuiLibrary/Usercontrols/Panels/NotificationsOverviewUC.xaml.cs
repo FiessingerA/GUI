@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
-    public partial class NotificationsOverviewUC : UserControl, INotifyParentPropertyChanged {
+    public partial class NotificationsOverviewUC : UserControl, INotifyChildPropertyChanged {
 
         public bool AcknowledgeAllowed { get; private set; } = false;
         public TranslateableProperty AcknowledgeButtonText { get; private set; }
@@ -54,10 +54,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         /// <inheritdoc/>
         public void OnPropertyChanged(string property_name) {
-            PropertyChangedEventHandler? handler = PropertyChanged;
-            if (handler != null) {
-                handler(this, new PropertyChangedEventArgs(property_name));
-            }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
