@@ -27,27 +27,27 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(ApplicationNameProperty, value); }
         }
 
-        public string TranslatedOn {
-            get { return (string)GetValue(TranslatedOnProperty); }
-            set { SetValue(TranslatedOnProperty, value); }
+        public string OnText {
+            get { return (string)GetValue(OnTextProperty); }
+            set { SetValue(OnTextProperty, value); }
         }
 
-        public string TranslatedOff {
-            get { return (string)GetValue(TranslatedOffProperty); }
-            set { SetValue(TranslatedOffProperty, value); }
+        public string OffText {
+            get { return (string)GetValue(OffTextProperty); }
+            set { SetValue(OffTextProperty, value); }
         }
 
-        public string TranslatedSimulated {
-            get { return (string)GetValue(TranslatedSimulatedProperty); }
-            set { SetValue(TranslatedSimulatedProperty, value); }
+        public string SimulatedText {
+            get { return (string)GetValue(SimulatedTextProperty); }
+            set { SetValue(SimulatedTextProperty, value); }
         }
 
         public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata(""));
         public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata(""));
-        public static readonly DependencyProperty TranslatedOnProperty = DependencyProperty.Register("TranslatedOn", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("On"));
-        public static readonly DependencyProperty TranslatedOffProperty = DependencyProperty.Register("TranslatedOff", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Off"));
-        public static readonly DependencyProperty TranslatedSimulatedProperty = DependencyProperty.Register("TranslatedSimulated", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Simulated"));
+        public static readonly DependencyProperty OnTextProperty = DependencyProperty.Register("OnText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("On"));
+        public static readonly DependencyProperty OffTextProperty = DependencyProperty.Register("OffText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Off"));
+        public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Simulated"));
     }
 }

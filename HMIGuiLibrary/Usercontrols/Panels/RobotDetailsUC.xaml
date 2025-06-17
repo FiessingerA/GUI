@@ -52,24 +52,24 @@
 
                     <custom:TwoStateCustomControl x:Name="tsMode" Grid.Column="0" Grid.Row="0" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMode}" 
                         IsEnabled="False" 
-                        TranslatedOn="{Binding ElementName=usercontrol, Path=TranslatedAuto}" 
-                        TranslatedOff="{Binding ElementName=usercontrol, Path=TranslatedManual}" />
+                        OnText="{Binding ElementName=usercontrol, Path=TranslatedAuto}" 
+                        OffText="{Binding ElementName=usercontrol, Path=TranslatedManual}" />
                     <custom:TwoStateCustomControl x:Name="tsMotorsState" Grid.Column="1" Grid.Row="0" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMotorsState}" 
                         IsEnabled="False" 
-                        TranslatedOn="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
-                        TranslatedOff="{Binding ElementName=usercontrol, Path=TranslatedOff}" />
+                        OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
+                        OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" />
                     <custom:TwoStateCustomControl x:Name="tsMotionPossibleState" Grid.Column="2" Grid.Row="0" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMotionPossibleState}" 
                         IsEnabled="False" 
-                        TranslatedOn="{Binding ElementName=usercontrol, Path=TranslatedReady}" 
-                        TranslatedOff="{Binding ElementName=usercontrol, Path=TranslatedHold}" />
+                        OnText="{Binding ElementName=usercontrol, Path=TranslatedReady}" 
+                        OffText="{Binding ElementName=usercontrol, Path=TranslatedHold}" />
                     <custom:TwoStateCustomControl x:Name="tsMotionState" Grid.Column="0" Grid.Row="1" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMotionState}" 
                         IsEnabled="False" 
-                        TranslatedOn="{Binding ElementName=usercontrol, Path=TranslatedInMotion}" 
-                        TranslatedOff="{Binding ElementName=usercontrol, Path=TranslatedStandstill}" />
+                        OnText="{Binding ElementName=usercontrol, Path=TranslatedInMotion}" 
+                        OffText="{Binding ElementName=usercontrol, Path=TranslatedStandstill}" />
                     <custom:TwoStateCustomControl x:Name="tsEMStop" Grid.Column="1" Grid.Row="1" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedEMStopState}" 
                         IsEnabled="False" 
-                        TranslatedOn="{Binding ElementName=usercontrol, Path=TranslatedPressed}" 
-                        TranslatedOff="{Binding ElementName=usercontrol, Path=TranslatedReleased}" />
+                        OnText="{Binding ElementName=usercontrol, Path=TranslatedPressed}" 
+                        OffText="{Binding ElementName=usercontrol, Path=TranslatedReleased}" />
                     
                     <Label x:Name="lblErrorCodeHeader" Grid.Row="3" Grid.Column="0" Content="Error Code:"/>
                     <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content=""/>

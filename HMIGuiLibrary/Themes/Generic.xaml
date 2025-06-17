@@ -35,13 +35,13 @@
                                 </Ellipse.Style>
                             </Ellipse>
                             <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding TranslatedOff}" FontSize="14" Name="textoff" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
+                                <TextBlock Text="{TemplateBinding OffText}" FontSize="14" Name="textoff" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
                             </Border>
                             <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding TranslatedOn}" FontSize="14" Name="texton" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                                <TextBlock Text="{TemplateBinding OnText}" FontSize="14" Name="texton" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                             <Border Name="sim_border" BorderBrush="Black" Background="Yellow" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
-                                <TextBlock Text="{TemplateBinding TranslatedSimulated}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                                <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
                         <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">
@@ -116,10 +116,10 @@
                                 </Ellipse.Style>
                             </Ellipse-->
                             <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding TranslatedOff}" FontSize="14" Name="textoff" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
+                                <TextBlock Text="{TemplateBinding OffText}" FontSize="14" Name="textoff" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
                             </Border>
                             <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding TranslatedOn}" FontSize="14" Name="texton" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                                <TextBlock Text="{TemplateBinding OnText}" FontSize="14" Name="texton" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
                         <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">

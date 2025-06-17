@@ -12,18 +12,18 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(DisplayNameProperty, value); }
         }
 
-        public string TranslatedOn {
-            get { return (string)GetValue(TranslatedOnProperty); }
-            set { SetValue(TranslatedOnProperty, value); }
+        public string OnText {
+            get { return (string)GetValue(OnTextProperty); }
+            set { SetValue(OnTextProperty, value); }
         }
 
-        public string TranslatedOff {
-            get { return (string)GetValue(TranslatedOffProperty); }
-            set { SetValue(TranslatedOffProperty, value); }
+        public string OffText {
+            get { return (string)GetValue(OffTextProperty); }
+            set { SetValue(OffTextProperty, value); }
         }
 
         public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(TwoStateCustomControl), new PropertyMetadata(""));
-        public static readonly DependencyProperty TranslatedOnProperty = DependencyProperty.Register("TranslatedOn", typeof(string), typeof(TwoStateCustomControl), new PropertyMetadata("On"));
-        public static readonly DependencyProperty TranslatedOffProperty = DependencyProperty.Register("TranslatedOff", typeof(string), typeof(TwoStateCustomControl), new PropertyMetadata("Off"));
+        public static readonly DependencyProperty OnTextProperty = DependencyProperty.Register("OnText", typeof(string), typeof(TwoStateCustomControl), new PropertyMetadata("On"));
+        public static readonly DependencyProperty OffTextProperty = DependencyProperty.Register("OffText", typeof(string), typeof(TwoStateCustomControl), new PropertyMetadata("Off"));
     }
 }
