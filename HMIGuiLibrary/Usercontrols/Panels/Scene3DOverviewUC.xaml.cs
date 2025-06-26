@@ -226,7 +226,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 ArrowDiameter = 0.01
             };
 
-            BindingOperations.SetBinding(ba3d, ArrowVisual3D.Point2Property, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(ba3d, BaseArrow3D.ArrowGoalProperty, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint"), Mode = BindingMode.OneWay });
 
             return ba3d;
         }
