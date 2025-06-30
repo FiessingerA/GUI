@@ -2,7 +2,7 @@
 using System.Windows;
 using System.Windows.Data;
 
-namespace HMIExampleProject1.Application {
+namespace HMIExampleProject1 {
     public class ApplicationProperties : INotifyPropertyChanged {
 
         public event PropertyChangedEventHandler? PropertyChanged;

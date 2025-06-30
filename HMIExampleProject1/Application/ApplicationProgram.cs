@@ -5,7 +5,7 @@ using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Logging;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
-namespace HMIExampleProject1.Application {
+namespace HMIExampleProject1 {
     public class ApplicationProgram {
 
         public static ApplicationProgram Instance { get; private set; }

@@ -7,7 +7,7 @@ namespace HMIExampleProject1 {
     public partial class App : Application {
         public void Application_Startup(object sender, StartupEventArgs e) {
             // initial entrypoint of the entire application, configured in the App.xaml
-            HMIExample.Application.ApplicationProgram.Instance.Setup();
+            ApplicationProgram.Instance.Setup();
 
             CellSetup.OnLogin += CellSetup_OnLogin;
             CellSetup.OnLogout += CellSetup_OnLogout;
