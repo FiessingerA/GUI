@@ -1,6 +1,7 @@
 ﻿using HMIGuiLibrary.Customcontrols;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Exceptions;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
@@ -17,6 +18,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public delegate Goal? GetMoveToPositionGoal(IRobotController controller);
 
     public partial class RobotInteractionUC : UserControl {
+
+        public bool MovingAllowed { get; private set; } = false;
 
         private GetMoveToPositionGoal? callback_get_move_to_position_goal = null;
         private bool moving = false;
@@ -39,11 +42,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             CellSetup.LicenceCheckLazy(false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
+            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
             CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
 
             LoadTranslation(null, EventArgs.Empty);
+            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
@@ -63,6 +68,10 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             lblSpeedSliderHeader.Content = Translate.ApplyCore("SPEED") + " (%):";
         }
 
+        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+            MovingAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.MoveRobots);
+        }
+
         private void OnLoaded(object sender, RoutedEventArgs e) {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
@@ -73,6 +82,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;
             CellSetup.CellRunConditionChanged -= CellSetup_CellRunConditionChanged;
@@ -146,10 +156,16 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void SetMoveToButtonEnabled() {
             this.Dispatcher.Invoke(new Action(() => {
-                if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null) {
+                if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null && MovingAllowed) {
                     btnMoveToPosition.IsEnabled = CellSetup.CurrentTask == null && ((IRobotController)cbRobotController.SelectedItem).RunCondition;
+                    sldSpeed.IsEnabled = true;
+                    rbMoveToPositionLin.IsEnabled = true;
+                    rbMoveToPositionPtP.IsEnabled = true;
                 } else {
                     btnMoveToPosition.IsEnabled = false;
+                    sldSpeed.IsEnabled = false;
+                    rbMoveToPositionLin.IsEnabled = false;
+                    rbMoveToPositionPtP.IsEnabled = false;
                 }
             }), DispatcherPriority.Normal);
         }
