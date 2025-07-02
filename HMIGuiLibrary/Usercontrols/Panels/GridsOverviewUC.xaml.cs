@@ -16,6 +16,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
+            CellSetup.CellGridStructureModified += CellGridStructureModified;
 
             LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
@@ -37,6 +38,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnSetAllGridCells.Content = Translate.ApplyCore("SET_ALL_GRIDS_CELLS");
         }
 
+        private void CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
+            if (cmbGrids.SelectedItem != null && cmbGrids.SelectedItem is HMIUtilLibrary.Datatypes.Cell.Grid) {
+                ucGrid.SetGrid((HMIUtilLibrary.Datatypes.Cell.Grid)cmbGrids.SelectedItem);
+            } else {
+                ucGrid.SetGrid(null);
+            }
+        }
+
         private void OnLoaded(object sender, RoutedEventArgs e) {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
@@ -44,6 +53,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+            CellSetup.CellGridStructureModified -= CellGridStructureModified;
         }
 
         private void btnSetAllGridCells_Click(object sender, RoutedEventArgs e) {

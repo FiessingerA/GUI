@@ -97,6 +97,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             CellSetup.LicenceCheckLazy(false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
+            CellSetup.CellGridStructureModified += CellGridStructureModified;
 
             LoadTranslation(null, EventArgs.Empty);
 
@@ -266,6 +267,29 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            CellSetup.CellGridStructureModified -= CellGridStructureModified;
+        }
+
+
+        private void CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
+            HMIUtilLibrary.Datatypes.Cell.Grid g = e.ModifiedGrid;
+
+            // delete old grid
+            if (grids_3d.ContainsKey(g)) {
+                Grid3D old_grid_3d = grids_3d[g];
+                BindingOperations.ClearAllBindings(old_grid_3d);
+                if (g.GridFrame != null && frame_cosys.ContainsKey(g.GridFrame)) frame_cosys[g.GridFrame].Children.Remove(old_grid_3d);
+                grids_3d.Remove(g);
+            }
+
+            // create new grid
+            if (g.GridFrame != null && frame_cosys.ContainsKey(g.GridFrame)) {
+                if (g.CreateCellMarkers) {
+                    Grid3D grid_3d = CreateGrid3D(g);
+                    frame_cosys[g.GridFrame].Children.Add(grid_3d);
+                    grids_3d.Add(g, grid_3d);
+                }
+            }
         }
 
         private void OnPropertyChanged(string property_name) {
