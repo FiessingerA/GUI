@@ -38,9 +38,10 @@ namespace HMIGuiLibrary.Windows {
             lblGridName.Content = grid_layer.ParentGrid.DisplayName.Text;
             lblGridLayer.Content = Translate.ApplyCore("LAYER") + " " + grid_layer.Id;
 
-            foreach (GridCell cell in grid_layer.Cells.Values) {
+            foreach (GridCell cell in grid_layer.Cells) {
                 cells.Add(cell);
             }
+
             lblCellId.Content = Translate.ApplyCore("GRID_CELLS_MULTIPLE");
             cmbNewCellState.SelectedIndex = -1;
             tbNewCellContent.Text = "";
@@ -57,8 +58,8 @@ namespace HMIGuiLibrary.Windows {
             lblGridName.Content = grid.DisplayName.Text;
             lblGridLayer.Content = Translate.ApplyCore("GRID_LAYERS_MULTIPLE");
 
-            foreach (GridLayer layer in grid.GridLayers.Values) {
-                foreach (GridCell cell in layer.Cells.Values) {
+            foreach (GridLayer layer in grid.GridLayers) {
+                foreach (GridCell cell in layer.Cells) {
                     cells.Add(cell);
                 }
             }
@@ -78,8 +79,8 @@ namespace HMIGuiLibrary.Windows {
 
             LoadTranslation(null, EventArgs.Empty);
             foreach (HMIUtilLibrary.Datatypes.Cell.Grid grid in grids) {
-                foreach (GridLayer layer in grid.GridLayers.Values) {
-                    foreach (GridCell cell in layer.Cells.Values) {
+                foreach (GridLayer layer in grid.GridLayers) {
+                    foreach (GridCell cell in layer.Cells) {
                         cells.Add(cell);
                     }
                 }

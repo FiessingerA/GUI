@@ -36,28 +36,16 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void LoadTranslation(object? sender, EventArgs e) {
             btnSetAllGridCells.Content = Translate.ApplyCore("SET_ALL_GRID_CELLS");
-
-            if (Grid != null) {
-                int selected = cmbGridLayer.SelectedIndex;
-                cmbGridLayer.Items.Clear();
-                for (int i = 0; i < Grid.GridLayers.Count; i++) {
-                    cmbGridLayer.Items.Add(Grid.GridLayers[i]);
-                }
-                cmbGridLayer.SelectedIndex = selected;
-            }
         }
 
         public void SetGrid(HMIUtilLibrary.Datatypes.Cell.Grid? grid_) {
             if (CellSetup.LicenceCheckLazy(false)) {
                 Grid = grid_;
-
-                cmbGridLayer.Items.Clear();
                 if (Grid != null) {
-                    for (int i = 0; i < Grid.GridLayers.Count; i++) {
-                        cmbGridLayer.Items.Add(Grid.GridLayers[i]);
-                    }
+                    cmbGridLayer.ItemsSource = Grid.GridLayers;
                     cmbGridLayer.SelectedIndex = 0;
                 } else {
+                    cmbGridLayer.ItemsSource = null;
                     cmbGridLayer.SelectedIndex = -1;
                 }
             }

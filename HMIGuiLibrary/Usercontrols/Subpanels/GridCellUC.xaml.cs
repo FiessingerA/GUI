@@ -35,7 +35,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
     }
 
-    public partial class GridCellUC : UserControl, INotifyChildPropertyChanged {
+    public partial class GridCellUC : UserControl, INotifyChildPropertyChanged, IDisposable {
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -84,12 +84,19 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
+            // unsubscribe from all events
+            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing -= OnClosing;
             Cell.PropertyChanged -= Cell_PropertyChanged;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+            TranslatedGridCellState.Dispose();
         }
 
         public void OnPropertyChanged(string property_name) {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
+        }
+
+        public void Dispose() {
+            OnClosing(this, new CancelEventArgs());
         }
     }
 }

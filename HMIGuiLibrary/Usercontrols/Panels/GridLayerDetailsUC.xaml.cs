@@ -42,13 +42,23 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public void SetGridLayer(GridLayer? grid_layer) {
             if (CellSetup.LicenceCheckLazy(false)) {
-                GridLayer = grid_layer;
+
+                // destroy all old grid cells properly
+                foreach (object? gc in gGrid.Children) {
+                    if (gc != null && gc is GridCellUC gcucGridCell) {
+                        gcucGridCell.Dispose();
+                    }
+                }
 
                 gGrid.ColumnDefinitions.Clear();
                 gGrid.RowDefinitions.Clear();
                 gGrid.Children.Clear();
 
+                // create the new grid layer
+                GridLayer = grid_layer;
+
                 if (GridLayer != null) {
+
                     for (int y = 0; y < GridLayer.CellsY; y++) {
                         gGrid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto) });
                     }
@@ -59,7 +69,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
                     for (int y = 0; y < GridLayer.CellsY; y++) {
                         for (int x = 0; x < GridLayer.CellsX; x++) {
-                            GridCellUC gcucCellState = new GridCellUC(GridLayer.Cells[GridCell.CreateId(GridLayer.Id, x, y)]);
+                            GridCellUC gcucCellState = new GridCellUC(GridLayer.GetGridCell(GridCell.CreateId(GridLayer.Id, x, y)));
                             gcucCellState.Margin = new Thickness(1);
                             gGrid.Children.Add(gcucCellState);
                             System.Windows.Controls.Grid.SetRow(gcucCellState, x);
@@ -71,7 +81,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
-            if (GridLayer != null && e.ModifiedGrid.GridLayers.ContainsKey(GridLayer.Id)){
+            if (GridLayer != null && e.ModifiedGrid.HasGridLayer(GridLayer.Id)) {
                 SetGridLayer(e.ModifiedGrid.GridLayers[GridLayer.Id]);
             } else {
                 SetGridLayer(null);
@@ -86,6 +96,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellGridStructureModified -= CellGridStructureModified;
+            SetGridLayer(null);
         }
 
         private void btnSetAllGridCells_Click(object sender, RoutedEventArgs e) {
