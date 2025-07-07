@@ -6,11 +6,19 @@
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
+             d:DesignHeight="450" d:DesignWidth="1000" Loaded="OnLoaded">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="100"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -19,22 +27,54 @@
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
 
         <Label x:Name="lblDisplayNameHeader" Grid.Row="0" Grid.Column="0" Content="Display Name:"/>
         <Label x:Name="lblIDHeader" Grid.Row="1" Grid.Column="0" Content="ID:"/>
-        <Label x:Name="lblSpeedMMpSHeader" Grid.Row="2" Grid.Column="0" Content="Speed (mm/s):"/>
-        <Label x:Name="lblSpeedPercentHeader" Grid.Row="3" Grid.Column="0" Content="Speed (%):"/>
-        <Label x:Name="lblAccelerationHeader" Grid.Row="4" Grid.Column="0" Content="Acceleration (%):"/>
-        <Label x:Name="lblBlendingHeader" Grid.Row="5" Grid.Column="0" Content="Blending (%):"/>
+        <Label x:Name="lblLinMovements" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Content="Linear movements" FontWeight="Bold"/>
+        <Label x:Name="lblPtPMovements" Grid.Row="2" Grid.Column="5" Grid.ColumnSpan="2" Content="Point-to-Point movements" FontWeight="Bold"/>
+        <Label x:Name="lblPercent" Grid.Row="2" Grid.Column="8" Grid.ColumnSpan="2" Content="Percent" FontWeight="Bold"/>
+        <Label x:Name="lblSpeedCartMMpSHeader" Grid.Row="3" Grid.Column="0" Content="Translatory Speed (mm/s):"/>
+        <Label x:Name="lblSpeedCartDegpSHeader" Grid.Row="3" Grid.Column="2" Content="Rotatory Speed (deg/s):"/>
+        <Label x:Name="lblSpeedJointsDegpSHeader" Grid.Row="3" Grid.Column="5" Content="Speed (deg/s):"/>
+        <Label x:Name="lblSpeedPercentHeader" Grid.Row="3" Grid.Column="8" Content="Speed (%):"/>
+        <Label x:Name="lblAccelerationCartMMpS2Header" Grid.Row="4" Grid.Column="0" Content="Acceleration (mm/s²):"/>
+        <Label x:Name="lblAccelerationJointsDegpS2Header" Grid.Row="4" Grid.Column="5" Content="Acceleration (deg/s²):"/>
+        <Label x:Name="lblAccelerationPercentHeader" Grid.Row="4" Grid.Column="8" Content="Acceleration (%):"/>
+        <Label x:Name="lblBlendingMMHeader" Grid.Row="6" Grid.Column="0" Content="Blending (mm):"/>
+        <Label x:Name="lblBlendingDegHeader" Grid.Row="6" Grid.Column="2" Content="Blending (deg):"/>
+        <Label x:Name="lblBlendingPercentHeader" Grid.Row="6" Grid.Column="8" Content="Blending (%):"/>
+        <Label x:Name="lblWarningMovementParameters" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="10"  Content="The actual usage of the parameters and movement behavior depends on the individual robot controller executing the movement." Background="LightYellow"/>
+        <Label x:Name="lblInfoPureRotations" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="10"  Content="* Only used for cartesian movements without translatory component (pure rotations)."/>
 
-        <TextBox x:Name="tbDisplayName" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
-        <TextBox x:Name="tbId" Grid.Row="1" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbDisplayName" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbId" Grid.Row="1" Grid.Column="1"  Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" />
 
-        <wpfext:DoubleUpDown x:Name="dudSpeedMMpS" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfext:DoubleUpDown x:Name="dudSpeedPercent" Grid.Row="3" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
-        <wpfext:DoubleUpDown x:Name="dudAcc" Grid.Row="4" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
-        <wpfext:DoubleUpDown x:Name="dudBlending" Grid.Row="5" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1" />
+        <Separator Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="7"/>
+        <Separator Grid.Row="2" Grid.Column="4" Grid.RowSpan="3">
+            <Separator.LayoutTransform>
+                <RotateTransform Angle="90" />
+            </Separator.LayoutTransform>
+        </Separator>
+        <Separator Grid.Row="2" Grid.Column="7" Grid.RowSpan="5">
+            <Separator.LayoutTransform>
+                <RotateTransform Angle="90" />
+            </Separator.LayoutTransform>
+        </Separator>
+
+        <wpfext:DoubleUpDown x:Name="dudSpeedCartMMpS" Grid.Row="3" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudSpeedCartDegpS" Grid.Row="3" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudSpeedPercent" Grid.Row="3" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
+        <wpfext:DoubleUpDown x:Name="dudAccCartMMpS2" Grid.Row="4" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudAccJointsDegpS2" Grid.Row="4" Grid.Column="6" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudAccPercent" Grid.Row="4" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
+        <wpfext:DoubleUpDown x:Name="dudBlendingMM" Grid.Row="6" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudBlendingDeg" Grid.Row="6" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudBlendingPercent" Grid.Row="6" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1" />
     </Grid>
 </UserControl>
