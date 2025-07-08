@@ -1,7 +1,7 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
-using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
@@ -44,21 +44,21 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
-        public void SetFrom(Goal? g) {
+        public void SetFrom(IGoal? g) {
             if (g != null) {
                 tbDisplayName.Text = g.DisplayName.Text;
                 tbId.Text = g.Id;
 
-                if (g.GoalType == EGoalType.Cartesian) {
+                if (g is CartesianGoal cg) {
                     rbPose.IsChecked = true;
-                } else if (g.GoalType == EGoalType.Joints) {
+                    cbParentFrame.SelectedItem = cg.ParentFrame;
+                    ucPose.SetFrom(cg.Pose);
+                    ucConfig.SetFrom(cg.Config);
+                } else if (g is JointsGoal jg) {
                     rbJoints.IsChecked = true;
+                    ucJoints.SetFrom(jg.Joints);
                 }
 
-                cbParentFrame.SelectedItem = g.ParentFrame;
-                ucPose.SetFrom(g.Pose);
-                ucConfig.SetFrom(g.Config);
-                ucJoints.SetFrom(g.Joints);
                 Visibility = Visibility.Visible;
             } else {
                 tbDisplayName.Text = "";
@@ -75,8 +75,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public void SetEditable(bool editable) {
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
-            rbPose.IsEnabled = editable;
-            rbJoints.IsEnabled = editable;
+            rbPose.IsEnabled = false;
+            rbJoints.IsEnabled = false;
             cbParentFrame.IsEnabled = editable;
             ucPose.SetEditable(editable);
             ucConfig.SetEditable(editable);
@@ -84,23 +84,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             ucRobotInteraction.SetEditable(editable);
         }
 
-        public void SetTo(Goal? g) {
-            if (g != null) {
-                g.GoalType = rbPose.IsChecked == true ? EGoalType.Cartesian : (rbJoints.IsChecked == true ? EGoalType.Joints : EGoalType.Undefined);
-                g.ParentFrame = (Frame)cbParentFrame.SelectedItem;
-
-                if (g.GoalType == EGoalType.Cartesian) {
-                    if (g.Pose == null) g.Pose = new Pose();
-                    if (g.Config == null) g.Config = new Config();
-                    ucPose.SetTo(g.Pose);
-                    ucConfig.SetTo(g.Config);
-                    g.Joints = null;
-                } else if (g.GoalType == EGoalType.Joints) {
-                    if (g.Joints == null) g.Joints = new Joints6R();
-                    ucJoints.SetTo(g.Joints);
-                    g.Pose = null;
-                    g.Config = null;
-                }
+        public void SetTo(IGoal? g) {
+            if (g is CartesianGoal cg) {
+                cg.ParentFrame = (Frame)cbParentFrame.SelectedItem;
+                ucPose.SetTo(cg.Pose);
+                if (cg.Config == null) cg.Config = new Config();
+                ucConfig.SetTo(cg.Config);
+            } else if (g is JointsGoal jg) {
+                ucJoints.SetTo(jg.Joints);
             }
         }
 
@@ -119,22 +110,22 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {
-            if (rbPose.IsChecked == true && cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
-                ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbParentFrame.SelectedItem, controller.TCP));
+            if (rbPose.IsChecked == true && cbParentFrame.SelectedItem is Frame frame) {
+                ucPose.SetFrom(CellSetup.CalculateTotalTransform(frame, controller.TCP));
             } else if (rbJoints.IsChecked == true) {
                 ucJoints.SetFrom(controller.Joints);
             }
         }
 
-        private Goal? CallbackGetMoveToPositionGoal(IRobotController controller) {
-            if (rbPose.IsChecked == true && cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
+        private IGoal? CallbackGetMoveToPositionGoal(IRobotController controller) {
+            if (rbPose.IsChecked == true && cbParentFrame.SelectedItem is Frame frame) {
                 Pose p = new Pose();
                 ucPose.SetTo(p);
-                return new Goal("Tmp", "tmp", (Frame)cbParentFrame.SelectedItem, p);
+                return new CartesianGoal("Tmp", "tmp", frame, p);
             } else if (rbJoints.IsChecked == true) {
                 Joints6R j = new Joints6R();
                 ucJoints.SetTo(j);
-                return new Goal("Tmp", "tmp", j);
+                return new JointsGoal("Tmp", "tmp", j);
             } else {
                 return null;
             }

@@ -1,6 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -71,9 +71,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Apply_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Goal) {
-                ucDetails.SetTo(cbList.SelectedItem as Goal);
-                ucDetails.SetFrom(cbList.SelectedItem as Goal);
+            if (cbList.SelectedItem is IGoal goal) {
+                ucDetails.SetTo(goal);
+                ucDetails.SetFrom(goal);
                 CellSetup.SaveGoals();
             }
             btnEdit.IsEnabled = true;
@@ -84,8 +84,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Cancel_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Goal) {
-                ucDetails.SetFrom(cbList.SelectedItem as Goal);
+            if (cbList.SelectedItem is IGoal goal) {
+                ucDetails.SetFrom(goal);
             }
             btnEdit.IsEnabled = true;
             btnApply.IsEnabled = false;
@@ -93,8 +93,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Goal) {
-                Goal goal = (Goal)cbList.SelectedItem;
+            if (cbList.SelectedItem is IGoal goal) {
                 ucDetails.SetFrom(goal);
                 chkVisible.IsChecked = goal.Visible;
                 btnEdit.IsEnabled = EditAllowed;
@@ -114,8 +113,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Visible_Changed(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Goal) {
-                Goal goal = (Goal)cbList.SelectedItem;
+            if (cbList.SelectedItem is IGoal goal) {
                 goal.Visible = chkVisible.IsChecked == true;
             }
         }

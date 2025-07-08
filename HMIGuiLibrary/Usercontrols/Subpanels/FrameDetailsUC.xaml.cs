@@ -1,6 +1,7 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
@@ -76,16 +77,16 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {
-            if (cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
-                ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbParentFrame.SelectedItem, controller.TCP));
+            if (cbParentFrame.SelectedItem is Frame frame) {
+                ucPose.SetFrom(CellSetup.CalculateTotalTransform(frame, controller.TCP));
             }
         }
 
-        private Goal? CallbackGetMoveToPositionGoal(IRobotController controller) {
-            if (cbParentFrame.SelectedItem != null && cbParentFrame.SelectedItem is Frame) {
+        private IGoal? CallbackGetMoveToPositionGoal(IRobotController controller) {
+            if (cbParentFrame.SelectedItem is Frame frame) {
                 Pose p = new Pose();
                 ucPose.SetTo(p);
-                return new Goal("Tmp", "tmp", (Frame)cbParentFrame.SelectedItem, p);
+                return new CartesianGoal("Tmp", "tmp", frame, p);
             } else {
                 return null;
             }

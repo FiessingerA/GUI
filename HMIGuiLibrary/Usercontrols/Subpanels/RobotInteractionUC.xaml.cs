@@ -2,6 +2,7 @@
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Exceptions;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
@@ -15,7 +16,7 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public delegate void TeachCurrentPosition(IRobotController controller);
-    public delegate Goal? GetMoveToPositionGoal(IRobotController controller);
+    public delegate IGoal? GetMoveToPositionGoal(IRobotController controller);
 
     public partial class RobotInteractionUC : UserControl {
 
@@ -112,7 +113,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             bool ptp = rbMoveToPositionPtP.IsChecked == true;
             if (cbRobotController.SelectedItem != null && cbRobotController.SelectedItem is IRobotController && CallbackGetMoveToPositionGoal != null && CellSetup.LicenceCheckLazy(true)) {
                 IRobotController controller = (IRobotController)cbRobotController.SelectedItem;
-                Goal? goal = CallbackGetMoveToPositionGoal(controller);
+                IGoal? goal = CallbackGetMoveToPositionGoal(controller);
                 stop_requested = false;
                 SetMoveToButtonState(EMoveToButtonState.NEUTRAL);
                 if (goal != null && controller.MoveToDynamic != null) {
@@ -130,9 +131,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                             moving = true;
                             moving_failed = false;
                             if (lin) {
-                                controller.MoveLin(goal, controller.MoveToDynamic, false);
+                                if (goal is CartesianGoal cg) controller.MoveLin(cg, controller.MoveToDynamic, false);
+                                if (goal is JointsGoal jg) controller.MoveLin(jg, controller.MoveToDynamic, false);
                             } else if (ptp) {
-                                controller.MovePtP(goal, controller.MoveToDynamic, false);
+                                if (goal is CartesianGoal cg) controller.MovePtP(cg, controller.MoveToDynamic, false);
+                                if (goal is JointsGoal jg) controller.MovePtP(jg, controller.MoveToDynamic, false);
                             }
                             moving = false;
                         } catch (CellExecutionException) {

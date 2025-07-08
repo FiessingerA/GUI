@@ -3,6 +3,7 @@ using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
+using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -84,10 +85,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private IDictionary<Frame, CoordinateSystem3D> frame_cosys = new Dictionary<Frame, CoordinateSystem3D>();
-        private IDictionary<Goal, CoordinateSystem3D> goal_cosys = new Dictionary<Goal, CoordinateSystem3D>();
+        private IDictionary<CartesianGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianGoal, CoordinateSystem3D>();
 
         private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
-        private IDictionary<Goal, BaseArrow3D> goal_arrows = new Dictionary<Goal, BaseArrow3D>();
+        private IDictionary<CartesianGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianGoal, BaseArrow3D>();
 
         private IDictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D> grids_3d = new Dictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D>();
 
@@ -166,18 +167,18 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 frame_cosys.Add(f, cssv3d);
             }
 
-            foreach (Goal g in CellSetup.Goals) {
-                if (g.Pose != null && g.ParentFrame != null && frame_cosys.ContainsKey(g.ParentFrame)) {
-                    CoordinateSystem3D cssv3d = CreateCoordinateSystem(g.Pose, g.DisplayName.Text);
+            foreach (IGoal g in CellSetup.Goals) {
+                if ((g is CartesianGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
+                    CoordinateSystem3D cssv3d = CreateCoordinateSystem(cg.Pose, g.DisplayName.Text);
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-                    BaseArrow3D ba3d = CreatePoseParentArrow(g.Pose);
+                    BaseArrow3D ba3d = CreatePoseParentArrow(cg.Pose);
                     BindingOperations.SetBinding(ba3d, BaseArrow3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalArrowsVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(ba3d, BaseArrow3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-                    frame_cosys[g.ParentFrame].Children.Add(cssv3d);
-                    frame_cosys[g.ParentFrame].Children.Add(ba3d);
-                    goal_cosys.Add(g, cssv3d);
-                    goal_arrows.Add(g, ba3d);
+                    frame_cosys[cg.ParentFrame].Children.Add(cssv3d);
+                    frame_cosys[cg.ParentFrame].Children.Add(ba3d);
+                    goal_cosys.Add(cg, cssv3d);
+                    goal_arrows.Add(cg, ba3d);
                 }
             }
 
