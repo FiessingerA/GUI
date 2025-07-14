@@ -9,13 +9,6 @@ using Xceed.Wpf.Toolkit.Core.Converters;
 namespace HMIGuiLibrary.Elements {
     public class Cuboid3d : ModelVisual3D {
 
-        
-        public static readonly DependencyProperty Boxcenter = DependencyProperty.Register(
-            "Boxcenter",
-            typeof(Position),
-            typeof(Cuboid3d),
-            new UIPropertyMetadata(new Position (0.0,0.0,0.0), GeometryChanged));
-
         public static readonly DependencyProperty Boxheight = DependencyProperty.Register(
             "Boxheight",
             typeof(double),
@@ -38,7 +31,7 @@ namespace HMIGuiLibrary.Elements {
             "ColorBox",
             typeof(Color),
             typeof(Cuboid3d),
-            new UIPropertyMetadata(Color.FromArgb(128, 128, 128, 128), GeometryChanged));
+            new UIPropertyMetadata(Color.FromArgb(1, 128, 128, 128), GeometryChanged));
 
         public static readonly DependencyProperty NameProperty = DependencyProperty.Register(
             "Name",
@@ -61,16 +54,6 @@ namespace HMIGuiLibrary.Elements {
 
         public Cuboid3d() {
             OnGeometryChanged();
-        }
-        
-        public Position Center {
-            get {
-                return (Position)GetValue(Boxcenter);
-            }
-
-            set {
-                SetValue(Boxcenter, value);
-            }
         }
         
         public double Height {
@@ -160,7 +143,6 @@ namespace HMIGuiLibrary.Elements {
         private BillboardTextVisual3D? text;
         private BoxVisual3D cuboid;
        
-
         protected virtual void OnGeometryChanged() {
             
             Children.Clear();
@@ -169,10 +151,7 @@ namespace HMIGuiLibrary.Elements {
             double cuboid_height = Height;
             double cuboid_width = Width;
             double cuboid_length = Length;
-            Position cuboid_center = Center;
             Material material = new DiffuseMaterial(new SolidColorBrush(color_box));
-
-            Logger.LogWarn($"{Name}");
 
             text = new BillboardTextVisual3D();
             text.Foreground = Brushes.Black;
@@ -188,19 +167,11 @@ namespace HMIGuiLibrary.Elements {
 
             cuboid = new BoxVisual3D();
             
-
-            Logger.LogWarn($"{cuboid.Center}");
-            //cuboid.Material = new DiffuseMaterial(new SolidColorBrush(Colors.Black));
             cuboid.Material = material;
             cuboid.Height = cuboid_height/1000;
             cuboid.Width = cuboid_width / 1000;
             cuboid.Length = cuboid_length / 1000;
-            Logger.LogWarn($"{cuboid.Center}");
-            Logger.LogWarn($"{cuboid.Height}");
-            Logger.LogWarn($"{cuboid_length}");
-            Logger.LogWarn($"{material}");
             Children.Add(cuboid);
-
         }
 
         protected virtual void OnVisibilityChanged() {

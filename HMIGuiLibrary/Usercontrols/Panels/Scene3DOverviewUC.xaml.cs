@@ -101,7 +101,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private IDictionary<Frame, CoordinateSystem3D> frame_cosys = new Dictionary<Frame, CoordinateSystem3D>();
         private IDictionary<CartesianGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianGoal, CoordinateSystem3D>();
-        //private IDictionary<CuboidZone, CoordinateSystem3D> cuboid_box = new Dictionary<CuboidZone, CoordinateSystem3D>();
         private IDictionary<CuboidZone, Cuboid3d> cuboid_box = new Dictionary<CuboidZone, Cuboid3d>();
 
         private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
@@ -213,32 +212,21 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
             }
 
-            
-
             foreach (HMIUtilLibrary.Datatypes.Cell.CuboidZone g in CellSetup.CuboidZones) {
 
-                
-                
-
-                //if (g != null && g.CuboidZoneFrame != null && frame_cosys.ContainsKey(g.CuboidZoneFrame)) {
-                string? text = g.DisplayName.Text;
-
-                    double lenght=(g.XAxisUpperBound - g.XAxisLowerBound);
-                    double width = (g.YAxisUpperBound - g.YAxisLowerBound);
-                    double height = (g.ZAxisUpperBound - g.ZAxisLowerBound);
-
+                if (g != null && g.CuboidZoneFrame != null && frame_cosys.ContainsKey(g.CuboidZoneFrame)) {
+                    string dispay_name = g.DisplayName.Text;
+                    double lenght_cuboid_box=(g.XAxisUpperBound - g.XAxisLowerBound);
+                    double width_cuboid_box = (g.YAxisUpperBound - g.YAxisLowerBound);
+                    double height_cuboid_box = (g.ZAxisUpperBound - g.ZAxisLowerBound);
                     Position position_center_point = g.CuboidZoneFrameCenterPosition();
-
-                
-                Cuboid3d cuboid_3d = CreatCuboid3d( lenght, width, height,text);
-                frame_cosys[g.CuboidZoneFrame].Children.Add(cuboid_3d);
-                cuboid_box.Add(g, cuboid_3d);
- 
-                    //}
+                    Cuboid3d cuboid_3d = CreatCuboid3d(lenght_cuboid_box, width_cuboid_box, height_cuboid_box, dispay_name);
+                    frame_cosys[g.CuboidZoneFrame].Children.Add(cuboid_3d);
+                    cuboid_box.Add(g, cuboid_3d);
+                    }
                 }
             }
         
-
         private Transform3DGroup CreateTransform3DGroupWithBinding(Pose pose) {
             Transform3DGroup t3dg = new Transform3DGroup();
             TranslateTransform3D tt3d = new TranslateTransform3D(pose.Position.MediaVector);
@@ -304,19 +292,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             return grid3d;
         }
 
-
-        private Cuboid3d CreatCuboid3d( double lenght, double width, double height, string text) {
+        private Cuboid3d CreatCuboid3d( double lenght, double width, double height, string cuboid_name) {
             Cuboid3d cuboid3d = new Cuboid3d();
-            cuboid3d.Name = text;
-            //cuboid3d.Center = position_center_point;
-            //Pose test = new Pose(position_center_point.X, position_center_point.Y, position_center_point.Z,0,0,0);
-            //Logger.LogWarn($"{test}");
-            //cuboid3d.Transform = CreateTransform3DGroupWithBinding(test);
+            cuboid3d.Name = cuboid_name;
             cuboid3d.Width = width;
             cuboid3d.Length =  lenght;
             cuboid3d.Height =  height; 
             BindingOperations.SetBinding(cuboid3d, Cuboid3d.IsIndividualVisibleProperty, new Binding() { Source = cuboid3d, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("CuboidZoneCosysVisible"), Mode = BindingMode.OneWay });
             return cuboid3d;
         }
 
@@ -326,6 +309,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             GoalCosysVisible = (cbShowGoals.IsChecked == true);
             GoalArrowsVisible = (cbShowGoals.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
             GridCosysVisible = (cbShowGrids.IsChecked == true);
+            CuboidZoneCosysVisible = (cbShowCuboidZones.IsChecked == true);
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
