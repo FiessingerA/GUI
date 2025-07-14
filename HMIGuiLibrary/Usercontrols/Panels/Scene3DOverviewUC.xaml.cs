@@ -4,6 +4,8 @@ using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Interfaces;
+using HMIUtilLibrary.Logging;
+using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -99,7 +101,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private IDictionary<Frame, CoordinateSystem3D> frame_cosys = new Dictionary<Frame, CoordinateSystem3D>();
         private IDictionary<CartesianGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianGoal, CoordinateSystem3D>();
-        private IDictionary<CuboidZone, CoordinateSystem3D> cuboid_box = new Dictionary<CuboidZone, CoordinateSystem3D>();
+        //private IDictionary<CuboidZone, CoordinateSystem3D> cuboid_box = new Dictionary<CuboidZone, CoordinateSystem3D>();
+        private IDictionary<CuboidZone, Cuboid3d> cuboid_box = new Dictionary<CuboidZone, Cuboid3d>();
 
         private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
         private IDictionary<CartesianGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianGoal, BaseArrow3D>();
@@ -199,7 +202,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     goal_arrows.Add(cg, ba3d);
                 }
             }
-
+            
             foreach (HMIUtilLibrary.Datatypes.Cell.Grid g in CellSetup.Grids) {
                 if (g != null && g.GridFrame != null && frame_cosys.ContainsKey(g.GridFrame)) {
                     if (g.CreateCellMarkers) {
@@ -213,19 +216,28 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             
 
             foreach (HMIUtilLibrary.Datatypes.Cell.CuboidZone g in CellSetup.CuboidZones) {
-                if (g != null && g.CuboidZoneFrame != null && frame_cosys.ContainsKey(g.CuboidZoneFrame)) {
 
+                
+                
 
+                //if (g != null && g.CuboidZoneFrame != null && frame_cosys.ContainsKey(g.CuboidZoneFrame)) {
+                string? text = g.DisplayName.Text;
 
+                    double lenght=(g.XAxisUpperBound - g.XAxisLowerBound);
+                    double width = (g.YAxisUpperBound - g.YAxisLowerBound);
+                    double height = (g.ZAxisUpperBound - g.ZAxisLowerBound);
 
-                    if (g.CreateCellMarkers) {
-                        Grid3D grid_3d = CreateGrid3D(g);
-                        frame_cosys[g.GridFrame].Children.Add(grid_3d);
-                        grids_3d.Add(g, grid_3d);
-                    }
+                    Position position_center_point = g.CuboidZoneFrameCenterPosition();
+
+                
+                Cuboid3d cuboid_3d = CreatCuboid3d( lenght, width, height,text);
+                frame_cosys[g.CuboidZoneFrame].Children.Add(cuboid_3d);
+                cuboid_box.Add(g, cuboid_3d);
+ 
+                    //}
                 }
             }
-        }
+        
 
         private Transform3DGroup CreateTransform3DGroupWithBinding(Pose pose) {
             Transform3DGroup t3dg = new Transform3DGroup();
@@ -290,6 +302,22 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             return grid3d;
+        }
+
+
+        private Cuboid3d CreatCuboid3d( double lenght, double width, double height, string text) {
+            Cuboid3d cuboid3d = new Cuboid3d();
+            cuboid3d.Name = text;
+            //cuboid3d.Center = position_center_point;
+            //Pose test = new Pose(position_center_point.X, position_center_point.Y, position_center_point.Z,0,0,0);
+            //Logger.LogWarn($"{test}");
+            //cuboid3d.Transform = CreateTransform3DGroupWithBinding(test);
+            cuboid3d.Width = width;
+            cuboid3d.Length =  lenght;
+            cuboid3d.Height =  height; 
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.IsIndividualVisibleProperty, new Binding() { Source = cuboid3d, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+
+            return cuboid3d;
         }
 
         private void Show_Changed(object sender, RoutedEventArgs e) {

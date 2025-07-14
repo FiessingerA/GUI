@@ -1,16 +1,44 @@
 ﻿using HelixToolkit.Wpf;
+using HMIUtilLibrary.Datatypes.Basic;
+using HMIUtilLibrary.Logging;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using Xceed.Wpf.Toolkit.Core.Converters;
 
 namespace HMIGuiLibrary.Elements {
     public class Cuboid3d : ModelVisual3D {
 
-        public static readonly DependencyProperty MaterialBoxVisual3d = DependencyProperty.Register(
-            "MaterialBox",
-            typeof(DiffuseMaterial),
+        
+        public static readonly DependencyProperty Boxcenter = DependencyProperty.Register(
+            "Boxcenter",
+            typeof(Position),
             typeof(Cuboid3d),
-            new UIPropertyMetadata(DiffuseMaterial(transparentGray));
+            new UIPropertyMetadata(new Position (0.0,0.0,0.0), GeometryChanged));
+
+        public static readonly DependencyProperty Boxheight = DependencyProperty.Register(
+            "Boxheight",
+            typeof(double),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(1.0, GeometryChanged));
+        
+        public static readonly DependencyProperty Boxwidth = DependencyProperty.Register(
+            "Boxwidth",
+            typeof(double),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(1.0, GeometryChanged));
+
+        public static readonly DependencyProperty Boxlength = DependencyProperty.Register(
+            "Boxlength",
+            typeof(double),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(1.0, GeometryChanged));
+
+        public static readonly DependencyProperty ColorBox = DependencyProperty.Register(
+            "ColorBox",
+            typeof(Color),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(Color.FromArgb(128, 128, 128, 128), GeometryChanged));
 
         public static readonly DependencyProperty NameProperty = DependencyProperty.Register(
             "Name",
@@ -33,6 +61,55 @@ namespace HMIGuiLibrary.Elements {
 
         public Cuboid3d() {
             OnGeometryChanged();
+        }
+        
+        public Position Center {
+            get {
+                return (Position)GetValue(Boxcenter);
+            }
+
+            set {
+                SetValue(Boxcenter, value);
+            }
+        }
+        
+        public double Height {
+            get {
+                return (double)GetValue(Boxheight);
+            }
+
+            set {
+                SetValue(Boxheight, value);
+            }
+        }
+
+        public double Width {
+            get {
+                return (double)GetValue(Boxwidth);
+            }
+
+            set {
+                SetValue(Boxwidth, value);
+            }
+        }
+        public double Length {
+            get {
+                return (double)GetValue(Boxlength);
+            }
+
+            set {
+                SetValue(Boxlength, value);
+            }
+        }
+
+        public Color Color {
+            get {
+                return (Color)GetValue(ColorBox);
+            }
+
+            set {
+                SetValue(ColorBox, value);
+            }
         }
 
         public string Name {
@@ -80,31 +157,22 @@ namespace HMIGuiLibrary.Elements {
             ((Cuboid3d)obj).OnVisibilityChanged();
         }
 
-        private ArrowVisual3D? xaxis;
-        private ArrowVisual3D? yaxis;
-        private ArrowVisual3D? zaxis;
         private BillboardTextVisual3D? text;
-        private BoxVisual3D Cuboid;
-
-
+        private BoxVisual3D cuboid;
+       
 
         protected virtual void OnGeometryChanged() {
+            
             Children.Clear();
 
-            double x = XAxisLength;
-            double y = YAxisLength;
-            double z = ZAxisLength;
-            Material material = material_box;
+            Color color_box = Color;
+            double cuboid_height = Height;
+            double cuboid_width = Width;
+            double cuboid_length = Length;
+            Position cuboid_center = Center;
+            Material material = new DiffuseMaterial(new SolidColorBrush(color_box));
 
-
-            Cuboid = new BoxVisual3D();
-            Cuboid.Center = ();
-            Cuboid.Length = x;
-            Cuboid.Width = y;
-            Cuboid.Height = z;
-            Cuboid.Materia = material;
-            Children.Add(Cuboid);
-
+            Logger.LogWarn($"{Name}");
 
             text = new BillboardTextVisual3D();
             text.Foreground = Brushes.Black;
@@ -117,38 +185,29 @@ namespace HMIGuiLibrary.Elements {
             text.VerticalAlignment = VerticalAlignment.Bottom;
             text.Text = Name;
             Children.Add(text);
+
+            cuboid = new BoxVisual3D();
+            
+
+            Logger.LogWarn($"{cuboid.Center}");
+            //cuboid.Material = new DiffuseMaterial(new SolidColorBrush(Colors.Black));
+            cuboid.Material = material;
+            cuboid.Height = cuboid_height/1000;
+            cuboid.Width = cuboid_width / 1000;
+            cuboid.Length = cuboid_length / 1000;
+            Logger.LogWarn($"{cuboid.Center}");
+            Logger.LogWarn($"{cuboid.Height}");
+            Logger.LogWarn($"{cuboid_length}");
+            Logger.LogWarn($"{material}");
+            Children.Add(cuboid);
+
         }
 
         protected virtual void OnVisibilityChanged() {
-            if (xaxis != null) xaxis.Visible = IsVisible;
-            if (yaxis != null) yaxis.Visible = IsVisible;
-            if (zaxis != null) zaxis.Visible = IsVisible;
             if (text != null) text.Text = IsVisible ? Name : "";
-            if (Cuboid != null) Cuboid.Visible = IsVisible;
+            if (cuboid != null) cuboid.Visible = IsVisible;
         }
     }
 }
-
-
-
-
-/*
-
-text = new BillboardTextVisual3D();
-        text.Foreground = Brushes.Black;
-        text.Height = 2;
-        text.Padding = new Thickness(2);
-        text.Position = new Point3D(-0.02, -0.02, 0);
-        text.FontFamily = new FontFamily("Arial");
-        text.FontWeight = FontWeights.Normal;
-        text.HorizontalAlignment = HorizontalAlignment.Left;
-        text.VerticalAlignment = VerticalAlignment.Bottom;
-        text.Text = Name;
-        Children.Add(text);
-
-        Cuboid = new BoxVisual3D {Center(1,2,3),Material=material};
-        Children.Add(Cuboid);
-
-*/
 
 
