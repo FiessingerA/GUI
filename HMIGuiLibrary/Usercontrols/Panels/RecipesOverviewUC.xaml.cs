@@ -96,7 +96,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
                 ucDetails.SetFrom(recipe);
                 CellSetup.SaveRecipes();
-                
+
             }
             ucDetails.SetEditable(false);
             cbList.IsEnabled = true;

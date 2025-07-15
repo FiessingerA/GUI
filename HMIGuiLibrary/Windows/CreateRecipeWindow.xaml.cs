@@ -47,7 +47,7 @@ namespace HMIGuiLibrary.Windows {
                 CellSetup.SaveRecipes();
                 MessageBox.Show(Translate.ApplyCore("RECIPE_ADDED_SUCCESS"), Translate.ApplyCore("RECIPE_ADDED_HEADER"), MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
-            }           
+            }
         }
 
         private void btnParametersReset_Click(object sender, RoutedEventArgs e) {
