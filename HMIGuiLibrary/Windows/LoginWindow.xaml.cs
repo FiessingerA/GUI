@@ -10,6 +10,10 @@ namespace HMIGuiLibrary.Windows {
         public LoginWindow() {
             InitializeComponent();
 
+            WindowState = CellSetup.GeneralMainWindowState;
+            WindowStyle = CellSetup.GeneralMainWindowStyle;
+            ResizeMode = CellSetup.GeneralMainWindowResizeMode;
+
             LoadTranslation();
 
             SetDefault("", "");
