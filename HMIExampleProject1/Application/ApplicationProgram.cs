@@ -4,6 +4,8 @@ using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Logging;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
+using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
+using Grid = HMIUtilLibrary.Datatypes.Cell.Grid;
 
 namespace HMIExampleProject1 {
     public class ApplicationProgram {
