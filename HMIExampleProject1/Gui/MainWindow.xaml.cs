@@ -24,6 +24,10 @@ namespace HMIExampleProject1.Windows {
 
             InitializeComponent();
 
+            WindowState = CellSetup.GeneralMainWindowState;
+            WindowStyle = CellSetup.GeneralMainWindowStyle;
+            ResizeMode = CellSetup.GeneralMainWindowResizeMode;
+
             CellSetup.OnLogout += OnLogout;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
