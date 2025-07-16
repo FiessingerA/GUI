@@ -23,21 +23,19 @@ namespace HMIExampleProject1 {
         }
 
         public void Setup() {
-            bool skip_file_loading = true;
-
             Logger.StartNewLogSession();
 
             // ToDo: Remove loading of custom translation file, if not needed.
             Translate.CustomTranslationFile = "TranslationCustom.csv";
             Translate.LoadLanguageCodes();
 
-            if (!CellSetup.LoadGeneral(skip_file_loading)) {
+            if (!CellSetup.LoadGeneral()) {
                 Translate.LoadTranslation("en");
             }
 
-            if (!CellSetup.LoadAccessData(skip_file_loading)) {
+            if (!CellSetup.LoadAccessData(CellSetup.SkipFileLoading)) {
                 CellSetup.Roles.Clear();
-                CellSetup.Roles.Add(new Role("<ROLE_ADMIN>", "admin", EPermission.GetValues<EPermission>()));
+                CellSetup.Roles.Add(new Role("<ROLE_ADMIN>", "admin", PermissionExtensions.AllPermissions()));
                 // ToDo: Add new user roles, e.g.:
                 // CellSetup.Roles.Add(new Role("<ROLE_TECHNICIAN>", "technician", [EPermission.StartTasks, EPermission.SeeRobots, EPermission.MoveRobots, EPermission.SeeIOs, EPermission.ToggleIOs, EPermission.SeeGrids, EPermission.ChangeGrids, EPermission.SeeGoals, EPermission.SeeNotifications, EPermission.SeeLogs], false));
                 // CellSetup.Roles.Add(new Role("<ROLE_OPERATOR>", "operator", [EPermission.StartTasks, EPermission.SeeRobots, EPermission.MoveRobots, EPermission.SeeIOs, EPermission.ToggleIOs, EPermission.SeeGrids, EPermission.ChangeGrids, EPermission.SeeNotifications, EPermission.SeeLogs], false));
@@ -48,7 +46,7 @@ namespace HMIExampleProject1 {
                 CellSetup.SaveAccessData();
             }
 
-            if (!CellSetup.LoadFrames(skip_file_loading)) {
+            if (!CellSetup.LoadFrames(CellSetup.SkipFileLoading)) {
                 CellSetup.Frames.Clear();
                 CellSetup.Frames.Add(new Frame("<FRAME_WORLD>", "world", null, new Pose(0, 0, 0, 0, 0, 0), false));
                 // ToDo: Add new frames, e.g.:
@@ -58,7 +56,7 @@ namespace HMIExampleProject1 {
                 CellSetup.SaveFrames();
             }
 
-            if (!CellSetup.LoadGoals(skip_file_loading)) {
+            if (!CellSetup.LoadGoals(CellSetup.SkipFileLoading)) {
                 CellSetup.Goals.Clear();
                 // ToDo: Add new goals, e.g.:
                 // CellSetup.Goals.Add(new Goal("<GOAL_HOME>", "home", new Joints6R(...)));
@@ -66,7 +64,7 @@ namespace HMIExampleProject1 {
                 CellSetup.SaveGoals();
             }
 
-            if (!CellSetup.LoadDynamics(skip_file_loading)) {
+            if (!CellSetup.LoadDynamics(CellSetup.SkipFileLoading)) {
                 CellSetup.MovementDynamics.Clear();
                 // ToDo: Add new movement dynamics, e.g.:
                 // CellSetup.MovementDynamics.Add(new MovementDynamics("<DYNAMICS_STANDARD>", "standard", ...));

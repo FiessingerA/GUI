@@ -60,8 +60,7 @@ namespace HMIExampleProject1.Windows {
 
         /// <inheritdoc/>
         public void OnPropertyChanged(string property_name) {
-            PropertyChangedEventHandler? handler = PropertyChanged;
-            if (handler != null) handler(this, new PropertyChangedEventArgs(property_name));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
         private void OnClosing(object sender, CancelEventArgs e) {
