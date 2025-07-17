@@ -92,11 +92,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Apply_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
-                ucDetails.SetTo(cbList.SelectedItem as User);
-                ucDetails.SetFrom(cbList.SelectedItem as User);
+            if (cbList.SelectedItem is User user) {
+                ucDetails.SetTo(user);
+                ucDetails.SetFrom(user);
                 CellSetup.SaveAccessData();
-                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser((cbList.SelectedItem as User)!);
+                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
             }
             btnCreate.IsEnabled = CreateAllowed;
             btnEdit.IsEnabled = EditAllowed;
@@ -107,8 +107,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Cancel_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
-                User user = (User)cbList.SelectedItem;
+            if (cbList.SelectedItem is User user) {
                 ucDetails.SetFrom(user);
                 btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
             }
@@ -119,8 +118,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is User) {
-                User user = (User)cbList.SelectedItem;
+            if (cbList.SelectedItem is User user) {
                 ucDetails.SetFrom(user);
                 btnEdit.IsEnabled = EditAllowed;
                 btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
@@ -135,10 +133,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is User && CellSetup.LicenceCheckLazy(true)) {
-                MessageBoxResult result = MessageBox.Show(Translate.ApplyCore("DELETE_USER_CONFIRM_{user}", "{user}", (cbList.SelectedItem as User)!.Username.Text), "Delete User", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (cbList.SelectedItem is User user && CellSetup.LicenceCheckLazy(true)) {
+                MessageBoxResult result = MessageBox.Show(Translate.ApplyCore("DELETE_USER_CONFIRM_{user}", "{user}", user.Username.Text), Translate.ApplyCore("DELETE_USER_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
-                    CellSetup.DeleteUser((cbList.SelectedItem as User)!);
+                    CellSetup.DeleteUser(user);
                     btnEdit.IsEnabled = false;
                     btnDelete.IsEnabled = false;
                 }
