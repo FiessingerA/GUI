@@ -10,6 +10,10 @@ namespace HMIGuiLibrary.Windows {
         public LoginWindow() {
             InitializeComponent();
 
+            WindowState = CellSetup.GeneralMainWindowState;
+            WindowStyle = CellSetup.GeneralMainWindowStyle;
+            ResizeMode = CellSetup.GeneralMainWindowResizeMode;
+
             LoadTranslation();
 
             SetDefault("", "");
@@ -23,8 +27,13 @@ namespace HMIGuiLibrary.Windows {
         }
 
         public void SetDefault(string username, string password) {
-            tbUsername.Text = username;
-            tbPassword.Password = password;
+            if (CellSetup.ShowDefaultLogin) {
+                tbUsername.Text = username;
+                tbPassword.Password = password;
+            } else {
+                tbUsername.Text = "";
+                tbPassword.Password = "";
+            }
             tbUsername.Focus();
         }
 

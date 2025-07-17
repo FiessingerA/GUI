@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.RecipeDetailsUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="5.2"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="4.5"/>
+        </Grid.RowDefinitions>
+
+        <Label x:Name="lblNameHeader"  Grid.Row="1" Grid.Column="1" Content="Name:"/>
+        <Label x:Name="lblSchemaHeader" Grid.Row="2" Grid.Column="1" Content="Schema:"/>
+        <Label x:Name="lblParametersHeader" Grid.Row="3" Grid.Column="1" Content="Parameters:"/>
+
+        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible" />
+
+        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+
+        <Button x:Name="btnParametersReset" Content="Reset" Grid.Row="3" Grid.Column="4" Margin="2" Click="btnParametersReset_Click" />
+    </Grid>
+</UserControl>

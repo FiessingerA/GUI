@@ -35,7 +35,7 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <subelem:UserDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3"/>
+        <subelem:UserDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="5"/>
 
         <Button x:Name="btnCreate" Content="Create" Grid.Column="1" Grid.Row="2" Margin="2" Click="Create_Click" />
         <Button x:Name="btnEdit" Content="Edit" Grid.Column="2" Grid.Row="2" Margin="2" Click="Edit_Click" />
