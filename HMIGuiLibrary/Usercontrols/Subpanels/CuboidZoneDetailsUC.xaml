@@ -34,16 +34,9 @@
 
         <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-
-        
         <TextBox x:Name="ibCuboidZoneFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
 
-
         <local:CuboidZoneAxisUC x:Name="ucCuboidZoneAxis" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
-
-
-
-
 
     </Grid>
 </UserControl>

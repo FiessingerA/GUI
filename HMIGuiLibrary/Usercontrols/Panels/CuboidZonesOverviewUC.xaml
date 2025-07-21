@@ -41,5 +41,6 @@
         <Button x:Name="btnCancel" Content="Cancel" Grid.Column="3" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
 
         <CheckBox x:Name="chkVisible" Content="Visible in 3D scene" Grid.Column="4" Grid.Row="2" Margin="2" Checked="Visible_Changed" Unchecked="Visible_Changed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    
     </Grid>
 </UserControl>

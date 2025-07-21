@@ -9,6 +9,14 @@ using Xceed.Wpf.Toolkit.Core.Converters;
 namespace HMIGuiLibrary.Elements {
     public class Cuboid3d : ModelVisual3D {
 
+
+
+        public static readonly DependencyProperty Positiondifference = DependencyProperty.Register(
+            "Positiondifference",
+            typeof(Position),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(new Position(0.0,0.0,0.0), GeometryChanged));
+
         public static readonly DependencyProperty Boxheight = DependencyProperty.Register(
             "Boxheight",
             typeof(double),
@@ -55,7 +63,19 @@ namespace HMIGuiLibrary.Elements {
         public Cuboid3d() {
             OnGeometryChanged();
         }
+
+
         
+        public Position PositionCenter {
+            get {
+                return (Position)GetValue(Positiondifference);
+            }
+
+            set {
+                SetValue(Positiondifference, value);
+            }
+        }
+
         public double Height {
             get {
                 return (double)GetValue(Boxheight);
@@ -147,6 +167,7 @@ namespace HMIGuiLibrary.Elements {
             
             Children.Clear();
 
+            Point3D positioncenter = new Point3D(PositionCenter.X / 1000, PositionCenter.Y / 1000, PositionCenter.Z / 1000);
             Color color_box = Color;
             double cuboid_height = Height;
             double cuboid_width = Width;
@@ -168,6 +189,7 @@ namespace HMIGuiLibrary.Elements {
             cuboid = new BoxVisual3D();
             
             cuboid.Material = material;
+            cuboid.Center = positioncenter;
             cuboid.Height = cuboid_height/1000;
             cuboid.Width = cuboid_width / 1000;
             cuboid.Length = cuboid_length / 1000;

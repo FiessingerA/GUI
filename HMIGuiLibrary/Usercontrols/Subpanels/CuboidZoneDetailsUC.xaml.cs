@@ -14,11 +14,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class CuboidZoneDetailsUC : UserControl {
         public CuboidZoneDetailsUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
-
             CellSetup.LanguageChangedEvent += LoadTranslation;
-
             LoadTranslation(null, EventArgs.Empty);
             Load();
         }
@@ -63,12 +60,10 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetTo(CuboidZone? c) {
             ucCuboidZoneAxis.SetTo(c);
-
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
-
     }
 }

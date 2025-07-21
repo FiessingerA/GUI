@@ -40,17 +40,9 @@
         <wpfext:DoubleUpDown x:Name="dudYAxisUpperBound" ValueChanged="WidthValueChanged" Grid.Row="1" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" FormatString="F1" />
         <wpfext:DoubleUpDown x:Name="dudZAxisUpperBound" ValueChanged="HeightValueChanged" Grid.Row="1" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" FormatString="F1" />
 
-        <Border Grid.Row="2" Grid.Column="1" Margin="2" BorderBrush="Black" BorderThickness="1">
-            <TextBlock x:Name="txtbXLength" Grid.Row="2" Grid.Column="1" Margin="0" TextAlignment="Right" Background="#FFAFAF"/>
-        </Border>
-        
-        <Border Grid.Row="2" Grid.Column="3" Margin="2" BorderBrush="Black" BorderThickness="1">
-            <TextBlock x:Name="txtbYWidth" Grid.Row="2" Grid.Column="3" Margin="0" TextAlignment="Right" Background="#AFFFAF"/>
-        </Border>
-
-        <Border Grid.Row="2" Grid.Column="5" Margin="2" BorderBrush="Black" BorderThickness="1">
-            <TextBlock x:Name="txtbYHeight" Grid.Row="2" Grid.Column="5" Margin="0" TextAlignment="Right" Background="#AFAFFF"/>
-        </Border>
+        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" IsReadOnly="True"/>
+        <TextBox x:Name="tbCuboidWidth" Grid.Row="2" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" IsReadOnly="True"/>
+        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" IsReadOnly="True"/>
 
     </Grid>
 </UserControl>

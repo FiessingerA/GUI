@@ -2,6 +2,7 @@
 using HMIUtilLibrary.Datatypes.Cell;
 using System.Windows;
 using System.Windows.Controls;
+using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
@@ -9,7 +10,25 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public CuboidZoneAxisUC() {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation(null,EventArgs.Empty);
+            Load();
             SetFrom(null);
+        }
+
+        private void Load() {
+        }
+
+        private void LoadTranslation(object? sender, EventArgs e) {
+            lblHeight.Content = Translate.ApplyCore("CUBOID_HEIGHT") + "[mm]:";
+            lblLength.Content = Translate.ApplyCore("CUBOID_LENGTH") + "[mm]:";
+            lblWidth.Content = Translate.ApplyCore("CUBOID_WIDTH") + "[mm]:";
+            lblXAxisLowerBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_LOWER_BOUND") + ":";
+            lblXAxisUpperBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_UPPER_BOUND") + ":";
+            lblYAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_LOWER_BOUND") + ":";
+            lblYAxisUpperBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_UPPER_BOUND") + ":";
+            lblZAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Z_AXIS_LOWER_BOUND") + ":";
+            lblZAxisUpperBound.Content = Translate.ApplyCore("CUBOID_Z_AXIS_UPPER_BOUND") + ":";
         }
 
         public void SetFrom(CuboidZone? c) {
@@ -47,15 +66,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void LengthValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            txtbXLength.Text = (dudXAxisUpperBound.Value - dudXAxisLowerBound.Value).ToString();
+            tbCuboidLength.Text = (dudXAxisUpperBound.Value - dudXAxisLowerBound.Value).ToString();
         }
 
         private void WidthValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            txtbYWidth.Text = (dudYAxisUpperBound.Value - dudYAxisLowerBound.Value).ToString();
+            tbCuboidWidth.Text = (dudYAxisUpperBound.Value - dudYAxisLowerBound.Value).ToString();
         }
 
         private void HeightValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            txtbYHeight.Text = (dudZAxisUpperBound.Value - dudZAxisLowerBound.Value).ToString();
+            tbCuboidHeight.Text = (dudZAxisUpperBound.Value - dudZAxisLowerBound.Value).ToString();
         }
 
         public void SetTo(CuboidZone? c) {

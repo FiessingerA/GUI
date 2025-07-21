@@ -106,7 +106,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
         private IDictionary<CartesianGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianGoal, BaseArrow3D>();
 
-
         private IDictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D> grids_3d = new Dictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D>();
 
         public Scene3DOverviewUC() {
@@ -219,8 +218,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     double lenght_cuboid_box=(g.XAxisUpperBound - g.XAxisLowerBound);
                     double width_cuboid_box = (g.YAxisUpperBound - g.YAxisLowerBound);
                     double height_cuboid_box = (g.ZAxisUpperBound - g.ZAxisLowerBound);
-                    Position position_center_point = g.CuboidZoneFrameCenterPosition();
-                    Cuboid3d cuboid_3d = CreatCuboid3d(lenght_cuboid_box, width_cuboid_box, height_cuboid_box, dispay_name);
+                    Position position_differenz = g.CuboidZoneFrameCenterPositionDifference();
+                    Cuboid3d cuboid_3d = CreatCuboid3d(position_differenz, lenght_cuboid_box, width_cuboid_box, height_cuboid_box, dispay_name);
                     frame_cosys[g.CuboidZoneFrame].Children.Add(cuboid_3d);
                     cuboid_box.Add(g, cuboid_3d);
                     }
@@ -292,9 +291,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             return grid3d;
         }
 
-        private Cuboid3d CreatCuboid3d( double lenght, double width, double height, string cuboid_name) {
+        private Cuboid3d CreatCuboid3d(Position position_differenz, double lenght, double width, double height, string cuboid_name) {
             Cuboid3d cuboid3d = new Cuboid3d();
             cuboid3d.Name = cuboid_name;
+            cuboid3d.PositionCenter = position_differenz;
             cuboid3d.Width = width;
             cuboid3d.Length =  lenght;
             cuboid3d.Height =  height; 
