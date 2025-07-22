@@ -33,8 +33,8 @@
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
             
-            <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center"/>
-            <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center"/>
+            <RadioButton x:Name="rbMoveToPositionPtP" Content="PtP" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
+            <RadioButton x:Name="rbMoveToPositionLin" Content="Lin" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
         </Grid>
         <Button x:Name="btnTakeCurrentPosition" Content="Teach current TCP position" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnTeachCurrentTCP_Click"/>
 
@@ -43,6 +43,6 @@
             <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
         </DockPanel>
 
-        <custom:MoveToButtonControl x:Name="btnMoveToPosition" Content="Move TCP to position" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" PreviewMouseDown="btnMoveTCPToPosition_Start" PreviewMouseUp="btnMoveTCPToPosition_Stop"/>
+        <custom:MoveToButtonControl x:Name="btnMoveToGoal" Content="Move TCP to position" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
     </Grid>
 </UserControl>
