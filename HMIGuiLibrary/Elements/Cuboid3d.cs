@@ -9,13 +9,23 @@ using Xceed.Wpf.Toolkit.Core.Converters;
 namespace HMIGuiLibrary.Elements {
     public class Cuboid3d : ModelVisual3D {
 
-
-
-        public static readonly DependencyProperty Positiondifference = DependencyProperty.Register(
-            "Positiondifference",
-            typeof(Position),
+        public static readonly DependencyProperty PositionCenterOffsetX = DependencyProperty.Register(
+            "PositionCenterOffsetX",
+            typeof(double),
             typeof(Cuboid3d),
-            new UIPropertyMetadata(new Position(0.0,0.0,0.0), GeometryChanged));
+            new UIPropertyMetadata(1.0, GeometryChanged));
+
+        public static readonly DependencyProperty PositionCenterOffsetY = DependencyProperty.Register(
+            "PositionCenterOffsetY",
+            typeof(double),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(1.0, GeometryChanged));
+
+        public static readonly DependencyProperty PositionCenterOffsetZ = DependencyProperty.Register(
+            "PositionCenterOffsetZ",
+            typeof(double),
+            typeof(Cuboid3d),
+            new UIPropertyMetadata(1.0, GeometryChanged));
 
         public static readonly DependencyProperty Boxheight = DependencyProperty.Register(
             "Boxheight",
@@ -39,7 +49,7 @@ namespace HMIGuiLibrary.Elements {
             "ColorBox",
             typeof(Color),
             typeof(Cuboid3d),
-            new UIPropertyMetadata(Color.FromArgb(1, 128, 128, 128), GeometryChanged));
+            new UIPropertyMetadata(Color.FromArgb(20, 128, 128, 128), GeometryChanged));
 
         public static readonly DependencyProperty NameProperty = DependencyProperty.Register(
             "Name",
@@ -64,15 +74,33 @@ namespace HMIGuiLibrary.Elements {
             OnGeometryChanged();
         }
 
-
-        
-        public Position PositionCenter {
+        public double CenterOffsetX {
             get {
-                return (Position)GetValue(Positiondifference);
+                return (double)GetValue(PositionCenterOffsetX);
             }
 
             set {
-                SetValue(Positiondifference, value);
+                SetValue(PositionCenterOffsetX, value);
+            }
+        }
+
+        public double CenterOffsetY {
+            get {
+                return (double)GetValue(PositionCenterOffsetY);
+            }
+
+            set {
+                SetValue(PositionCenterOffsetY, value);
+            }
+        }
+
+        public double CenterOffsetZ {
+            get {
+                return (double)GetValue(PositionCenterOffsetZ);
+            }
+
+            set {
+                SetValue(PositionCenterOffsetZ, value);
             }
         }
 
@@ -150,8 +178,6 @@ namespace HMIGuiLibrary.Elements {
                 return (bool)GetValue(IsIndividualVisibleProperty) && (bool)GetValue(AreAllVisibleProperty);
             }
         }
-
-
         protected static void GeometryChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             ((Cuboid3d)obj).OnGeometryChanged();
         }
@@ -166,8 +192,7 @@ namespace HMIGuiLibrary.Elements {
         protected virtual void OnGeometryChanged() {
             
             Children.Clear();
-
-            Point3D positioncenter = new Point3D(PositionCenter.X / 1000, PositionCenter.Y / 1000, PositionCenter.Z / 1000);
+            Point3D positioncenter = new Point3D(CenterOffsetX /1000, CenterOffsetY / 1000, CenterOffsetZ / 1000);
             Color color_box = Color;
             double cuboid_height = Height;
             double cuboid_width = Width;
@@ -187,7 +212,6 @@ namespace HMIGuiLibrary.Elements {
             Children.Add(text);
 
             cuboid = new BoxVisual3D();
-            
             cuboid.Material = material;
             cuboid.Center = positioncenter;
             cuboid.Height = cuboid_height/1000;

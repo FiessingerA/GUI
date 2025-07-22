@@ -21,7 +21,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Load() {
-            
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {

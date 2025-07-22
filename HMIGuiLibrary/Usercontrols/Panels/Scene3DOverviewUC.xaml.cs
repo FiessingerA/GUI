@@ -211,21 +211,35 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
             }
 
-            foreach (HMIUtilLibrary.Datatypes.Cell.CuboidZone g in CellSetup.CuboidZones) {
+            foreach (HMIUtilLibrary.Datatypes.Cell.CuboidZone c in CellSetup.CuboidZones) {
 
-                if (g != null && g.CuboidZoneFrame != null && frame_cosys.ContainsKey(g.CuboidZoneFrame)) {
-                    string dispay_name = g.DisplayName.Text;
-                    double lenght_cuboid_box=(g.XAxisUpperBound - g.XAxisLowerBound);
-                    double width_cuboid_box = (g.YAxisUpperBound - g.YAxisLowerBound);
-                    double height_cuboid_box = (g.ZAxisUpperBound - g.ZAxisLowerBound);
-                    Position position_differenz = g.CuboidZoneFrameCenterPositionDifference();
-                    Cuboid3d cuboid_3d = CreatCuboid3d(position_differenz, lenght_cuboid_box, width_cuboid_box, height_cuboid_box, dispay_name);
-                    frame_cosys[g.CuboidZoneFrame].Children.Add(cuboid_3d);
-                    cuboid_box.Add(g, cuboid_3d);
+                if (c != null && c.CuboidZoneFrame != null && frame_cosys.ContainsKey(c.CuboidZoneFrame)) {
+                    Cuboid3d cuboid_3d = CreatCuboid3d( c);
+                    frame_cosys[c.CuboidZoneFrame].Children.Add(cuboid_3d);
+                    cuboid_box.Add(c, cuboid_3d);
                     }
                 }
             }
-        
+
+        private Cuboid3d CreatCuboid3d(CuboidZone c) {
+
+            Cuboid3d cuboid3d = new Cuboid3d();
+            cuboid3d.Name = c.DisplayName.Text;
+            
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.IsIndividualVisibleProperty, new Binding() { Source = c, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("CuboidZoneCosysVisible"), Mode = BindingMode.OneWay });
+           
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.Boxlength, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.X"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.Boxwidth, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.Y"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.Boxheight, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.Z"), Mode = BindingMode.OneWay });
+
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetX, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.X"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetY, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.Y"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetZ, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.Z"), Mode = BindingMode.OneWay });
+
+            return cuboid3d;
+        }
+
         private Transform3DGroup CreateTransform3DGroupWithBinding(Pose pose) {
             Transform3DGroup t3dg = new Transform3DGroup();
             TranslateTransform3D tt3d = new TranslateTransform3D(pose.Position.MediaVector);
@@ -289,18 +303,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             return grid3d;
-        }
-
-        private Cuboid3d CreatCuboid3d(Position position_differenz, double lenght, double width, double height, string cuboid_name) {
-            Cuboid3d cuboid3d = new Cuboid3d();
-            cuboid3d.Name = cuboid_name;
-            cuboid3d.PositionCenter = position_differenz;
-            cuboid3d.Width = width;
-            cuboid3d.Length =  lenght;
-            cuboid3d.Height =  height; 
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.IsIndividualVisibleProperty, new Binding() { Source = cuboid3d, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("CuboidZoneCosysVisible"), Mode = BindingMode.OneWay });
-            return cuboid3d;
         }
 
         private void Show_Changed(object sender, RoutedEventArgs e) {

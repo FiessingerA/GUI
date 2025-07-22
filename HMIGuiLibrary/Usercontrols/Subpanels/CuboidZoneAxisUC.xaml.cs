@@ -33,14 +33,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(CuboidZone? c) {
             if (c != null) {
-                dudXAxisLowerBound.Value = c.XAxisLowerBound;
-                dudXAxisUpperBound.Value = c.XAxisUpperBound;
+                dudXAxisLowerBound.Value = c.LowerBounds.X;
+                dudXAxisUpperBound.Value = c.UpperBounds.X;
 
-                dudYAxisLowerBound.Value = c.YAxisLowerBound;
-                dudYAxisUpperBound.Value = c.YAxisUpperBound;
+                dudYAxisLowerBound.Value = c.LowerBounds.Y;
+                dudYAxisUpperBound.Value = c.UpperBounds.Y;
 
-                dudZAxisLowerBound.Value = c.ZAxisLowerBound;
-                dudZAxisUpperBound.Value = c.ZAxisUpperBound;
+                dudZAxisLowerBound.Value = c.LowerBounds.Z;
+                dudZAxisUpperBound.Value = c.UpperBounds.Z;
 
             } else {
                 dudXAxisLowerBound.Value = 0;
@@ -79,14 +79,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetTo(CuboidZone? c) {
             if (c != null) {
-                c.XAxisLowerBound = (dudXAxisLowerBound.Value != null ? (double)dudXAxisLowerBound.Value : 0.0);
-                c.XAxisUpperBound = (dudXAxisUpperBound.Value != null ? (double)dudXAxisUpperBound.Value : 0.0);
+                c.LowerBounds.X = (dudXAxisLowerBound.Value != null ? (double)dudXAxisLowerBound.Value : 0.0);
+                c.UpperBounds.X = (dudXAxisUpperBound.Value != null ? (double)dudXAxisUpperBound.Value : 0.0);
 
-                c.YAxisLowerBound = (dudYAxisLowerBound.Value != null ? (double)dudYAxisLowerBound.Value : 0.0);
-                c.YAxisUpperBound = (dudYAxisUpperBound.Value != null ? (double)dudYAxisUpperBound.Value : 0.0);
+                c.LowerBounds.Y = (dudYAxisLowerBound.Value != null ? (double)dudYAxisLowerBound.Value : 0.0);
+                c.UpperBounds.Y = (dudYAxisUpperBound.Value != null ? (double)dudYAxisUpperBound.Value : 0.0);
 
-                c.ZAxisLowerBound = (dudZAxisLowerBound.Value != null ? (double)dudZAxisLowerBound.Value : 0.0);
-                c.ZAxisUpperBound = (dudZAxisUpperBound.Value != null ? (double)dudZAxisUpperBound.Value : 0.0);
+                c.LowerBounds.Z = (dudZAxisLowerBound.Value != null ? (double)dudZAxisLowerBound.Value : 0.0);
+                c.UpperBounds.Z = (dudZAxisUpperBound.Value != null ? (double)dudZAxisUpperBound.Value : 0.0);
             }
         }
     }
