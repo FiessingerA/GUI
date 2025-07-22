@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using HMIUtilLibrary.IO;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace HMIGuiLibrary.Customcontrols {
     public class DigitalIOCustomControl : CheckBox {
@@ -49,5 +51,14 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty OnTextProperty = DependencyProperty.Register("OnText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("On"));
         public static readonly DependencyProperty OffTextProperty = DependencyProperty.Register("OffText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Off"));
         public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Simulated"));
+
+        public void Bind(DigitalIO dio) {
+            BindingOperations.SetBinding(this, IsSimulatedProperty, new Binding() { Source = dio, Path = new PropertyPath("Simulated") });
+            BindingOperations.SetBinding(this, IsOutputProperty, new Binding() { Source = dio, Path = new PropertyPath("IsOutput") });
+            BindingOperations.SetBinding(this, IsEnabledProperty, new Binding() { Source = dio, Path = new PropertyPath("IsSwitchable") });
+            BindingOperations.SetBinding(this, IsCheckedProperty, new Binding() { Source = dio, Path = new PropertyPath("DigitalValueTrigger") });
+            BindingOperations.SetBinding(this, DisplayNameProperty, new Binding() { Source = dio, Path = new PropertyPath("DisplayName") });
+            BindingOperations.SetBinding(this, ApplicationNameProperty, new Binding() { Source = dio, Path = new PropertyPath("ApplicationName") });
+        }
     }
 }
