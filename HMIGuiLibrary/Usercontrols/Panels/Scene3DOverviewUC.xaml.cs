@@ -229,13 +229,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             BindingOperations.SetBinding(cuboid3d, Cuboid3d.IsIndividualVisibleProperty, new Binding() { Source = c, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(cuboid3d, Cuboid3d.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("CuboidZoneCosysVisible"), Mode = BindingMode.OneWay });
            
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.Boxlength, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.X"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.Boxwidth, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.Y"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.Boxheight, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.Z"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.CuboidLengthProperty, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.X"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.CuboidWidthProperty, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.Y"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.CuboidHeightProperty, new Binding() { Source = c, Path = new PropertyPath("DimensionProperty.Z"), Mode = BindingMode.OneWay });
 
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetX, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.X"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetY, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.Y"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetZ, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.Z"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetXProperty, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.X"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetYProperty, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.Y"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3d.PositionCenterOffsetZProperty, new Binding() { Source = c, Path = new PropertyPath("FrameCenterPointOffset.Z"), Mode = BindingMode.OneWay });
 
             return cuboid3d;
         }
