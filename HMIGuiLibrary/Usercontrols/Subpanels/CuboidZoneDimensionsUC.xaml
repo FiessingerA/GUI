@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.CuboidZoneDimensionsUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <Label x:Name="lblXAxisLowerBound" Grid.Row="0" Grid.Column="0" Content="X-Axis Lower Bound (mm):"/>
+        <Label x:Name="lblYAxisLowerBound" Grid.Row="0" Grid.Column="2" Content="Y-Axis Lower Bound (mm):"/>
+        <Label x:Name="lblZAxisLowerBound" Grid.Row="0" Grid.Column="4" Content="Z-Axis Lower Bound (mm)"/>
+        <Label x:Name="lblXAxisUpperBound" Grid.Row="1" Grid.Column="0" Content="X-Axis Upper Bound (mm):"/>
+        <Label x:Name="lblYAxisUpperBound" Grid.Row="1" Grid.Column="2" Content="Y-Axis Upper Bound (mm):"/>
+        <Label x:Name="lblZAxisUpperBound" Grid.Row="1" Grid.Column="4" Content="Z-Axis Upper Bound (mm):"/>
+        <Label x:Name="lblLength" Grid.Row="2" Grid.Column="0" Margin="2" HorizontalContentAlignment="Right" Content="Length (mm):"/>
+        <Label x:Name="lblWidth" Grid.Row="2" Grid.Column="2" Margin="2" HorizontalContentAlignment="Right" Content="Width (mm):"/>
+        <Label x:Name="lblHeight" Grid.Row="2" Grid.Column="4" Margin="2" HorizontalContentAlignment="Right" Content="Height (mm):"/>
+
+        <wpfext:DoubleUpDown x:Name="dudXAxisLowerBound" ValueChanged="LengthValueChanged" Grid.Row="0" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudYAxisLowerBound" ValueChanged="WidthValueChanged" Grid.Row="0" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudZAxisLowerBound" ValueChanged="HeightValueChanged" Grid.Row="0" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudXAxisUpperBound" ValueChanged="LengthValueChanged" Grid.Row="1" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudYAxisUpperBound" ValueChanged="WidthValueChanged" Grid.Row="1" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudZAxisUpperBound" ValueChanged="HeightValueChanged" Grid.Row="1" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" FormatString="F1" />
+
+        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" IsReadOnly="True"/>
+        <TextBox x:Name="tbCuboidWidth" Grid.Row="2" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" IsReadOnly="True"/>
+        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" IsReadOnly="True"/>
+
+    </Grid>
+</UserControl>
+
