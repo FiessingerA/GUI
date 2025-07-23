@@ -27,12 +27,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             lblHeight.Content = Translate.ApplyCore("CUBOID_HEIGHT") + " (mm):";
             lblLength.Content = Translate.ApplyCore("CUBOID_LENGTH") + " (mm):";
             lblWidth.Content = Translate.ApplyCore("CUBOID_WIDTH") + " (mm):";
-            lblXAxisLowerBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_LOWER_BOUND") + ":";
-            lblXAxisUpperBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_UPPER_BOUND") + ":";
-            lblYAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_LOWER_BOUND") + ":";
-            lblYAxisUpperBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_UPPER_BOUND") + ":";
-            lblZAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Z_AXIS_LOWER_BOUND") + ":";
-            lblZAxisUpperBound.Content = Translate.ApplyCore("CUBOID_Z_AXIS_UPPER_BOUND") + ":";
+            lblXAxisLowerBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_LOWER_BOUND") + " (mm):";
+            lblXAxisUpperBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_UPPER_BOUND") + " (mm):";
+            lblYAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_LOWER_BOUND") + " (mm):";
+            lblYAxisUpperBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_UPPER_BOUND") + " (mm):";
+            lblZAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Z_AXIS_LOWER_BOUND") + " (mm):";
+            lblZAxisUpperBound.Content = Translate.ApplyCore("CUBOID_Z_AXIS_UPPER_BOUND") + " (mm):";
         }
 
         public void SetFrom(CuboidZone? c) {
