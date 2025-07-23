@@ -6,23 +6,27 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
-    public partial class CuboidZoneAxisUC : UserControl {
-        public CuboidZoneAxisUC() {
+    public partial class CuboidZoneDimensionsUC : UserControl {
+        public CuboidZoneDimensionsUC() {
             InitializeComponent();
+
             CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
-            LoadTranslation(null,EventArgs.Empty);
+
+            LoadTranslation(null, EventArgs.Empty);
             Load();
             SetFrom(null);
         }
 
         private void Load() {
+
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
-            lblHeight.Content = Translate.ApplyCore("CUBOID_HEIGHT") + "[mm]:";
-            lblLength.Content = Translate.ApplyCore("CUBOID_LENGTH") + "[mm]:";
-            lblWidth.Content = Translate.ApplyCore("CUBOID_WIDTH") + "[mm]:";
+            lblHeight.Content = Translate.ApplyCore("CUBOID_HEIGHT") + " (mm):";
+            lblLength.Content = Translate.ApplyCore("CUBOID_LENGTH") + " (mm):";
+            lblWidth.Content = Translate.ApplyCore("CUBOID_WIDTH") + " (mm):";
             lblXAxisLowerBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_LOWER_BOUND") + ":";
             lblXAxisUpperBound.Content = Translate.ApplyCore("CUBOID_X_AXIS_UPPER_BOUND") + ":";
             lblYAxisLowerBound.Content = Translate.ApplyCore("CUBOID_Y_AXIS_LOWER_BOUND") + ":";

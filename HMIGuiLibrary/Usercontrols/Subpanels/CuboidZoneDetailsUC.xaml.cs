@@ -1,12 +1,8 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
-using HMIUtilLibrary.Datatypes.Interfaces;
-using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
@@ -14,13 +10,17 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class CuboidZoneDetailsUC : UserControl {
         public CuboidZoneDetailsUC() {
             InitializeComponent();
+
             CellSetup.LicenceCheckLazy(false);
+
             CellSetup.LanguageChangedEvent += LoadTranslation;
+
             LoadTranslation(null, EventArgs.Empty);
             Load();
         }
 
         private void Load() {
+
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -37,7 +37,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (c != null) {
                 tbDisplayName.Text = c.DisplayName.Text;
                 tbId.Text = c.Id;
-                ibCuboidZoneFrame.Text = c.CuboidZoneFrame.ToString();
+                tbCuboidZoneFrame.Text = c.CuboidZoneFrame.ToString();
                 ucCuboidZoneAxis.SetFrom(c);
                 Visibility = Visibility.Visible;
             } else {
@@ -52,7 +52,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
             tbDisplayName.IsEnabled = false;
-            ibCuboidZoneFrame.IsEnabled = false;
+            tbCuboidZoneFrame.IsEnabled = false;
 
             ucCuboidZoneAxis.SetEditable(editable);
         }

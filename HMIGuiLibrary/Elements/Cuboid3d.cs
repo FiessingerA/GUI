@@ -1,76 +1,67 @@
 ﻿using HelixToolkit.Wpf;
-using HMIUtilLibrary.Datatypes.Basic;
-using HMIUtilLibrary.Logging;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
-using Xceed.Wpf.Toolkit.Core.Converters;
 
 namespace HMIGuiLibrary.Elements {
-    public class Cuboid3d : ModelVisual3D {
+    public class Cuboid3D : ModelVisual3D {
 
         public static readonly DependencyProperty PositionCenterOffsetXProperty = DependencyProperty.Register(
             "PositionCenterOffsetXProperty",
             typeof(double),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
 
         public static readonly DependencyProperty PositionCenterOffsetYProperty = DependencyProperty.Register(
             "PositionCenterOffsetYProperty",
             typeof(double),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
 
         public static readonly DependencyProperty PositionCenterOffsetZProperty = DependencyProperty.Register(
             "PositionCenterOffsetZProperty",
             typeof(double),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
 
         public static readonly DependencyProperty CuboidHeightProperty = DependencyProperty.Register(
             "CuboidHeightProperty",
             typeof(double),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
-        
+
         public static readonly DependencyProperty CuboidWidthProperty = DependencyProperty.Register(
             "CuboidWidthProperty",
             typeof(double),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
 
         public static readonly DependencyProperty CuboidLengthProperty = DependencyProperty.Register(
             "CuboidLengthProperty",
             typeof(double),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
-
-        public static readonly DependencyProperty CuboidColorProperty = DependencyProperty.Register(
-            "CuboidColorProperty",
-            typeof(Color),
-            typeof(Cuboid3d),
-            new UIPropertyMetadata(Color.FromArgb(20, 128, 128, 128), GeometryChanged));
 
         public static readonly DependencyProperty NameProperty = DependencyProperty.Register(
             "Name",
             typeof(string),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata("", GeometryChanged));
 
 
         public static readonly DependencyProperty IsIndividualVisibleProperty = DependencyProperty.Register(
             "IsIndividualVisible",
             typeof(bool),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(true, VisibilityChanged));
 
         public static readonly DependencyProperty AreAllVisibleProperty = DependencyProperty.Register(
             "AreAllVisibleProperty",
             typeof(bool),
-            typeof(Cuboid3d),
+            typeof(Cuboid3D),
             new UIPropertyMetadata(true, VisibilityChanged));
 
-        public Cuboid3d() {
+        public Cuboid3D() {
             OnGeometryChanged();
         }
 
@@ -133,16 +124,6 @@ namespace HMIGuiLibrary.Elements {
             }
         }
 
-        public Color CuboidColor {
-            get {
-                return (Color)GetValue(CuboidColorProperty);
-            }
-
-            set {
-                SetValue(CuboidColorProperty, value);
-            }
-        }
-
         public string Name {
             get {
                 return (string)GetValue(NameProperty);
@@ -178,27 +159,40 @@ namespace HMIGuiLibrary.Elements {
                 return (bool)GetValue(IsIndividualVisibleProperty) && (bool)GetValue(AreAllVisibleProperty);
             }
         }
+
         protected static void GeometryChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
-            ((Cuboid3d)obj).OnGeometryChanged();
+            ((Cuboid3D)obj).OnGeometryChanged();
         }
 
         protected static void VisibilityChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
-            ((Cuboid3d)obj).OnVisibilityChanged();
+            ((Cuboid3D)obj).OnVisibilityChanged();
         }
 
         private BillboardTextVisual3D? text;
-        private BoxVisual3D cuboid;
-       
+
+        private LinesVisual3D? edge_a;
+        private LinesVisual3D? edge_b;
+        private LinesVisual3D? edge_c;
+        private LinesVisual3D? edge_d;
+        private LinesVisual3D? edge_e;
+        private LinesVisual3D? edge_f;
+        private LinesVisual3D? edge_g;
+        private LinesVisual3D? edge_h;
+        private LinesVisual3D? edge_i;
+        private LinesVisual3D? edge_j;
+        private LinesVisual3D? edge_k;
+        private LinesVisual3D? edge_l;
+
         protected virtual void OnGeometryChanged() {
-            
+
             Children.Clear();
-       
-            Color cc = CuboidColor;
-            Material cm = new DiffuseMaterial(new SolidColorBrush(cc));
-            double ch = CuboidHeight/1000;
-            double cw = CuboidWidth/1000;
-            double cl = CuboidLength/1000; 
-            Point3D cpc = new Point3D(PositionCenterOffsetX / 1000, PositionCenterOffsetY / 1000, PositionCenterOffsetZ / 1000);
+
+            double ch2 = CuboidHeight / 1000 / 2;
+            double cw2 = CuboidWidth / 1000 / 2;
+            double cl2 = CuboidLength / 1000 / 2;
+            double cx = PositionCenterOffsetX / 1000;
+            double cy = PositionCenterOffsetY / 1000;
+            double cz = PositionCenterOffsetZ / 1000;
 
             text = new BillboardTextVisual3D();
             text.Foreground = Brushes.Black;
@@ -212,18 +206,93 @@ namespace HMIGuiLibrary.Elements {
             text.Text = Name;
             Children.Add(text);
 
-            cuboid = new BoxVisual3D();
-            cuboid.Material = cm;
-            cuboid.Center = cpc;
-            cuboid.Height = ch;
-            cuboid.Width = cw;
-            cuboid.Length = cl;
-            Children.Add(cuboid);
+            edge_a = new LinesVisual3D();
+            edge_a.Points.Add(new Point3D(cx - cl2, cy - cw2, cz - ch2));
+            edge_a.Points.Add(new Point3D(cx + cl2, cy - cw2, cz - ch2));
+            edge_a.Color = Colors.Black;
+            Children.Add(edge_a);
+
+            edge_b = new LinesVisual3D();
+            edge_b.Points.Add(new Point3D(cx + cl2, cy - cw2, cz - ch2));
+            edge_b.Points.Add(new Point3D(cx + cl2, cy + cw2, cz - ch2));
+            edge_b.Color = Colors.Black;
+            Children.Add(edge_b);
+
+            edge_c = new LinesVisual3D();
+            edge_c.Points.Add(new Point3D(cx + cl2, cy + cw2, cz - ch2));
+            edge_c.Points.Add(new Point3D(cx - cl2, cy + cw2, cz - ch2));
+            edge_c.Color = Colors.Black;
+            Children.Add(edge_c);
+
+            edge_d = new LinesVisual3D();
+            edge_d.Points.Add(new Point3D(cx - cl2, cy + cw2, cz - ch2));
+            edge_d.Points.Add(new Point3D(cx - cl2, cy - cw2, cz - ch2));
+            edge_d.Color = Colors.Black;
+            Children.Add(edge_d);
+
+            edge_e = new LinesVisual3D();
+            edge_e.Points.Add(new Point3D(cx - cl2, cy - cw2, cz + ch2));
+            edge_e.Points.Add(new Point3D(cx + cl2, cy - cw2, cz + ch2));
+            edge_e.Color = Colors.Black;
+            Children.Add(edge_e);
+
+            edge_f = new LinesVisual3D();
+            edge_f.Points.Add(new Point3D(cx + cl2, cy - cw2, cz + ch2));
+            edge_f.Points.Add(new Point3D(cx + cl2, cy + cw2, cz + ch2));
+            edge_f.Color = Colors.Black;
+            Children.Add(edge_f);
+
+            edge_g = new LinesVisual3D();
+            edge_g.Points.Add(new Point3D(cx + cl2, cy + cw2, cz + ch2));
+            edge_g.Points.Add(new Point3D(cx - cl2, cy + cw2, cz + ch2));
+            edge_g.Color = Colors.Black;
+            Children.Add(edge_g);
+
+            edge_h = new LinesVisual3D();
+            edge_h.Points.Add(new Point3D(cx - cl2, cy + cw2, cz + ch2));
+            edge_h.Points.Add(new Point3D(cx - cl2, cy - cw2, cz + ch2));
+            edge_h.Color = Colors.Black;
+            Children.Add(edge_h);
+
+            edge_i = new LinesVisual3D();
+            edge_i.Points.Add(new Point3D(cx - cl2, cy - cw2, cz - ch2));
+            edge_i.Points.Add(new Point3D(cx - cl2, cy - cw2, cz + ch2));
+            edge_i.Color = Colors.Black;
+            Children.Add(edge_i);
+
+            edge_j = new LinesVisual3D();
+            edge_j.Points.Add(new Point3D(cx + cl2, cy - cw2, cz - ch2));
+            edge_j.Points.Add(new Point3D(cx + cl2, cy - cw2, cz + ch2));
+            edge_j.Color = Colors.Black;
+            Children.Add(edge_j);
+
+            edge_k = new LinesVisual3D();
+            edge_k.Points.Add(new Point3D(cx + cl2, cy + cw2, cz - ch2));
+            edge_k.Points.Add(new Point3D(cx + cl2, cy + cw2, cz + ch2));
+            edge_k.Color = Colors.Black;
+            Children.Add(edge_k);
+
+            edge_l = new LinesVisual3D();
+            edge_l.Points.Add(new Point3D(cx - cl2, cy + cw2, cz - ch2));
+            edge_l.Points.Add(new Point3D(cx - cl2, cy + cw2, cz + ch2));
+            edge_l.Color = Colors.Black;
+            Children.Add(edge_l);
         }
 
         protected virtual void OnVisibilityChanged() {
             if (text != null) text.Text = IsVisible ? Name : "";
-            if (cuboid != null) cuboid.Visible = IsVisible;
+            if (edge_a != null) edge_a.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_b != null) edge_b.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_c != null) edge_c.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_d != null) edge_d.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_e != null) edge_e.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_f != null) edge_f.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_g != null) edge_g.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_h != null) edge_h.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_i != null) edge_i.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_j != null) edge_j.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_k != null) edge_k.Thickness = IsVisible ? 1.0 : 0.0;
+            if (edge_l != null) edge_l.Thickness = IsVisible ? 1.0 : 0.0;
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
@@ -31,8 +30,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            if (CellSetup.LicenceCheckLazy(false))
-            cbList.ItemsSource = CellSetup.CuboidZones;
+            if (CellSetup.LicenceCheckLazy(false)) cbList.ItemsSource = CellSetup.CuboidZones;
             ucDetails.SetFrom(null);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;
@@ -64,9 +62,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (cbList.SelectedItem != null) {
                 cbList.IsEnabled = false;
                 ucDetails.SetEditable(true);
-                if (cbList.SelectedItem is CuboidZone) {
-                    CuboidZone cuboidZone = (CuboidZone)cbList.SelectedItem;
-                    ucDetails.SetFrom(cuboidZone);
+                if (cbList.SelectedItem is CuboidZone cuboidzone) {
+                    ucDetails.SetFrom(cuboidzone);
                 }
                 btnEdit.IsEnabled = false;
                 btnApply.IsEnabled = true;
@@ -77,10 +74,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Apply_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem is CuboidZone) {
-                CuboidZone cuboidZone = (CuboidZone)cbList.SelectedItem;
-                ucDetails.SetTo(cuboidZone);
-                ucDetails.SetFrom(cuboidZone);
+            if (cbList.SelectedItem is CuboidZone cuboidzone) {
+                ucDetails.SetTo(cuboidzone);
+                ucDetails.SetFrom(cuboidzone);
                 CellSetup.SaveCuboidZones();
             }
             btnEdit.IsEnabled = true;
@@ -91,9 +87,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Cancel_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem is CuboidZone) {
-                CuboidZone cuboidZone = (CuboidZone)cbList.SelectedItem;
-                ucDetails.SetFrom(cuboidZone);
+            if (cbList.SelectedItem is CuboidZone cuboidzone) {
+                ucDetails.SetFrom(cuboidzone);
             }
             btnEdit.IsEnabled = true;
             btnApply.IsEnabled = false;
@@ -101,10 +96,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem is CuboidZone) {
-                CuboidZone cuboidZone = (CuboidZone)cbList.SelectedItem;
-                ucDetails.SetFrom(cuboidZone);
-                chkVisible.IsChecked = cuboidZone.Visible;
+            if (cbList.SelectedItem is CuboidZone cuboidzone) {
+                ucDetails.SetFrom(cuboidzone);
+                chkVisible.IsChecked = cuboidzone.Visible;
                 btnEdit.IsEnabled = EditAllowed;
                 chkVisible.IsEnabled = true;
             } else {
@@ -122,9 +116,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Visible_Changed(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem is CuboidZone) {
-                CuboidZone cuboidZone = (CuboidZone)cbList.SelectedItem;
-                cuboidZone.Visible = chkVisible.IsChecked == true;
+            if (cbList.SelectedItem is CuboidZone cuboidzone) {
+                cuboidzone.Visible = chkVisible.IsChecked == true;
             }
         }
     }
