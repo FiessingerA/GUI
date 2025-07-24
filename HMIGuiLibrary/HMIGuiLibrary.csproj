@@ -25,4 +25,11 @@
     </Reference>
   </ItemGroup>
 
+	<ItemGroup>
+		<ContentWithTargetPath Include="Resources\*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<TargetPath>%(RecursiveDir)\Resources\%(Filename)%(Extension)</TargetPath>
+		</ContentWithTargetPath>
+	</ItemGroup>
+
 </Project>
