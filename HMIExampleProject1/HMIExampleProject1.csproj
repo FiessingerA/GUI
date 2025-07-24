@@ -39,6 +39,11 @@
 	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	    <TargetPath>%(RecursiveDir)\config\%(Filename)%(Extension)</TargetPath>
       </ContentWithTargetPath>
+
+	  <ContentWithTargetPath Include="..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\Resources\*">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		  <TargetPath>%(RecursiveDir)\config\%(Filename)%(Extension)</TargetPath>
+	  </ContentWithTargetPath>
   </ItemGroup>
 
 </Project>
