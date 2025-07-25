@@ -13,18 +13,6 @@ namespace HMIGuiLibrary.Elements {
             typeof(BaseArrow3D),
             new UIPropertyMetadata(new Point3D(), GeometryChanged));
 
-        public static readonly DependencyProperty ArrowDiameterProperty = DependencyProperty.Register(
-            "ArrowDiameter",
-            typeof(double),
-            typeof(BaseArrow3D),
-            new UIPropertyMetadata(1.0, GeometryChanged));
-
-        public static readonly DependencyProperty ArrowHeadLengthProperty = DependencyProperty.Register(
-            "ArrowHeadLength",
-            typeof(double),
-            typeof(BaseArrow3D),
-            new UIPropertyMetadata(1.0, GeometryChanged));
-
         public static readonly DependencyProperty ColorProperty = DependencyProperty.Register(
             "Color",
             typeof(Color),
@@ -54,26 +42,6 @@ namespace HMIGuiLibrary.Elements {
 
             set {
                 SetValue(ArrowGoalProperty, value);
-            }
-        }
-
-        public double ArrowDiameter {
-            get {
-                return (double)GetValue(ArrowDiameterProperty);
-            }
-
-            set {
-                SetValue(ArrowDiameterProperty, value);
-            }
-        }
-
-        public double ArrowHeadLength {
-            get {
-                return (double)GetValue(ArrowHeadLengthProperty);
-            }
-
-            set {
-                SetValue(ArrowHeadLengthProperty, value);
             }
         }
 
@@ -121,27 +89,21 @@ namespace HMIGuiLibrary.Elements {
             ((BaseArrow3D)obj).OnVisibilityChanged();
         }
 
-        private ArrowVisual3D? arrow;
+        private LinesVisual3D? arrow;
 
         protected virtual void OnGeometryChanged() {
             Children.Clear();
 
-            double hl = ArrowHeadLength;
-            double d = ArrowDiameter;
-
-            arrow = new ArrowVisual3D();
-            arrow.BeginEdit();
-            arrow.Point1 = new Point3D(0, 0, 0);
-            arrow.Point2 = ArrowGoal;
-            arrow.Diameter = d;
-            arrow.HeadLength = hl;
-            arrow.Fill = new SolidColorBrush(Color);
-            arrow.EndEdit();
+            arrow = new LinesVisual3D();
+            arrow.Points.Add(new Point3D(0, 0, 0));
+            arrow.Points.Add(ArrowGoal);
+            arrow.Color = Color;
+            arrow.Thickness = IsVisible ? 2.0 : 0.0;
             Children.Add(arrow);
         }
 
         protected virtual void OnVisibilityChanged() {
-            if (arrow != null) arrow.Visible = IsVisible;
+            if (arrow != null) arrow.Thickness = IsVisible ? 2.0 : 0.0;
         }
     }
 }

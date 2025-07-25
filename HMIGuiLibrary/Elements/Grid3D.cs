@@ -14,18 +14,6 @@ namespace HMIGuiLibrary.Elements {
             typeof(Grid3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
 
-        public static readonly DependencyProperty ArrowDiameterProperty = DependencyProperty.Register(
-            "ArrowDiameter",
-            typeof(double),
-            typeof(Grid3D),
-            new UIPropertyMetadata(1.0, GeometryChanged));
-
-        public static readonly DependencyProperty ArrowHeadLengthProperty = DependencyProperty.Register(
-            "ArrowHeadLength",
-            typeof(double),
-            typeof(Grid3D),
-            new UIPropertyMetadata(1.0, GeometryChanged));
-
         public static readonly DependencyProperty XAxisColorProperty = DependencyProperty.Register(
             "XAxisColor",
             typeof(Color),
@@ -48,7 +36,7 @@ namespace HMIGuiLibrary.Elements {
             "Name",
             typeof(string),
             typeof(Grid3D),
-            new UIPropertyMetadata("", GeometryChanged));
+            new UIPropertyMetadata("", VisibilityChanged));
 
         public static readonly DependencyProperty IsIndividualVisibleProperty = DependencyProperty.Register(
             "IsIndividualVisible",
@@ -73,26 +61,6 @@ namespace HMIGuiLibrary.Elements {
 
             set {
                 SetValue(ArrowLengthProperty, value);
-            }
-        }
-
-        public double ArrowDiameter {
-            get {
-                return (double)GetValue(ArrowDiameterProperty);
-            }
-
-            set {
-                SetValue(ArrowDiameterProperty, value);
-            }
-        }
-
-        public double ArrowHeadLength {
-            get {
-                return (double)GetValue(ArrowHeadLengthProperty);
-            }
-
-            set {
-                SetValue(ArrowHeadLengthProperty, value);
             }
         }
 
@@ -182,8 +150,6 @@ namespace HMIGuiLibrary.Elements {
             Children.Clear();
 
             double l = ArrowLength;
-            double hl = ArrowHeadLength;
-            double d = ArrowDiameter;
 
             text = new BillboardTextVisual3D();
             text.Foreground = Brushes.Black;
@@ -199,8 +165,6 @@ namespace HMIGuiLibrary.Elements {
 
             foreach (CoordinateSystem3D cell in cells_cosys) {
                 cell.ArrowLength = l;
-                cell.ArrowHeadLength = hl;
-                cell.ArrowDiameter = d;
                 Children.Add(cell);
             }
         }
@@ -211,17 +175,6 @@ namespace HMIGuiLibrary.Elements {
                 c.AreAllVisible = IsVisible;
                 c.IsIndividualVisible = IsVisible;
             }
-        }
-
-        private Transform3DGroup CreateTransform3DGroup(Pose pose) {
-            Transform3DGroup t3dg = new Transform3DGroup();
-            TranslateTransform3D tt3d = new TranslateTransform3D(pose.Position.MediaVector);
-            QuaternionRotation3D qr3d = new QuaternionRotation3D(pose.Rotation.MediaQuaternion);
-            RotateTransform3D rt3d = new RotateTransform3D(qr3d);
-            t3dg.Children.Add(rt3d);
-            t3dg.Children.Add(tt3d);
-
-            return t3dg;
         }
     }
 }
