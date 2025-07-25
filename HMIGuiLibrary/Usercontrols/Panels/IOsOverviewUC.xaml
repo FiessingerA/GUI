@@ -43,9 +43,9 @@
                                                      IsOutput="{Binding IsOutput}" 
                                                      IsChecked="{Binding DigitalValueTrigger}" 
                                                      IsSimulated="{Binding Simulated}" 
-                                                     OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
-                                                     OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" 
-                                                     SimulatedText="{Binding ElementName=usercontrol, Path=TranslatedSimulated}"/>
+                                                     OnText="{Binding ElementName=usercontrol, Path=TranslatedOn.Text}" 
+                                                     OffText="{Binding ElementName=usercontrol, Path=TranslatedOff.Text}" 
+                                                     SimulatedText="{Binding ElementName=usercontrol, Path=TranslatedSimulated.Text}"/>
                     </DataTemplate>                    
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
