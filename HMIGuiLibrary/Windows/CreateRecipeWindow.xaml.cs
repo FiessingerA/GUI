@@ -6,6 +6,9 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Windows {
     public partial class CreateRecipeWindow : Window {
+
+        public Recipe? CreatedRecipe { get; private set; } = null;
+
         public CreateRecipeWindow() {
             InitializeComponent();
             cbSchema.ItemsSource = CellSetup.RecipeSchemas;
@@ -34,16 +37,16 @@ namespace HMIGuiLibrary.Windows {
 
         private void btnConfirm_Click(object sender, RoutedEventArgs e) {
             if (cbSchema.SelectedItem is RecipeSchema schema) {
-                Recipe recipe = new Recipe(tbName.Text, schema);
+                CreatedRecipe = new Recipe(tbName.Text, schema);
 
                 try {
-                    recipe.Parameters = JsonNode.Parse(tbParameters.Text)?.Root!;
+                    CreatedRecipe.Parameters = JsonNode.Parse(tbParameters.Text)?.Root!;
                 } catch (System.Text.Json.JsonException ex) {
                     MessageBox.Show(Translate.ApplyCore("RECIPE_PARAMETER_ERROR") + ":\n" + ex.Message, Translate.ApplyCore("RECIPE_PARAMETER_ERROR_HEADER"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
-                CellSetup.Recipes.Add(recipe);
+                CellSetup.Recipes[schema.Id].Add(CreatedRecipe);
                 CellSetup.SaveRecipes();
                 MessageBox.Show(Translate.ApplyCore("RECIPE_ADDED_SUCCESS"), Translate.ApplyCore("RECIPE_ADDED_HEADER"), MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
@@ -51,6 +54,12 @@ namespace HMIGuiLibrary.Windows {
         }
 
         private void btnParametersReset_Click(object sender, RoutedEventArgs e) {
+            if (cbSchema.SelectedItem is RecipeSchema schema) {
+                tbParameters.Text = schema.CreateParametersFromSchema()?.ToString();
+            }
+        }
+
+        private void cbSchema_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) {
             if (cbSchema.SelectedItem is RecipeSchema schema) {
                 tbParameters.Text = schema.CreateParametersFromSchema()?.ToString();
             }

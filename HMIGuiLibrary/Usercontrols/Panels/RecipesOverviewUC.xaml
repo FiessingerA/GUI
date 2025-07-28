@@ -23,11 +23,20 @@
             <RowDefinition Height="3"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbList" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="5" Margin="2" SelectionChanged="List_SelectionChanged">
+        <ComboBox x:Name="cbListRecipeSchemas" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="5" Margin="2" SelectionChanged="ListRecipeSchemas_SelectionChanged">
+            <ComboBox.Resources>
+                <DataTemplate DataType="{x:Type hmi_util_dtypes:RecipeSchema}">
+                    <TextBlock Text="{Binding Path=DisplayName}"/>
+                </DataTemplate>
+            </ComboBox.Resources>
+        </ComboBox>
+
+        <ComboBox x:Name="cbListRecipes" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5" Margin="2" SelectionChanged="ListRecipes_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Recipe}">
                     <TextBlock Text="{Binding Path=Name}"/>
@@ -35,12 +44,12 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <subelem:RecipeDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="5"/>
+        <subelem:RecipeDetailsUC x:Name="ucDetails" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="5"/>
 
-        <Button x:Name="btnCreate" Content="Create" Grid.Column="1" Grid.Row="2" Margin="2" Click="Create_Click" />
-        <Button x:Name="btnEdit" Content="Edit" Grid.Column="2" Grid.Row="2" Margin="2" Click="Edit_Click" />
-        <Button x:Name="btnDelete" Content="Delete" Grid.Column="3" Grid.Row="2" Margin="2" Click="Delete_Click" />
-        <Button x:Name="btnApply" Content="Apply" Grid.Column="4" Grid.Row="2" Margin="2" Click="Apply_Click" Height="26" VerticalAlignment="Top"/>
-        <Button x:Name="btnCancel" Content="Cancel" Grid.Column="5" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
+        <Button x:Name="btnCreate" Content="Create" Grid.Column="1" Grid.Row="3" Margin="2" Click="Create_Click" />
+        <Button x:Name="btnEdit" Content="Edit" Grid.Column="2" Grid.Row="3" Margin="2" Click="Edit_Click" />
+        <Button x:Name="btnDelete" Content="Delete" Grid.Column="3" Grid.Row="3" Margin="2" Click="Delete_Click" />
+        <Button x:Name="btnApply" Content="Apply" Grid.Column="4" Grid.Row="3" Margin="2" Click="Apply_Click" Height="26" VerticalAlignment="Top"/>
+        <Button x:Name="btnCancel" Content="Cancel" Grid.Column="5" Grid.Row="3" Margin="2" Click="Cancel_Click"/>
     </Grid>
 </UserControl>

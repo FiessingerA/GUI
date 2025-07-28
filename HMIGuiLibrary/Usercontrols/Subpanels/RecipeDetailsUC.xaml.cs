@@ -81,5 +81,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 tbParameters.Text = schema.CreateParametersFromSchema()?.ToString();
             }
         }
+
+        private void cbSchema_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (cbSchema.SelectedItem is RecipeSchema schema) {
+                tbParameters.Text = schema.CreateParametersFromSchema()?.ToString();
+            }
+        }
     }
 }

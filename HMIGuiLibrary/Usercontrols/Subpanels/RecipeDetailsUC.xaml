@@ -32,7 +32,7 @@
         <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
         <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible" />
 
-        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cbSchema_SelectionChanged" />
 
         <Button x:Name="btnParametersReset" Content="Reset" Grid.Row="3" Grid.Column="4" Margin="2" Click="btnParametersReset_Click" />
     </Grid>
