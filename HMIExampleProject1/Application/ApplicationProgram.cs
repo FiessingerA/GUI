@@ -31,6 +31,8 @@ namespace HMIExampleProject1 {
 
             if (!CellSetup.LoadGeneral()) {
                 Translate.LoadTranslation("en");
+            } else {
+                Translate.LoadTranslation(Translate.CurrentLanguageCode);
             }
 
             if (!CellSetup.LoadAccessData(CellSetup.SkipFileLoading)) {
