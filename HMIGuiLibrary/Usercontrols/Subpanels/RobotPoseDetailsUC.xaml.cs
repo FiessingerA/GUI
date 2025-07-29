@@ -10,7 +10,7 @@ using System.Windows.Threading;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
-namespace HMIGuiLibrary.Usercontrols.Panels {
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class RobotPoseDetailsUC : UserControl, INotifyChildPropertyChanged {
 
