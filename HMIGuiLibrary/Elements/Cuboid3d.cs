@@ -198,7 +198,7 @@ namespace HMIGuiLibrary.Elements {
             text.Foreground = Brushes.Black;
             text.Height = 2;
             text.Padding = new Thickness(2);
-            text.Position = new Point3D(-0.02, -0.02, 0);
+            text.Position = new Point3D(-0.02, -0.02, -0.1);
             text.FontFamily = new FontFamily("Arial");
             text.FontWeight = FontWeights.Normal;
             text.HorizontalAlignment = HorizontalAlignment.Left;

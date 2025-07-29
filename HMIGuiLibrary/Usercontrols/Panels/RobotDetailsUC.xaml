@@ -36,6 +36,13 @@
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus.Text}" FontSize="16" />
                 </TabItem.Header>
+                <subelem:RobotStatusDetailsUC x:Name="ucDetailsStatus" />
+
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus.Text}" FontSize="16" />
+                </TabItem.Header>
                 <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -114,9 +121,6 @@
                 </Grid>
             </TabItem>
             <TabItem>
-                <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints.Text}" FontSize="16" />
-                </TabItem.Header>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto"/>
@@ -136,9 +140,15 @@
                     <subelem:Joints6RDataUC x:Name="ucJoints" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
                 </Grid>
             </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints.Text}" FontSize="16" />
+                </TabItem.Header>
+                <subelem:RobotJointsDetailsUC x:Name="ucDetailsJoints" />
+            </TabItem>
             <TabItem Header="Robot TCP Details">
                 <Grid>
-                <subelem:RobotTABTCPDetailsUC x:Name="ucDetails" />
+                <subelem:RobotTABTCPDetailsUC x:Name="ucDetailsTCP" />
                 </Grid>
             </TabItem>
         </TabControl>
