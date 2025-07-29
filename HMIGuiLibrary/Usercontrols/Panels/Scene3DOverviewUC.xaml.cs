@@ -23,7 +23,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private bool goals_cosys_visible = true;
         private bool goals_arrows_visible = true;
         private bool grid_cosys_visible = true;
-        private bool cuboid_zones_cosys_visible = true;
+        private bool cuboid_zones_visible = true;
 
         public bool FrameCosysVisible {
 
@@ -85,15 +85,15 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
 
-        public bool CuboidZoneCosysVisible {
+        public bool CuboidZonesVisible {
 
             get {
-                return cuboid_zones_cosys_visible;
+                return cuboid_zones_visible;
             }
 
             private set {
-                cuboid_zones_cosys_visible = value;
-                OnPropertyChanged(nameof(CuboidZoneCosysVisible));
+                cuboid_zones_visible = value;
+                OnPropertyChanged(nameof(CuboidZonesVisible));
             }
         }
 
@@ -135,7 +135,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbShowGrids.Content = Translate.ApplyCore("SHOW_GRIDS");
             cbShowParentArrows.Content = Translate.ApplyCore("SHOW_PARENT_ARROWS");
             cbShowCuboidZones.Content = Translate.ApplyCore("SHOW_CUBOID_ZONES");
-            FillViewport();
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -166,7 +165,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             vpViewport.Children.Add(grid3d);
 
             foreach (Frame f in CellSetup.Frames) {
-                CoordinateSystem3D cssv3d = CreateCoordinateSystem(f.Pose, f.DisplayName.Text);
+                CoordinateSystem3D cssv3d = CreateCoordinateSystem(f.Pose, f.DisplayName);
                 BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("FrameCosysVisible"), Mode = BindingMode.OneWay });
                 BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = f, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
 
@@ -186,7 +185,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             foreach (IGoal g in CellSetup.Goals) {
                 if ((g is CartesianGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
-                    CoordinateSystem3D cssv3d = CreateCoordinateSystem(cg.Pose, g.DisplayName.Text);
+                    CoordinateSystem3D cssv3d = CreateCoordinateSystem(cg.Pose, g.DisplayName);
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
                     BaseArrow3D ba3d = CreatePoseParentArrow(cg.Pose);
@@ -235,22 +234,19 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             return t3dg;
         }
 
-        private CoordinateSystem3D CreateCoordinateSystem(Pose pose, string? name) {
+        private CoordinateSystem3D CreateCoordinateSystem(Pose pose, TranslateableProperty name) {
             CoordinateSystem3D cssv3d = new CoordinateSystem3D();
 
             cssv3d.Transform = CreateTransform3DGroupWithBinding(pose);
             cssv3d.ArrowLength = 0.1;
-            cssv3d.ArrowDiameter = 0.01;
-            cssv3d.ArrowHeadLength = 5;
-            if (name != null) cssv3d.Name = name;
+
+            BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.NameProperty, new Binding() { Source = name, Path = new PropertyPath("Text"), Mode = BindingMode.OneWay });
             return cssv3d;
         }
 
         private BaseArrow3D CreatePoseParentArrow(Pose pose) {
             BaseArrow3D ba3d = new BaseArrow3D {
                 ArrowGoal = pose.Position.MediaPoint,
-                ArrowHeadLength = 5,
-                ArrowDiameter = 0.01
             };
 
             BindingOperations.SetBinding(ba3d, BaseArrow3D.ArrowGoalProperty, new Binding() { Source = pose.Position, Path = new PropertyPath("MediaPoint"), Mode = BindingMode.OneWay });
@@ -260,11 +256,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private Grid3D CreateGrid3D(HMIUtilLibrary.Datatypes.Cell.Grid grid) {
             Grid3D grid3d = new Grid3D();
-            grid3d.Name = grid.DisplayName.Text!;
             grid3d.ArrowLength = 0.05;
-            grid3d.ArrowDiameter = 0.005;
-            grid3d.ArrowHeadLength = 5;
 
+            BindingOperations.SetBinding(grid3d, Grid3D.NameProperty, new Binding() { Source = grid.DisplayName, Path = new PropertyPath("Text"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(grid3d, Grid3D.IsIndividualVisibleProperty, new Binding() { Source = grid, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(grid3d, Grid3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GridCosysVisible"), Mode = BindingMode.OneWay });
 
@@ -285,10 +279,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private Cuboid3D CreatCuboid3D(CuboidZone c) {
 
             Cuboid3D cuboid3d = new Cuboid3D();
-            cuboid3d.Name = c.DisplayName.Text!;
 
+            BindingOperations.SetBinding(cuboid3d, Cuboid3D.NameProperty, new Binding() { Source = c.DisplayName, Path = new PropertyPath("Text"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(cuboid3d, Cuboid3D.IsIndividualVisibleProperty, new Binding() { Source = c, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(cuboid3d, Cuboid3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("CuboidZoneCosysVisible"), Mode = BindingMode.OneWay });
+            BindingOperations.SetBinding(cuboid3d, Cuboid3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("CuboidZonesVisible"), Mode = BindingMode.OneWay });
 
             BindingOperations.SetBinding(cuboid3d, Cuboid3D.CuboidLengthProperty, new Binding() { Source = c, Path = new PropertyPath("Dimensions.X"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(cuboid3d, Cuboid3D.CuboidWidthProperty, new Binding() { Source = c, Path = new PropertyPath("Dimensions.Y"), Mode = BindingMode.OneWay });
@@ -307,7 +301,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             GoalCosysVisible = (cbShowGoals.IsChecked == true);
             GoalArrowsVisible = (cbShowGoals.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
             GridCosysVisible = (cbShowGrids.IsChecked == true);
-            CuboidZoneCosysVisible = (cbShowCuboidZones.IsChecked == true);
+            CuboidZonesVisible = (cbShowCuboidZones.IsChecked == true);
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {

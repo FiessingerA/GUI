@@ -46,7 +46,7 @@ namespace HMIGuiLibrary.Elements {
             "Name",
             typeof(string),
             typeof(Cuboid3D),
-            new UIPropertyMetadata("", GeometryChanged));
+            new UIPropertyMetadata("", VisibilityChanged));
 
 
         public static readonly DependencyProperty IsIndividualVisibleProperty = DependencyProperty.Register(
@@ -210,72 +210,84 @@ namespace HMIGuiLibrary.Elements {
             edge_a.Points.Add(new Point3D(cx - cl2, cy - cw2, cz - ch2));
             edge_a.Points.Add(new Point3D(cx + cl2, cy - cw2, cz - ch2));
             edge_a.Color = Colors.Black;
+            edge_a.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_a);
 
             edge_b = new LinesVisual3D();
             edge_b.Points.Add(new Point3D(cx + cl2, cy - cw2, cz - ch2));
             edge_b.Points.Add(new Point3D(cx + cl2, cy + cw2, cz - ch2));
             edge_b.Color = Colors.Black;
+            edge_b.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_b);
 
             edge_c = new LinesVisual3D();
             edge_c.Points.Add(new Point3D(cx + cl2, cy + cw2, cz - ch2));
             edge_c.Points.Add(new Point3D(cx - cl2, cy + cw2, cz - ch2));
             edge_c.Color = Colors.Black;
+            edge_c.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_c);
 
             edge_d = new LinesVisual3D();
             edge_d.Points.Add(new Point3D(cx - cl2, cy + cw2, cz - ch2));
             edge_d.Points.Add(new Point3D(cx - cl2, cy - cw2, cz - ch2));
             edge_d.Color = Colors.Black;
+            edge_d.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_d);
 
             edge_e = new LinesVisual3D();
             edge_e.Points.Add(new Point3D(cx - cl2, cy - cw2, cz + ch2));
             edge_e.Points.Add(new Point3D(cx + cl2, cy - cw2, cz + ch2));
             edge_e.Color = Colors.Black;
+            edge_e.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_e);
 
             edge_f = new LinesVisual3D();
             edge_f.Points.Add(new Point3D(cx + cl2, cy - cw2, cz + ch2));
             edge_f.Points.Add(new Point3D(cx + cl2, cy + cw2, cz + ch2));
             edge_f.Color = Colors.Black;
+            edge_f.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_f);
 
             edge_g = new LinesVisual3D();
             edge_g.Points.Add(new Point3D(cx + cl2, cy + cw2, cz + ch2));
             edge_g.Points.Add(new Point3D(cx - cl2, cy + cw2, cz + ch2));
             edge_g.Color = Colors.Black;
+            edge_g.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_g);
 
             edge_h = new LinesVisual3D();
             edge_h.Points.Add(new Point3D(cx - cl2, cy + cw2, cz + ch2));
             edge_h.Points.Add(new Point3D(cx - cl2, cy - cw2, cz + ch2));
             edge_h.Color = Colors.Black;
+            edge_h.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_h);
 
             edge_i = new LinesVisual3D();
             edge_i.Points.Add(new Point3D(cx - cl2, cy - cw2, cz - ch2));
             edge_i.Points.Add(new Point3D(cx - cl2, cy - cw2, cz + ch2));
             edge_i.Color = Colors.Black;
+            edge_i.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_i);
 
             edge_j = new LinesVisual3D();
             edge_j.Points.Add(new Point3D(cx + cl2, cy - cw2, cz - ch2));
             edge_j.Points.Add(new Point3D(cx + cl2, cy - cw2, cz + ch2));
             edge_j.Color = Colors.Black;
+            edge_j.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_j);
 
             edge_k = new LinesVisual3D();
             edge_k.Points.Add(new Point3D(cx + cl2, cy + cw2, cz - ch2));
             edge_k.Points.Add(new Point3D(cx + cl2, cy + cw2, cz + ch2));
             edge_k.Color = Colors.Black;
+            edge_k.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_k);
 
             edge_l = new LinesVisual3D();
             edge_l.Points.Add(new Point3D(cx - cl2, cy + cw2, cz - ch2));
             edge_l.Points.Add(new Point3D(cx - cl2, cy + cw2, cz + ch2));
             edge_l.Color = Colors.Black;
+            edge_l.Thickness = IsVisible ? 1.0 : 0.0;
             Children.Add(edge_l);
         }
 

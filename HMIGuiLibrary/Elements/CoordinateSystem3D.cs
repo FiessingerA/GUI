@@ -13,18 +13,6 @@ namespace HMIGuiLibrary.Elements {
             typeof(CoordinateSystem3D),
             new UIPropertyMetadata(1.0, GeometryChanged));
 
-        public static readonly DependencyProperty ArrowDiameterProperty = DependencyProperty.Register(
-            "ArrowDiameter",
-            typeof(double),
-            typeof(CoordinateSystem3D),
-            new UIPropertyMetadata(1.0, GeometryChanged));
-
-        public static readonly DependencyProperty ArrowHeadLengthProperty = DependencyProperty.Register(
-            "ArrowHeadLength",
-            typeof(double),
-            typeof(CoordinateSystem3D),
-            new UIPropertyMetadata(1.0, GeometryChanged));
-
         public static readonly DependencyProperty XAxisColorProperty = DependencyProperty.Register(
             "XAxisColor",
             typeof(Color),
@@ -47,7 +35,7 @@ namespace HMIGuiLibrary.Elements {
             "Name",
             typeof(string),
             typeof(CoordinateSystem3D),
-            new UIPropertyMetadata("", GeometryChanged));
+            new UIPropertyMetadata("", VisibilityChanged));
 
         public static readonly DependencyProperty IsIndividualVisibleProperty = DependencyProperty.Register(
             "IsIndividualVisible",
@@ -72,26 +60,6 @@ namespace HMIGuiLibrary.Elements {
 
             set {
                 SetValue(ArrowLengthProperty, value);
-            }
-        }
-
-        public double ArrowDiameter {
-            get {
-                return (double)GetValue(ArrowDiameterProperty);
-            }
-
-            set {
-                SetValue(ArrowDiameterProperty, value);
-            }
-        }
-
-        public double ArrowHeadLength {
-            get {
-                return (double)GetValue(ArrowHeadLengthProperty);
-            }
-
-            set {
-                SetValue(ArrowHeadLengthProperty, value);
             }
         }
 
@@ -169,45 +137,36 @@ namespace HMIGuiLibrary.Elements {
             ((CoordinateSystem3D)obj).OnVisibilityChanged();
         }
 
-        private ArrowVisual3D? xaxis;
-        private ArrowVisual3D? yaxis;
-        private ArrowVisual3D? zaxis;
         private BillboardTextVisual3D? text;
-        private CubeVisual3D? cube;
+        private LinesVisual3D? edge_x;
+        private LinesVisual3D? edge_y;
+        private LinesVisual3D? edge_z;
 
         protected virtual void OnGeometryChanged() {
             Children.Clear();
 
             double l = ArrowLength;
-            double hl = ArrowHeadLength;
-            double d = ArrowDiameter;
 
-            xaxis = new ArrowVisual3D();
-            xaxis.BeginEdit();
-            xaxis.Point2 = new Point3D(l, 0, 0);
-            xaxis.Diameter = d;
-            xaxis.HeadLength = hl;
-            xaxis.Fill = new SolidColorBrush(XAxisColor);
-            xaxis.EndEdit();
-            Children.Add(xaxis);
+            edge_x = new LinesVisual3D();
+            edge_x.Points.Add(new Point3D(0, 0, 0));
+            edge_x.Points.Add(new Point3D(l, 0, 0));
+            edge_x.Color = XAxisColor;
+            edge_x.Thickness = IsVisible ? 2.0 : 0.0;
+            Children.Add(edge_x);
 
-            yaxis = new ArrowVisual3D();
-            yaxis.BeginEdit();
-            yaxis.Point2 = new Point3D(0, l, 0);
-            yaxis.Diameter = d;
-            yaxis.HeadLength = hl;
-            yaxis.Fill = new SolidColorBrush(YAxisColor);
-            yaxis.EndEdit();
-            Children.Add(yaxis);
+            edge_y = new LinesVisual3D();
+            edge_y.Points.Add(new Point3D(0, 0, 0));
+            edge_y.Points.Add(new Point3D(0, l, 0));
+            edge_y.Color = YAxisColor;
+            edge_y.Thickness = IsVisible ? 2.0 : 0.0;
+            Children.Add(edge_y);
 
-            zaxis = new ArrowVisual3D();
-            zaxis.BeginEdit();
-            zaxis.Point2 = new Point3D(0, 0, l);
-            zaxis.Diameter = d;
-            zaxis.HeadLength = hl;
-            zaxis.Fill = new SolidColorBrush(ZAxisColor);
-            zaxis.EndEdit();
-            Children.Add(zaxis);
+            edge_z = new LinesVisual3D();
+            edge_z.Points.Add(new Point3D(0, 0, 0));
+            edge_z.Points.Add(new Point3D(0, 0, l));
+            edge_z.Color = ZAxisColor;
+            edge_z.Thickness = IsVisible ? 2.0 : 0.0;
+            Children.Add(edge_z);
 
             text = new BillboardTextVisual3D();
             text.Foreground = Brushes.Black;
@@ -220,17 +179,13 @@ namespace HMIGuiLibrary.Elements {
             text.VerticalAlignment = VerticalAlignment.Bottom;
             text.Text = Name;
             Children.Add(text);
-
-            cube = new CubeVisual3D { SideLength = d, Fill = Brushes.Black };
-            Children.Add(cube);
         }
 
         protected virtual void OnVisibilityChanged() {
-            if (xaxis != null) xaxis.Visible = IsVisible;
-            if (yaxis != null) yaxis.Visible = IsVisible;
-            if (zaxis != null) zaxis.Visible = IsVisible;
             if (text != null) text.Text = IsVisible ? Name : "";
-            if (cube != null) cube.Visible = IsVisible;
+            if (edge_x != null) edge_x.Thickness = IsVisible ? 2.0 : 0.0;
+            if (edge_y != null) edge_y.Thickness = IsVisible ? 2.0 : 0.0;
+            if (edge_z != null) edge_z.Thickness = IsVisible ? 2.0 : 0.0;
         }
     }
 }
