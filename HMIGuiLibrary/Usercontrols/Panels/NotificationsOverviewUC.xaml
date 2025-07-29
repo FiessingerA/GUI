@@ -26,7 +26,7 @@
                 <DataGridTemplateColumn Header="" MinWidth="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="{Binding ElementName=usercontrol, Path=AcknowledgeButtonText.Text}" IsEnabled="{Binding ElementName=usercontrol, Path=AcknowledgeAllowed}" Margin="2" Click="btnAcknowledge_Click"/>
+                            <Button Content="{Binding ElementName=usercontrol, Path=AcknowledgeButtonText}" IsEnabled="{Binding ElementName=usercontrol, Path=AcknowledgeAllowed}" Margin="2" Click="btnAcknowledge_Click"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -34,7 +34,7 @@
                 <DataGridTemplateColumn MinWidth="100">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ElementName=usercontrol, Path=SeverityHeader.Text}" />
+                            <TextBlock Text="{Binding ElementName=usercontrol, Path=SeverityHeader}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
@@ -47,7 +47,7 @@
                 <DataGridTemplateColumn MinWidth="150">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ElementName=usercontrol, Path=DisplayNameHeader.Text}" />
+                            <TextBlock Text="{Binding ElementName=usercontrol, Path=DisplayNameHeader}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
@@ -60,7 +60,7 @@
                 <DataGridTemplateColumn Width="*">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ElementName=usercontrol, Path=DescriptionHeader.Text}" />
+                            <TextBlock Text="{Binding ElementName=usercontrol, Path=DescriptionHeader}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>

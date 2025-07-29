@@ -33,7 +33,7 @@
         <TabControl Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="2">
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus.Text}" FontSize="16" />
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus}" FontSize="16" />
                 </TabItem.Header>
                 <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3">
                     <Grid.ColumnDefinitions>
@@ -85,7 +85,7 @@
             </TabItem>
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderPose.Text}" FontSize="16" />
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderPose}" FontSize="16" />
                 </TabItem.Header>
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -114,7 +114,7 @@
             </TabItem>
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints.Text}" FontSize="16" />
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints}" FontSize="16" />
                 </TabItem.Header>
                 <Grid>
                     <Grid.ColumnDefinitions>
