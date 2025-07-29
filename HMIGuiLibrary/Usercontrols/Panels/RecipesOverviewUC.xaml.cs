@@ -3,7 +3,6 @@ using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -74,7 +73,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (CellSetup.LicenceCheckLazy(true)) {
                 CreateRecipeWindow cu_w = new CreateRecipeWindow();
                 cu_w.ShowDialog();
-                if (cu_w.CreatedRecipe != null){
+                if (cu_w.CreatedRecipe != null) {
                     cbListRecipeSchemas.SelectedItem = cu_w.CreatedRecipe.Schema;
                     cbListRecipes.SelectedItem = cu_w.CreatedRecipe;
                 }
