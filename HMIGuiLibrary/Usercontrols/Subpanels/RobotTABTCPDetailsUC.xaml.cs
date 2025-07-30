@@ -17,7 +17,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
 
         public RobotTABTCPDetailsUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
@@ -56,12 +55,9 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
             btnApply.IsEnabled = false;
             if (cbList.SelectedItem is FrameTCPWrapper frame_tcp) {
                 frame_tcp.TCP = true;
-                Active_TCP();
-            }
+                Active_TCP();}
             btnApply.IsEnabled = EditAllowed;
         }
-
-        
 
         private void Active_TCP() {
             if (FrameTCPWrapper.activ_tcp != null) {
@@ -78,8 +74,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
                 Visibility = Visibility.Hidden;
             }
         }
-
-
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbList.SelectedItem is FrameTCPWrapper frame_tcp) {

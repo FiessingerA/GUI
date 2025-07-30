@@ -21,10 +21,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public bool EditAllowed { get; private set; } = false;
 
-
         public RobotJointsDetailsUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
             ucJoints.SetEditable(false);
 
@@ -45,7 +43,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            //EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
+            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -62,6 +60,5 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 Clipboard.SetText("new Joints6R(" + Controller.Joints.ToCopyString() + ")");
             }
         }
-
     }
 }

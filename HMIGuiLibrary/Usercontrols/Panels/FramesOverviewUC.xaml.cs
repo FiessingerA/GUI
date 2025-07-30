@@ -13,7 +13,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public FramesOverviewUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
 
             ucDetails.SetEditable(false);
@@ -26,7 +25,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
-
             Load();
         }
 
@@ -88,8 +86,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucDetails.SetEditable(false);
             if (cbList.SelectedItem != null && cbList.SelectedItem is Frame) {
                 Frame frame = (Frame)cbList.SelectedItem;
-                ucDetails.SetFrom(frame);
-            }
+                ucDetails.SetFrom(frame);}
             btnEdit.IsEnabled = true;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
