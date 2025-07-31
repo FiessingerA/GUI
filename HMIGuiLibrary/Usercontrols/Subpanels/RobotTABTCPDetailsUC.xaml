@@ -30,43 +30,46 @@
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
+        
+        <Label x:Name="lblCurrentToolDisplayNameHeader"  Grid.Row="1" Grid.Column="1" Content="Current Tool Display Name:"/>
+        <Label x:Name="lblCurrentToolIDHeader" Grid.Row="2" Grid.Column="1" Content="Current Tool ID:"/>
+        <Label x:Name="lblCurrentToolFrameDisplayNameHeader" Grid.Row="3" Grid.Column="1" Content="Current Tool - Frame Display Name:"/>
 
-        <Label x:Name="lblDisplayNameHeader"  Grid.Row="1" Grid.Column="1" Content="Current TCP Display Name:"/>
-        <Label x:Name="lblIDHeader" Grid.Row="2" Grid.Column="1" Content="Current TCP ID:"/>
-        <Label x:Name="lblParentFrameHeader" Grid.Row="3" Grid.Column="1" Content="Current TCP Parent Frame:"/>
 
-
-        <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbParentFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbCurrentToolDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbCurrentToolID" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbCurrentToolFrameDisplayName" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         
 
-        <subelem:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
+        <subelem:PoseDataUC x:Name="ucCurrentPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
 
+        <Rectangle Grid.Row="5" Grid.ColumnSpan="5" Height="2" Fill="Black" HorizontalAlignment="Stretch" />
         
-
-        <ComboBox x:Name="cbList" Grid.Row="6" Grid.Column="2"  Margin="2" Grid.ColumnSpan="2" SelectionChanged="List_SelectionChanged" >
+        
+        <ComboBox x:Name="cbPreviewToolList" Grid.Row="6" Grid.Column="2"  Margin="2" Grid.ColumnSpan="2" SelectionChanged="Preview_Tool_List_SelectionChanged" >
             <ComboBox.Resources>
-                <DataTemplate DataType="{x:Type hmi_util_dtypes:FrameTCPWrapper}">
+                <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
             </ComboBox.Resources>
         </ComboBox>
 
-        <Label x:Name="lblChangeDisplayNameHeader"  Grid.Row="6" Grid.Column="1" Content="Change TCP:"/>
-        <Label x:Name="lblChangIDHeader" Grid.Row="7" Grid.Column="1" Content="Current TCP ID:"/>
-        <Label x:Name="lblChangeParentFrameHeader" Grid.Row="8" Grid.Column="1" Content="Current TCP Parent Frame:"/>
-
+        <Label x:Name="lblPreviewToolDisplayNameHeader"  Grid.Row="6" Grid.Column="1" Content="Preview Tool Display Name:"/>
+        <Label x:Name="lblPreviewToolIDHeader" Grid.Row="7" Grid.Column="1" Content="Preview Tool ID:"/>
+        <Label x:Name="lblPreviewToolFrameDisplayNameHeader" Grid.Row="8" Grid.Column="1" Content="Preview Tool - Frame Display Name:"/>
 
         
-        <TextBox x:Name="tbChangeId" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbChangeParentFrame" Grid.Row="8" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
 
-        <Button x:Name="btnApply" Content="Apply" Grid.Row="9" Grid.Column="2" Margin="2,2,2,2" Click="Apply_Click" />
+        <TextBox x:Name="tbPreviewToolID" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbPreviewToolFrameDisplayName" Grid.Row="8" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+
+        <subelem:PoseDataUC x:Name="ucPose2" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
+        
+        <Button x:Name="btnApply" Content="Apply" Grid.Row="10" Grid.Column="2" Margin="2,2,2,2" Click="Apply_Click" />
 
     </Grid>
 </UserControl>

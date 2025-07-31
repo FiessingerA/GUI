@@ -10,7 +10,6 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
-using FrameTCPWrapper = HMIUtilLibrary.Datatypes.Cell.FrameTCPWrapper;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 
