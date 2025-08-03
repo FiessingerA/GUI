@@ -55,9 +55,10 @@
 
             <TabItem x:Name="tab_item_tcp">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderTCP.Text}" FontSize="16" />
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderActiveTool.Text}" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotTABTCPDetailsUC x:Name="ucDetailsTCP" />
+
+                    <subelem:RobotToolsDetailsUC  x:Name="ucDetailsTCP" />
             </TabItem>
 
         </TabControl>

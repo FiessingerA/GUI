@@ -13,13 +13,13 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels
 {
-    public partial class RobotTABTCPDetailsUC : UserControl {
+    public partial class RobotToolsDetailsUC : UserControl {
 
         public bool EditAllowed { get; private set; } = false;
 
         public IRobotController? Controller { get; private set; }
 
-        public RobotTABTCPDetailsUC() {
+        public RobotToolsDetailsUC() {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
 
@@ -36,12 +36,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
             Current_Tool_Load();
             btnApply.IsEnabled = false;
             ucCurrentPose.SetEditable(false);
+            ucPreviewPose.SetEditable(false);
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
             EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             cbPreviewToolList.IsEnabled = true;
-            btnApply.IsEnabled = false;
+            btnApply.IsEnabled = EditAllowed;
             cbPreviewToolList.SelectedIndex = 0;
         }
 
@@ -62,6 +63,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
                 }
             }
         }
+
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
                 this.Dispatcher.Invoke(new Action(() => {
@@ -70,6 +72,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
                 
             }
         }
+        
 
         private void Preview_Tool_List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbPreviewToolList.SelectedItem is Tool preview_tool) {

@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.RobotTABTCPDetailsUC"
+﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.RobotToolsDetailsUC"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -47,10 +47,9 @@
 
         <subelem:PoseDataUC x:Name="ucCurrentPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
 
-        <Rectangle Grid.Row="5" Grid.ColumnSpan="5" Height="2" Fill="Black" HorizontalAlignment="Stretch" />
-        
-        
-        <ComboBox x:Name="cbPreviewToolList" Grid.Row="6" Grid.Column="2"  Margin="2" Grid.ColumnSpan="2" SelectionChanged="Preview_Tool_List_SelectionChanged" >
+        <Separator Grid.Row="5" Grid.ColumnSpan="5" Margin="0"  HorizontalAlignment="Stretch" />
+
+        <ComboBox x:Name="cbPreviewToolList" Grid.Row="6" Grid.Column="2"  Margin="2" SelectionChanged="Preview_Tool_List_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -67,10 +66,12 @@
         <TextBox x:Name="tbPreviewToolID" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         <TextBox x:Name="tbPreviewToolFrameDisplayName" Grid.Row="8" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
 
-        <subelem:PoseDataUC x:Name="ucPose2" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
+        <subelem:PoseDataUC x:Name="ucPreviewPose" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
         
         <Button x:Name="btnApply" Content="Apply" Grid.Row="10" Grid.Column="2" Margin="2,2,2,2" Click="Apply_Click" />
 
+
+    
     </Grid>
 </UserControl>
 
