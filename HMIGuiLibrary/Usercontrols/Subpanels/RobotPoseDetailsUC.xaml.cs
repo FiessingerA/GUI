@@ -5,7 +5,6 @@ using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Threading;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -15,10 +14,9 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class RobotPoseDetailsUC : UserControl, INotifyChildPropertyChanged {
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        private bool powering_on = false;
 
         public IRobotController? Controller { get; private set; }
-        
+
         public RobotPoseDetailsUC() {
             InitializeComponent();
 

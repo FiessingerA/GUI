@@ -1,18 +1,16 @@
 ﻿using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Logging;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Tool = HMIUtilLibrary.Datatypes.Cell.Tool;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 
-namespace HMIGuiLibrary.Usercontrols.Subpanels
-{
+namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class RobotToolsDetailsUC : UserControl {
 
         public bool EditAllowed { get; private set; } = false;
@@ -67,13 +65,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
                 this.Dispatcher.Invoke(new Action(() => {
-                    Current_Tool_Load();
+                    if (Controller.ActiveTool != null) {
+                        Current_Tool_Load();
+                    }
                 }), DispatcherPriority.Normal);
-                
+
             }
         }
         
-
         private void Preview_Tool_List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbPreviewToolList.SelectedItem is Tool preview_tool) {
                 Preview_Tool_Load(preview_tool);

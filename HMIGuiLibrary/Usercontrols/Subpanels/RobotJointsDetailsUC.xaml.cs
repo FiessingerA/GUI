@@ -1,15 +1,8 @@
-﻿using CsvHelper;
-using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
-using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Logging;
+﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Threading;
-using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 
@@ -26,10 +19,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             ucJoints.SetEditable(false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
             LoadTranslation(null, EventArgs.Empty);
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
@@ -41,17 +32,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             btnCopyJoints.Content = Translate.ApplyCore("COPY");
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
-        }
-
         private void OnLoaded(object sender, RoutedEventArgs e) {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
         private void btnCopyJoints_Click(object sender, RoutedEventArgs e) {

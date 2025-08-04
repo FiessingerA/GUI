@@ -70,7 +70,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucDetails.SetEditable(false);
             if (cbList.SelectedItem != null && cbList.SelectedItem is Tool) {
                 Tool tool = (Tool)cbList.SelectedItem;
-                //ucDetails.SetTo(tool);
                 ucDetails.SetFrom(tool);
                 CellSetup.SaveFrames();
             }

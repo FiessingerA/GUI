@@ -6,9 +6,7 @@ using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Threading;
-using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -16,7 +14,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class RobotDetailsUC : UserControl, INotifyChildPropertyChanged {
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        private bool powering_on = false;
 
         public bool EditAllowed { get; private set; } = false;
 
@@ -25,21 +22,24 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public TranslateableProperty TranslatedHeaderPose { get; private set; }
         public TranslateableProperty TranslatedHeaderJoints { get; private set; }
         public TranslateableProperty TranslatedHeaderActiveTool { get; private set; }
-        
+
         public RobotDetailsUC() {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
 
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
-            
+
             TranslatedHeaderStatus = new TranslateableProperty("STATUS", this, nameof(TranslatedHeaderStatus), false);
             TranslatedHeaderPose = new TranslateableProperty("POSE", this, nameof(TranslatedHeaderPose), false);
             TranslatedHeaderJoints = new TranslateableProperty("JOINTS", this, nameof(TranslatedHeaderJoints), false);
             TranslatedHeaderActiveTool = new TranslateableProperty("ACTIVE_TOOL", this, nameof(TranslatedHeaderActiveTool), false);
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
+
             LoadTranslation(null, EventArgs.Empty);
+
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             Load();
         }
 
@@ -63,10 +63,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public void SetRobotController(IRobotController controller) {
             if (CellSetup.LicenceCheckLazy(false)) {
                 Controller = controller;
-                ucDetailsTCP.SetRobotController(controller);
-                //ucDetailsJoints
-                ucDetailsPose.SetRobotController(controller);
-                ucDetailsStatus.SetRobotController(controller);
+                ucStatusDetails.SetRobotController(controller);
+                ucPoseDetails.SetRobotController(controller);
+                ucToolDetails.SetRobotController(controller);
                 if (Controller != null) {
                     tbDisplayName.Text = Controller.DisplayName.Text;
                     tbId.Text = Controller.Id;
@@ -85,6 +84,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnClosing(object? sender, CancelEventArgs e) {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
             CellSetup.LanguageChangedEvent -= LoadTranslation;
+            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
         /// <inheritdoc/>

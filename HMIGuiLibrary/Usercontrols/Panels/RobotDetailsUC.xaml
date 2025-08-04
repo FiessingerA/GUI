@@ -36,21 +36,21 @@
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus}" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotStatusDetailsUC x:Name="ucDetailsStatus" />
+                <subelem:RobotStatusDetailsUC x:Name="ucStatusDetails" />
             </TabItem>
 
             <TabItem>
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderPose}" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotPoseDetailsUC x:Name="ucDetailsPose" />
+                <subelem:RobotPoseDetailsUC x:Name="ucPoseDetails" />
             </TabItem>
 
             <TabItem>
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints.Text}" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotJointsDetailsUC x:Name="ucDetailsJoints" />
+                <subelem:RobotJointsDetailsUC x:Name="ucJointsDetails" />
             </TabItem>
 
             <TabItem x:Name="tab_item_tcp">
@@ -58,7 +58,7 @@
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderActiveTool.Text}" FontSize="16" />
                 </TabItem.Header>
 
-                    <subelem:RobotToolsDetailsUC  x:Name="ucDetailsTCP" />
+                    <subelem:RobotToolsDetailsUC  x:Name="ucToolDetails" />
             </TabItem>
 
         </TabControl>

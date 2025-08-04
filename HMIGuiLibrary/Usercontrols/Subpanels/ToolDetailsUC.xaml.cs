@@ -56,7 +56,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             tbToolDisplayName.IsEnabled = false;
             tbToolID.IsEnabled = false;
             tbToolFrameDisplayName.IsEnabled = false;
-            ucPose.SetEditable(true);
+            ucPose.SetEditable(editable);
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {

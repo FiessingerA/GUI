@@ -13,11 +13,11 @@
     <Grid>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="50.4"/>
+            <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="50.4"/>
+            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -39,12 +39,10 @@
         <Label x:Name="lblCurrentToolIDHeader" Grid.Row="2" Grid.Column="1" Content="Current Tool ID:"/>
         <Label x:Name="lblCurrentToolFrameDisplayNameHeader" Grid.Row="3" Grid.Column="1" Content="Current Tool - Frame Display Name:"/>
 
-
         <TextBox x:Name="tbCurrentToolDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         <TextBox x:Name="tbCurrentToolID" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         <TextBox x:Name="tbCurrentToolFrameDisplayName" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         
-
         <subelem:PoseDataUC x:Name="ucCurrentPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
 
         <Separator Grid.Row="5" Grid.ColumnSpan="5" Margin="0"  HorizontalAlignment="Stretch" />
@@ -61,17 +59,13 @@
         <Label x:Name="lblPreviewToolIDHeader" Grid.Row="7" Grid.Column="1" Content="Preview Tool ID:"/>
         <Label x:Name="lblPreviewToolFrameDisplayNameHeader" Grid.Row="8" Grid.Column="1" Content="Preview Tool - Frame Display Name:"/>
 
-        
-
         <TextBox x:Name="tbPreviewToolID" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         <TextBox x:Name="tbPreviewToolFrameDisplayName" Grid.Row="8" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
 
         <subelem:PoseDataUC x:Name="ucPreviewPose" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
         
-        <Button x:Name="btnApply" Content="Apply" Grid.Row="10" Grid.Column="2" Margin="2,2,2,2" Click="Apply_Click" />
+        <Button x:Name="btnApply" Content="Apply" Grid.Row="10" Grid.Column="1" Margin="2,2,2,2" Click="Apply_Click" />
 
-
-    
     </Grid>
 </UserControl>
 
