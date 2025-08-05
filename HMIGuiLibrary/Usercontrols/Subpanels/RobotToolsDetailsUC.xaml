@@ -16,6 +16,7 @@
             <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
@@ -31,23 +32,22 @@
             <RowDefinition Height="30"/>
             <RowDefinition Height="30"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         
         <Label x:Name="lblCurrentToolDisplayNameHeader"  Grid.Row="1" Grid.Column="1" Content="Current Tool Display Name:"/>
         <Label x:Name="lblCurrentToolIDHeader" Grid.Row="2" Grid.Column="1" Content="Current Tool ID:"/>
-        <Label x:Name="lblCurrentToolFrameDisplayNameHeader" Grid.Row="3" Grid.Column="1" Content="Current Tool - Frame Display Name:"/>
+        <Label x:Name="lblCurrentToolFrame" Grid.Row="3" Grid.Column="1" Content="Current Tool - Frame:"/>
 
         <TextBox x:Name="tbCurrentToolDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         <TextBox x:Name="tbCurrentToolID" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbCurrentToolFrameDisplayName" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbCurrentToolFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         
-        <subelem:PoseDataUC x:Name="ucCurrentPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
+        <subelem:PoseDataUC x:Name="ucCurrentPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 
         <Separator Grid.Row="5" Grid.ColumnSpan="5" Margin="0"  HorizontalAlignment="Stretch" />
 
-        <ComboBox x:Name="cbPreviewToolList" Grid.Row="6" Grid.Column="2"  Margin="2" SelectionChanged="Preview_Tool_List_SelectionChanged" >
+        <ComboBox x:Name="cbPreviewToolList" Grid.Row="6" Grid.Column="2"  Margin="2" SelectionChanged="PreviewToolList_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -57,15 +57,14 @@
 
         <Label x:Name="lblPreviewToolDisplayNameHeader"  Grid.Row="6" Grid.Column="1" Content="Preview Tool Display Name:"/>
         <Label x:Name="lblPreviewToolIDHeader" Grid.Row="7" Grid.Column="1" Content="Preview Tool ID:"/>
-        <Label x:Name="lblPreviewToolFrameDisplayNameHeader" Grid.Row="8" Grid.Column="1" Content="Preview Tool - Frame Display Name:"/>
+        <Label x:Name="lblPreviewToolFrameHeader" Grid.Row="8" Grid.Column="1" Content="Preview Tool - Frame:"/>
 
         <TextBox x:Name="tbPreviewToolID" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbPreviewToolFrameDisplayName" Grid.Row="8" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbPreviewToolFrame" Grid.Row="8" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
 
-        <subelem:PoseDataUC x:Name="ucPreviewPose" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="3" Margin="2"/>
-        
-        <Button x:Name="btnApply" Content="Apply" Grid.Row="10" Grid.Column="1" Margin="2,2,2,2" Click="Apply_Click" />
+        <subelem:PoseDataUC x:Name="ucPreviewPose" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 
+        <Button x:Name="btnApply" Content="Apply" Grid.Row="6" Grid.Column="3" Margin="2" Click="Apply_Click" />
     </Grid>
 </UserControl>
 

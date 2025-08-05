@@ -1,9 +1,9 @@
 ﻿using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Tool = HMIUtilLibrary.Datatypes.Cell.Tool;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -44,7 +44,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyFrames);
+            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTools) && e.NewRole.CheckGranted(EPermission.ModifyFrames);
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;
@@ -68,10 +68,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Apply_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Tool) {
-                Tool tool = (Tool)cbList.SelectedItem;
+            if (cbList.SelectedItem is Tool tool) {
                 ucDetails.SetFrom(tool);
                 CellSetup.SaveFrames();
+                CellSetup.SaveTools();
             }
             btnEdit.IsEnabled = true;
             btnApply.IsEnabled = false;
@@ -81,8 +81,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Cancel_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Tool) {
-                Tool tool = (Tool)cbList.SelectedItem;
+            if (cbList.SelectedItem is Tool tool) {
                 ucDetails.SetFrom(tool);
             }
             btnEdit.IsEnabled = true;
@@ -91,10 +90,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Tool) {
-                Tool tool = (Tool)cbList.SelectedItem;
+            if (cbList.SelectedItem is Tool tool) {
                 ucDetails.SetFrom(tool);
-                btnEdit.IsEnabled =  EditAllowed;
+                btnEdit.IsEnabled = EditAllowed;
             } else {
                 ucDetails.SetFrom(null);
                 btnEdit.IsEnabled = false;

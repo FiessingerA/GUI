@@ -26,13 +26,13 @@
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblToolDisplayNameHeader"  Grid.Row="1" Grid.Column="1" Content="Tool Display Name:"/>
-        <Label x:Name="lblToolIDHeader" Grid.Row="2" Grid.Column="1" Content="Tool ID:"/>
-        <Label x:Name="lblToolFrameDisplayNameHeader" Grid.Row="3" Grid.Column="1" Content="Tool Frame Display Name:"/>
+        <Label x:Name="lblDisplayNameHeader"  Grid.Row="1" Grid.Column="1" Content="Display Name:"/>
+        <Label x:Name="lblIDHeader" Grid.Row="2" Grid.Column="1" Content="ID:"/>
+        <Label x:Name="lblFrameHeader" Grid.Row="3" Grid.Column="1" Content="Frame:"/>
         
-        <TextBox x:Name="tbToolDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        <TextBox x:Name="tbToolID" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        <TextBox x:Name="tbToolFrameDisplayName" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbID" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
 
         <local:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" />
     </Grid>

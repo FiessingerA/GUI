@@ -15,8 +15,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public bool EditAllowed { get; private set; } = false;
-
         public IRobotController? Controller { get; private set; }
         public TranslateableProperty TranslatedHeaderStatus { get; private set; }
         public TranslateableProperty TranslatedHeaderPose { get; private set; }
@@ -47,7 +45,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            tab_item_tcp.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.SeeTCPSelection) ? Visibility.Visible : Visibility.Collapsed;
+            tiTCP.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.SeeTCPSelection) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {

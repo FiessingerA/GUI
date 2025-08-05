@@ -48,17 +48,16 @@
 
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints.Text}" FontSize="16" />
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints}" FontSize="16" />
                 </TabItem.Header>
                 <subelem:RobotJointsDetailsUC x:Name="ucJointsDetails" />
             </TabItem>
 
-            <TabItem x:Name="tab_item_tcp">
+            <TabItem x:Name="tiTCP">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderActiveTool.Text}" FontSize="16" />
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderActiveTool}" FontSize="16" />
                 </TabItem.Header>
-
-                    <subelem:RobotToolsDetailsUC  x:Name="ucToolDetails" />
+                <subelem:RobotToolsDetailsUC  x:Name="ucToolDetails" />
             </TabItem>
 
         </TabControl>

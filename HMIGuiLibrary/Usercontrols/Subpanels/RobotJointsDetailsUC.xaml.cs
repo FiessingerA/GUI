@@ -11,8 +11,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public IRobotController? Controller { get; private set; }
 
-        public bool EditAllowed { get; private set; } = false;
-
         public RobotJointsDetailsUC() {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
