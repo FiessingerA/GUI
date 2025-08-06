@@ -133,7 +133,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Timer_Tick(Object source, ElapsedEventArgs e) {
             if (CellSetup.CurrentTask != null && CellSetup.CurrentTask != null) {
-                this.Dispatcher.Invoke(new Action(() => {
+                this.Dispatcher.InvokeAsync(new Action(() => {
                     if (CellSetup.CurrentTask != null && CellSetup.CurrentTask.Id.Equals(ApplicationTaskId) && CellSetup.CurrentTask.StartTime != null) {
                         lblRunningTime.Content = ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
                     }
@@ -164,7 +164,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Update() {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 if (CellSetup.CurrentTask == null) {
                     running_timer.Stop();
                 } else {

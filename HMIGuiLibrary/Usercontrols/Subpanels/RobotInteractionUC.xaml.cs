@@ -114,7 +114,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void SetMoveToButtonEnabled() {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 ConfigureMovement();
 
                 if (cbRobotController.SelectedItem is IRobotController controller && CallbackGetMoveToPositionGoal != null && MovingAllowed) {

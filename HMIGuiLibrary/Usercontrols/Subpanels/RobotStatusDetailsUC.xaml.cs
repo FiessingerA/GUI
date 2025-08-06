@@ -89,7 +89,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
-                this.Dispatcher.Invoke(new Action(() => {
+                this.Dispatcher.InvokeAsync(new Action(() => {
                     tsMode.IsChecked = Controller.Mode == ERobotMode.Auto;
                     tsMotorsState.IsChecked = Controller.MotorOn;
                     tsMotionPossibleState.IsChecked = Controller.MotionPossible;
@@ -126,7 +126,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 Task.Factory.StartNew(() => {
                     Controller.PowerOn();
                     powering_on = false;
-                    this.Dispatcher.Invoke(new Action(() => {
+                    this.Dispatcher.InvokeAsync(new Action(() => {
                         btnPowerOn.Content = Translate.ApplyCore("POWER_ON");
                     }), DispatcherPriority.Normal);
                 });

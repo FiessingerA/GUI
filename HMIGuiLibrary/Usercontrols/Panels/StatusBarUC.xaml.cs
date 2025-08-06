@@ -59,7 +59,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void SetNotificationLevel(ENotificationSeverity? level) {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 lblNotificationLevel.Content = (level != null ? Translate.ApplyCore(((ENotificationSeverity)level).GetTranslationKey()) : Translate.ApplyCore("NO_NOTIFICATIONS"));
                 lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
                 lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? Brushes.Red : (level >= ENotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
@@ -67,7 +67,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void SetRunningTask(CellTask? task) {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 lblRunningTask.Content = task != null ? task.ToString() : Translate.ApplyCore("NO_TASK_RUNNING");
             }), DispatcherPriority.Normal);
         }

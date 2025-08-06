@@ -68,7 +68,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
                 if (LastTool != Controller.ActiveTool) {
-                    this.Dispatcher.Invoke(new Action(() => {
+                    this.Dispatcher.InvokeAsync(new Action(() => {
                         LoadCurrentTool();
                     }), DispatcherPriority.Normal);
                 }
