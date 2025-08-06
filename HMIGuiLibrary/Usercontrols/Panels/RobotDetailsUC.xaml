@@ -31,112 +31,35 @@
         <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
         <TabControl Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="2">
+
             <TabItem>
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus}" FontSize="16" />
                 </TabItem.Header>
-                <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="30"/>
-                        <RowDefinition Height="30"/>
-                    </Grid.RowDefinitions>
-
-                    <custom:TwoStateCustomControl x:Name="tsMode" Grid.Column="0" Grid.Row="0" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMode}" 
-                        IsEnabled="False" 
-                        OnText="{Binding ElementName=usercontrol, Path=TranslatedAuto}" 
-                        OffText="{Binding ElementName=usercontrol, Path=TranslatedManual}" />
-                    <custom:TwoStateCustomControl x:Name="tsMotorsState" Grid.Column="1" Grid.Row="0" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMotorsState}" 
-                        IsEnabled="False" 
-                        OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
-                        OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" />
-                    <custom:TwoStateCustomControl x:Name="tsMotionPossibleState" Grid.Column="2" Grid.Row="0" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMotionPossibleState}" 
-                        IsEnabled="False" 
-                        OnText="{Binding ElementName=usercontrol, Path=TranslatedReady}" 
-                        OffText="{Binding ElementName=usercontrol, Path=TranslatedHold}" />
-                    <custom:TwoStateCustomControl x:Name="tsMotionState" Grid.Column="0" Grid.Row="1" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedMotionState}" 
-                        IsEnabled="False" 
-                        OnText="{Binding ElementName=usercontrol, Path=TranslatedInMotion}" 
-                        OffText="{Binding ElementName=usercontrol, Path=TranslatedStandstill}" />
-                    <custom:TwoStateCustomControl x:Name="tsEMStop" Grid.Column="1" Grid.Row="1" DisplayName="{Binding ElementName=usercontrol, Path=TranslatedEMStopState}" 
-                        IsEnabled="False" 
-                        OnText="{Binding ElementName=usercontrol, Path=TranslatedPressed}" 
-                        OffText="{Binding ElementName=usercontrol, Path=TranslatedReleased}" />
-                    
-                    <Label x:Name="lblErrorCodeHeader" Grid.Row="3" Grid.Column="0" Content="Error Code:"/>
-                    <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content=""/>
-                    
-                    <Button x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" Content="Clear Error" Click="ClearError_Click"/>
-                    <Button x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" Content="Power On" Click="PowerOn_Click"/>
-
-                    <DockPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
-                        <Label x:Name="lblSpeedSliderHeader"  Content="(%):"/>
-                        <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
-                    </DockPanel>
-                </Grid>
+                <subelem:RobotStatusDetailsUC x:Name="ucStatusDetails" />
             </TabItem>
+
             <TabItem>
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderPose}" FontSize="16" />
                 </TabItem.Header>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="30"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="30"/>
-                        <RowDefinition Height="30"/>
-                        <RowDefinition Height="auto"/>
-                    </Grid.RowDefinitions>
-
-                    <Label x:Name="lblCurrentTCPInRefFrameHeader" Grid.Row="0" Grid.Column="0" Content="Current TCP (in reference frame):"/>
-                    <Label x:Name="lblConfigHeader" Grid.Row="3" Grid.Column="0" Content="Current Config:"/>
-
-                    <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
-
-                    <Button x:Name="btnCopyPose" Content="Copy" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyPose_Click"/>
-
-                    <subelem:PoseDataUC x:Name="ucPose" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
-                    <subelem:ConfigDataUC x:Name="ucConfig" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
-                </Grid>
+                <subelem:RobotPoseDetailsUC x:Name="ucPoseDetails" />
             </TabItem>
+
             <TabItem>
                 <TabItem.Header>
                     <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints}" FontSize="16" />
                 </TabItem.Header>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="30"/>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="30"/>
-                    </Grid.RowDefinitions>
-
-                    <Label x:Name="lblCurrentJointsHeader" Grid.Row="0" Grid.Column="0" Content="Current Joints:"/>
-
-                    <Button x:Name="btnCopyJoints" Content="Copy" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyJoints_Click"/>
-
-                    <subelem:Joints6RDataUC x:Name="ucJoints" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
-                </Grid>
+                <subelem:RobotJointsDetailsUC x:Name="ucJointsDetails" />
             </TabItem>
+
+            <TabItem x:Name="tiTCP">
+                <TabItem.Header>
+                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderActiveTool}" FontSize="16" />
+                </TabItem.Header>
+                <subelem:RobotToolsDetailsUC  x:Name="ucToolDetails" />
+            </TabItem>
+
         </TabControl>
-
-
     </Grid>
 </UserControl>
