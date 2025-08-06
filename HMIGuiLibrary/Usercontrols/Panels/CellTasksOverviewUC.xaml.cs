@@ -75,7 +75,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void ExecuteFinally(object? sender, CellTaskEndedEventArgs args) {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 Update();
                 lblRunningTime.Content = Translate.ApplyCore("LAST_TASK") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
                 lblResultInformation.Content = args.AdditionalInformation;
@@ -84,7 +84,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Timer_Tick(Object source, ElapsedEventArgs e) {
             if (CellSetup.CurrentTask != null && CellSetup.CurrentTask != null) {
-                this.Dispatcher.Invoke(new Action(() => {
+                this.Dispatcher.InvokeAsync(new Action(() => {
                     if (CellSetup.CurrentTask != null && CellSetup.CurrentTask.StartTime != null) {
                         lblRunningTime.Content = ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
                     }

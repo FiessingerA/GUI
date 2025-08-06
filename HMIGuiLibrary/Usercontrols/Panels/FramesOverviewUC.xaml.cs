@@ -72,8 +72,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Apply_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Frame) {
-                Frame frame = (Frame)cbList.SelectedItem;
+            if (cbList.SelectedItem is Frame frame) {
                 ucDetails.SetTo(frame);
                 ucDetails.SetFrom(frame);
                 CellSetup.SaveFrames();
@@ -86,8 +85,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Cancel_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Frame) {
-                Frame frame = (Frame)cbList.SelectedItem;
+            if (cbList.SelectedItem is Frame frame) {
                 ucDetails.SetFrom(frame);
             }
             btnEdit.IsEnabled = true;
@@ -96,8 +94,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Frame) {
-                Frame frame = (Frame)cbList.SelectedItem;
+            if (cbList.SelectedItem is Frame frame) {
                 ucDetails.SetFrom(frame);
                 chkVisible.IsChecked = frame.Visible;
                 btnEdit.IsEnabled = frame.Editable && EditAllowed;
@@ -117,8 +114,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Visible_Changed(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is Frame) {
-                Frame frame = (Frame)cbList.SelectedItem;
+            if (cbList.SelectedItem is Frame frame) {
                 frame.Visible = chkVisible.IsChecked == true;
             }
         }

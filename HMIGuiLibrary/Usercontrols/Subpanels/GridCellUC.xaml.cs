@@ -63,7 +63,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Update() {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 TranslatedGridCellState.Key = Cell.CellState.GetTranslationKey();
                 Background = GridCellColoring.BackgroundBrush[Cell.CellState];
                 Foreground = GridCellColoring.ForegroundBrush[Cell.CellState];

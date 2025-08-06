@@ -148,13 +148,13 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private void SetMoveToButtonState(EMoveToButtonState state) {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 State = state;
             }), DispatcherPriority.Normal);
         }
 
         public void SetMoveToButtonEnabled() {
-            this.Dispatcher.Invoke(new Action(() => {
+            this.Dispatcher.InvokeAsync(new Action(() => {
                 IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RunCondition && MovingAllowed;
             }), DispatcherPriority.Normal);
         }
