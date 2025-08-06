@@ -12,8 +12,7 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class RobotToolsDetailsUC : UserControl {
 
-        public bool EditAllowed { get; private set; } = false;
-
+        private Tool? LastTool { get; set; } = null;
         public IRobotController? Controller { get; private set; }
 
         public RobotToolsDetailsUC() {
@@ -31,20 +30,25 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void Load() {
             if (CellSetup.LicenceCheckLazy(false)) cbPreviewToolList.ItemsSource = CellSetup.Tools;
             LoadCurrentTool();
-            btnApply.IsEnabled = false;
             ucCurrentPose.SetEditable(false);
             ucPreviewPose.SetEditable(false);
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
-            cbPreviewToolList.IsEnabled = true;
-            btnApply.IsEnabled = EditAllowed;
+            btnSelectTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
+            btnRemoveTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             cbPreviewToolList.SelectedIndex = 0;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
-            btnApply.Content = Translate.ApplyCore("APPLY");
+            lblCurrentToolHeader.Content = Translate.ApplyCore("CURRENT_TOOL") + ":";
+            lblCurrentToolIDHeader.Content = Translate.ApplyCore("ID") + ":";
+            lblCurrentToolFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
+            lblPreviewToolHeader.Content = Translate.ApplyCore("PREVIEW_TOOL") + ":";
+            lblPreviewToolIDHeader.Content = Translate.ApplyCore("ID") + ":";
+            lblPreviewToolFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
+            btnSelectTool.Content = Translate.ApplyCore("SELECT_TOOL");
+            btnRemoveTool.Content = Translate.ApplyCore("REMOVE_TOOL");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -63,21 +67,17 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
-                this.Dispatcher.Invoke(new Action(() => {
-                    if (Controller.ActiveTool != null) {
+                if (LastTool != Controller.ActiveTool) {
+                    this.Dispatcher.Invoke(new Action(() => {
                         LoadCurrentTool();
-                    }
-                }), DispatcherPriority.Normal);
-
+                    }), DispatcherPriority.Normal);
+                }
             }
         }
 
         private void PreviewToolList_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbPreviewToolList.SelectedItem is Tool preview_tool) {
                 LoadPreviewTool(preview_tool);
-                btnApply.IsEnabled = EditAllowed;
-            } else {
-                btnApply.IsEnabled = false;
             }
         }
 
@@ -86,10 +86,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 tbCurrentToolDisplayName.Text = Controller.ActiveTool.DisplayName.Text;
                 tbCurrentToolID.Text = Controller.ActiveTool.Id;
                 tbCurrentToolFrame.Text = Controller.ActiveTool.FrameData.DisplayName.Text;
+                ucCurrentPose.SetFrom(Controller.ActiveTool.FrameData.Pose);
+                LastTool = Controller.ActiveTool;
             } else {
                 tbCurrentToolDisplayName.Text = "";
                 tbCurrentToolID.Text = "";
                 tbCurrentToolFrame.Text = "";
+                ucCurrentPose.SetFrom(null);
+                LastTool = null;
             }
         }
 
@@ -97,22 +101,22 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (preview_tool != null) {
                 tbPreviewToolID.Text = preview_tool.Id;
                 tbPreviewToolFrame.Text = preview_tool.FrameData.DisplayName.Text;
+                ucPreviewPose.SetFrom(preview_tool.FrameData.Pose);
             } else {
-                tbCurrentToolID.Text = "";
-                tbCurrentToolFrame.Text = "";
+                tbPreviewToolID.Text = "";
+                tbPreviewToolFrame.Text = "";
+                ucPreviewPose.SetFrom(null);
             }
         }
 
-        private void Apply_Click(object sender, RoutedEventArgs e) {
-            cbPreviewToolList.IsEnabled = true;
-            btnApply.IsEnabled = false;
+        private void SelectTool_Click(object sender, RoutedEventArgs e) {
             if (cbPreviewToolList.SelectedItem is Tool preview_tool) {
-                if (Controller != null && Controller.ActiveTool != null) {
-                    Controller.ActiveTool = preview_tool;
-                }
-                LoadCurrentTool();
+                if (Controller != null) Controller.ActiveTool = preview_tool;
             }
-            btnApply.IsEnabled = EditAllowed;
+        }
+
+        private void RemoveTool_Click(object sender, RoutedEventArgs e) {
+            if (Controller != null) Controller.ActiveTool = null;
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {

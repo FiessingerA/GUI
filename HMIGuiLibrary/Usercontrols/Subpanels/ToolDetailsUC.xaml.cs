@@ -25,7 +25,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void LoadTranslation(object? sender, EventArgs e) {
             lblDisplayNameHeader.Content = Translate.ApplyCore("DISPLAY_NAME") + ":";
             lblIDHeader.Content = Translate.ApplyCore("ID") + ":";
-            lblFrameHeader.Content = Translate.ApplyCore("Tool_FRAME") + ":";
+            lblFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {

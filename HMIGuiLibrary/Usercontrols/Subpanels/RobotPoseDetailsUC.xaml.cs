@@ -58,11 +58,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
             if (Controller != null) {
-                this.Dispatcher.Invoke(new Action(() => {
+                this.Dispatcher.InvokeAsync(new Action(() => {
 
                     if (Controller.World != null && Controller.TCP != null) {
-                        if (cbReferenceFrame.SelectedItem != null && cbReferenceFrame.SelectedItem is Frame) {
-                            ucPose.SetFrom(CellSetup.CalculateTotalTransform((Frame)cbReferenceFrame.SelectedItem, Controller.TCP));
+                        if (cbReferenceFrame.SelectedItem is Frame frame) {
+                            ucPose.SetFrom(CellSetup.CalculateTotalTransform(frame, Controller.TCP));
                         }
                     }
                     ucConfig.SetFrom(Controller.CurrentConfig);

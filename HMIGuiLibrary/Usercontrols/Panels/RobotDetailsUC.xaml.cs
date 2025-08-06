@@ -6,7 +6,6 @@ using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -67,20 +66,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 if (Controller != null) {
                     tbDisplayName.Text = Controller.DisplayName.Text;
                     tbId.Text = Controller.Id;
-                    Controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
                 }
             }
         }
 
-        private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
-            if (Controller != null) {
-                this.Dispatcher.Invoke(new Action(() => {
-                }), DispatcherPriority.Normal);
-            }
-        }
-
         private void OnClosing(object? sender, CancelEventArgs e) {
-            if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
             CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
