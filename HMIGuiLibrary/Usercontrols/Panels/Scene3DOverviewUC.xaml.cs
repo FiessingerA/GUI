@@ -6,7 +6,6 @@ using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -249,7 +248,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
-            
+
             if (sender is IRobotController controller) {
                 if (traces.ContainsKey(controller)) {
                     Trace3D trace_3d = traces[controller];
@@ -266,7 +265,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     }
                 }
             }
-            
+
         }
 
         private Transform3DGroup CreateTransform3DGroupWithBinding(Pose pose) {

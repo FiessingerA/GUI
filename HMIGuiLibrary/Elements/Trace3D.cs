@@ -1,7 +1,6 @@
 ﻿using HelixToolkit.Wpf;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
@@ -13,7 +12,7 @@ namespace HMIGuiLibrary.Elements {
             "MaxSize",
             typeof(int),
             typeof(Trace3D),
-            new UIPropertyMetadata(1000, SizeChanged));
+            new UIPropertyMetadata(5000, SizeChanged));
 
         public static readonly DependencyProperty TraceColorProperty = DependencyProperty.Register(
             "TraceColor",
