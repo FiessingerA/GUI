@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Exceptions;
 using HMIUtilLibrary.Robots;
@@ -120,11 +119,11 @@ namespace HMIGuiLibrary.Customcontrols {
                             moving = true;
                             moving_failed = false;
                             if (lin_movement) {
-                                if (goal is CartesianGoal cg) Controller.MoveLin(cg, Controller.MoveToDynamic, false);
-                                if (goal is JointsGoal jg) Controller.MoveLin(jg, Controller.MoveToDynamic, false);
+                                if (goal is ICartesianGoal cg) Controller.MoveLin(cg, Controller.MoveToDynamic, false);
+                                if (goal is IJointsGoal jg) Controller.MoveLin(jg, Controller.MoveToDynamic, false);
                             } else if (ptp_movement) {
-                                if (goal is CartesianGoal cg) Controller.MovePtP(cg, Controller.MoveToDynamic, false);
-                                if (goal is JointsGoal jg) Controller.MovePtP(jg, Controller.MoveToDynamic, false);
+                                if (goal is ICartesianGoal cg) Controller.MovePtP(cg, Controller.MoveToDynamic, false);
+                                if (goal is IJointsGoal jg) Controller.MovePtP(jg, Controller.MoveToDynamic, false);
                             }
                             moving = false;
                         } catch (CellExecutionException) {

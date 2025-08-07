@@ -44,17 +44,17 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
-        public void SetFrom(IGoal? g) {
+        public void SetFrom(CellGoal? g) {
             if (g != null) {
                 tbDisplayName.Text = g.DisplayName.Text;
                 tbId.Text = g.Id;
 
-                if (g is CartesianGoal cg) {
+                if (g is CartesianCellGoal cg) {
                     rbPose.IsChecked = true;
                     cbParentFrame.SelectedItem = cg.ParentFrame;
                     ucPose.SetFrom(cg.Pose);
                     ucConfig.SetFrom(cg.Config);
-                } else if (g is JointsGoal jg) {
+                } else if (g is JointsCellGoal jg) {
                     rbJoints.IsChecked = true;
                     ucJoints.SetFrom(jg.Joints);
                 }
@@ -84,13 +84,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             ucRobotInteraction.SetEditable(editable);
         }
 
-        public void SetTo(IGoal? g) {
-            if (g is CartesianGoal cg) {
+        public void SetTo(CellGoal? g) {
+            if (g is CartesianCellGoal cg) {
                 cg.ParentFrame = (Frame)cbParentFrame.SelectedItem;
                 ucPose.SetTo(cg.Pose);
                 if (cg.Config == null) cg.Config = new Config();
                 ucConfig.SetTo(cg.Config);
-            } else if (g is JointsGoal jg) {
+            } else if (g is JointsCellGoal jg) {
                 ucJoints.SetTo(jg.Joints);
             }
         }
@@ -121,11 +121,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (rbPose.IsChecked == true && cbParentFrame.SelectedItem is Frame frame) {
                 Pose p = new Pose();
                 ucPose.SetTo(p);
-                return new CartesianGoal("Tmp", "tmp", frame, p);
+                return new CartesianSimpleGoal(frame, p);
             } else if (rbJoints.IsChecked == true) {
                 Joints6R j = new Joints6R();
                 ucJoints.SetTo(j);
-                return new JointsGoal("Tmp", "tmp", j);
+                return new JointsSimpleGoal(j);
             } else {
                 return null;
             }
