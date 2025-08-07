@@ -61,8 +61,8 @@ namespace HMIExampleProject1 {
             if (!CellSetup.LoadGoals(CellSetup.SkipFileLoading)) {
                 CellSetup.Goals.Clear();
                 // ToDo: Add new goals, e.g.:
-                // CellSetup.Goals.Add(new Goal("<GOAL_HOME>", "home", new Joints6R(...)));
-                // CellSetup.Goals.Add(new Goal("<SOME_CARTESIAN_GOAL>", "some_cartesian_goal", CellSetup.GetFrame("world"), new Pose(...)));
+                // CellSetup.Goals.Add(new JointsCellGoal("<GOAL_HOME>", "home", new Joints6R(...)));
+                // CellSetup.Goals.Add(new CartesianCellGoal("<SOME_CARTESIAN_GOAL>", "some_cartesian_goal", CellSetup.GetFrame("world"), new Pose(...)));
                 CellSetup.SaveGoals();
             }
 
