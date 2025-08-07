@@ -28,7 +28,7 @@
 
         <ComboBox x:Name="cbList" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" SelectionChanged="List_SelectionChanged" >
             <ComboBox.Resources>
-                <DataTemplate DataType="{x:Type hmi_util_dtypes:Goal}">
+                <DataTemplate DataType="{x:Type hmi_util_dtypes:CellGoal}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
             </ComboBox.Resources>
