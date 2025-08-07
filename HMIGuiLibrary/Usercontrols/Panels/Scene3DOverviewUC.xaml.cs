@@ -112,10 +112,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private IDictionary<Frame, CoordinateSystem3D> frame_cosys = new Dictionary<Frame, CoordinateSystem3D>();
-        private IDictionary<CartesianGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianGoal, CoordinateSystem3D>();
+        private IDictionary<CartesianCellGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianCellGoal, CoordinateSystem3D>();
 
         private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
-        private IDictionary<CartesianGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianGoal, BaseArrow3D>();
+        private IDictionary<CartesianCellGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianCellGoal, BaseArrow3D>();
 
         private IDictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D> grids_3d = new Dictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D>();
         private IDictionary<CuboidZone, Cuboid3D> cuboid_boxes = new Dictionary<CuboidZone, Cuboid3D>();
@@ -200,8 +200,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 frame_cosys.Add(f, cssv3d);
             }
 
-            foreach (IGoal g in CellSetup.Goals) {
-                if ((g is CartesianGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
+            foreach (CellGoal g in CellSetup.Goals) {
+                if ((g is CartesianCellGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
                     CoordinateSystem3D cssv3d = CreateCoordinateSystem(cg.Pose, g.DisplayName);
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });

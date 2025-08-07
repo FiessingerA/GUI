@@ -86,7 +86,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (cbParentFrame.SelectedItem is Frame frame) {
                 Pose p = new Pose();
                 ucPose.SetTo(p);
-                return new CartesianGoal("Tmp", "tmp", frame, p);
+                return new CartesianSimpleGoal(frame, p);
             } else {
                 return null;
             }
