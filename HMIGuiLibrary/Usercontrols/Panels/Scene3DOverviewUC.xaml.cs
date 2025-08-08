@@ -252,16 +252,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (sender is IRobotController controller) {
                 if (traces.ContainsKey(controller)) {
                     Trace3D trace_3d = traces[controller];
-                    Pose p = CellSetup.CalculateTotalTransform(trace_3d.ReferenceFrame, trace_3d.ActingFrame);
+                    Position p = CellSetup.CalculateTotalTransform(trace_3d.ReferenceFrame, trace_3d.ActingFrame).Position;
                     Position? last = trace_3d.GetLastPoint();
 
                     if (last != null) {
-                        Position diff = p.Position - last;
-                        if (diff.Length() >= 5.0) {
-                            trace_3d.AppendPoint(p.Position);
-                        }
+                        if ((p - last).Length() >= 5.0) trace_3d.AppendPoint(p);
                     } else {
-                        trace_3d.AppendPoint(p.Position);
+                        trace_3d.AppendPoint(p);
                     }
                 }
             }
