@@ -3,7 +3,6 @@ using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
-using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
@@ -232,6 +231,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     cuboid_boxes.Add(c, cuboid_3d);
                 }
             }
+
+            cbShowGrids.Visibility = grids_3d.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            cbShowCuboidZones.Visibility = cuboid_boxes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            cbShowTraces.Visibility = traces.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public void AddRobotTrace(IRobotController controller, Frame reference_frame, Frame acting_frame, Color color) {
@@ -244,6 +247,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 BindingOperations.SetBinding(trace_3d, Trace3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("TracesVisible"), Mode = BindingMode.OneWay });
 
                 controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
+                cbShowTraces.Visibility = Visibility.Visible;
             }
         }
 

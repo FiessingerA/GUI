@@ -21,7 +21,7 @@
             <CheckBox Name="cbShowGoals" Content="Show goals" Checked="Show_Changed" Unchecked="Show_Changed" />
             <CheckBox Name="cbShowGrids" Content="Show grids" Checked="Show_Changed" Unchecked="Show_Changed" />
             <CheckBox Name="cbShowCuboidZones" Content="Show cuboid zones" Checked="Show_Changed" Unchecked="Show_Changed" />
-            <CheckBox Name="cbShowTraces" Content="Show traces" Checked="Show_Changed" Unchecked="Show_Changed" />
+            <CheckBox Name="cbShowTraces" Content="Show traces" Checked="Show_Changed" Unchecked="Show_Changed" Visibility="Collapsed" />
             <CheckBox Name="cbShowParentArrows" Content="Show parent arrows" Checked="Show_Changed" Unchecked="Show_Changed" />
         </StackPanel>
     </Grid>
