@@ -3,7 +3,7 @@ using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
-using HMIUtilLibrary.Datatypes.Interfaces;
+using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -24,6 +24,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private bool goals_arrows_visible = true;
         private bool grid_cosys_visible = true;
         private bool cuboid_zones_visible = true;
+        private bool traces_visible = true;
 
         public bool FrameCosysVisible {
 
@@ -97,14 +98,27 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
 
+        public bool TracesVisible {
+
+            get {
+                return traces_visible;
+            }
+
+            private set {
+                traces_visible = value;
+                OnPropertyChanged(nameof(TracesVisible));
+            }
+        }
+
         private IDictionary<Frame, CoordinateSystem3D> frame_cosys = new Dictionary<Frame, CoordinateSystem3D>();
-        private IDictionary<CartesianGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianGoal, CoordinateSystem3D>();
+        private IDictionary<CartesianCellGoal, CoordinateSystem3D> goal_cosys = new Dictionary<CartesianCellGoal, CoordinateSystem3D>();
 
         private IDictionary<Frame, BaseArrow3D> frame_arrows = new Dictionary<Frame, BaseArrow3D>();
-        private IDictionary<CartesianGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianGoal, BaseArrow3D>();
+        private IDictionary<CartesianCellGoal, BaseArrow3D> goal_arrows = new Dictionary<CartesianCellGoal, BaseArrow3D>();
 
         private IDictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D> grids_3d = new Dictionary<HMIUtilLibrary.Datatypes.Cell.Grid, Grid3D>();
         private IDictionary<CuboidZone, Cuboid3D> cuboid_boxes = new Dictionary<CuboidZone, Cuboid3D>();
+        private IDictionary<IRobotController, Trace3D> traces = new Dictionary<IRobotController, Trace3D>();
 
         public Scene3DOverviewUC() {
             InitializeComponent();
@@ -125,6 +139,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbShowGoals.IsChecked = true;
             cbShowGrids.IsChecked = true;
             cbShowCuboidZones.IsChecked = true;
+            cbShowTraces.IsChecked = true;
             cbShowParentArrows.IsChecked = true;
         }
 
@@ -135,6 +150,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbShowGrids.Content = Translate.ApplyCore("SHOW_GRIDS");
             cbShowParentArrows.Content = Translate.ApplyCore("SHOW_PARENT_ARROWS");
             cbShowCuboidZones.Content = Translate.ApplyCore("SHOW_CUBOID_ZONES");
+            cbShowTraces.Content = Translate.ApplyCore("SHOW_TRACES");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -183,8 +199,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 frame_cosys.Add(f, cssv3d);
             }
 
-            foreach (IGoal g in CellSetup.Goals) {
-                if ((g is CartesianGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
+            foreach (CellGoal g in CellSetup.Goals) {
+                if ((g is CartesianCellGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
                     CoordinateSystem3D cssv3d = CreateCoordinateSystem(cg.Pose, g.DisplayName);
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
@@ -215,6 +231,42 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     cuboid_boxes.Add(c, cuboid_3d);
                 }
             }
+
+            cbShowGrids.Visibility = grids_3d.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            cbShowCuboidZones.Visibility = cuboid_boxes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            cbShowTraces.Visibility = traces.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public void AddRobotTrace(IRobotController controller, Frame reference_frame, Frame acting_frame, Color color) {
+            if (controller.RobotBase != null) {
+                Trace3D trace_3d = new Trace3D(reference_frame, acting_frame);
+                trace_3d.TraceColor = color;
+                frame_cosys[reference_frame].Children.Add(trace_3d);
+                traces.Add(controller, trace_3d);
+
+                BindingOperations.SetBinding(trace_3d, Trace3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("TracesVisible"), Mode = BindingMode.OneWay });
+
+                controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
+                cbShowTraces.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
+
+            if (sender is IRobotController controller) {
+                if (traces.ContainsKey(controller)) {
+                    Trace3D trace_3d = traces[controller];
+                    Position p = CellSetup.CalculateTotalTransform(trace_3d.ReferenceFrame, trace_3d.ActingFrame).Position;
+                    Position? last = trace_3d.GetLastPoint();
+
+                    if (last != null) {
+                        if ((p - last).Length() >= 5.0) trace_3d.AppendPoint(p);
+                    } else {
+                        trace_3d.AppendPoint(p);
+                    }
+                }
+            }
+
         }
 
         private Transform3DGroup CreateTransform3DGroupWithBinding(Pose pose) {
@@ -302,6 +354,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             GoalArrowsVisible = (cbShowGoals.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
             GridCosysVisible = (cbShowGrids.IsChecked == true);
             CuboidZonesVisible = (cbShowCuboidZones.IsChecked == true);
+            TracesVisible = (cbShowTraces.IsChecked == true);
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {

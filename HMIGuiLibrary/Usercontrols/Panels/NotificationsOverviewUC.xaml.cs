@@ -46,9 +46,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void btnAcknowledge_Click(object? sender, RoutedEventArgs e) {
-            if (sender != null && sender is Button) {
-                Notification? n = ((Button)sender).DataContext as Notification;
-                if (n != null) CellSetup.AcknowledgeNotification(n);
+            if (sender is Button button) {
+                if (button.DataContext is Notification notification) {
+                    CellSetup.AcknowledgeNotification(notification);
+                }
             }
         }
 
