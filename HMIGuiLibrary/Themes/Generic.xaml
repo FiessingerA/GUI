@@ -3,7 +3,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:elem="clr-namespace:HMIGuiLibrary.Elements"
-    xmlns:local="clr-namespace:HMIGuiLibrary.Customcontrols">
+    xmlns:local="clr-namespace:HMIGuiLibrary.Customcontrols"
+    xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit">
 
     <Style TargetType="{x:Type local:DigitalIOCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
         <Setter Property="Template">
@@ -76,6 +77,92 @@
                             <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
                             <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
                         </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+
+    <Style TargetType="{x:Type local:AnalogIOCustomControl}" BasedOn="{StaticResource {x:Type wpfext:DoubleUpDown}}">
+        <Setter Property="Width" Value="80"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:AnalogIOCustomControl}">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid x:Name="markGrid" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Name="enabled" RadiusX="30" RadiusY="10" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
+                                <Rectangle.Style>
+                                    <Style TargetType="{x:Type Rectangle}">
+                                        <Setter Property="Stroke" Value="Black"/>
+                                        <Setter Property="Fill" Value="DarkGray"/>
+                                    </Style>
+                                </Rectangle.Style>
+                            </Rectangle>
+                            <Ellipse Name="disabled" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
+                                <Ellipse.Style>
+                                    <Style TargetType="{x:Type Ellipse}">
+                                        <Setter Property="Stroke" Value="Black"/>
+                                        <Setter Property="Fill" Value="DarkGray"/>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="{TemplateBinding OffText}" FontSize="14" Name="textoff" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
+                            </Border>
+                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding AnalogValue, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Name="texton" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                            </Border>
+                            <Border Name="sim_border" BorderBrush="Black" Background="Yellow" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
+                                <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                            </Border>
+                        </Grid>
+                        <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">
+                            <ContentPresenter x:Name="content_primary" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding ApplicationName}" TextBlock.FontWeight="Bold" TextBlock.FontSize="14" ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
+                            <ContentPresenter x:Name="content_secondary" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding DisplayName}"  ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsOutput" Value="False">
+                            <Setter Property="Visibility" TargetName="disabled" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="enabled" Value="Hidden"/>
+                        </Trigger>
+                        <Trigger Property="IsOutput" Value="True">
+                            <Setter Property="Visibility" TargetName="disabled" Value="Hidden"/>
+                            <Setter Property="Visibility" TargetName="enabled" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Fill" TargetName="disabled" Value="LightGray"/>
+                            <Setter Property="Fill" TargetName="enabled" Value="LightGray"/>
+                            <Setter Property="Visibility" TargetName="texton" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="textoff" Value="Hidden"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter Property="Fill" TargetName="disabled" Value="Gray"/>
+                            <Setter Property="Fill" TargetName="enabled" Value="Gray"/>
+                        </Trigger>
+                        <Trigger Property="IsSimulated" Value="True">
+                            <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
+                            <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
+                            <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
+                        </Trigger>
+
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
                             <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
@@ -84,89 +171,7 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
-
-
-
-
-
-    <Style TargetType="{x:Type local:AnalogIOCustomControl}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type local:AnalogIOCustomControl}">
-                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <!-- ANALOGWERT: Eingabe oder Anzeige -->
-                        <wpfext:DoubleUpDown Name="valueDisplay"
-                                         Minimum="{TemplateBinding MinValue}"
-                                         Maximum="{TemplateBinding MaxValue}"
-                                         Value="{TemplateBinding Value}"
-                                         Margin="4"
-                                         HorizontalAlignment="Stretch"
-                                         VerticalAlignment="Center"
-                                         ShowButtonSpinner="True"
-                                         IsReadOnly="{TemplateBinding IsOutput}" />
-
-                        <!-- Sekundärinformationen: ApplicationName, DisplayName -->
-                        <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">
-                            <ContentPresenter x:Name="content_primary"
-                                          Content="{TemplateBinding ApplicationName}"
-                                          FontWeight="Bold"
-                                          FontSize="14"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          Margin="{TemplateBinding Padding}" />
-
-                            <ContentPresenter x:Name="content_secondary"
-                                          Content="{TemplateBinding DisplayName}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          Margin="{TemplateBinding Padding}" />
-                        </StackPanel>
-
-                        <!-- SIMULATIONSHINWEIS -->
-                        <Border Name="sim_border"
-                            Grid.ColumnSpan="2"
-                            BorderBrush="Black"
-                            Background="Yellow"
-                            BorderThickness="0.8"
-                            Height="auto"
-                            VerticalAlignment="Bottom"
-                            HorizontalAlignment="Stretch"
-                            Visibility="Hidden">
-                            <TextBlock Text="{TemplateBinding SimulatedText}"
-                                   Name="sim"
-                                   Foreground="Black"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   Visibility="Hidden"/>
-                        </Border>
-                    </Grid>
-
-                    <!-- TRIGGER -->
-                    <ControlTemplate.Triggers>
-                        <!-- Simulation sichtbar -->
-                        <Trigger Property="IsSimulated" Value="True">
-                            <Setter TargetName="sim" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="sim_border" Property="Visibility" Value="Visible"/>
-                        </Trigger>
-
-                        <!-- Optional: Stil ändern bei MouseOver -->
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="valueDisplay" Property="Background" Value="#FFE8E8E8"/>
-                        </Trigger>
-
-                        <!-- Optional: Stil bei IsEnabled=False -->
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="valueDisplay" Property="Opacity" Value="0.6"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
+        </Style>
 
 
 
@@ -185,8 +190,7 @@
 
 
 
-
-    <Style TargetType="{x:Type local:TwoStateCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Style TargetType="{x:Type local:TwoStateCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:TwoStateCustomControl}">

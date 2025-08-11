@@ -36,16 +36,13 @@
                         <WrapPanel Orientation="Horizontal" IsItemsHost="True" ItemWidth="200"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
-                
-                
-                
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <custom:DigitalIOCustomControl DisplayName="{Binding DisplayName}" 
+                        <custom:AnalogIOCustomControl DisplayName="{Binding DisplayName}" 
                                          ApplicationName="{Binding ApplicationName}" 
                                          IsEnabled="{Binding IsSwitchable}" 
                                          IsOutput="{Binding IsOutput}" 
-                                         IsChecked="{Binding DigitalValueTrigger}" 
+                                         AnalogValue="{Binding AnalogValueTrigger}" 
                                          IsSimulated="{Binding Simulated}" 
                                          OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
                                          OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" 

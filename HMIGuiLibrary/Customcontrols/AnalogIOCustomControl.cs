@@ -9,29 +9,6 @@ namespace HMIGuiLibrary.Customcontrols {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
         }
 
-
-        public double AnalogValue {
-            get { return (double)GetValue(AnalogValueProperty); }
-            set { SetValue(AnalogValueProperty, value); }
-        }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         public bool IsSimulated {
             get { return (bool)GetValue(IsSimulatedProperty); }
             set { SetValue(IsSimulatedProperty, value); }
@@ -40,6 +17,11 @@ namespace HMIGuiLibrary.Customcontrols {
         public bool IsOutput {
             get { return (bool)GetValue(IsOutputProperty); }
             set { SetValue(IsOutputProperty, value); }
+        }
+
+        public double AnalogValue {
+            get { return (double)GetValue(AnalogValueProperty); }
+            set { SetValue(AnalogValueProperty, value); }
         }
 
         public string DisplayName {
@@ -67,30 +49,20 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(SimulatedTextProperty, value); }
         }
 
-
-        public static readonly DependencyProperty DoubleValueProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
-
-
-        DependencyProperty.Register(nameof(DoubleValue), typeof(double), typeof(AnalogIOCustomControl),
-        new FrameworkPropertyMetadata(default(double), FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
-
-
-
-
-
-        public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
-        public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
-        public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata(""));
-        public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata(""));
-        public static readonly DependencyProperty OnTextProperty = DependencyProperty.Register("OnText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("On"));
-        public static readonly DependencyProperty OffTextProperty = DependencyProperty.Register("OffText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Off"));
-        public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("Simulated"));
+        public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty AnalogValueProperty = DependencyProperty.Register("AnalogValue", typeof(double), typeof(AnalogIOCustomControl), new PropertyMetadata(0.0));
+        public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
+        public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
+        public static readonly DependencyProperty OnTextProperty = DependencyProperty.Register("OnText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("On"));
+        public static readonly DependencyProperty OffTextProperty = DependencyProperty.Register("OffText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Off"));
+        public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Simulated"));
 
         public void Bind(AnalogIO aio) {
             BindingOperations.SetBinding(this, IsSimulatedProperty, new Binding() { Source = aio, Path = new PropertyPath("Simulated"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsOutputProperty, new Binding() { Source = aio, Path = new PropertyPath("IsOutput"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsEnabledProperty, new Binding() { Source = aio, Path = new PropertyPath("IsSwitchable"), Mode = BindingMode.OneWay });
-            BindingOperations.SetBinding(this, IsCheckedProperty, new Binding() { Source = aio, Path = new PropertyPath("DigitalValueTrigger"), Mode = BindingMode.TwoWay });
+            BindingOperations.SetBinding(this, AnalogValueProperty, new Binding() { Source = aio, Path = new PropertyPath("AnalogValueTrigger"), Mode = BindingMode.TwoWay });
             BindingOperations.SetBinding(this, DisplayNameProperty, new Binding() { Source = aio, Path = new PropertyPath("DisplayName"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, ApplicationNameProperty, new Binding() { Source = aio, Path = new PropertyPath("ApplicationName"), Mode = BindingMode.OneWay });
         }
