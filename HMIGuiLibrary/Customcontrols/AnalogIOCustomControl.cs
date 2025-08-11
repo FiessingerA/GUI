@@ -2,9 +2,11 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using Xceed.Wpf.Toolkit;
+
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class AnalogIOCustomControl : CheckBox {
+    public class AnalogIOCustomControl : DoubleUpDown {
         static AnalogIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
         }
