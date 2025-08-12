@@ -1,4 +1,5 @@
 ﻿using HMIUtilLibrary.IO;
+using System.Security.Policy;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,18 +9,51 @@ using Xceed.Wpf.Toolkit;
 
 namespace HMIGuiLibrary.Customcontrols {
     public class AnalogIOCustomControl : DoubleUpDown {
+
+        public ICommand IncreaseAnalogValueCommand { get; }
+        public ICommand DecreaseAnalogValueCommand { get; }
+
+
         static AnalogIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
         }
 
-        public ICommand IncreaseCommand { get; }
+        public AnalogIOCustomControl() {
+            IncreaseAnalogValueCommand = new RelayCommand(_ => IncreaseAnalogValue(), _ => IsEnabled);
+            DecreaseAnalogValueCommand = new RelayCommand(_ => DecreaseAnalogValue(), _ => IsEnabled);
+        }
 
+        private void IncreaseAnalogValue() {
+            if (AnalogValue + Increment <= Maximum)
+                AnalogValue += Increment;
+        }
 
+        private void DecreaseAnalogValue() {
+            if (AnalogValue - Increment >= Minimum)
+                AnalogValue -= Increment;
+        }
 
+        public class RelayCommand : ICommand {
+            private readonly Action<object> _execute;
+            private readonly Predicate<object> _canExecute;
 
+            public RelayCommand(Action<object> execute, Predicate<object> canExecute = null) {
+                _execute = execute;
+                _canExecute = canExecute;
+            }
 
+            public bool CanExecute(object parameter) => _canExecute == null || _canExecute(parameter);
+            public void Execute(object parameter) => _execute(parameter);
+            public event EventHandler CanExecuteChanged {
+                add { CommandManager.RequerySuggested += value; }
+                remove { CommandManager.RequerySuggested -= value; }
+            }
+        }
 
-
+        public double Increment {
+            get { return (double)GetValue(IncrementProperty); }
+            set { SetValue(IncrementProperty, value); }
+        }
 
         public bool IsSimulated {
             get { return (bool)GetValue(IsSimulatedProperty); }
@@ -71,8 +105,6 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Simulated"));
 
         public void Bind(AnalogIO aio) {
-            
-
 
             BindingOperations.SetBinding(this, IsSimulatedProperty, new Binding() { Source = aio, Path = new PropertyPath("Simulated"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsOutputProperty, new Binding() { Source = aio, Path = new PropertyPath("IsOutput"), Mode = BindingMode.OneWay });
@@ -91,7 +123,6 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
-        IncreaseCommand = new RelayCommand(OnIncrease);
 
     }
 }
