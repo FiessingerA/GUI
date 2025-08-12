@@ -6,6 +6,7 @@ using HMIUtilLibrary.IO;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -21,10 +22,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
-
-            //TranslatedOn = new TranslateableProperty("ON", this, nameof(TranslatedOn), false);
-            //TranslatedOff = new TranslateableProperty("OFF", this, nameof(TranslatedOff), false);
-            //TranslatedSimulated = new TranslateableProperty("SIMULATED", this, nameof(TranslatedSimulated), false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
@@ -69,7 +66,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (cbIODevice.SelectedItem != null && cbIODevice.SelectedItem is IOManager) {
                 IOManager manager = (IOManager)cbIODevice.SelectedItem;
                 cbIOGroup.ItemsSource = manager.Database.AnalogIOGroups;
-                //cbIOGroup.ItemsSource = manager.Database.DigitalIOGroups;
                 if (cbIOGroup.Items.Count > 0) cbIOGroup.SelectedIndex = 0;
                 SelectIOGroup();
             } else {

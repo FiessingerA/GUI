@@ -29,27 +29,65 @@
         <Label x:Name="lblIODeviceHeader" Content="IO Device:" Grid.Column="0" Grid.Row="0" Margin="2"/>
         <Label x:Name="lblIOGroupHeader" Content="IO Group:" Grid.Column="0" Grid.Row="1" Margin="2"/>
 
-        <ScrollViewer Grid.Row="2" Grid.Column="1" Margin="2">
+
+
+        <ScrollViewer Grid.Row="2" Grid.Column="1" Margin="2"
+              VerticalScrollBarVisibility="Auto"
+              HorizontalScrollBarVisibility="Disabled">
             <ItemsControl x:Name="icIOPins">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal" IsItemsHost="True" ItemWidth="200"/>
+                        <WrapPanel Orientation="Horizontal"
+                       IsItemsHost="True"
+                       ItemWidth="300"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
+
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <custom:AnalogIOCustomControl DisplayName="{Binding DisplayName}" 
-                                         ApplicationName="{Binding ApplicationName}" 
-                                         IsEnabled="{Binding IsSwitchable}" 
-                                         IsOutput="{Binding IsOutput}" 
-                                         AnalogValue="{Binding AnalogValueTrigger}" 
-                                         IsSimulated="{Binding Simulated}" 
-                                         OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
-                                         OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" 
-                                         SimulatedText="{Binding ElementName=usercontrol, Path=TranslatedSimulated}"/>
+                        <wpfext:DoubleUpDown Height="30" Width="250" Margin="5" Minimum="-5" Maximum="5" Increment="1" IsEnabled="{Binding IsOutput}" Value="{Binding AnalogValueTrigger, Mode=TwoWay}" FormatString="0.## 'V'">
+                            <wpfext:DoubleUpDown.Style>
+                                <Style TargetType="wpfext:DoubleUpDown">
+                                    <Setter Property="Background" Value="White"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsOutput}" Value="False">
+                                            <Setter Property="Background" Value="LightGray"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsOutput}" Value="True">
+                                            <Setter Property="Background" Value="LightGreen"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Simulated}" Value="True">
+                                            <Setter Property="BorderBrush" Value="Yellow"/>
+                                        </DataTrigger>
+
+                                        
+                                        <DataTrigger Binding="{Binding IsOutput}" Value="false">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="wpfext:DoubleUpDown">
+                                                        <Border 
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="15"
+                                                            Padding="2">
+                                                            <ContentPresenter/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+
+                                        
+                                    </Style.Triggers>
+                                </Style>
+                            </wpfext:DoubleUpDown.Style>
+                        </wpfext:DoubleUpDown>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
+        
+        
     </Grid>
 </UserControl>

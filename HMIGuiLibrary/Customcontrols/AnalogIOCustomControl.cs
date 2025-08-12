@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 using Xceed.Wpf.Toolkit;
 
 
@@ -10,6 +11,15 @@ namespace HMIGuiLibrary.Customcontrols {
         static AnalogIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
         }
+
+        public ICommand IncreaseCommand { get; }
+
+
+
+
+
+
+
 
         public bool IsSimulated {
             get { return (bool)GetValue(IsSimulatedProperty); }
@@ -61,6 +71,9 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Simulated"));
 
         public void Bind(AnalogIO aio) {
+            
+
+
             BindingOperations.SetBinding(this, IsSimulatedProperty, new Binding() { Source = aio, Path = new PropertyPath("Simulated"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsOutputProperty, new Binding() { Source = aio, Path = new PropertyPath("IsOutput"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsEnabledProperty, new Binding() { Source = aio, Path = new PropertyPath("IsSwitchable"), Mode = BindingMode.OneWay });
@@ -68,5 +81,17 @@ namespace HMIGuiLibrary.Customcontrols {
             BindingOperations.SetBinding(this, DisplayNameProperty, new Binding() { Source = aio, Path = new PropertyPath("DisplayName"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, ApplicationNameProperty, new Binding() { Source = aio, Path = new PropertyPath("ApplicationName"), Mode = BindingMode.OneWay });
         }
+
+
+
+
+        private void OnIncrease() {
+            if (this.Value + this.Increment <= this.Maximum) {
+                this.Value = this.Value + this.Increment;
+            }
+        }
+
+        IncreaseCommand = new RelayCommand(OnIncrease);
+
     }
 }
