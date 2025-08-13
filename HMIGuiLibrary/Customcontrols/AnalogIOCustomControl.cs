@@ -5,10 +5,11 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using Xceed.Wpf.Toolkit;
-
+using System.ComponentModel;
+using HMIUtilLibrary.Logging;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class AnalogIOCustomControl : DoubleUpDown {
+    public class AnalogIOCustomControl : DoubleUpDown, INotifyPropertyChanged {
 
         public ICommand IncreaseAnalogValueCommand { get; }
         public ICommand DecreaseAnalogValueCommand { get; }
@@ -16,6 +17,7 @@ namespace HMIGuiLibrary.Customcontrols {
 
         static AnalogIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
+
         }
 
         public AnalogIOCustomControl() {
@@ -26,6 +28,7 @@ namespace HMIGuiLibrary.Customcontrols {
         private void IncreaseAnalogValue() {
             if (AnalogValue + Increment <= Maximum)
                 AnalogValue += Increment;
+            Logger.LogError($"{AnalogValue}");
         }
 
         private void DecreaseAnalogValue() {
@@ -114,15 +117,16 @@ namespace HMIGuiLibrary.Customcontrols {
             BindingOperations.SetBinding(this, ApplicationNameProperty, new Binding() { Source = aio, Path = new PropertyPath("ApplicationName"), Mode = BindingMode.OneWay });
         }
 
-
-
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
 
         private void OnIncrease() {
             if (this.Value + this.Increment <= this.Maximum) {
                 this.Value = this.Value + this.Increment;
             }
         }
-
-
     }
 }

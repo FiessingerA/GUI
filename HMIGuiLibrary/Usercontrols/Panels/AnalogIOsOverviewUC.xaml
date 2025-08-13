@@ -42,15 +42,17 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <custom:AnalogIOCustomControl DisplayName="{Binding DisplayName}" 
-                                             ApplicationName="{Binding ApplicationName}" 
-                                             IsEnabled="{Binding IsSwitchable}" 
-                                             IsOutput="{Binding IsOutput}" 
-                                             AnalogValue="{Binding AnalogValueTrigger}" 
-                                             IsSimulated="{Binding Simulated}" 
-                                             OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
-                                             OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" 
-                                             SimulatedText="{Binding ElementName=usercontrol, Path=TranslatedSimulated}"/>
+                        <custom:AnalogIOCustomControl
+                            Margin="10,10,10,10"
+                            DisplayName="{Binding DisplayName}" 
+                            ApplicationName="{Binding ApplicationName}" 
+                            IsEnabled="{Binding IsSwitchable}" 
+                            IsOutput="{Binding IsOutput}" 
+                            AnalogValue="{Binding AnalogValueTrigger}" 
+                            IsSimulated="{Binding Simulated}" 
+                            OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
+                            OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" 
+                            SimulatedText="{Binding ElementName=usercontrol, Path=TranslatedSimulated}"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
