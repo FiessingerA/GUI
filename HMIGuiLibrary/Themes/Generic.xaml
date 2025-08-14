@@ -245,4 +245,16 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style TargetType="{x:Type local:TranslatedLabel}" BasedOn="{StaticResource {x:Type Label}}"/>
+
+    <Style TargetType="{x:Type local:TranslatedTextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}"/>
+
+    <Style TargetType="{x:Type local:TranslatedButton}" BasedOn="{StaticResource {x:Type Button}}"/>
+
+    <Style TargetType="{x:Type local:TranslatedCheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}"/>
+
+    <Style TargetType="{x:Type local:TranslatedRadioButton}" BasedOn="{StaticResource {x:Type RadioButton}}"/>
+
+    <Style TargetType="{x:Type local:TranslatedWindow}" BasedOn="{StaticResource {x:Type Window}}"/>
 </ResourceDictionary>

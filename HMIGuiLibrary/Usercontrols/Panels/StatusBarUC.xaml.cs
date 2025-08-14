@@ -6,7 +6,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
@@ -19,23 +18,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             SetNotificationLevel(CellSetup.GetNotificationsLevel());
             SetRunningTask(CellSetup.CurrentTask);
-            lblCurrentUser.Content = CellSetup.CurrentUser?.Username;
+            lblCurrentUser.TranslationSource = ETranslationSource.DoNotTranslate;
+            lblCurrentUser.TranslationKey = CellSetup.CurrentUser?.Username.ToString()!;            
 
             CellSetup.CellTaskStartingEvent += CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent += CellTaskEndedEvent;
             CellSetup.NotificationLevelChangedEvent += NotificationLevelChangedEvent;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblNotificationLevelHeader.Content = Translate.ApplyCore("NOTIFICATION_LEVEL") + ":";
-            lblRunningTaskHeader.Content = Translate.ApplyCore("RUNNING_TASK") + ":";
-            lblRunningTask.Content = CellSetup.CurrentTask != null ? CellSetup.CurrentTask.ToString() : Translate.ApplyCore("NO_TASK_RUNNING");
-            lblCurrentUserHeader.Content = Translate.ApplyCore("CURRENT_USER") + ":";
-            btnLogout.Content = Translate.ApplyCore("LOGOUT");
-            SetNotificationLevel(CellSetup.GetNotificationsLevel());
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -60,7 +48,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void SetNotificationLevel(ENotificationSeverity? level) {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                lblNotificationLevel.Content = (level != null ? Translate.ApplyCore(((ENotificationSeverity)level).GetTranslationKey()) : Translate.ApplyCore("NO_NOTIFICATIONS"));
+                lblNotificationLevel.TranslationKey = level != null ? ((ENotificationSeverity)level).GetTranslationKey() : "NO_NOTIFICATIONS";
                 lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
                 lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? Brushes.Red : (level >= ENotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
             }), DispatcherPriority.Normal);
@@ -68,7 +56,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void SetRunningTask(CellTask? task) {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                lblRunningTask.Content = task != null ? task.ToString() : Translate.ApplyCore("NO_TASK_RUNNING");
+                if (CellSetup.CurrentTask != null) {
+                    lblRunningTask.TranslationSource = ETranslationSource.DoNotTranslate;
+                    lblRunningTask.TranslationKey = CellSetup.CurrentTask.ToString()!;
+                } else {
+                    lblRunningTask.TranslationSource = ETranslationSource.Core;
+                    lblRunningTask.TranslationKey = "NO_TASK_RUNNING";
+                }
             }), DispatcherPriority.Normal);
         }
 
@@ -76,7 +70,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             CellSetup.CellTaskStartingEvent -= CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent -= CellTaskEndedEvent;
             CellSetup.NotificationLevelChangedEvent -= NotificationLevelChangedEvent;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }

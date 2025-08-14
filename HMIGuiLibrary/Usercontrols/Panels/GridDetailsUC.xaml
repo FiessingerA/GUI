@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
@@ -19,7 +20,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Button x:Name="btnSetAllGridCells" Content="Set all grid cells" Grid.Row="0" Grid.Column="2" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
+        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="SET_ALL_GRID_CELLS" Grid.Row="0" Grid.Column="2" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
 
         <ComboBox x:Name="cmbGridLayer" Grid.Row="0" Grid.Column="0" Margin="2" SelectionChanged="cmbGridLayer_SelectionChanged">
             <ComboBox.Resources>

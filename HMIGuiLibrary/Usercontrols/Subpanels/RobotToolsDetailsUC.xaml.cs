@@ -6,7 +6,6 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
@@ -19,10 +18,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -38,17 +35,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             btnSelectTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             btnRemoveTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             cbPreviewToolList.SelectedIndex = 0;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblCurrentToolHeader.Content = Translate.ApplyCore("CURRENT_TOOL") + ":";
-            lblCurrentToolIDHeader.Content = Translate.ApplyCore("ID") + ":";
-            lblCurrentToolFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
-            lblPreviewToolHeader.Content = Translate.ApplyCore("PREVIEW_TOOL") + ":";
-            lblPreviewToolIDHeader.Content = Translate.ApplyCore("ID") + ":";
-            lblPreviewToolFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
-            btnSelectTool.Content = Translate.ApplyCore("SELECT_TOOL");
-            btnRemoveTool.Content = Translate.ApplyCore("REMOVE_TOOL");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -121,7 +107,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }

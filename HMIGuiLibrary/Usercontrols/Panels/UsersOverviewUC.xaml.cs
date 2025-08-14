@@ -26,10 +26,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -43,14 +41,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
             cbList.SelectedIndex = -1;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnCreate.Content = Translate.ApplyCore("CREATE");
-            btnEdit.Content = Translate.ApplyCore("EDIT");
-            btnDelete.Content = Translate.ApplyCore("DELETE");
-            btnApply.Content = Translate.ApplyCore("APPLY");
-            btnCancel.Content = Translate.ApplyCore("CANCEL");
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -134,7 +124,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Delete_Click(object sender, RoutedEventArgs e) {
             if (cbList.SelectedItem is User user && CellSetup.LicenceCheckLazy(true)) {
-                MessageBoxResult result = MessageBox.Show(Translate.ApplyCore("DELETE_USER_CONFIRM_{user}", "{user}", user.Username.Text), Translate.ApplyCore("DELETE_USER_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult result = MessageBox.Show(Translate.Instance.ApplyCore("DELETE_USER_CONFIRM_{user}", "{user}", user.Username.Text), Translate.Instance.ApplyCore("DELETE_USER_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
                     CellSetup.DeleteUser(user);
                     btnEdit.IsEnabled = false;
@@ -144,7 +134,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }

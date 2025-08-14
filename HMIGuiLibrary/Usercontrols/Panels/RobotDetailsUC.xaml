@@ -5,8 +5,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
-             xmlns:subelem="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="900" Loaded="OnLoaded">
     <Grid>
@@ -25,39 +25,40 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblDisplayNameHeader" Grid.Row="1" Grid.Column="1" Content="Display Name:"/>
-        <Label x:Name="lblIDHeader" Grid.Row="2" Grid.Column="1" Content="ID:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$DISPLAY_NAME]:"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$ID]:"/>
 
         <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+
         <TabControl Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="2">
 
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderStatus}" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="STATUS" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotStatusDetailsUC x:Name="ucStatusDetails" />
+                <subpanels:RobotStatusDetailsUC x:Name="ucStatusDetails" />
             </TabItem>
 
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderPose}" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="POSE" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotPoseDetailsUC x:Name="ucPoseDetails" />
+                <subpanels:RobotPoseDetailsUC x:Name="ucPoseDetails" />
             </TabItem>
 
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderJoints}" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="JOINTS" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotJointsDetailsUC x:Name="ucJointsDetails" />
+                <subpanels:RobotJointsDetailsUC x:Name="ucJointsDetails" />
             </TabItem>
 
             <TabItem x:Name="tiTCP">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=usercontrol, Path=TranslatedHeaderActiveTool}" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="ACTIVE_TOOL" FontSize="16" />
                 </TabItem.Header>
-                <subelem:RobotToolsDetailsUC  x:Name="ucToolDetails" />
+                <subpanels:RobotToolsDetailsUC  x:Name="ucToolDetails" />
             </TabItem>
 
         </TabControl>

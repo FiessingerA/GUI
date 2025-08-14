@@ -15,21 +15,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
             Load();
         }
 
         private void Load() {
             cbSchema.ItemsSource = CellSetup.RecipeSchemas;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblNameHeader.Content = Translate.ApplyCore("NAME") + ":";
-            lblSchemaHeader.Content = Translate.ApplyCore("SCHEMA") + ":";
-            lblParametersHeader.Content = Translate.ApplyCore("PARAMETERS") + ":";
-            btnParametersReset.Content = Translate.ApplyCore("RESET");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -64,7 +54,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                     r.Parameters = JsonNode.Parse(tbParameters.Text)?.Root!;
                     return true;
                 } catch (System.Text.Json.JsonException e) {
-                    MessageBox.Show(Translate.ApplyCore("RECIPE_PARAMETER_ERROR") + ":\n" + e.Message, Translate.ApplyCore("RECIPE_PARAMETER_ERROR_HEADER"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Translate.Instance.ApplyCore("RECIPE_PARAMETER_ERROR") + ":\n" + e.Message, Translate.Instance.ApplyCore("RECIPE_PARAMETER_ERROR_HEADER"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;
                 }
             } else {
@@ -73,7 +63,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+            
         }
 
         private void btnParametersReset_Click(object sender, RoutedEventArgs e) {

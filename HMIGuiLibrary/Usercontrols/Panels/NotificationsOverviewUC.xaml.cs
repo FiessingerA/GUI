@@ -23,10 +23,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            AcknowledgeButtonText = new TranslateableProperty("ACKNOWLEDGE", this, nameof(AcknowledgeButtonText), false);
-            SeverityHeader = new TranslateableProperty("SEVERITY", this, nameof(SeverityHeader), false);
-            DisplayNameHeader = new TranslateableProperty("DISPLAY_NAME", this, nameof(DisplayNameHeader), false);
-            DescriptionHeader = new TranslateableProperty("DESCRIPTION", this, nameof(DescriptionHeader), false);
+            AcknowledgeButtonText = new TranslateableProperty("ACKNOWLEDGE", this, nameof(AcknowledgeButtonText), ETranslationSource.Core);
+            SeverityHeader = new TranslateableProperty("SEVERITY", this, nameof(SeverityHeader), ETranslationSource.Core);
+            DisplayNameHeader = new TranslateableProperty("DISPLAY_NAME", this, nameof(DisplayNameHeader), ETranslationSource.Core);
+            DescriptionHeader = new TranslateableProperty("DESCRIPTION", this, nameof(DescriptionHeader), ETranslationSource.Core);
 
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
@@ -60,6 +60,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+            AcknowledgeButtonText.Dispose();
+            SeverityHeader.Dispose();
+            DisplayNameHeader.Dispose();
+            DescriptionHeader.Dispose();
         }
     }
 }

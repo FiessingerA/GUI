@@ -1,11 +1,11 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Exceptions;
 using System.Windows;
 using System.Windows.Input;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Windows {
-    public partial class LoginWindow : Window {
+    public partial class LoginWindow : TranslatedWindow {
 
         public LoginWindow() {
             InitializeComponent();
@@ -14,16 +14,7 @@ namespace HMIGuiLibrary.Windows {
             WindowStyle = CellSetup.GeneralMainWindowStyle;
             ResizeMode = CellSetup.GeneralMainWindowResizeMode;
 
-            LoadTranslation();
-
             SetDefault("", "");
-        }
-
-        private void LoadTranslation() {
-            Title = Translate.ApplyCore("LOGIN");
-            lblUsernameHeader.Content = Translate.ApplyCore("USERNAME") + ":";
-            lblPasswordHeader.Content = Translate.ApplyCore("PASSWORD") + ":";
-            btnLogin.Content = Translate.ApplyCore("LOGIN");
         }
 
         public void SetDefault(string username, string password) {
@@ -43,7 +34,7 @@ namespace HMIGuiLibrary.Windows {
                 CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
                 Close();
             } catch (InvalidCredentials) {
-                lblMessage.Content = Translate.ApplyCore("INVALID_USERNAME_OR_PASSWORD");
+                lblMessage.TranslationKey = "INVALID_USERNAME_OR_PASSWORD";
                 tbPassword.Password = "";
                 tbPassword.Focus();
                 Thread.Sleep(1000);

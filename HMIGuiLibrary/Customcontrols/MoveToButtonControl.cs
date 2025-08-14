@@ -3,7 +3,6 @@ using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Exceptions;
 using HMIUtilLibrary.Robots;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -21,7 +20,7 @@ namespace HMIGuiLibrary.Customcontrols {
         FAILED
     }
 
-    public class MoveToButtonControl : Button {
+    public class MoveToButtonControl : TranslatedButton {
         static MoveToButtonControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(MoveToButtonControl), new FrameworkPropertyMetadata(typeof(MoveToButtonControl)));
         }

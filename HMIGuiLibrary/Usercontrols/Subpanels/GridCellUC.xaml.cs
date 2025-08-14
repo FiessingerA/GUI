@@ -45,7 +45,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public GridCellUC(GridCell cell_) {
             Cell = cell_;
-            TranslatedGridCellState = new TranslateableProperty(Cell.CellState.GetTranslationKey(), this, nameof(TranslatedGridCellState), false);
+            TranslatedGridCellState = new TranslateableProperty(Cell.CellState.GetTranslationKey(), this, nameof(TranslatedGridCellState), ETranslationSource.Core);
 
             InitializeComponent();
             Update();

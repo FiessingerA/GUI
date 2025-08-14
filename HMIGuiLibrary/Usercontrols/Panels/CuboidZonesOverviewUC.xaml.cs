@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using CuboidZone = HMIUtilLibrary.Datatypes.Cell.CuboidZone;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class CuboidZonesOverviewUC : UserControl {
@@ -21,10 +20,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -37,13 +34,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnCancel.IsEnabled = false;
             chkVisible.IsEnabled = false;
             cbList.SelectedIndex = -1;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnEdit.Content = Translate.ApplyCore("EDIT");
-            btnApply.Content = Translate.ApplyCore("APPLY");
-            btnCancel.Content = Translate.ApplyCore("CANCEL");
-            chkVisible.Content = Translate.ApplyCore("VISIBLE_IN_SCENE");
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -111,7 +101,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 

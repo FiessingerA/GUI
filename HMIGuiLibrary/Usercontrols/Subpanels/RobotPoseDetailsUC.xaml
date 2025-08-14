@@ -5,35 +5,33 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
-             xmlns:subelem="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
-             xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="900" Loaded="OnLoaded">
     
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="30"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="30"/>
-                    <RowDefinition Height="30"/>
-                    <RowDefinition Height="auto"/>
-                </Grid.RowDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
 
-                <Label x:Name="lblCurrentTCPInRefFrameHeader" Grid.Row="0" Grid.Column="0" Content="Current TCP (in reference frame):"/>
-                <Label x:Name="lblConfigHeader" Grid.Row="3" Grid.Column="0" Content="Current Config:"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_TCP_IN_REF_FRAME]:"/>
+        <custom:TranslatedLabel x:Name="lblConfigHeader" Grid.Row="3" Grid.Column="0" TranslationKey="[$CURRENT_CONFIG]:"/>
 
-                <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
+        <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
 
-                <Button x:Name="btnCopyPose" Content="Copy" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyPose_Click"/>
+        <custom:TranslatedButton TranslationKey="COPY" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyPose_Click"/>
 
-                <subelem:PoseDataUC x:Name="ucPose" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
-                <subelem:ConfigDataUC x:Name="ucConfig" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
-            </Grid>
-            
+        <subpanels:PoseDataUC x:Name="ucPose" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
+        <subpanels:ConfigDataUC x:Name="ucConfig" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
+    </Grid>
 </UserControl>

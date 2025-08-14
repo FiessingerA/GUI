@@ -1,6 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using System.ComponentModel;
-using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
@@ -12,38 +10,22 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
             Load();
         }
 
         private void Load() {
-            cbLanguages.ItemsSource = Translate.LanguageCodes;
-            cbLanguages.SelectedItem = Translate.CurrentLanguageCode;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblLanguageHeader.Content = Translate.ApplyCore("LANGUAGE") + ":";
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            cbLanguages.ItemsSource = Translate.Instance.LanguageCodes;
+            cbLanguages.SelectedItem = Translate.Instance.CurrentLanguageCode;
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (CellSetup.LicenceCheckLazy(true)) {
-                if (cbLanguages.SelectedItem != null && cbLanguages.SelectedItem is string) {
-                    Translate.LoadTranslation((string)cbLanguages.SelectedItem);
+                if (cbLanguages.SelectedItem is string language_code) {
+                    Translate.Instance.LoadTranslation(language_code);
                 } else {
-                    Translate.LoadTranslation("en");
+                    Translate.Instance.LoadTranslation("en");
                 }
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }

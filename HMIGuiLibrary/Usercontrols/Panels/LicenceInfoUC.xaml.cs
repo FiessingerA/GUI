@@ -17,10 +17,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public LicenceInfoUC() {
             InitializeComponent();
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -34,15 +32,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 LicenceData ld = LicenceManagement.GetLicenceData();
                 tbLicenceKey.Text = ld.LicenceId;
             } catch {
-                tbLicenceKey.Text = Translate.ApplyCore("NO_ACTIVATED_LICENCE");
+                tbLicenceKey.Text = Translate.Instance.ApplyCore("NO_ACTIVATED_LICENCE");
             }
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblLicenceKeyHeader.Content = Translate.ApplyCore("LICENCE_KEY") + ":";
-            btnRequestLicenceClearance.Content = Translate.ApplyCore("CREATE_LICENCE_CLEARANCE_REQUEST");
-            btnActivateLicence.Content = Translate.ApplyCore("LICENCE_ACTIVATE");
-            btnDeleteLicence.Content = Translate.ApplyCore("LICENCE_DELETE");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -50,7 +41,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
@@ -68,7 +58,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 try {
                     LicenceData licence_data = LicenceManagement.ValidateClearance(open_file_dialog.FileName);
                     LicenceManagement.ActivateClearance(open_file_dialog.FileName);
-                    MessageBox.Show(Translate.ApplyCore("LICENCE_ACTIVATED_FOR_KEY_{key}", "{key}", licence_data.LicenceId) + Environment.NewLine + Translate.ApplyCore("RESTART_APPLICATION"), Translate.ApplyCore("LICENCE_ACTIVATION"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(Translate.Instance.ApplyCore("LICENCE_ACTIVATED_FOR_KEY_{key}", "{key}", licence_data.LicenceId) + Environment.NewLine + Translate.Instance.ApplyCore("RESTART_APPLICATION"), Translate.Instance.ApplyCore("LICENCE_ACTIVATION"), MessageBoxButton.OK, MessageBoxImage.Information);
                 } catch (LicenceException le) {
                     MessageBox.Show(le.Message, "Licence Exception", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
@@ -80,12 +70,16 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void btnDeleteLicence_Click(object sender, RoutedEventArgs e) {
             try {
                 LicenceData ld = LicenceManagement.GetLicenceData();
+
+                MessageBoxResult result = MessageBox.Show(Translate.Instance.ApplyCore("LICENCE_DELETE_CONFIRM_{key}", "{key}", ld.LicenceId), Translate.Instance.ApplyCore("LICENCE_DELETION"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result != MessageBoxResult.Yes) return;
+
                 LicenceManagement.DeleteLicence(ld.LicenceId);
                 Load();
-                MessageBox.Show(Translate.ApplyCore("LICENCE_DELETED"), Translate.ApplyCore("LICENCE_DELETION"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Translate.Instance.ApplyCore("LICENCE_DELETED"), Translate.Instance.ApplyCore("LICENCE_DELETION"), MessageBoxButton.OK, MessageBoxImage.Information);
                 CellSetup.LicenceCheckStrict(true);
             } catch {
-                tbLicenceKey.Text = Translate.ApplyCore("NO_ACTIVATED_LICENCE");
+                tbLicenceKey.Text = Translate.Instance.ApplyCore("NO_ACTIVATED_LICENCE");
             }
         }
     }

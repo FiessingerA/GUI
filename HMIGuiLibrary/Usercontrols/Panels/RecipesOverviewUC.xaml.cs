@@ -26,10 +26,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -42,14 +40,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
             cbListRecipeSchemas.SelectedIndex = 0;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnCreate.Content = Translate.ApplyCore("CREATE");
-            btnEdit.Content = Translate.ApplyCore("EDIT");
-            btnDelete.Content = Translate.ApplyCore("DELETE");
-            btnApply.Content = Translate.ApplyCore("APPLY");
-            btnCancel.Content = Translate.ApplyCore("CANCEL");
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -154,7 +144,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Delete_Click(object sender, RoutedEventArgs e) {
             if (cbListRecipes.SelectedItem is Recipe recipe && CellSetup.LicenceCheckLazy(true)) {
-                MessageBoxResult result = MessageBox.Show(Translate.ApplyCore("DELETE_RECIPE_CONFIRM_{recipe}", "{recipe}", recipe.Name.Text), Translate.ApplyCore("DELETE_RECIPE_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult result = MessageBox.Show(Translate.Instance.ApplyCore("DELETE_RECIPE_CONFIRM_{recipe}", "{recipe}", recipe.Name.Text), Translate.Instance.ApplyCore("DELETE_RECIPE_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
                     CellSetup.Recipes[recipe.Schema.Id].Remove(recipe);
                     CellSetup.SaveRecipes();
@@ -166,7 +156,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }

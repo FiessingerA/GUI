@@ -36,24 +36,20 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             cbEllbow.Items.Clear();
             cbWrist.Items.Clear();
 
-            AddKey(cbShoulder, EConfigState.Keep, Translate.ApplyCore("CONFIG_KEEP_CURRENT"), shoulder_enum_to_str);
-            AddKey(cbShoulder, EConfigState.First, Translate.ApplyCore("CONFIG_LEFTY"), shoulder_enum_to_str);
-            AddKey(cbShoulder, EConfigState.Second, Translate.ApplyCore("CONFIG_RIGHTY"), shoulder_enum_to_str);
-            AddKey(cbShoulder, EConfigState.Both, Translate.ApplyCore("CONFIG_BOTH"), shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.Keep, Translate.Instance.ApplyCore("CONFIG_KEEP_CURRENT"), shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.First, Translate.Instance.ApplyCore("CONFIG_LEFTY"), shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.Second, Translate.Instance.ApplyCore("CONFIG_RIGHTY"), shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.Both, Translate.Instance.ApplyCore("CONFIG_BOTH"), shoulder_enum_to_str);
 
-            AddKey(cbEllbow, EConfigState.Keep, Translate.ApplyCore("CONFIG_KEEP_CURRENT"), ellbow_enum_to_str);
-            AddKey(cbEllbow, EConfigState.First, Translate.ApplyCore("CONFIG_UP"), ellbow_enum_to_str);
-            AddKey(cbEllbow, EConfigState.Second, Translate.ApplyCore("CONFIG_DOWN"), ellbow_enum_to_str);
-            AddKey(cbEllbow, EConfigState.Both, Translate.ApplyCore("CONFIG_BOTH"), ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.Keep, Translate.Instance.ApplyCore("CONFIG_KEEP_CURRENT"), ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.First, Translate.Instance.ApplyCore("CONFIG_UP"), ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.Second, Translate.Instance.ApplyCore("CONFIG_DOWN"), ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.Both, Translate.Instance.ApplyCore("CONFIG_BOTH"), ellbow_enum_to_str);
 
-            AddKey(cbWrist, EConfigState.Keep, Translate.ApplyCore("CONFIG_KEEP_CURRENT"), wrist_enum_to_str);
-            AddKey(cbWrist, EConfigState.First, Translate.ApplyCore("CONFIG_FLIP"), wrist_enum_to_str);
-            AddKey(cbWrist, EConfigState.Second, Translate.ApplyCore("CONFIG_NO_FLIP"), wrist_enum_to_str);
-            AddKey(cbWrist, EConfigState.Both, Translate.ApplyCore("CONFIG_BOTH"), wrist_enum_to_str);
-
-            lblShoulder.Content = Translate.ApplyCore("CONFIG_TYPE_SHOULDER") + ":";
-            lblEllbow.Content = Translate.ApplyCore("CONFIG_TYPE_ELLBOW") + ":";
-            lblWrist.Content = Translate.ApplyCore("CONFIG_TYPE_WRIST") + ":";
+            AddKey(cbWrist, EConfigState.Keep, Translate.Instance.ApplyCore("CONFIG_KEEP_CURRENT"), wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.First, Translate.Instance.ApplyCore("CONFIG_FLIP"), wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.Second, Translate.Instance.ApplyCore("CONFIG_NO_FLIP"), wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.Both, Translate.Instance.ApplyCore("CONFIG_BOTH"), wrist_enum_to_str);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {

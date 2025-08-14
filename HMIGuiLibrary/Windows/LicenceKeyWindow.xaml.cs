@@ -1,25 +1,15 @@
-﻿using LicencingLib;
+﻿using HMIGuiLibrary.Customcontrols;
+using LicencingLib;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using System.Windows;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Windows {
-    public partial class LicenceKeyWindow : Window {
+    public partial class LicenceKeyWindow : TranslatedWindow {
 
         public LicenceKeyWindow() {
             InitializeComponent();
 
-            LoadTranslation();
-
             tbLicenceKey.Focus();
-        }
-
-        private void LoadTranslation() {
-            Title = Translate.ApplyCore("LICENCE_KEY");
-            lblEnterLicenceKey.Content = Translate.ApplyCore("ENTER_LICENCE_KEY") + ":";
-            btnConfirm.Content = Translate.ApplyCore("CONFIRM");
-            btnCancel.Content = Translate.ApplyCore("CANCEL");
-            btnPaste.Content = Translate.ApplyCore("PASTE");
         }
 
         private void btnApply_Click(object sender, RoutedEventArgs e) {
