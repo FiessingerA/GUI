@@ -24,19 +24,19 @@ namespace HMIGuiLibrary.Windows {
             }
 
             if (string.IsNullOrWhiteSpace(tbPassword.Password) || string.IsNullOrWhiteSpace(tbPasswordConfirmed.Password)) {
-                lblMessage.TranslationKey = "PASSWORD_INVALID";
+                lblMessage.TranslationKey = "[$PASSWORD_INVALID]";
                 return;
             }
 
             if (!tbPassword.Password.Equals(tbPasswordConfirmed.Password)) {
-                lblMessage.TranslationKey = "PASSWORD_MISMATCH";
+                lblMessage.TranslationKey = "[$PASSWORD_MISMATCH]";
                 return;
             }
 
             User user = new User(tbUsername.Text, tbPassword.Password, role_id);
             try {
                 CellSetup.AddUser(user);
-                MessageBox.Show(Translate.Instance.ApplyCore("USER_ADDED_SUCCESS"), Translate.Instance.ApplyCore("USER_ADDED_HEADER"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Translate.Instance.Apply("[$USER_ADDED_SUCCESS]"), Translate.Instance.Apply("[$USER_ADDED_HEADER]"), MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
             } catch (UserDoesAlreadyExist udae_ex) {
                 lblMessage.Content = udae_ex.Message;

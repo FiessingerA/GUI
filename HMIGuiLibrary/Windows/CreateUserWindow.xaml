@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
-        TranslationKeyTitle="CREATE_USER" Height="300" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        TranslationKeyTitle="[$CREATE_USER]" Height="300" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -61,8 +61,8 @@
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
 
-            <custom:TranslatedButton TranslationKey="CONFIRM" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnConfirm_Click" IsDefault="True"/>
-            <custom:TranslatedButton TranslationKey="CANCEL" Grid.Row="0" Grid.Column="3" Margin="2" Click="btnCancel_Click"/>
+            <custom:TranslatedButton TranslationKey="[$CONFIRM]" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnConfirm_Click" IsDefault="True"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="0" Grid.Column="3" Margin="2" Click="btnCancel_Click"/>
         </Grid>
     </Grid>
 </custom:TranslatedWindow>

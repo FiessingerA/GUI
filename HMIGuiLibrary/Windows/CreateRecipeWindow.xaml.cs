@@ -31,13 +31,13 @@ namespace HMIGuiLibrary.Windows {
                 try {
                     CreatedRecipe.Parameters = JsonNode.Parse(tbParameters.Text)?.Root!;
                 } catch (System.Text.Json.JsonException ex) {
-                    MessageBox.Show(Translate.Instance.ApplyCore("RECIPE_PARAMETER_ERROR") + ":\n" + ex.Message, Translate.Instance.ApplyCore("RECIPE_PARAMETER_ERROR_HEADER"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Translate.Instance.Apply("[$RECIPE_PARAMETER_ERROR]") + ":\n" + ex.Message, Translate.Instance.Apply("[$RECIPE_PARAMETER_ERROR_HEADER]"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 CellSetup.Recipes[schema.Id].Add(CreatedRecipe);
                 CellSetup.SaveRecipes();
-                MessageBox.Show(Translate.Instance.ApplyCore("RECIPE_ADDED_SUCCESS"), Translate.Instance.ApplyCore("RECIPE_ADDED_HEADER"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Translate.Instance.Apply("[$RECIPE_ADDED_SUCCESS]"), Translate.Instance.Apply("[$RECIPE_ADDED_HEADER]"), MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
             }
         }

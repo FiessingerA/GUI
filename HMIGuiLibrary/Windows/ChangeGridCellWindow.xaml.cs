@@ -21,10 +21,10 @@ namespace HMIGuiLibrary.Windows {
             LoadTranslation(null, EventArgs.Empty);
 
             lblGridName.Content = cell_.ParentGridLayer.ParentGrid.DisplayName.Text;
-            lblGridLayer.Content = Translate.Instance.ApplyCore("LAYER") + " " + cell_.ParentGridLayer.Id;
+            lblGridLayer.Content = Translate.Instance.Apply("[$LAYER]") + " " + cell_.ParentGridLayer.Id;
             cells.Add(cell_);
             lblCellId.Content = cell_.Id;
-            cmbNewCellState.SelectedItem = Translate.Instance.ApplyCore(cell_.CellState.GetTranslationKey());
+            cmbNewCellState.SelectedItem = Translate.Instance.Apply("[$" + cell_.CellState.GetTranslationKey() + "]");
             tbNewCellContent.Text = cell_.CellContent;
             tbNewCellContent.IsEnabled = true;
         }
@@ -37,13 +37,13 @@ namespace HMIGuiLibrary.Windows {
             LoadTranslation(null, EventArgs.Empty);
 
             lblGridName.Content = grid_layer.ParentGrid.DisplayName.Text;
-            lblGridLayer.Content = Translate.Instance.ApplyCore("LAYER") + " " + grid_layer.Id;
+            lblGridLayer.Content = Translate.Instance.Apply("[$LAYER]") + " " + grid_layer.Id;
 
             foreach (GridCell cell in grid_layer.Cells) {
                 cells.Add(cell);
             }
 
-            lblCellId.Content = Translate.Instance.ApplyCore("GRID_CELLS_MULTIPLE");
+            lblCellId.Content = Translate.Instance.Apply("[$GRID_CELLS_MULTIPLE]");
             cmbNewCellState.SelectedIndex = -1;
             tbNewCellContent.Text = "";
             tbNewCellContent.IsEnabled = false;
@@ -57,14 +57,14 @@ namespace HMIGuiLibrary.Windows {
             LoadTranslation(null, EventArgs.Empty);
 
             lblGridName.Content = grid.DisplayName.Text;
-            lblGridLayer.Content = Translate.Instance.ApplyCore("GRID_LAYERS_MULTIPLE");
+            lblGridLayer.Content = Translate.Instance.Apply("[$GRID_LAYERS_MULTIPLE]");
 
             foreach (GridLayer layer in grid.GridLayers) {
                 foreach (GridCell cell in layer.Cells) {
                     cells.Add(cell);
                 }
             }
-            lblCellId.Content = Translate.Instance.ApplyCore("GRID_CELLS_MULTIPLE");
+            lblCellId.Content = Translate.Instance.Apply("[$GRID_CELLS_MULTIPLE]");
             cmbNewCellState.SelectedIndex = -1;
             tbNewCellContent.Text = "";
             tbNewCellContent.IsEnabled = false;
@@ -75,8 +75,8 @@ namespace HMIGuiLibrary.Windows {
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
 
-            lblGridName.Content = Translate.Instance.ApplyCore("GRIDS_MULTIPLE");
-            lblGridLayer.Content = Translate.Instance.ApplyCore("GRID_LAYERS_MULTIPLE");
+            lblGridName.Content = Translate.Instance.Apply("[$GRIDS_MULTIPLE]");
+            lblGridLayer.Content = Translate.Instance.Apply("[$GRID_LAYERS_MULTIPLE]");
 
             LoadTranslation(null, EventArgs.Empty);
             foreach (HMIUtilLibrary.Datatypes.Cell.Grid grid in grids) {
@@ -86,7 +86,7 @@ namespace HMIGuiLibrary.Windows {
                     }
                 }
             }
-            lblCellId.Content = Translate.Instance.ApplyCore("GRID_CELLS_MULTIPLE");
+            lblCellId.Content = Translate.Instance.Apply("[$GRID_CELLS_MULTIPLE]");
             cmbNewCellState.SelectedIndex = -1;
             tbNewCellContent.Text = "";
             tbNewCellContent.IsEnabled = false;
@@ -102,13 +102,13 @@ namespace HMIGuiLibrary.Windows {
             cmbNewCellState.Items.Clear();
             str_to_enum.Clear();
             enum_to_str.Clear();
-            AddKey(cmbNewCellState, EGridCellState.Empty, Translate.Instance.ApplyCore(EGridCellState.Empty.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.Raw, Translate.Instance.ApplyCore(EGridCellState.Raw.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.Processed, Translate.Instance.ApplyCore(EGridCellState.Processed.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.Good, Translate.Instance.ApplyCore(EGridCellState.Good.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.Bad, Translate.Instance.ApplyCore(EGridCellState.Bad.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.Deactivated, Translate.Instance.ApplyCore(EGridCellState.Deactivated.GetTranslationKey()));
-            AddKey(cmbNewCellState, EGridCellState.Custom, Translate.Instance.ApplyCore(EGridCellState.Custom.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Empty, Translate.Instance.Apply("[$" + EGridCellState.Empty.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Raw, Translate.Instance.Apply("[$" + EGridCellState.Raw.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Processed, Translate.Instance.Apply("[$" + EGridCellState.Processed.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Good, Translate.Instance.Apply("[$" + EGridCellState.Good.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Bad, Translate.Instance.Apply("[$" + EGridCellState.Bad.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Deactivated, Translate.Instance.Apply("[$" + EGridCellState.Deactivated.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Custom, Translate.Instance.Apply("[$" + EGridCellState.Custom.GetTranslationKey() + "]"));
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e) {

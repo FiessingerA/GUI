@@ -69,7 +69,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void ExecuteFinally(object? sender, CellTaskEndedEventArgs args) {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 Update();
-                lblRunningTime.Content = Translate.Instance.ApplyCore("LAST_TASK") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
+                lblRunningTime.Content = Translate.Instance.Apply("[$LAST_TASK]") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
                 lblResultInformation.Content = args.AdditionalInformation;
             }), DispatcherPriority.Normal);
         }
@@ -88,7 +88,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Update() {
             if (CellSetup.CurrentTask == null) {
-                lblCurrentlyExecuted.Content = Translate.Instance.ApplyCore("NO_TASK_RUNNING");
+                lblCurrentlyExecuted.Content = Translate.Instance.Apply("[$NO_TASK_RUNNING]");
                 running_timer.Stop();
             } else {
                 lbList.SelectedItem = CellSetup.CurrentTask;

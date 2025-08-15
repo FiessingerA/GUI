@@ -26,36 +26,37 @@
         </Grid.RowDefinitions>
 
         <custom:TwoStateCustomControl x:Name="tsMode" Grid.Column="0" Grid.Row="0" 
-                    TranslationKeyDisplayName="MODE" 
+                    TranslationKeyDisplayName="[$MODE}" 
                     IsEnabled="False" 
-                    TranslationKeyOn="AUTO" 
-                    TranslationKeyOff="MANUAL" />
+                    TranslationKeyOn="[$AUTO]" 
+                    TranslationKeyOff="[$MANUAL]" />
         <custom:TwoStateCustomControl x:Name="tsMotorsState" Grid.Column="1" Grid.Row="0" 
-                    TranslationKeyDisplayName="MOTORS_STATE" 
+                    TranslationKeyDisplayName="[$MOTORS_STATE]" 
                     IsEnabled="False" 
-                    TranslationKeyOn="ON" 
-                    TranslationKeyOff="OFF" />
+                    TranslationKeyOn="[$ON]" 
+                    TranslationKeyOff="[$OFF]" />
         <custom:TwoStateCustomControl x:Name="tsMotionPossibleState" Grid.Column="2" Grid.Row="0" 
-                    TranslationKeyDisplayName="MOTION_POSSIBLE" 
+                    TranslationKeyDisplayName="[$MOTION_POSSIBLE]" 
                     IsEnabled="False" 
-                    TranslationKeyOn="READY" 
-                    TranslationKeyOff="HOLD" />
+                    TranslationKeyOn="[$READY]" 
+                    TranslationKeyOff="[$HOLD]" />
         <custom:TwoStateCustomControl x:Name="tsMotionState" Grid.Column="0" Grid.Row="1" 
-                    TranslationKeyDisplayName="MOTION_STATE" 
+                    TranslationKeyDisplayName="[$MOTION_STATE]" 
                     IsEnabled="False" 
-                    TranslationKeyOn="IN_MOTION" 
-                    TranslationKeyOff="STANDSTILL" />
+                    TranslationKeyOn="[$IN_MOTION]" 
+                    TranslationKeyOff="[$STANDSTILL]" />
         <custom:TwoStateCustomControl x:Name="tsEMStop" Grid.Column="1" Grid.Row="1" 
-                    TranslationKeyDisplayName="EM_STOP_STATE" 
+                    TranslationKeyDisplayName="[$EM_STOP_STATE]" 
                     IsEnabled="False" 
-                    TranslationKeyOn="PRESSED" 
-                    TranslationKeyOff="RELEASED" />
+                    TranslationKeyOn="[$PRESSED]" 
+                    TranslationKeyOff="[$RELEASED]" />
 
         <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$ERROR_CODE]:"/>
+        
         <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content=""/>
 
-        <custom:TranslatedButton x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="CLEAR_ERROR" Click="ClearError_Click"/>
-        <custom:TranslatedButton x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="POWER_ON" Click="PowerOn_Click"/>
+        <custom:TranslatedButton x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$CLEAR_ERROR}" Click="ClearError_Click"/>
+        <custom:TranslatedButton x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$POWER_ON}" Click="PowerOn_Click"/>
 
         <DockPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <custom:TranslatedLabel TranslationKey="[$SPEED] (%):"/>

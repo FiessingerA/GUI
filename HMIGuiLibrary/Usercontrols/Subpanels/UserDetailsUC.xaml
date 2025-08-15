@@ -24,7 +24,7 @@
 
         <TextBox x:Name="tbUsername" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
 
-        <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="CHANGE_PASSWORD" Grid.Row="1" Grid.Column="1" Margin="2" Click="btnChangePassword_Click" />
+        <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="1" Grid.Column="1" Margin="2" Click="btnChangePassword_Click" />
 
         <ComboBox x:Name="cbRole" Grid.Row="2" Grid.Column="1" Margin="2" />
     </Grid>

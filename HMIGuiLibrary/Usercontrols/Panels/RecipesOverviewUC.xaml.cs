@@ -144,7 +144,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Delete_Click(object sender, RoutedEventArgs e) {
             if (cbListRecipes.SelectedItem is Recipe recipe && CellSetup.LicenceCheckLazy(true)) {
-                MessageBoxResult result = MessageBox.Show(Translate.Instance.ApplyCore("DELETE_RECIPE_CONFIRM_{recipe}", "{recipe}", recipe.Name.Text), Translate.Instance.ApplyCore("DELETE_RECIPE_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult result = MessageBox.Show(Translate.Instance.Apply("[$DELETE_RECIPE_CONFIRM_{recipe}]", "{recipe}", recipe.Name.Text), Translate.Instance.Apply("[$DELETE_RECIPE_HEADER]"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
                     CellSetup.Recipes[recipe.Schema.Id].Remove(recipe);
                     CellSetup.SaveRecipes();

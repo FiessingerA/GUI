@@ -37,11 +37,11 @@
 
         <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"/>
 
-        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="EDIT" Grid.Column="1" Grid.Row="2" Margin="2" Click="Edit_Click"/>
-        <custom:TranslatedButton x:Name="btnApply" TranslationKey="APPLY" Grid.Column="2" Grid.Row="2" Margin="2" Click="Apply_Click"/>
-        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="CANCEL" Grid.Column="3" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
+        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="2" Margin="2" Click="Edit_Click"/>
+        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="2" Margin="2" Click="Apply_Click"/>
+        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
 
-        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="VISIBLE_IN_SCENE" Grid.Column="4" Grid.Row="2" Margin="2" Checked="Visible_Changed" Unchecked="Visible_Changed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="4" Grid.Row="2" Margin="2" Checked="Visible_Changed" Unchecked="Visible_Changed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
     
     </Grid>
 </UserControl>

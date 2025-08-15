@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,20 +15,11 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
-        public ETranslationSource TranslationSource {
-            get { return (ETranslationSource)GetValue(SourceProperty); }
-            set {
-                SetValue(SourceProperty, value);
-                SetValue(TextProperty, GetTranslation());
-            }
-        }
-
         static TranslatedTextBlock() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TranslatedTextBlock), new FrameworkPropertyMetadata(typeof(TranslatedTextBlock)));
         }
 
         public static readonly DependencyProperty KeyProperty = DependencyProperty.Register("TranslationKey", typeof(string), typeof(TranslatedTextBlock), new PropertyMetadata("", TranslationKeyChanged));
-        public static readonly DependencyProperty SourceProperty = DependencyProperty.Register("TranslationSource", typeof(ETranslationSource), typeof(TranslatedTextBlock), new PropertyMetadata(ETranslationSource.Undefined));
         protected static void TranslationKeyChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is TranslatedTextBlock t) t.SetValue(TextProperty, t.GetTranslation());
         }
@@ -53,7 +43,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private string GetTranslation() {
-            return Translate.Instance.Apply(TranslationKey, TranslationSource);
+            return Translate.Instance.Apply(TranslationKey);
         }
     }
 }

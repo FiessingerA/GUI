@@ -23,8 +23,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            TranslatedTrue = new TranslateableProperty("YES", this, nameof(TranslatedTrue), ETranslationSource.Core);
-            TranslatedFalse = new TranslateableProperty("NO", this, nameof(TranslatedFalse), ETranslationSource.Core);
+            TranslatedTrue = new TranslateableProperty("[$YES}", this, nameof(TranslatedTrue));
+            TranslatedFalse = new TranslateableProperty("[$NO}", this, nameof(TranslatedFalse));
 
             SetEditable(false);
 
@@ -45,11 +45,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             BoolToTranslatedStringConverter bool_str_converter = new BoolToTranslatedStringConverter(TranslatedFalse, TranslatedTrue);
 
             dgRoles.Columns.Clear();
-            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.ApplyCore("PERMISSION"), Binding = new Binding(nameof(Role.DisplayName)) { Mode = BindingMode.OneWay } });
-            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.ApplyCore("ID"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
+            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.Apply("[$PERMISSION]"), Binding = new Binding(nameof(Role.DisplayName)) { Mode = BindingMode.OneWay } });
+            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.Apply("[$ID]"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
 
-            foreach (EPermission p in EPermission.GetValues<EPermission>()) {
-                dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.Instance.ApplyCore(p.GetTranslationKey()), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
+            foreach (EPermission p in PermissionExtensions.AllPermissions()) {
+                dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.Instance.Apply("[$" + p.GetTranslationKey() + "]"), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
             }
         }
 

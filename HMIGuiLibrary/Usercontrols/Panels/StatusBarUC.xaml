@@ -26,10 +26,11 @@
         <custom:TranslatedLabel TranslationKey="[$NOTIFICATION_LEVEL]:" FontSize="16" Grid.Row="0" Grid.Column="1" Margin="2"/>
         <custom:TranslatedLabel TranslationKey="[$RUNNING_TASK]:" FontSize="16" Grid.Row="0" Grid.Column="3" Margin="2"/>
         <custom:TranslatedLabel TranslationKey="[$CURRENT_USER]:" FontSize="16" Grid.Row="0" Grid.Column="5" Margin="2"/>
-        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="NO_NOTIFICATIONS" FontSize="16" Grid.Row="0" Grid.Column="2" Margin="2" />
+        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" FontSize="16" Grid.Row="0" Grid.Column="2" Margin="2" />
         <custom:TranslatedLabel x:Name="lblRunningTask" FontSize="16" Grid.Row="0" Grid.Column="4" Margin="2" />
-        <custom:TranslatedLabel x:Name="lblCurrentUser" FontSize="16" Grid.Row="0" Grid.Column="6" Margin="2" />
+        
+        <Label x:Name="lblCurrentUser" FontSize="16" Grid.Row="0" Grid.Column="6" Margin="2" />
 
-        <custom:TranslatedButton TranslationKey="LOGOUT" Grid.Row="0" Grid.Column="7" Margin="2" Click="btnLogout_Click" />
+        <custom:TranslatedButton TranslationKey="[$LOGOUT]" Grid.Row="0" Grid.Column="7" Margin="2" Click="btnLogout_Click" />
     </Grid>
 </UserControl>

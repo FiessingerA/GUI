@@ -63,8 +63,8 @@
 
         <subpanels:PoseDataUC x:Name="ucPreviewPose" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 
-        <custom:TranslatedButton x:Name="btnSelectTool" TranslationKey="SELECT_TOOL" Grid.Row="5" Grid.Column="3" Margin="2" Click="SelectTool_Click" />
-        <custom:TranslatedButton x:Name="btnRemoveTool" TranslationKey="REMOVE_TOOL" Grid.Row="6" Grid.Column="3" Margin="2" Click="RemoveTool_Click" />
+        <custom:TranslatedButton x:Name="btnSelectTool" TranslationKey="[$SELECT_TOOL]" Grid.Row="5" Grid.Column="3" Margin="2" Click="SelectTool_Click" />
+        <custom:TranslatedButton x:Name="btnRemoveTool" TranslationKey="[$REMOVE_TOOL]" Grid.Row="6" Grid.Column="3" Margin="2" Click="RemoveTool_Click" />
     </Grid>
 </UserControl>
 

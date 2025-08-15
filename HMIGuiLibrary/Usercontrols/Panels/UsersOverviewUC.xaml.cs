@@ -124,7 +124,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Delete_Click(object sender, RoutedEventArgs e) {
             if (cbList.SelectedItem is User user && CellSetup.LicenceCheckLazy(true)) {
-                MessageBoxResult result = MessageBox.Show(Translate.Instance.ApplyCore("DELETE_USER_CONFIRM_{user}", "{user}", user.Username.Text), Translate.Instance.ApplyCore("DELETE_USER_HEADER"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult result = MessageBox.Show(Translate.Instance.Apply("[$DELETE_USER_CONFIRM_{user}]", "{user}", user.Username.Text), Translate.Instance.Apply("[$DELETE_USER_HEADER]"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
                     CellSetup.DeleteUser(user);
                     btnEdit.IsEnabled = false;

@@ -48,8 +48,8 @@
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
 
-            <custom:TranslatedButton TranslationKey="APPLY" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnApply_Click" IsDefault="True"/>
-            <custom:TranslatedButton TranslationKey="CANCEL" Grid.Row="0" Grid.Column="3" Margin="2" Click="btnCancel_Click"/>
+            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnApply_Click" IsDefault="True"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="0" Grid.Column="3" Margin="2" Click="btnCancel_Click"/>
         </Grid>
     </Grid>
 </custom:TranslatedWindow>

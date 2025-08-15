@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
-        TranslationKeyTitle="LICENCE_KEY" Height="150" Width="640" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        TranslationKeyTitle="[$LICENCE_KEY]" Height="150" Width="640" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -39,8 +39,8 @@
 
         <TextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" VerticalContentAlignment="Center"/>
 
-        <custom:TranslatedButton TranslationKey="APPLY" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Click="btnApply_Click" IsDefault="True"/>
-        <custom:TranslatedButton TranslationKey="CANCEL" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Margin="2" Click="btnCancel_Click"/>
-        <custom:TranslatedButton TranslationKey="PASTE" Grid.Row="2" Grid.Column="4" Margin="2" Click="btnPaste_Click"/>
+        <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Click="btnApply_Click" IsDefault="True"/>
+        <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Margin="2" Click="btnCancel_Click"/>
+        <custom:TranslatedButton TranslationKey="[$PASTE]" Grid.Row="2" Grid.Column="4" Margin="2" Click="btnPaste_Click"/>
     </Grid>
 </custom:TranslatedWindow>

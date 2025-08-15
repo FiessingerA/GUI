@@ -40,7 +40,7 @@
 
         <Expander Grid.Row="1" Grid.RowSpan="5" Grid.Column="4" Margin="2" ExpandDirection="Left">
             <Expander.Header>
-                <custom:TranslatedTextBlock TranslationKey="ROBOT_INTERACTION">
+                <custom:TranslatedTextBlock TranslationKey="[$ROBOT_INTERACTION]">
                     <custom:TranslatedTextBlock.LayoutTransform>
                         <RotateTransform Angle="90"/>
                     </custom:TranslatedTextBlock.LayoutTransform>

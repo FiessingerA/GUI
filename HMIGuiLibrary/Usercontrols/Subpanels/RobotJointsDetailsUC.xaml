@@ -24,7 +24,7 @@
 
         <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_JOINTS]:"/>
 
-        <custom:TranslatedButton TranslationKey="COPY" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyJoints_Click"/>
+        <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyJoints_Click"/>
 
         <subpanels:Joints6RDataUC x:Name="ucJoints" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
     </Grid>

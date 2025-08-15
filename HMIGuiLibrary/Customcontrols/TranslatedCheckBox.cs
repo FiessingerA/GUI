@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,20 +15,11 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
-        public ETranslationSource TranslationSource {
-            get { return (ETranslationSource)GetValue(SourceProperty); }
-            set {
-                SetValue(SourceProperty, value);
-                SetValue(ContentProperty, GetTranslation());
-            }
-        }
-
         static TranslatedCheckBox() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TranslatedCheckBox), new FrameworkPropertyMetadata(typeof(TranslatedCheckBox)));
         }
 
         public static readonly DependencyProperty KeyProperty = DependencyProperty.Register("TranslationKey", typeof(string), typeof(TranslatedCheckBox), new PropertyMetadata("", TranslationKeyChanged));
-        public static readonly DependencyProperty SourceProperty = DependencyProperty.Register("TranslationSource", typeof(ETranslationSource), typeof(TranslatedCheckBox), new PropertyMetadata(ETranslationSource.Undefined));
 
         protected static void TranslationKeyChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is TranslatedCheckBox t) t.SetValue(ContentProperty, t.GetTranslation());
@@ -54,7 +44,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private string GetTranslation() {
-            return Translate.Instance.Apply(TranslationKey, TranslationSource);
+            return Translate.Instance.Apply(TranslationKey);
         }
     }
 }

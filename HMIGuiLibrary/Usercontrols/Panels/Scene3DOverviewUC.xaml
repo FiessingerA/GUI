@@ -22,13 +22,13 @@
             <helix:GridLinesVisual3D Width="5" Normal="0,0,1" Length="5" MinorDistance="0.1" MajorDistance="1.0" Fill="Gray" Thickness="0.005"/>
         </helix:HelixViewport3D>
         <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">
-            <custom:TranslatedCheckBox x:Name="chkOrthographicCamera" TranslationKey="ORTHOGRAPHIC_CAMERA" />
-            <custom:TranslatedCheckBox x:Name="chkShowFrames" TranslationKey="SHOW_FRAMES" Checked="Show_Changed" Unchecked="Show_Changed" />
-            <custom:TranslatedCheckBox x:Name="chkShowGoals" TranslationKey="SHOW_GOALS" Checked="Show_Changed" Unchecked="Show_Changed" />
-            <custom:TranslatedCheckBox x:Name="chkShowGrids" TranslationKey="SHOW_GRIDS" Checked="Show_Changed" Unchecked="Show_Changed" />
-            <custom:TranslatedCheckBox x:Name="chkShowCuboidZones" TranslationKey="SHOW_CUBOID_ZONES" Checked="Show_Changed" Unchecked="Show_Changed" />
-            <custom:TranslatedCheckBox x:Name="chkShowTraces" TranslationKey="SHOW_TRACES" Checked="Show_Changed" Unchecked="Show_Changed" Visibility="Collapsed" />
-            <custom:TranslatedCheckBox x:Name="chkShowParentArrows" TranslationKey="SHOW_PARENT_ARROWS" Checked="Show_Changed" Unchecked="Show_Changed" />
+            <custom:TranslatedCheckBox x:Name="chkOrthographicCamera" TranslationKey="[$ORTHOGRAPHIC_CAMERA]" />
+            <custom:TranslatedCheckBox x:Name="chkShowFrames" TranslationKey="[$SHOW_FRAMES]" Checked="Show_Changed" Unchecked="Show_Changed" />
+            <custom:TranslatedCheckBox x:Name="chkShowGoals" TranslationKey="[$SHOW_GOALS]" Checked="Show_Changed" Unchecked="Show_Changed" />
+            <custom:TranslatedCheckBox x:Name="chkShowGrids" TranslationKey="[$SHOW_GRIDS]" Checked="Show_Changed" Unchecked="Show_Changed" />
+            <custom:TranslatedCheckBox x:Name="chkShowCuboidZones" TranslationKey="[$SHOW_CUBOID_ZONES]" Checked="Show_Changed" Unchecked="Show_Changed" />
+            <custom:TranslatedCheckBox x:Name="chkShowTraces" TranslationKey="[$SHOW_TRACES]" Checked="Show_Changed" Unchecked="Show_Changed" Visibility="Collapsed" />
+            <custom:TranslatedCheckBox x:Name="chkShowParentArrows" TranslationKey="[$SHOW_PARENT_ARROWS]" Checked="Show_Changed" Unchecked="Show_Changed" />
         </StackPanel>
     </Grid>
 </UserControl>

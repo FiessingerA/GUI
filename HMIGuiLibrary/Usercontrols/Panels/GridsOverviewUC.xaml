@@ -20,7 +20,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="SET_ALL_GRIDS_CELLS" Grid.Row="0" Grid.Column="2" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
+        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRIDS_CELLS]" Grid.Row="0" Grid.Column="2" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
 
         <ComboBox x:Name="cmbGrids" Grid.Row="0" Grid.Column="0" Margin="2"  SelectionChanged="cmbGrid_SelectionChanged">
             <ComboBox.Resources>

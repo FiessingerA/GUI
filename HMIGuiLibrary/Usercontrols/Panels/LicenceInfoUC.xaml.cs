@@ -32,7 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 LicenceData ld = LicenceManagement.GetLicenceData();
                 tbLicenceKey.Text = ld.LicenceId;
             } catch {
-                tbLicenceKey.Text = Translate.Instance.ApplyCore("NO_ACTIVATED_LICENCE");
+                tbLicenceKey.Text = Translate.Instance.Apply("[$NO_ACTIVATED_LICENCE]");
             }
         }
 
@@ -58,7 +58,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 try {
                     LicenceData licence_data = LicenceManagement.ValidateClearance(open_file_dialog.FileName);
                     LicenceManagement.ActivateClearance(open_file_dialog.FileName);
-                    MessageBox.Show(Translate.Instance.ApplyCore("LICENCE_ACTIVATED_FOR_KEY_{key}", "{key}", licence_data.LicenceId) + Environment.NewLine + Translate.Instance.ApplyCore("RESTART_APPLICATION"), Translate.Instance.ApplyCore("LICENCE_ACTIVATION"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(Translate.Instance.Apply("[$LICENCE_ACTIVATED_FOR_KEY_{key}]", "{key}", licence_data.LicenceId) + Environment.NewLine + Translate.Instance.Apply("[$RESTART_APPLICATION]"), Translate.Instance.Apply("[$LICENCE_ACTIVATION]"), MessageBoxButton.OK, MessageBoxImage.Information);
                 } catch (LicenceException le) {
                     MessageBox.Show(le.Message, "Licence Exception", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
@@ -71,15 +71,15 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             try {
                 LicenceData ld = LicenceManagement.GetLicenceData();
 
-                MessageBoxResult result = MessageBox.Show(Translate.Instance.ApplyCore("LICENCE_DELETE_CONFIRM_{key}", "{key}", ld.LicenceId), Translate.Instance.ApplyCore("LICENCE_DELETION"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult result = MessageBox.Show(Translate.Instance.Apply("[$LICENCE_DELETE_CONFIRM_{key}]", "{key}", ld.LicenceId), Translate.Instance.Apply("[$LICENCE_DELETION]"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result != MessageBoxResult.Yes) return;
 
                 LicenceManagement.DeleteLicence(ld.LicenceId);
                 Load();
-                MessageBox.Show(Translate.Instance.ApplyCore("LICENCE_DELETED"), Translate.Instance.ApplyCore("LICENCE_DELETION"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Translate.Instance.Apply("[$LICENCE_DELETED]"), Translate.Instance.Apply("[$LICENCE_DELETION]"), MessageBoxButton.OK, MessageBoxImage.Information);
                 CellSetup.LicenceCheckStrict(true);
             } catch {
-                tbLicenceKey.Text = Translate.Instance.ApplyCore("NO_ACTIVATED_LICENCE");
+                tbLicenceKey.Text = Translate.Instance.Apply("[$NO_ACTIVATED_LICENCE]");
             }
         }
     }

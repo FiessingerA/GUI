@@ -38,9 +38,9 @@
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
 
-            <custom:TranslatedButton x:Name="btnRequestLicenceClearance" TranslationKey="CREATE_LICENCE_CLEARANCE_REQUEST" Grid.Row="0" Grid.Column="0" Margin="2" Click="btnRequestLicenceClearance_Click"/>
-            <custom:TranslatedButton x:Name="btnActivateLicence" TranslationKey="LICENCE_ACTIVATE" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnActivateLicence_Click"/>
-            <custom:TranslatedButton x:Name="btnDeleteLicence" TranslationKey="LICENCE_DELETE" Grid.Row="0" Grid.Column="2" Margin="2" Click="btnDeleteLicence_Click"/>
+            <custom:TranslatedButton x:Name="btnRequestLicenceClearance" TranslationKey="[$CREATE_LICENCE_CLEARANCE_REQUEST]" Grid.Row="0" Grid.Column="0" Margin="2" Click="btnRequestLicenceClearance_Click"/>
+            <custom:TranslatedButton x:Name="btnActivateLicence" TranslationKey="[$LICENCE_ACTIVATE]" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnActivateLicence_Click"/>
+            <custom:TranslatedButton x:Name="btnDeleteLicence" TranslationKey="[$LICENCE_DELETE]" Grid.Row="0" Grid.Column="2" Margin="2" Click="btnDeleteLicence_Click"/>
         </Grid>
     </Grid>
 </UserControl>

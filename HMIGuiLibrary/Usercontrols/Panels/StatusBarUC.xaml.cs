@@ -18,8 +18,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             SetNotificationLevel(CellSetup.GetNotificationsLevel());
             SetRunningTask(CellSetup.CurrentTask);
-            lblCurrentUser.TranslationSource = ETranslationSource.DoNotTranslate;
-            lblCurrentUser.TranslationKey = CellSetup.CurrentUser?.Username.ToString()!;            
+            lblCurrentUser.Content = CellSetup.CurrentUser?.Username.ToString()!;
 
             CellSetup.CellTaskStartingEvent += CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent += CellTaskEndedEvent;
@@ -48,7 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void SetNotificationLevel(ENotificationSeverity? level) {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                lblNotificationLevel.TranslationKey = level != null ? ((ENotificationSeverity)level).GetTranslationKey() : "NO_NOTIFICATIONS";
+                lblNotificationLevel.TranslationKey = level != null ? "[$" + ((ENotificationSeverity)level).GetTranslationKey() + "]" : "[$NO_NOTIFICATIONS]";
                 lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
                 lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? Brushes.Red : (level >= ENotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
             }), DispatcherPriority.Normal);
@@ -57,11 +56,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void SetRunningTask(CellTask? task) {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 if (CellSetup.CurrentTask != null) {
-                    lblRunningTask.TranslationSource = ETranslationSource.DoNotTranslate;
-                    lblRunningTask.TranslationKey = CellSetup.CurrentTask.ToString()!;
+                    lblRunningTask.TranslationKey = CellSetup.CurrentTask.DisplayName.Key!;
                 } else {
-                    lblRunningTask.TranslationSource = ETranslationSource.Core;
-                    lblRunningTask.TranslationKey = "NO_TASK_RUNNING";
+                    lblRunningTask.TranslationKey = "[$NO_TASK_RUNNING]";
                 }
             }), DispatcherPriority.Normal);
         }

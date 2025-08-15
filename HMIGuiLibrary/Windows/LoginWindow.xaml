@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
-        TranslationKeyTitle="LOGIN" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        TranslationKeyTitle="[$LOGIN]" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -40,6 +40,6 @@
         <TextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" GotKeyboardFocus="Username_GotKeyboardFocus"/>
         <PasswordBox x:Name="tbPassword" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" GotKeyboardFocus="Password_GotKeyboardFocus"/>
 
-        <custom:TranslatedButton x:Name="btnLogin" TranslationKey="LOGIN" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Click="btnLogin_Click" IsDefault="True"/>
+        <custom:TranslatedButton x:Name="btnLogin" TranslationKey="[$LOGIN]" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Click="btnLogin_Click" IsDefault="True"/>
     </Grid>
 </custom:TranslatedWindow>

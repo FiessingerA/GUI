@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
 
@@ -26,7 +27,7 @@
                 <DataGridTemplateColumn Header="" MinWidth="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="{Binding ElementName=usercontrol, Path=AcknowledgeButtonText}" IsEnabled="{Binding ElementName=usercontrol, Path=AcknowledgeAllowed}" Margin="2" Click="btnAcknowledge_Click"/>
+                            <custom:TranslatedButton TranslationKey="[$ACKNOWLEDGE]" IsEnabled="{Binding ElementName=usercontrol, Path=AcknowledgeAllowed}" Margin="2" Click="btnAcknowledge_Click"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -34,7 +35,7 @@
                 <DataGridTemplateColumn MinWidth="100">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ElementName=usercontrol, Path=SeverityHeader}" />
+                            <custom:TranslatedTextBlock TranslationKey="[$SEVERITY]" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
@@ -47,7 +48,7 @@
                 <DataGridTemplateColumn MinWidth="150">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ElementName=usercontrol, Path=DisplayNameHeader}" />
+                            <custom:TranslatedTextBlock TranslationKey="[$DISPLAY_NAME]" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
@@ -60,7 +61,7 @@
                 <DataGridTemplateColumn Width="*">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ElementName=usercontrol, Path=DescriptionHeader}" />
+                            <custom:TranslatedTextBlock TranslationKey="[$DESCRIPTION]" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>

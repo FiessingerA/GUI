@@ -47,7 +47,7 @@
         <Label x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
         <Label x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="4"/>
 
-        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="TASK_PLAY" Grid.Row="7" Grid.Column="3" Margin="2" Click="btnPlay_Click" FontSize="16" FontWeight="Bold" />
-        <custom:TranslatedButton x:Name="btnStop" TranslationKey="TASK_STOP" Grid.Row="7" Grid.Column="5" Margin="2" Click="btnStop_Click" FontSize="16" FontWeight="Bold" />
+        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="3" Margin="2" Click="btnPlay_Click" FontSize="16" FontWeight="Bold" />
+        <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="7" Grid.Column="5" Margin="2" Click="btnStop_Click" FontSize="16" FontWeight="Bold" />
     </Grid>
 </UserControl>

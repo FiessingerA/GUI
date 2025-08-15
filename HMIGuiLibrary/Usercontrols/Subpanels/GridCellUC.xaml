@@ -20,7 +20,7 @@
         </Grid.RowDefinitions>
 
         <Label x:Name="lblGridCellId" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=Cell.Id}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-        <Label x:Name="cmbGridCellState" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=TranslatedGridCellState.Text}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <Label x:Name="lblGridCellState" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=TranslatedGridCellState.Text}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
         <Label x:Name="lblGridCellContent" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{Binding ElementName=usercontrol, Path=Cell.CellContent}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
 
         <Rectangle Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" Grid.ColumnSpan="2" Stroke="Black"/>

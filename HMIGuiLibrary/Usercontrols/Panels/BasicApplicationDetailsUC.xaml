@@ -38,8 +38,8 @@
         <Label x:Name="lblRemainingParts" Grid.Row="3" Grid.Column="2" Content="0"/>
         <Label x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="5" Grid.Column="2"/>
 
-        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="TASK_PLAY" Grid.Row="4" Grid.Column="1" Margin="2" Click="btnPlay_Click" FontSize="16" FontWeight="Bold" />
-        <custom:TranslatedButton x:Name="btnCycleStop" TranslationKey="TASK_STOP" Grid.Row="4" Grid.Column="2" Margin="2" Click="btnCycleStop_Click" FontSize="16" FontWeight="Bold" />
+        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="4" Grid.Column="1" Margin="2" Click="btnPlay_Click" FontSize="16" FontWeight="Bold" />
+        <custom:TranslatedButton x:Name="btnCycleStop" TranslationKey="[$TASK_STOP]" Grid.Row="4" Grid.Column="2" Margin="2" Click="btnCycleStop_Click" FontSize="16" FontWeight="Bold" />
 
         <wpfTool:IntegerUpDown x:Name="iudRequestedParts" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="0" ValueChanged="iudRequestedParts_ValueChanged"/>
     </Grid>

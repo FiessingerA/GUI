@@ -23,7 +23,7 @@
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedButton x:Name="btnSaveChanges" TranslationKey="SAVE_CHANGES" Grid.Row="1" Grid.Column="2" Margin="2" Click="btnSaveChanges_Click" />
+        <custom:TranslatedButton x:Name="btnSaveChanges" TranslationKey="[$SAVE_CHANGES]" Grid.Row="1" Grid.Column="2" Margin="2" Click="btnSaveChanges_Click" />
 
         <DataGrid x:Name="dgRoles" 
                   AutoGenerateColumns="False"

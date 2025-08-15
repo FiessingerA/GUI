@@ -18,7 +18,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="SET_ALL_GRID_LAYER_CELLS" Grid.Row="0" Grid.Column="1" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
+        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRID_LAYER_CELLS]" Grid.Row="0" Grid.Column="1" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
 
         <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>

@@ -54,7 +54,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                     r.Parameters = JsonNode.Parse(tbParameters.Text)?.Root!;
                     return true;
                 } catch (System.Text.Json.JsonException e) {
-                    MessageBox.Show(Translate.Instance.ApplyCore("RECIPE_PARAMETER_ERROR") + ":\n" + e.Message, Translate.Instance.ApplyCore("RECIPE_PARAMETER_ERROR_HEADER"), MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Translate.Instance.Apply("[$RECIPE_PARAMETER_ERROR]") + ":\n" + e.Message, Translate.Instance.Apply("[$RECIPE_PARAMETER_ERROR_HEADER]"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;
                 }
             } else {

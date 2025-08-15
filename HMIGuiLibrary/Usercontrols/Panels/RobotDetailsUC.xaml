@@ -35,28 +35,28 @@
 
             <TabItem>
                 <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="STATUS" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="[$STATUS]" FontSize="16" />
                 </TabItem.Header>
                 <subpanels:RobotStatusDetailsUC x:Name="ucStatusDetails" />
             </TabItem>
 
             <TabItem>
                 <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="POSE" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="[$POSE]" FontSize="16" />
                 </TabItem.Header>
                 <subpanels:RobotPoseDetailsUC x:Name="ucPoseDetails" />
             </TabItem>
 
             <TabItem>
                 <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="JOINTS" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="[$JOINTS]" FontSize="16" />
                 </TabItem.Header>
                 <subpanels:RobotJointsDetailsUC x:Name="ucJointsDetails" />
             </TabItem>
 
             <TabItem x:Name="tiTCP">
                 <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="ACTIVE_TOOL" FontSize="16" />
+                    <custom:TranslatedTextBlock TranslationKey="[$ACTIVE_TOOL]" FontSize="16" />
                 </TabItem.Header>
                 <subpanels:RobotToolsDetailsUC  x:Name="ucToolDetails" />
             </TabItem>
