@@ -6,7 +6,6 @@ using HMIUtilLibrary.IO;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -22,6 +21,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
+
+            TranslatedOn = new TranslateableProperty("ON", this, nameof(TranslatedOn), false);
+            TranslatedOff = new TranslateableProperty("OFF", this, nameof(TranslatedOff), false);
+            TranslatedSimulated = new TranslateableProperty("SIMULATED", this, nameof(TranslatedSimulated), false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;

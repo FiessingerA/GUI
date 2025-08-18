@@ -29,10 +29,6 @@
         <Label x:Name="lblIODeviceHeader" Content="IO Device:" Grid.Column="0" Grid.Row="0" Margin="2"/>
         <Label x:Name="lblIOGroupHeader" Content="IO Group:" Grid.Column="0" Grid.Row="1" Margin="2"/>
 
-
-
-
-
         <ScrollViewer Grid.Row="2" Grid.Column="1" Margin="2">
             <ItemsControl x:Name="icIOPins">
                 <ItemsControl.ItemsPanel>
@@ -42,29 +38,17 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <custom:AnalogIOCustomControl
-                            Margin="10,10,10,10"
-                            DisplayName="{Binding DisplayName}" 
+                        <custom:AnalogDoubleUpDown 
+                            Value="{Binding AnalogValueTrigger}"      
+                            IsSimulated="{Binding Simulated}"
                             ApplicationName="{Binding ApplicationName}" 
-                            IsEnabled="{Binding IsSwitchable}" 
+                            DisplayName="{Binding DisplayName}"
                             IsOutput="{Binding IsOutput}" 
-                            AnalogValue="{Binding AnalogValueTrigger}" 
-                            IsSimulated="{Binding Simulated}" 
-                            OnText="{Binding ElementName=usercontrol, Path=TranslatedOn}" 
-                            OffText="{Binding ElementName=usercontrol, Path=TranslatedOff}" 
-                            SimulatedText="{Binding ElementName=usercontrol, Path=TranslatedSimulated}"/>
+                            />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
 
-
-
-
-
-
-        
-        
-        
     </Grid>
 </UserControl>
