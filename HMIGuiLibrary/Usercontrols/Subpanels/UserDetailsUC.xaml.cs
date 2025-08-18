@@ -4,7 +4,6 @@ using HMIUtilLibrary.Datatypes.Cell;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
@@ -17,20 +16,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
             Load();
         }
 
         private void Load() {
             cbRole.ItemsSource = CellSetup.Roles;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblUsernameHeader.Content = Translate.ApplyCore("USERNAME") + ":";
-            lblRoleHeader.Content = Translate.ApplyCore("ROLE") + ":";
-            btnChangePassword.Content = Translate.ApplyCore("CHANGE_PASSWORD");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -78,7 +68,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+
         }
     }
 }

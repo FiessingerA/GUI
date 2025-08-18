@@ -5,7 +5,6 @@ using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class GridDetailsUC : UserControl {
@@ -17,11 +16,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             CellSetup.CellGridStructureModified += CellGridStructureModified;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -32,10 +29,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
             btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnSetAllGridCells.Content = Translate.ApplyCore("SET_ALL_GRID_CELLS");
         }
 
         public void SetGrid(HMIUtilLibrary.Datatypes.Cell.Grid? grid_) {
@@ -60,7 +53,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellGridStructureModified -= CellGridStructureModified;
         }
@@ -73,8 +65,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void cmbGridLayer_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cmbGridLayer.SelectedItem != null && cmbGridLayer.SelectedItem is GridLayer) {
-                ucGridLayer.SetGridLayer((GridLayer)cmbGridLayer.SelectedItem);
+            if (cmbGridLayer.SelectedItem is GridLayer grid_layer) {
+                ucGridLayer.SetGridLayer(grid_layer);
             } else {
                 ucGridLayer.SetGridLayer(null);
             }

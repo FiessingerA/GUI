@@ -7,7 +7,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
@@ -35,7 +34,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
@@ -43,7 +41,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             btnMoveToGoal.CallbackGetMoveToPositionGoal += TriggerGetMoveToPositionGoal;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -54,14 +51,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (cbRobotController.Items.Count > 0) cbRobotController.SelectedIndex = 0;
 
             SetMoveToButtonEnabled();
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnTakeCurrentPosition.Content = Translate.ApplyCore("TEACH_CURRENT_TCP");
-            btnMoveToGoal.Content = Translate.ApplyCore("MOVE_TO_POSITION");
-            rbMoveToPositionLin.Content = Translate.ApplyCore("LINEAR");
-            rbMoveToPositionPtP.Content = Translate.ApplyCore("POINT_TO_POINT");
-            lblSpeedSliderHeader.Content = Translate.ApplyCore("SPEED") + " (%):";
         }
 
         private IGoal? TriggerGetMoveToPositionGoal(IRobotController controller) {
@@ -87,7 +76,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
             CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;

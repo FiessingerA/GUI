@@ -4,11 +4,11 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
-             xmlns:subelem="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
-             xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -22,11 +22,11 @@
             <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblCurrentJointsHeader" Grid.Row="0" Grid.Column="0" Content="Current Joints:"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_JOINTS]:"/>
 
-        <Button x:Name="btnCopyJoints" Content="Copy" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyJoints_Click"/>
+        <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyJoints_Click"/>
 
-        <subelem:Joints6RDataUC x:Name="ucJoints" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
+        <subpanels:Joints6RDataUC x:Name="ucJoints" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
     </Grid>
 
 </UserControl>    

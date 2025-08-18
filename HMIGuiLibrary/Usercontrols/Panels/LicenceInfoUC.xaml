@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
     <Grid>
@@ -22,7 +23,7 @@
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblLicenceKeyHeader" Grid.Row="1" Grid.Column="1" Content="Licence key:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$LICENCE_KEY]:"/>
 
         <TextBox x:Name="tbLicenceKey" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsEnabled="False"/>
 
@@ -37,9 +38,9 @@
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
 
-            <Button x:Name="btnRequestLicenceClearance" Content="Create Licence Clearance Request" Grid.Row="0" Grid.Column="0" Margin="2" Click="btnRequestLicenceClearance_Click"/>
-            <Button x:Name="btnActivateLicence" Content="Activate Licence" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnActivateLicence_Click"/>
-            <Button x:Name="btnDeleteLicence" Content="Delete Licence" Grid.Row="0" Grid.Column="2" Margin="2" Click="btnDeleteLicence_Click"/>
+            <custom:TranslatedButton x:Name="btnRequestLicenceClearance" TranslationKey="[$CREATE_LICENCE_CLEARANCE_REQUEST]" Grid.Row="0" Grid.Column="0" Margin="2" Click="btnRequestLicenceClearance_Click"/>
+            <custom:TranslatedButton x:Name="btnActivateLicence" TranslationKey="[$LICENCE_ACTIVATE]" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnActivateLicence_Click"/>
+            <custom:TranslatedButton x:Name="btnDeleteLicence" TranslationKey="[$LICENCE_DELETE]" Grid.Row="0" Grid.Column="2" Margin="2" Click="btnDeleteLicence_Click"/>
         </Grid>
     </Grid>
 </UserControl>

@@ -6,7 +6,6 @@ using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
@@ -78,28 +77,17 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             running_timer.Elapsed += Timer_Tick!;
             running_timer.AutoReset = true;
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             CellSetup.CellRunConditionChanged += RunConditionChanged;
             CellSetup.CellTaskStartingEvent += TaskStarting;
             CellSetup.CellTaskEndedEvent += TaskEnded;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
             Update();
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            chkRequestedPartsHeader.Content = Translate.ApplyCore("REQUESTED_PARTS") + ":";
-            lblProcessedPartsHeader.Content = Translate.ApplyCore("PROCESSED_PARTS") + ":";
-            lblRemainingPartsHeader.Content = Translate.ApplyCore("REMAINING_PARTS") + ":";
-            lblRunningTimeHeader.Content = Translate.ApplyCore("RUNNING_TIME") + ":";
-            btnPlay.Content = Translate.ApplyCore("TASK_PLAY");
-            btnCycleStop.Content = Translate.ApplyCore("CYCLE_STOP") + (CycleStopRequest ? " ..." : "");
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -112,7 +100,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellRunConditionChanged -= RunConditionChanged;
             CellSetup.CellTaskStartingEvent -= TaskStarting;
@@ -173,7 +160,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
                 btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && CellSetup.CellRunCondition && !string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
                 btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask.Id.Equals(ApplicationTaskId);
-                btnCycleStop.Content = Translate.ApplyCore("CYCLE_STOP") + (CycleStopRequest ? " ..." : "");
+                btnCycleStop.TranslationKey = "[$CYCLE_STOP]" + (CycleStopRequest ? " ..." : "");
             }), DispatcherPriority.Normal);
         }
 

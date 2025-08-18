@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
     <Grid>
@@ -28,31 +29,43 @@
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblDisplayNameHeader" Grid.Row="1" Grid.Column="1" Content="Display Name:"/>
-        <Label x:Name="lblIDHeader" Grid.Row="2" Grid.Column="1" Content="ID:"/>
-        <Label x:Name="lblGoalTypeHeader" Grid.Row="3" Grid.Column="1" Content="Goal Type:"/>
-        <Label x:Name="lblParentFrameHeader" Grid.Row="4" Grid.Column="1" Content="Parent Frame:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$DISPLAY_NAME]:"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$ID]:"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$GOAL_TYPE]:"/>
+        <custom:TranslatedLabel x:Name="lblParentFrameHeader" Grid.Row="4" Grid.Column="1" TranslationKey="[$PARENT_FRAME]:"/>
 
         <TextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
 
-        <StackPanel Grid.Row="3" Grid.Column="2" Orientation="Horizontal">
-            <RadioButton x:Name="rbPose" Content="Pose" Margin="2" GroupName="GoalType" IsChecked="True" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
-            <RadioButton x:Name="rbJoints" Content="Joints" Margin="50,2,0,0" GroupName="GoalType" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
-        </StackPanel>
+        <Grid Grid.Row="3" Grid.Column="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+
+            <custom:TranslatedRadioButton x:Name="rbPose" Grid.Row="0" Grid.Column="0" TranslationKey="[$POSE]" Margin="2" GroupName="GoalType" IsChecked="True" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
+            <custom:TranslatedRadioButton x:Name="rbJoints" Grid.Row="0" Grid.Column="2" TranslationKey="[$JOINTS]" Margin="2" GroupName="GoalType" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
+        </Grid>
 
         <ComboBox x:Name="cbParentFrame" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
 
         <local:PoseDataUC x:Name="ucPose" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
         <local:Joints6RDataUC x:Name="ucJoints" Grid.Row="4" Grid.Column="1" Grid.RowSpan="2" Grid.ColumnSpan="3" Margin="2" Visibility="Hidden"/>
         <local:ConfigDataUC x:Name="ucConfig" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>
+        
         <Expander Grid.Row="1" Grid.RowSpan="7" Grid.Column="4" Margin="2" ExpandDirection="Left">
             <Expander.Header>
-                <TextBlock x:Name="tbkRobotInteraction" Text="Robot interaction">
-                    <TextBlock.LayoutTransform>
+                <custom:TranslatedTextBlock TranslationKey="[$ROBOT_INTERACTION]">
+                    <custom:TranslatedTextBlock.LayoutTransform>
                         <RotateTransform Angle="90"/>
-                    </TextBlock.LayoutTransform>
-                </TextBlock>
+                    </custom:TranslatedTextBlock.LayoutTransform>
+                </custom:TranslatedTextBlock>
             </Expander.Header>
             <Expander.Content>
                 <local:RobotInteractionUC x:Name="ucRobotInteraction" MinWidth="250"/>

@@ -23,8 +23,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            TranslatedTrue = new TranslateableProperty("YES", this, nameof(TranslatedTrue), false);
-            TranslatedFalse = new TranslateableProperty("NO", this, nameof(TranslatedFalse), false);
+            TranslatedTrue = new TranslateableProperty("[$YES}", this, nameof(TranslatedTrue));
+            TranslatedFalse = new TranslateableProperty("[$NO}", this, nameof(TranslatedFalse));
 
             SetEditable(false);
 
@@ -42,16 +42,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
-            btnSaveChanges.Content = Translate.ApplyCore("SAVE_CHANGES");
-
             BoolToTranslatedStringConverter bool_str_converter = new BoolToTranslatedStringConverter(TranslatedFalse, TranslatedTrue);
 
             dgRoles.Columns.Clear();
-            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("PERMISSION"), Binding = new Binding(nameof(Role.DisplayName)) { Mode = BindingMode.OneWay } });
-            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.ApplyCore("ID"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
+            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.Apply("[$PERMISSION]"), Binding = new Binding(nameof(Role.DisplayName)) { Mode = BindingMode.OneWay } });
+            dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.Apply("[$ID]"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
 
-            foreach (EPermission p in EPermission.GetValues<EPermission>()) {
-                dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.ApplyCore(p.GetTranslationKey()), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
+            foreach (EPermission p in PermissionExtensions.AllPermissions()) {
+                dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.Instance.Apply("[$" + p.GetTranslationKey() + "]"), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
             }
         }
 
@@ -86,6 +84,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+            TranslatedTrue.Dispose();
+            TranslatedFalse.Dispose();
         }
     }
 }

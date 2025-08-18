@@ -1,35 +1,22 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.IO;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
-    public partial class IOsOverviewUC : UserControl, INotifyChildPropertyChanged {
+    public partial class IOsOverviewUC : UserControl {
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public TranslateableProperty TranslatedOn { get; private set; }
-        public TranslateableProperty TranslatedOff { get; private set; }
-        public TranslateableProperty TranslatedSimulated { get; private set; }
         public IOsOverviewUC() {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
 
-            TranslatedOn = new TranslateableProperty("ON", this, nameof(TranslatedOn), false);
-            TranslatedOff = new TranslateableProperty("OFF", this, nameof(TranslatedOff), false);
-            TranslatedSimulated = new TranslateableProperty("SIMULATED", this, nameof(TranslatedSimulated), false);
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -42,11 +29,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 icIOPins.ItemsSource = null;
                 SelectIODevice();
             }
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblIODeviceHeader.Content = Translate.ApplyCore("IO_DEVICE") + ":";
-            lblIOGroupHeader.Content = Translate.ApplyCore("IO_GROUP") + ":";
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -66,8 +48,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void SelectIODevice() {
-            if (cbIODevice.SelectedItem != null && cbIODevice.SelectedItem is IOManager) {
-                IOManager manager = (IOManager)cbIODevice.SelectedItem;
+            if (cbIODevice.SelectedItem is IOManager manager) {
                 cbIOGroup.ItemsSource = manager.Database.DigitalIOGroups;
                 if (cbIOGroup.Items.Count > 0) cbIOGroup.SelectedIndex = 0;
                 SelectIOGroup();
@@ -77,21 +58,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void SelectIOGroup() {
-            if (cbIOGroup.SelectedItem != null && cbIOGroup.SelectedItem is IOGroup) {
-                IOGroup group = (IOGroup)cbIOGroup.SelectedItem;
+            if (cbIOGroup.SelectedItem is IOGroup group) {
                 icIOPins.ItemsSource = group.GroupIOs;
             } else {
                 icIOPins.ItemsSource = null;
             }
         }
 
-        /// <inheritdoc/>
-        public void OnPropertyChanged(string property_name) {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
-        }
-
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }
