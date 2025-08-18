@@ -66,7 +66,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }

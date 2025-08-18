@@ -45,7 +45,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public GridCellUC(GridCell cell_) {
             Cell = cell_;
-            TranslatedGridCellState = new TranslateableProperty(Cell.CellState.GetTranslationKey(), this, nameof(TranslatedGridCellState), ETranslationSource.Core);
+            TranslatedGridCellState = new TranslateableProperty("[$" + Cell.CellState.GetTranslationKey() + "]", this, nameof(TranslatedGridCellState));
 
             InitializeComponent();
             Update();
@@ -64,7 +64,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void Update() {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                TranslatedGridCellState.Key = Cell.CellState.GetTranslationKey();
+                TranslatedGridCellState.Key = "[$" + Cell.CellState.GetTranslationKey() + "]";
                 Background = GridCellColoring.BackgroundBrush[Cell.CellState];
                 Foreground = GridCellColoring.ForegroundBrush[Cell.CellState];
             }), DispatcherPriority.Normal);
