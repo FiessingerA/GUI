@@ -14,16 +14,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public TranslateableProperty TranslatedOn { get; private set; }
-        public TranslateableProperty TranslatedOff { get; private set; }
         public TranslateableProperty TranslatedSimulated { get; private set; }
         public AnalogIOsOverviewUC() {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
-
-            TranslatedOn = new TranslateableProperty("ON", this, nameof(TranslatedOn), false);
-            TranslatedOff = new TranslateableProperty("OFF", this, nameof(TranslatedOff), false);
             TranslatedSimulated = new TranslateableProperty("SIMULATED", this, nameof(TranslatedSimulated), false);
 
             CellSetup.LanguageChangedEvent += LoadTranslation;
