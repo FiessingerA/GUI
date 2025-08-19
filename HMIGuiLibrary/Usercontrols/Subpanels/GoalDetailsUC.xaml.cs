@@ -32,7 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(CellGoal? g) {
             if (g != null) {
-                tbDisplayName.Text = g.DisplayName.Text;
+                tbDisplayName.TranslationKey = g.DisplayName.Key;
                 tbId.Text = g.Id;
 
                 if (g is CartesianCellGoal cg) {
@@ -47,7 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
                 Visibility = Visibility.Visible;
             } else {
-                tbDisplayName.Text = "";
+                tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
                 rbPose.IsChecked = true;
                 cbParentFrame.SelectedIndex = -1;
@@ -92,7 +92,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            
+
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {

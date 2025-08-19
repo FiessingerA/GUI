@@ -32,13 +32,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(Frame? f) {
             if (f != null) {
-                tbDisplayName.Text = f.DisplayName.Text;
+                tbDisplayName.TranslationKey = f.DisplayName.Key;
                 tbId.Text = f.Id;
                 cbParentFrame.SelectedItem = f.ParentFrame;
                 ucPose.SetFrom(f.Pose);
                 Visibility = Visibility.Visible;
             } else {
-                tbDisplayName.Text = "";
+                tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
                 cbParentFrame.SelectedIndex = -1;
                 ucPose.SetFrom(null);
@@ -62,7 +62,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            
+
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {

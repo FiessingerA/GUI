@@ -63,7 +63,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            
+
         }
 
         private void btnParametersReset_Click(object sender, RoutedEventArgs e) {

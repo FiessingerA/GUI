@@ -8,9 +8,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class CuboidZoneDetailsUC : UserControl {
         public CuboidZoneDetailsUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
-
             Load();
         }
 
@@ -20,14 +18,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(CuboidZone? c) {
             if (c != null) {
-                tbDisplayName.Text = c.DisplayName.Text;
+                tbDisplayName.TranslationKey = c.DisplayName.Key;
                 tbId.Text = c.Id;
-                tbCuboidZoneFrame.Text = c.CuboidZoneFrame.ToString();
+                tbCuboidZoneFrame.TranslationKey = c.CuboidZoneFrame.DisplayName.Key;
                 ucCuboidZoneAxis.SetFrom(c);
                 Visibility = Visibility.Visible;
             } else {
-                tbDisplayName.Text = "";
+                tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
+                tbCuboidZoneFrame.TranslationKey = "";
                 ucCuboidZoneAxis.SetFrom(null);
                 Visibility = Visibility.Visible;
             }
