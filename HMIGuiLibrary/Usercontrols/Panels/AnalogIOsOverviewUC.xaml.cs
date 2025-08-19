@@ -47,8 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void SelectIODevice() {
-            if (cbIODevice.SelectedItem != null && cbIODevice.SelectedItem is IOManager) {
-                IOManager manager = (IOManager)cbIODevice.SelectedItem;
+            if (cbIODevice.SelectedItem is IOManager manager) {
                 cbIOGroup.ItemsSource = manager.Database.AnalogIOGroups;
                 if (cbIOGroup.Items.Count > 0) cbIOGroup.SelectedIndex = 0;
                 SelectIOGroup();
@@ -58,8 +57,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void SelectIOGroup() {
-            if (cbIOGroup.SelectedItem != null && cbIOGroup.SelectedItem is IOGroup) {
-                IOGroup group = (IOGroup)cbIOGroup.SelectedItem;
+            if (cbIOGroup.SelectedItem is IOGroup group) {
                 icIOPins.ItemsSource = group.GroupIOs;
             } else {
                 icIOPins.ItemsSource = null;
