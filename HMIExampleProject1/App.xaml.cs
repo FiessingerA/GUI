@@ -1,5 +1,5 @@
-﻿using HMIGuiLibrary.Windows;
-using HMIExampleProject1.Windows;
+﻿using HMIExampleProject1.Windows;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using System.Windows;
 
@@ -10,7 +10,7 @@ namespace HMIExampleProject1 {
             ApplicationProgram.Instance.Setup();
 
             CellSetup.OnLogin += CellSetup_OnLogin;
-            CellSetup.OnLogout += CellSetup_OnLogout;
+            CellSetup.OnLoggedOut += CellSetup_OnLoggedOut;
 
             LoginWindow login_w = new LoginWindow();
             login_w.Show();
@@ -21,7 +21,7 @@ namespace HMIExampleProject1 {
             main.Show();
         }
 
-        private void CellSetup_OnLogout(object? sender, EventArgs e) {
+        private void CellSetup_OnLoggedOut(object? sender, EventArgs e) {
             LoginWindow login_w = new LoginWindow();
             login_w.Show();
         }
