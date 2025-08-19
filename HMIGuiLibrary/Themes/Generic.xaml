@@ -3,7 +3,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:elem="clr-namespace:HMIGuiLibrary.Elements"
-    xmlns:local="clr-namespace:HMIGuiLibrary.Customcontrols">
+    xmlns:local="clr-namespace:HMIGuiLibrary.Customcontrols"
+    xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit">
 
     <Style TargetType="{x:Type local:DigitalIOCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
         <Setter Property="Template">
@@ -44,10 +45,19 @@
                                 <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
-                        <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">
-                            <ContentPresenter x:Name="content_primary" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding ApplicationName}" TextBlock.FontWeight="Bold" TextBlock.FontSize="14" ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
-                            <ContentPresenter x:Name="content_secondary" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding DisplayName}"  ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
-                        </StackPanel>
+                        <Grid Grid.Row="0" Grid.Column="1" Margin="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <ContentPresenter x:Name="content_primary" Content="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" TextBlock.FontWeight="Bold" TextBlock.FontSize="14"/>
+                            <ContentPresenter x:Name="content_secondary" Content="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" />
+                        </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsOutput" Value="False">
@@ -76,9 +86,89 @@
                             <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
                             <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
                         </Trigger>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
-                            <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
+                        <Trigger Property="ApplicationName" Value="">
+                            <Setter Property="Visibility" TargetName="content_primary" Value="Collapsed"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type local:AnalogIOCustomControl}" BasedOn="{StaticResource {x:Type wpfext:DoubleUpDown}}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:AnalogIOCustomControl}">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="45" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <wpfext:ButtonSpinner x:Name="PART_Spinner"
+                                          Margin="2"
+                                          Grid.Row="0"
+                                          Grid.Column="0"
+                                          IsTabStop="False"
+                                          IsEnabled="False"
+                                          Background="{TemplateBinding Background}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Stretch"
+                                          AllowSpin="{Binding AllowSpin, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ShowSpinner="{Binding ShowButtonSpinner, RelativeSource={RelativeSource TemplatedParent}}"
+                                          SpinnerLocation="{Binding ButtonSpinnerLocation, RelativeSource={RelativeSource TemplatedParent}}"
+                                          SpinnerWidth="{Binding ButtonSpinnerWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                          SpinnerHeight="{Binding ButtonSpinnerHeight, RelativeSource={RelativeSource TemplatedParent}}">
+                            <wpfext:WatermarkTextBox x:Name="PART_TextBox"
+                                            BorderThickness="0"
+                                            Background="Transparent"
+                                            CaretBrush="{Binding CaretBrush, RelativeSource={RelativeSource TemplatedParent}}" 
+                                            ContextMenu="{TemplateBinding ContextMenu}"
+                                            FontFamily="{TemplateBinding FontFamily}"
+                                            FontSize="{TemplateBinding FontSize}"
+                                            Foreground="{TemplateBinding Foreground}"
+                                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
+                                            Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </wpfext:ButtonSpinner>
+                        
+                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="Black" Background="Yellow" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
+                            <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                        </Border>
+
+                        <Grid Grid.Row="0" Grid.Column="1" Margin="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <ContentPresenter x:Name="content_primary" Content="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" TextBlock.FontWeight="Bold" TextBlock.FontSize="14"/>
+                            <ContentPresenter x:Name="content_secondary" Content="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsOutput" Value="False">
+                            <Setter Property="IsEnabled" TargetName="PART_Spinner" Value="False"/>
+                        </Trigger>
+                        <Trigger Property="IsOutput" Value="True">
+                            <Setter Property="IsEnabled" TargetName="PART_Spinner" Value="True"/>
+                        </Trigger>
+                        <Trigger Property="IsSimulated" Value="True">
+                            <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="ApplicationName" Value="">
+                            <Setter Property="Visibility" TargetName="content_primary" Value="Collapsed"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
