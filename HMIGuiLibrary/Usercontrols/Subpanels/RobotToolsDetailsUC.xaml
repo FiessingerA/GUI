@@ -38,9 +38,9 @@
         <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$ID]:"/>
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$FRAME]:"/>
 
-        <TextBox x:Name="tbCurrentToolDisplayName" Grid.Row="0" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <custom:TranslatedTextBox x:Name="tbCurrentToolDisplayName" Grid.Row="0" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
         <TextBox x:Name="tbCurrentToolID" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbCurrentToolFrame" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <custom:TranslatedTextBox x:Name="tbCurrentToolFrame" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
 
         <subpanels:PoseDataUC x:Name="ucCurrentPose" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 
@@ -59,7 +59,7 @@
         <custom:TranslatedLabel Grid.Row="7" Grid.Column="1" TranslationKey="[$FRAME]:"/>
 
         <TextBox x:Name="tbPreviewToolID" Grid.Row="6" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbPreviewToolFrame" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <custom:TranslatedTextBox x:Name="tbPreviewToolFrame" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
 
         <subpanels:PoseDataUC x:Name="ucPreviewPose" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 

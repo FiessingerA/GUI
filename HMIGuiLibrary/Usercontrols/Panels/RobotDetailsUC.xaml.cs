@@ -20,9 +20,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
 
-            LoadTranslation(null, EventArgs.Empty);
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             Load();
         }
@@ -32,10 +29,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
             tiTCP.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.SeeTCPSelection) ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            if (Controller != null) tbDisplayName.Text = Controller.DisplayName.Text;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -49,14 +42,16 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 ucPoseDetails.SetRobotController(controller);
                 ucToolDetails.SetRobotController(controller);
                 if (Controller != null) {
-                    tbDisplayName.Text = Controller.DisplayName.Text;
+                    tbDisplayName.TranslationKey = Controller.DisplayName.Key;
                     tbId.Text = Controller.Id;
+                } else {
+                    tbDisplayName.TranslationKey = "";
+                    tbId.Text = "";
                 }
             }
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
