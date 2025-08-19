@@ -1,4 +1,5 @@
 ﻿using HMIGuiLibrary.Customcontrols;
+using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using System.Text.Json.Nodes;
@@ -12,7 +13,8 @@ namespace HMIGuiLibrary.Windows {
 
         public CreateRecipeWindow() {
             InitializeComponent();
-            cbSchema.ItemsSource = CellSetup.RecipeSchemas;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.LinkListToCollection(cbSchema, CellSetup.RecipeSchemas, false);
             cbSchema.SelectedIndex = 0;
 
             if (cbSchema.SelectedItem is RecipeSchema schema) {

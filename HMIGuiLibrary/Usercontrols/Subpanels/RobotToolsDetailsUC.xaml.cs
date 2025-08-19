@@ -1,12 +1,11 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Robots;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class RobotToolsDetailsUC : UserControl {
@@ -16,29 +15,24 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public RobotToolsDetailsUC() {
             InitializeComponent();
-            CellSetup.LicenceCheckLazy(false);
-
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-            if (CellSetup.LicenceCheckLazy(false)) cbPreviewToolList.ItemsSource = CellSetup.Tools;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.LinkListToCollection(cbPreviewToolList, CellSetup.Tools, true);
+
             LoadCurrentTool();
             ucCurrentPose.SetEditable(false);
             ucPreviewPose.SetEditable(false);
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             btnSelectTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             btnRemoveTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             cbPreviewToolList.SelectedIndex = 0;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         public void SetRobotController(IRobotController controller) {
@@ -105,9 +99,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (Controller != null) Controller.ActiveTool = null;
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
+        private void OnWindowClosed() {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }
 }

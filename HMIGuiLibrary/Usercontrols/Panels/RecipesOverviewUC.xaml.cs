@@ -1,8 +1,8 @@
-﻿using HMIGuiLibrary.Windows;
+﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -10,30 +10,23 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
     public partial class RecipesOverviewUC : UserControl {
+
         public bool CreateAllowed { get; private set; } = false;
         public bool EditAllowed { get; private set; } = false;
         public bool DeleteAllowed { get; private set; } = false;
 
         public RecipesOverviewUC() {
             InitializeComponent();
-
-            CellSetup.LicenceCheckLazy(false);
-
-            ucDetails.SetEditable(false);
-            btnCreate.IsEnabled = false;
-            btnEdit.IsEnabled = false;
-            btnDelete.IsEnabled = false;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-            cbListRecipeSchemas.ItemsSource = CellSetup.RecipeSchemas;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.LinkListToCollection(cbListRecipeSchemas, CellSetup.RecipeSchemas, true);
+            window_watcher.RegisterListForShutdownClearing(cbListRecipes);
+
+            ucDetails.SetEditable(false);
             btnCreate.IsEnabled = CreateAllowed;
             btnEdit.IsEnabled = false;
             btnDelete.IsEnabled = false;
@@ -42,7 +35,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbListRecipeSchemas.SelectedIndex = 0;
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             CreateAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AddRecipes);
             EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyRecipes);
             DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.DeleteRecipes);
@@ -53,10 +46,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             cbListRecipeSchemas.SelectedIndex = 0;
             cbListRecipes.SelectedIndex = 0;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         private void Create_Click(object sender, RoutedEventArgs e) {
@@ -153,10 +142,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     cbListRecipes.SelectedIndex = 0;
                 }
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }
 }

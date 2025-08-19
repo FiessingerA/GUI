@@ -8,7 +8,7 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="900" Loaded="OnLoaded">
+             d:DesignHeight="600" d:DesignWidth="900">
     
     <Grid>
         <Grid.ColumnDefinitions>

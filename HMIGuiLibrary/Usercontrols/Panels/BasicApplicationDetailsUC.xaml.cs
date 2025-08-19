@@ -1,6 +1,6 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Globalization;
 using System.Timers;
 using System.Windows;
@@ -77,33 +77,22 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             running_timer.Elapsed += Timer_Tick!;
             running_timer.AutoReset = true;
 
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-            CellSetup.CellRunConditionChanged += RunConditionChanged;
-            CellSetup.CellTaskStartingEvent += TaskStarting;
-            CellSetup.CellTaskEndedEvent += TaskEnded;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToCellTaskStartingEvent(Update);
+            window_watcher.SubscribeToCellTaskEndedEvent(Update);
+            window_watcher.SubscribeToCellRunConditionChangedEvent(Update);
+
             Update();
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.StartTasks);
             Update();
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
-            CellSetup.CellRunConditionChanged -= RunConditionChanged;
-            CellSetup.CellTaskStartingEvent -= TaskStarting;
-            CellSetup.CellTaskEndedEvent -= TaskEnded;
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
@@ -128,18 +117,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             } else {
                 running_timer.Stop();
             }
-        }
-
-        private void RunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
-            Update();
-        }
-
-        private void TaskStarting(object? sender, CellTaskStartingEventArgs e) {
-            Update();
-        }
-
-        private void TaskEnded(object? sender, CellTaskEndedEventArgs e) {
-            Update();
         }
 
         private void RequestedParts_CheckedChanged(object sender, RoutedEventArgs e) {

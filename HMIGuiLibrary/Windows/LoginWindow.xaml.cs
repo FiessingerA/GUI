@@ -1,4 +1,5 @@
 ﻿using HMIGuiLibrary.Customcontrols;
+using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Exceptions;
 using System.Windows;
@@ -7,12 +8,16 @@ using System.Windows.Input;
 namespace HMIGuiLibrary.Windows {
     public partial class LoginWindow : TranslatedWindow {
 
+        private bool is_close_button_not_clicked = false;
+
         public LoginWindow() {
             InitializeComponent();
 
             WindowState = CellSetup.GeneralMainWindowState;
             WindowStyle = CellSetup.GeneralMainWindowStyle;
             ResizeMode = CellSetup.GeneralMainWindowResizeMode;
+
+            new WindowStateWatcher(this).SubscribeToWindowClosingEvent(OnWindowClosing);
 
             SetDefault("", "");
         }
@@ -32,6 +37,7 @@ namespace HMIGuiLibrary.Windows {
 
             try {
                 CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
+                is_close_button_not_clicked = true;
                 Close();
             } catch (InvalidCredentials) {
                 lblMessage.TranslationKey = "INVALID_USERNAME_OR_PASSWORD";
@@ -47,6 +53,10 @@ namespace HMIGuiLibrary.Windows {
 
         private void Password_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) {
             tbPassword.Password = "";
+        }
+
+        private void OnWindowClosing() {
+            if (!is_close_button_not_clicked) Application.Current.Shutdown();
         }
     }
 }

@@ -1,7 +1,7 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Globalization;
 using System.Timers;
 using System.Windows;
@@ -19,32 +19,25 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public CellTasksOverviewUC() {
             InitializeComponent();
 
-            CellSetup.LicenceCheckLazy(false);
-
             running_timer = new System.Timers.Timer(50);
             running_timer.Elapsed += Timer_Tick!;
             running_timer.AutoReset = true;
 
-            CellSetup.CellTaskEndedEvent += ExecuteFinally;
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-            CellSetup.CellRunConditionChanged += RunConditionChanged;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-            lbList.ItemsSource = CellSetup.CellTasks;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToCellRunConditionChangedEvent(Update);
+            window_watcher.SubscribeToCellTaskEndedEvent(OnTaskEnded);
+            window_watcher.LinkListToCollection(lbList, CellSetup.CellTasks, true);
+
             Update();
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.StartTasks);
-            Update();
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
             Update();
         }
 
@@ -53,9 +46,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (lbList.SelectedItem != null && lbList.SelectedItem is CellTask && CellSetup.LicenceCheckLazy(true)) {
+            if (lbList.SelectedItem is CellTask task && CellSetup.LicenceCheckLazy(true)) {
                 lblResultInformation.Content = "";
-                ((CellTask)lbList.SelectedItem).StartExecution();
+                task.StartExecution();
                 Update();
             }
         }
@@ -66,7 +59,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
 
-        private void ExecuteFinally(object? sender, CellTaskEndedEventArgs args) {
+        private void OnTaskEnded(CellTaskEndedEventArgs args) {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 Update();
                 lblRunningTime.Content = Translate.Instance.Apply("[$LAST_TASK]") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
@@ -75,7 +68,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Timer_Tick(Object source, ElapsedEventArgs e) {
-            if (CellSetup.CurrentTask != null && CellSetup.CurrentTask != null) {
+            if (CellSetup.CurrentTask != null) {
                 this.Dispatcher.InvokeAsync(new Action(() => {
                     if (CellSetup.CurrentTask != null && CellSetup.CurrentTask.StartTime != null) {
                         lblRunningTime.Content = ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
@@ -103,16 +96,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private static string ToString(TimeSpan duration) {
             return duration.Hours + "h " + duration.Minutes + "m " + (duration.Seconds + duration.Milliseconds / 1000.0).ToString("0.0", CultureInfo.CreateSpecificCulture("en-US")) + "s";
-        }
-
-        private void RunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
-            Update();
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.CellTaskEndedEvent -= ExecuteFinally;
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
-            CellSetup.CellRunConditionChanged -= RunConditionChanged;
         }
     }
 }

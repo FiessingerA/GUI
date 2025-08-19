@@ -1,8 +1,7 @@
 ﻿using HMIGuiLibrary.Customcontrols;
-using HMIUtilLibrary.Application;
+using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -13,13 +12,14 @@ namespace HMIGuiLibrary.Windows {
         private IDictionary<string, EGridCellState> str_to_enum = new Dictionary<string, EGridCellState>();
         private IDictionary<EGridCellState, string> enum_to_str = new Dictionary<EGridCellState, string>();
 
-        public ChangeGridCellWindow(GridCell cell_) {
+        private ChangeGridCellWindow() {
             InitializeComponent();
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellLanguageChangedEvent(OnLanguageChanged);
+        }
 
-            LoadTranslation(null, EventArgs.Empty);
-
+        public ChangeGridCellWindow(GridCell cell_) : this() {
             lblGridName.Content = cell_.ParentGridLayer.ParentGrid.DisplayName.Text;
             lblGridLayer.Content = Translate.Instance.Apply("[$LAYER]") + " " + cell_.ParentGridLayer.Id;
             cells.Add(cell_);
@@ -29,13 +29,7 @@ namespace HMIGuiLibrary.Windows {
             tbNewCellContent.IsEnabled = true;
         }
 
-        public ChangeGridCellWindow(GridLayer grid_layer) {
-            InitializeComponent();
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
-
+        public ChangeGridCellWindow(GridLayer grid_layer) : this() {
             lblGridName.Content = grid_layer.ParentGrid.DisplayName.Text;
             lblGridLayer.Content = Translate.Instance.Apply("[$LAYER]") + " " + grid_layer.Id;
 
@@ -49,13 +43,7 @@ namespace HMIGuiLibrary.Windows {
             tbNewCellContent.IsEnabled = false;
         }
 
-        public ChangeGridCellWindow(HMIUtilLibrary.Datatypes.Cell.Grid grid) {
-            InitializeComponent();
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
-
+        public ChangeGridCellWindow(HMIUtilLibrary.Datatypes.Cell.Grid grid) : this() {
             lblGridName.Content = grid.DisplayName.Text;
             lblGridLayer.Content = Translate.Instance.Apply("[$GRID_LAYERS_MULTIPLE]");
 
@@ -70,15 +58,10 @@ namespace HMIGuiLibrary.Windows {
             tbNewCellContent.IsEnabled = false;
         }
 
-        public ChangeGridCellWindow(IList<HMIUtilLibrary.Datatypes.Cell.Grid> grids) {
-            InitializeComponent();
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
+        public ChangeGridCellWindow(IList<HMIUtilLibrary.Datatypes.Cell.Grid> grids) : this() {
             lblGridName.Content = Translate.Instance.Apply("[$GRIDS_MULTIPLE]");
             lblGridLayer.Content = Translate.Instance.Apply("[$GRID_LAYERS_MULTIPLE]");
 
-            LoadTranslation(null, EventArgs.Empty);
             foreach (HMIUtilLibrary.Datatypes.Cell.Grid grid in grids) {
                 foreach (GridLayer layer in grid.GridLayers) {
                     foreach (GridCell cell in layer.Cells) {
@@ -98,7 +81,7 @@ namespace HMIGuiLibrary.Windows {
             str_to_enum.Add(value, key);
         }
 
-        private void LoadTranslation(object? sender, EventArgs e) {
+        private void OnLanguageChanged() {
             cmbNewCellState.Items.Clear();
             str_to_enum.Clear();
             enum_to_str.Clear();
@@ -129,10 +112,6 @@ namespace HMIGuiLibrary.Windows {
             }
 
             Close();
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }

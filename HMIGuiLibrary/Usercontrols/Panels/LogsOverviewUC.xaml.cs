@@ -1,6 +1,6 @@
-﻿using HMIUtilLibrary.Logging;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Logging;
 using Microsoft.WindowsAPICodePack.Dialogs;
-using System.ComponentModel;
 using System.IO.Compression;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,16 +15,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            lbLogs.ItemsSource = Logger.Logs;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.LinkListToCollection(lbLogs, Logger.Logs, false);
             iudKeepLogs.Value = Logger.KeepLogs;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            lbLogs.ItemsSource = null;
         }
 
         private void iudKeepLogs_Changed(object sender, RoutedPropertyChangedEventArgs<object> e) {

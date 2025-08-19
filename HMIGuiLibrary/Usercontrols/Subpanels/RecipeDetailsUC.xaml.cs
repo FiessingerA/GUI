@@ -1,6 +1,6 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using System.ComponentModel;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,11 +19,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Load() {
-            cbSchema.ItemsSource = CellSetup.RecipeSchemas;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.LinkListToCollection(cbSchema, CellSetup.RecipeSchemas, false);
         }
 
         public void SetFrom(Recipe? r) {
@@ -60,10 +57,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             } else {
                 return true;
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            
         }
 
         private void btnParametersReset_Click(object sender, RoutedEventArgs e) {

@@ -1,0 +1,203 @@
+﻿using HMIUtilLibrary.Application;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace HMIGuiLibrary.Elements {
+
+    public delegate void EmptyCallback();
+    public delegate void UserRoleChangedChallback(UserRoleChangedEventArgs e);
+    public delegate void TaskStartingCallback(CellTaskStartingEventArgs e);
+    public delegate void TaskEndedCallback(CellTaskEndedEventArgs e);
+    public delegate void RunConditionChangedCallback(RunConditionsChangedEventArgs e);
+    public delegate void GridStructureModifiedCallback(GridStructureModifiedEventArgs e);
+    public delegate void NotificationLevelChangedCallback(NotificationLevelChangedEventArgs e);
+
+    public class WindowStateWatcher {
+
+        private Window? parent_window;
+        private UserControl? user_control;
+
+        private IList<ItemsControl> ui_list_elements = new List<ItemsControl>();
+
+        private EmptyCallback? window_closing_callback;
+        private EmptyCallback? window_closed_callback;
+        private UserRoleChangedChallback? userrole_changed_callback;
+        private EmptyCallback? language_changed_callback;
+        private TaskStartingCallback? task_starting_callback_with_params;
+        private EmptyCallback? task_starting_callback_without_params;
+        private TaskEndedCallback? task_ended_callback_with_params;
+        private EmptyCallback? task_ended_callback_without_params;
+        private RunConditionChangedCallback? run_condition_changed_callback_with_params;
+        private EmptyCallback? run_condition_changed_callback_without_params;
+        private GridStructureModifiedCallback? grid_structure_modified_callback;
+        private NotificationLevelChangedCallback? notfication_level_changed_callback;
+
+        public WindowStateWatcher(UserControl user_control_) {
+            user_control = user_control_;
+            user_control.Loaded += UserControl_OnLoaded;
+        }
+
+        public WindowStateWatcher(Window window_) {
+            parent_window = window_;
+        }
+
+        public void LinkListToCollection<T>(ItemsControl list_element, ObservableCollection<T> collection, bool evaluate_licence_for_linking) {
+            if (!evaluate_licence_for_linking || CellSetup.LicenceCheckLazy(false)) list_element.ItemsSource = collection;
+            RegisterListForShutdownClearing(list_element);
+        }
+
+        public void RegisterListForShutdownClearing(ItemsControl list_element) {
+            if (!ui_list_elements.Contains(list_element)) ui_list_elements.Add(list_element);
+        }
+
+        public void SubscribeToWindowClosingEvent(EmptyCallback window_closing_callback_) {
+            window_closing_callback = window_closing_callback_;
+            if (parent_window != null) parent_window.Closing += Window_OnClosing;
+        }
+
+        public void SubscribeToWindowClosedEvent(EmptyCallback window_closed_callback_) {
+            window_closed_callback = window_closed_callback_;
+            if (parent_window != null) parent_window.Closed += Window_OnClosed;
+        }
+
+        public void SubscribeToCellUserRoleChangedEvent(UserRoleChangedChallback userrole_changed_callback_) {
+            userrole_changed_callback = userrole_changed_callback_;
+            CellSetup.UserRoleChangedEvent += CellSetup_UserRoleChangedEvent;
+            userrole_changed_callback.Invoke(new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
+        }
+
+        public void SubscribeToCellLanguageChangedEvent(EmptyCallback language_changed_callback_) {
+            language_changed_callback = language_changed_callback_;
+            CellSetup.LanguageChangedEvent += CellSetup_LanguageChangedEvent;
+            language_changed_callback.Invoke();
+        }
+
+        public void SubscribeToCellTaskStartingEvent(TaskStartingCallback task_starting_callback_) {
+            task_starting_callback_with_params = task_starting_callback_;
+            CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
+        }
+
+        public void SubscribeToCellTaskStartingEvent(EmptyCallback task_starting_callback_) {
+            task_starting_callback_without_params = task_starting_callback_;
+            CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
+        }
+
+        public void SubscribeToCellTaskEndedEvent(TaskEndedCallback task_ended_callback_) {
+            task_ended_callback_with_params = task_ended_callback_;
+            CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
+        }
+
+        public void SubscribeToCellTaskEndedEvent(EmptyCallback task_ended_callback_) {
+            task_ended_callback_without_params = task_ended_callback_;
+            CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
+        }
+
+        public void SubscribeToCellRunConditionChangedEvent(RunConditionChangedCallback run_condition_changed_callback_) {
+            run_condition_changed_callback_with_params = run_condition_changed_callback_;
+            CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
+        }
+
+        public void SubscribeToCellRunConditionChangedEvent(EmptyCallback run_condition_changed_callback_) {
+            run_condition_changed_callback_without_params = run_condition_changed_callback_;
+            CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
+        }
+
+        public void SubscribeToCellGridStructureModifiedEvent(GridStructureModifiedCallback grid_structure_modified_callback_) {
+            grid_structure_modified_callback = grid_structure_modified_callback_;
+            CellSetup.CellGridStructureModified += CellSetup_CellGridStructureModified;
+        }
+
+        public void SubscribeToCellNotificationLevelChangedEvent(NotificationLevelChangedCallback notfication_level_changed_callback_) {
+            notfication_level_changed_callback = notfication_level_changed_callback_;
+            CellSetup.NotificationLevelChangedEvent += CellSetup_NotificationLevelChangedEvent;
+        }
+
+        private void UserControl_OnLoaded(object sender, RoutedEventArgs e) {
+            if (Window.GetWindow(user_control) != null) {
+                parent_window = Window.GetWindow(user_control);
+                parent_window.Closed += Window_OnClosed;
+            }
+        }
+
+        private void Window_OnClosing(object? sender, CancelEventArgs e) {
+            window_closing_callback?.Invoke();
+        }
+
+        private void Window_OnClosed(object? sender, EventArgs e) {
+            foreach (ItemsControl items_control in ui_list_elements) {
+                items_control.ItemsSource = null;
+            }
+
+            ui_list_elements.Clear();
+
+            CellSetup.UserRoleChangedEvent -= CellSetup_UserRoleChangedEvent;
+            userrole_changed_callback = null;
+
+            CellSetup.LanguageChangedEvent -= CellSetup_LanguageChangedEvent;
+            language_changed_callback = null;
+
+            CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
+            task_starting_callback_with_params = null;
+            task_starting_callback_without_params = null;
+
+            CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;
+            task_ended_callback_with_params = null;
+            task_ended_callback_without_params = null;
+
+            CellSetup.CellRunConditionChanged -= CellSetup_CellRunConditionChanged;
+            run_condition_changed_callback_with_params = null;
+            run_condition_changed_callback_without_params = null;
+
+            CellSetup.CellGridStructureModified -= CellSetup_CellGridStructureModified;
+            grid_structure_modified_callback = null;
+
+            CellSetup.NotificationLevelChangedEvent -= CellSetup_NotificationLevelChangedEvent;
+            notfication_level_changed_callback = null;
+
+            window_closed_callback?.Invoke();
+
+            window_closing_callback = null;
+            window_closed_callback = null;
+
+            if (user_control != null) user_control.Loaded -= UserControl_OnLoaded;
+            user_control = null;
+
+            if (parent_window != null) parent_window.Closing -= Window_OnClosing;
+            if (parent_window != null) parent_window.Closed -= Window_OnClosed;
+            parent_window = null;
+        }
+
+        private void CellSetup_UserRoleChangedEvent(object? sender, UserRoleChangedEventArgs e) {
+            userrole_changed_callback?.Invoke(e);
+        }
+
+        private void CellSetup_LanguageChangedEvent(object? sender, EventArgs e) {
+            language_changed_callback?.Invoke();
+        }
+
+        private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
+            task_starting_callback_with_params?.Invoke(e);
+            task_starting_callback_without_params?.Invoke();
+        }
+
+        private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
+            task_ended_callback_with_params?.Invoke(e);
+            task_ended_callback_without_params?.Invoke();
+        }
+
+        private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
+            run_condition_changed_callback_with_params?.Invoke(e);
+            run_condition_changed_callback_without_params?.Invoke();
+        }
+
+        private void CellSetup_CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
+            grid_structure_modified_callback?.Invoke(e);
+        }
+
+        private void CellSetup_NotificationLevelChangedEvent(object? sender, NotificationLevelChangedEventArgs e) {
+            notfication_level_changed_callback?.Invoke(e);
+        }
+    }
+}

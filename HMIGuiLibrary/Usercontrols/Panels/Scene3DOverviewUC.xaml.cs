@@ -124,8 +124,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.CellGridStructureModified += CellGridStructureModified;
-
             Load();
         }
 
@@ -137,10 +135,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             chkShowCuboidZones.IsChecked = true;
             chkShowTraces.IsChecked = true;
             chkShowParentArrows.IsChecked = true;
-        }
 
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellGridStructureModifiedEvent(OnGridStructureModified);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
         }
 
         private void FillViewport() {
@@ -343,12 +341,49 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             TracesVisible = (chkShowTraces.IsChecked == true);
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.CellGridStructureModified -= CellGridStructureModified;
+        private void OnWindowClosed() {
+            foreach (CoordinateSystem3D cs3d in frame_cosys.Values) {
+                BindingOperations.ClearAllBindings(cs3d);
+            }
+            frame_cosys.Clear();
+
+            foreach (CoordinateSystem3D cs3d in goal_cosys.Values) {
+                BindingOperations.ClearAllBindings(cs3d);
+            }
+            goal_cosys.Clear();
+
+            foreach (BaseArrow3D ba3d in frame_arrows.Values) {
+                BindingOperations.ClearAllBindings(ba3d);
+            }
+            frame_arrows.Clear();
+
+            foreach (BaseArrow3D ba3d in goal_arrows.Values) {
+                BindingOperations.ClearAllBindings(ba3d);
+            }
+            goal_arrows.Clear();
+
+            foreach (Grid3D grid3d in grids_3d.Values) {
+                BindingOperations.ClearAllBindings(grid3d);
+            }
+            grids_3d.Clear();
+
+            foreach (Cuboid3D cuboid3d in cuboid_boxes.Values) {
+                BindingOperations.ClearAllBindings(cuboid3d);
+            }
+            cuboid_boxes.Clear();
+
+            foreach (IRobotController controller in traces.Keys) {
+                Trace3D trace3d = traces[controller];
+                controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
+                BindingOperations.ClearAllBindings(trace3d);
+            }
+            traces.Clear();
+
+            vpViewport.Children.Clear();
         }
 
 
-        private void CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
+        private void OnGridStructureModified(GridStructureModifiedEventArgs e) {
             HMIUtilLibrary.Datatypes.Cell.Grid g = e.ModifiedGrid;
 
             // delete old grid

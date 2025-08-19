@@ -1,8 +1,7 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
-using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
@@ -20,13 +19,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellLanguageChangedEvent(OnLanguageChanged);
 
-            LoadTranslation(null, EventArgs.Empty);
             SetFrom(null);
         }
 
-        private void LoadTranslation(object? sender, EventArgs e) {
+        private void OnLanguageChanged() {
             str_to_enum.Clear();
             shoulder_enum_to_str.Clear();
             ellbow_enum_to_str.Clear();
@@ -50,10 +49,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             AddKey(cbWrist, EConfigState.First, Translate.Instance.Apply("[$CONFIG_FLIP]"), wrist_enum_to_str);
             AddKey(cbWrist, EConfigState.Second, Translate.Instance.Apply("[$CONFIG_NO_FLIP]"), wrist_enum_to_str);
             AddKey(cbWrist, EConfigState.Both, Translate.Instance.Apply("[$CONFIG_BOTH]"), wrist_enum_to_str);
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         private void AddKey(ComboBox combo, EConfigState key, string value, IDictionary<EConfigState, string> map) {
@@ -97,10 +92,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                     c.WristFlipNoFlip = str_to_enum[(string)cbWrist.SelectedValue];
                 }
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }

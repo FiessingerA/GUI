@@ -1,7 +1,7 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -20,28 +20,26 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             SetRunningTask(CellSetup.CurrentTask);
             lblCurrentUser.Content = CellSetup.CurrentUser?.Username.ToString()!;
 
-            CellSetup.CellTaskStartingEvent += CellTaskStartingEvent;
-            CellSetup.CellTaskEndedEvent += CellTaskEndedEvent;
-            CellSetup.NotificationLevelChangedEvent += NotificationLevelChangedEvent;
-        }
 
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellTaskStartingEvent(OnTaskStarting);
+            window_watcher.SubscribeToCellTaskEndedEvent(OnTaskEnded);
+            window_watcher.SubscribeToCellNotificationLevelChangedEvent(OnNotificationLevelChanged);
         }
 
         private void btnLogout_Click(object sender, RoutedEventArgs e) {
             CellSetup.LogoutUser();
         }
 
-        private void CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
+        private void OnTaskStarting(CellTaskStartingEventArgs e) {
             SetRunningTask(e.Task);
         }
 
-        private void CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
+        private void OnTaskEnded(CellTaskEndedEventArgs e) {
             SetRunningTask(null);
         }
 
-        private void NotificationLevelChangedEvent(object? sender, NotificationLevelChangedEventArgs e) {
+        private void OnNotificationLevelChanged(NotificationLevelChangedEventArgs e) {
             SetNotificationLevel(e.NewLevel);
         }
 
@@ -61,12 +59,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     lblRunningTask.TranslationKey = "[$NO_TASK_RUNNING]";
                 }
             }), DispatcherPriority.Normal);
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.CellTaskStartingEvent -= CellTaskStartingEvent;
-            CellSetup.CellTaskEndedEvent -= CellTaskEndedEvent;
-            CellSetup.NotificationLevelChangedEvent -= NotificationLevelChangedEvent;
         }
     }
 }

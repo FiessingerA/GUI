@@ -1,9 +1,9 @@
-﻿using HMIGuiLibrary.Windows;
+﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Enums;
 using LicencingLib;
 using Microsoft.Win32;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -16,18 +16,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public LicenceInfoUC() {
             InitializeComponent();
-
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
-            IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ManageLicence);
-        }
-
         private void Load() {
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+
             try {
                 LicenceData ld = LicenceManagement.GetLicenceData();
                 tbLicenceKey.Text = ld.LicenceId;
@@ -35,13 +30,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 tbLicenceKey.Text = Translate.Instance.Apply("[$NO_ACTIVATED_LICENCE]");
             }
         }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
+            IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ManageLicence);
         }
 
         private void btnRequestLicenceClearance_Click(object sender, RoutedEventArgs e) {
