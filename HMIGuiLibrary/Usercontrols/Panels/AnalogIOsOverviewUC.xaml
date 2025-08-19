@@ -6,7 +6,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
-             xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              xmlns:elements="clr-namespace:HMIGuiLibrary.Elements"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
@@ -38,18 +37,17 @@
             <ItemsControl x:Name="icIOPins">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal" IsItemsHost="True" ItemWidth="200"/>
+                        <WrapPanel Orientation="Horizontal" IsItemsHost="True" ItemWidth="300"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <custom:AnalogDoubleUpDown 
+                        <custom:AnalogIOCustomControl 
                             TranslationKeyDisplayName="{Binding DisplayName, Converter={StaticResource UntranslatedConverter}}" 
                             TranslationKeyApplicationName="{Binding ApplicationName.Key}" 
                             Value="{Binding AnalogValueTrigger}"      
                             IsSimulated="{Binding Simulated}"
-                            IsOutput="{Binding IsOutput}" 
-                            />
+                            IsOutput="{Binding IsOutput}" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

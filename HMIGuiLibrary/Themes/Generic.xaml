@@ -45,10 +45,19 @@
                                 <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
-                        <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">
-                            <ContentPresenter x:Name="content_primary" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding ApplicationName}" TextBlock.FontWeight="Bold" TextBlock.FontSize="14" ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
-                            <ContentPresenter x:Name="content_secondary" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding DisplayName}"  ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
-                        </StackPanel>
+                        <Grid Grid.Row="0" Grid.Column="1" Margin="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <ContentPresenter x:Name="content_primary" Content="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" TextBlock.FontWeight="Bold" TextBlock.FontSize="14"/>
+                            <ContentPresenter x:Name="content_secondary" Content="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" />
+                        </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsOutput" Value="False">
@@ -77,24 +86,26 @@
                             <Setter Property="Stroke" TargetName="disabled" Value="LightGray"/>
                             <Setter Property="Stroke" TargetName="enabled" Value="LightGray"/>
                         </Trigger>
+                        <Trigger Property="ApplicationName" Value="">
+                            <Setter Property="Visibility" TargetName="content_primary" Value="Collapsed"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type local:AnalogDoubleUpDown}" 
-       BasedOn="{StaticResource {x:Type wpfext:DoubleUpDown}}">
+    <Style TargetType="{x:Type local:AnalogIOCustomControl}" BasedOn="{StaticResource {x:Type wpfext:DoubleUpDown}}">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type local:AnalogDoubleUpDown}">
-                    <Grid Background="Transparent" SnapsToDevicePixels="True" Width="250">
+                <ControlTemplate TargetType="{x:Type local:AnalogIOCustomControl}">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="60" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="34" />
+                            <RowDefinition Height="45" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <wpfext:ButtonSpinner x:Name="PART_Spinner"
@@ -126,14 +137,24 @@
                                             TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
                                             Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </wpfext:ButtonSpinner>
+                        
                         <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="Black" Background="Yellow" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
                             <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                         </Border>
 
-                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical" VerticalAlignment="Top" Margin="5, 2, 2, 2" Grid.RowSpan="2">
-                            <ContentPresenter x:Name="content_primary"  Content="{TemplateBinding ApplicationName}" TextBlock.FontWeight="Bold" TextBlock.FontSize="14"  Focusable="False"   RecognizesAccessKey="True"  VerticalAlignment="Center"/>
-                            <ContentPresenter x:Name="content_secondary" Content="{TemplateBinding DisplayName}"  Focusable="False" RecognizesAccessKey="True"  VerticalAlignment="Center"/>
-                        </StackPanel>
+                        <Grid Grid.Row="0" Grid.Column="1" Margin="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <ContentPresenter x:Name="content_primary" Content="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" TextBlock.FontWeight="Bold" TextBlock.FontSize="14"/>
+                            <ContentPresenter x:Name="content_secondary" Content="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" Margin="2" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" />
+                        </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsOutput" Value="False">
@@ -145,6 +166,9 @@
                         <Trigger Property="IsSimulated" Value="True">
                             <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
                             <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="ApplicationName" Value="">
+                            <Setter Property="Visibility" TargetName="content_primary" Value="Collapsed"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

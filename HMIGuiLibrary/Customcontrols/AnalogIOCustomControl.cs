@@ -7,10 +7,10 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 using Xceed.Wpf.Toolkit;
 
 namespace HMIGuiLibrary.Customcontrols {
-    internal class AnalogDoubleUpDown : DoubleUpDown {
+    internal class AnalogIOCustomControl : DoubleUpDown {
 
-        static AnalogDoubleUpDown() {
-            DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogDoubleUpDown), new FrameworkPropertyMetadata(typeof(AnalogDoubleUpDown)));
+        static AnalogIOCustomControl() {
+            DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
         }
 
         public bool IsSimulated {
@@ -62,29 +62,29 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
-        public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(AnalogDoubleUpDown), new PropertyMetadata(false));
-        public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(AnalogDoubleUpDown), new PropertyMetadata(false));
-        public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogDoubleUpDown), new PropertyMetadata("Simulated"));
-        public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(AnalogDoubleUpDown), new PropertyMetadata(""));
-        public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(AnalogDoubleUpDown), new PropertyMetadata(""));
+        public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Simulated"));
+        public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
+        public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
 
-        public static readonly DependencyProperty KeyDisplayNameProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(AnalogDoubleUpDown), new PropertyMetadata("", TranslationKeyDisplayNameChanged));
-        public static readonly DependencyProperty KeyApplicationNameProperty = DependencyProperty.Register("TranslationKeyApplicationName", typeof(string), typeof(AnalogDoubleUpDown), new PropertyMetadata("", TranslationKeyApplicationNameChanged));
-        public static readonly DependencyProperty KeySimulatedProperty = DependencyProperty.Register("TranslationKeySimulated", typeof(string), typeof(AnalogDoubleUpDown), new PropertyMetadata("[$SIMULATED]", TranslationKeySimulatedChanged));
+        public static readonly DependencyProperty KeyDisplayNameProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyDisplayNameChanged));
+        public static readonly DependencyProperty KeyApplicationNameProperty = DependencyProperty.Register("TranslationKeyApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyApplicationNameChanged));
+        public static readonly DependencyProperty KeySimulatedProperty = DependencyProperty.Register("TranslationKeySimulated", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("[$SIMULATED]", TranslationKeySimulatedChanged));
 
         protected static void TranslationKeyDisplayNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
-            if (obj is AnalogDoubleUpDown t) t.SetValue(DisplayNameProperty, t.GetTranslationDisplayName());
+            if (obj is AnalogIOCustomControl t) t.SetValue(DisplayNameProperty, t.GetTranslationDisplayName());
         }
 
         protected static void TranslationKeyApplicationNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
-            if (obj is AnalogDoubleUpDown t) t.SetValue(ApplicationNameProperty, t.GetTranslationApplicationName());
+            if (obj is AnalogIOCustomControl t) t.SetValue(ApplicationNameProperty, t.GetTranslationApplicationName());
         }
 
         protected static void TranslationKeySimulatedChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
-            if (obj is AnalogDoubleUpDown t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
+            if (obj is AnalogIOCustomControl t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
         }
 
-        public AnalogDoubleUpDown() {
+        public AnalogIOCustomControl() {
             Loaded += OnLoaded;
             CellSetup.LanguageChangedEvent += LoadTranslation;
         }
