@@ -23,7 +23,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
             window_watcher.LinkListToCollection(cbReferenceFrame, CellSetup.Frames, false);
-            
+
             cbReferenceFrame.SelectedIndex = 0;
             ucPose.SetEditable(false);
             ucConfig.SetEditable(false);
