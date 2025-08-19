@@ -36,8 +36,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 ucPoseDetails.SetRobotController(controller);
                 ucToolDetails.SetRobotController(controller);
                 if (Controller != null) {
-                    tbDisplayName.Text = Controller.DisplayName.Text;
+                    tbDisplayName.TranslationKey = Controller.DisplayName.Key;
                     tbId.Text = Controller.Id;
+                } else {
+                    tbDisplayName.TranslationKey = "";
+                    tbId.Text = "";
                 }
             }
         }

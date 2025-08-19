@@ -20,15 +20,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(Tool? t) {
             if (t != null) {
-                tbDisplayName.Text = t.DisplayName.Text;
+                tbDisplayName.TranslationKey = t.DisplayName.Key;
                 tbID.Text = t.Id;
-                tbFrame.Text = t.FrameData.DisplayName.Text;
+                tbFrame.TranslationKey = t.FrameData.DisplayName.Key;
                 ucPose.SetFrom(t.FrameData.Pose);
                 Visibility = Visibility.Visible;
             } else {
-                tbDisplayName.Text = "";
+                tbDisplayName.TranslationKey = "";
                 tbID.Text = "";
-                tbFrame.Text = "";
+                tbFrame.TranslationKey = "";
                 ucPose.SetFrom(null);
                 Visibility = Visibility.Hidden;
             }

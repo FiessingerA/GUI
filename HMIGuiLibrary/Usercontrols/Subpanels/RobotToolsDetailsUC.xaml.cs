@@ -63,15 +63,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void LoadCurrentTool() {
             if (Controller != null && Controller.ActiveTool != null) {
-                tbCurrentToolDisplayName.Text = Controller.ActiveTool.DisplayName.Text;
+                tbCurrentToolDisplayName.TranslationKey = Controller.ActiveTool.DisplayName.Key;
                 tbCurrentToolID.Text = Controller.ActiveTool.Id;
-                tbCurrentToolFrame.Text = Controller.ActiveTool.FrameData.DisplayName.Text;
+                tbCurrentToolFrame.TranslationKey = Controller.ActiveTool.FrameData.DisplayName.Key;
                 ucCurrentPose.SetFrom(Controller.ActiveTool.FrameData.Pose);
                 LastTool = Controller.ActiveTool;
             } else {
-                tbCurrentToolDisplayName.Text = "";
+                tbCurrentToolDisplayName.TranslationKey = "";
                 tbCurrentToolID.Text = "";
-                tbCurrentToolFrame.Text = "";
+                tbCurrentToolFrame.TranslationKey = "";
                 ucCurrentPose.SetFrom(null);
                 LastTool = null;
             }
@@ -80,11 +80,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void LoadPreviewTool(Tool preview_tool) {
             if (preview_tool != null) {
                 tbPreviewToolID.Text = preview_tool.Id;
-                tbPreviewToolFrame.Text = preview_tool.FrameData.DisplayName.Text;
+                tbPreviewToolFrame.TranslationKey = preview_tool.FrameData.DisplayName.Key;
                 ucPreviewPose.SetFrom(preview_tool.FrameData.Pose);
             } else {
                 tbPreviewToolID.Text = "";
-                tbPreviewToolFrame.Text = "";
+                tbPreviewToolFrame.TranslationKey = "";
                 ucPreviewPose.SetFrom(null);
             }
         }

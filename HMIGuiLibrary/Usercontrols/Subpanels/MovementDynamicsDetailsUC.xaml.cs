@@ -14,7 +14,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(MovementDynamics? md) {
             if (md != null) {
-                tbDisplayName.Text = md.DisplayName.Text;
+                tbDisplayName.TranslationKey = md.DisplayName.Key;
                 tbId.Text = md.Id;
                 dudSpeedCartMMpS.Value = md.SpeedCartesianMMpS;
                 dudSpeedCartDegpS.Value = md.SpeedCartesianDegpS;
@@ -28,7 +28,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 dudBlendingPercent.Value = md.BlendingPercent / 100.0;
                 Visibility = Visibility.Visible;
             } else {
-                tbDisplayName.Text = "";
+                tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
 
                 dudSpeedCartMMpS.Value = 50.0;
