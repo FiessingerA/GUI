@@ -1,30 +1,21 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.IO;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
-    public partial class AnalogIOsOverviewUC : UserControl, INotifyChildPropertyChanged {
+    public partial class AnalogIOsOverviewUC : UserControl {
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public TranslateableProperty TranslatedSimulated { get; private set; }
         public AnalogIOsOverviewUC() {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
-            TranslatedSimulated = new TranslateableProperty("SIMULATED", this, nameof(TranslatedSimulated), false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -37,11 +28,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 icIOPins.ItemsSource = null;
                 SelectIODevice();
             }
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblIODeviceHeader.Content = Translate.ApplyCore("IO_DEVICE") + ":";
-            lblIOGroupHeader.Content = Translate.ApplyCore("IO_GROUP") + ":";
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -80,13 +66,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
 
-        /// <inheritdoc/>
-        public void OnPropertyChanged(string property_name) {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
-        }
-
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }
