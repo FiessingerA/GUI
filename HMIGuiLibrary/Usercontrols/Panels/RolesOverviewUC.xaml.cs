@@ -47,7 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             dgRoles.Columns.Add(new DataGridTextColumn() { Header = Translate.Instance.Apply("[$ID]"), Binding = new Binding(nameof(Role.Id)) { Mode = BindingMode.OneWay } });
 
             foreach (EPermission p in PermissionExtensions.AllPermissions()) {
-                dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.Instance.Apply("[$" + p.GetTranslationKey() + "]"), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
+                dgRoles.Columns.Add(new DataGridCheckBoxColumn() { Header = Translate.Instance.Apply(p.GetTranslationKey()), Binding = new Binding($"" + nameof(Role.Permissions) + "[" + p.ToString() + "]") });
             }
         }
 

@@ -45,7 +45,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void SetNotificationLevel(ENotificationSeverity? level) {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                lblNotificationLevel.TranslationKey = level != null ? "[$" + ((ENotificationSeverity)level).GetTranslationKey() + "]" : "[$NO_NOTIFICATIONS]";
+                lblNotificationLevel.TranslationKey = level != null ? ((ENotificationSeverity)level).GetTranslationKey() : "[$NO_NOTIFICATIONS]";
                 lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
                 lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? Brushes.Red : (level >= ENotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
             }), DispatcherPriority.Normal);

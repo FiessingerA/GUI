@@ -26,6 +26,10 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnLanguageChanged() {
+            int selected_index_shoulder = cbShoulder.SelectedIndex;
+            int selected_index_ellbow = cbEllbow.SelectedIndex;
+            int selected_index_wrist = cbWrist.SelectedIndex;
+
             str_to_enum.Clear();
             shoulder_enum_to_str.Clear();
             ellbow_enum_to_str.Clear();
@@ -35,23 +39,28 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             cbEllbow.Items.Clear();
             cbWrist.Items.Clear();
 
-            AddKey(cbShoulder, EConfigState.Keep, Translate.Instance.Apply("[$CONFIG_KEEP_CURRENT]"), shoulder_enum_to_str);
-            AddKey(cbShoulder, EConfigState.First, Translate.Instance.Apply("[$CONFIG_LEFTY]"), shoulder_enum_to_str);
-            AddKey(cbShoulder, EConfigState.Second, Translate.Instance.Apply("[$CONFIG_RIGHTY]"), shoulder_enum_to_str);
-            AddKey(cbShoulder, EConfigState.Both, Translate.Instance.Apply("[$CONFIG_BOTH]"), shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.Keep, 0, shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.First, 0, shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.Second, 0, shoulder_enum_to_str);
+            AddKey(cbShoulder, EConfigState.Both, 0, shoulder_enum_to_str);
 
-            AddKey(cbEllbow, EConfigState.Keep, Translate.Instance.Apply("[$CONFIG_KEEP_CURRENT]"), ellbow_enum_to_str);
-            AddKey(cbEllbow, EConfigState.First, Translate.Instance.Apply("[$CONFIG_UP]"), ellbow_enum_to_str);
-            AddKey(cbEllbow, EConfigState.Second, Translate.Instance.Apply("[$CONFIG_DOWN]"), ellbow_enum_to_str);
-            AddKey(cbEllbow, EConfigState.Both, Translate.Instance.Apply("[$CONFIG_BOTH]"), ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.Keep, 1, ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.First, 1, ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.Second, 1, ellbow_enum_to_str);
+            AddKey(cbEllbow, EConfigState.Both, 1, ellbow_enum_to_str);
 
-            AddKey(cbWrist, EConfigState.Keep, Translate.Instance.Apply("[$CONFIG_KEEP_CURRENT]"), wrist_enum_to_str);
-            AddKey(cbWrist, EConfigState.First, Translate.Instance.Apply("[$CONFIG_FLIP]"), wrist_enum_to_str);
-            AddKey(cbWrist, EConfigState.Second, Translate.Instance.Apply("[$CONFIG_NO_FLIP]"), wrist_enum_to_str);
-            AddKey(cbWrist, EConfigState.Both, Translate.Instance.Apply("[$CONFIG_BOTH]"), wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.Keep, 2, wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.First, 2, wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.Second, 2, wrist_enum_to_str);
+            AddKey(cbWrist, EConfigState.Both, 2, wrist_enum_to_str);
+
+            cbShoulder.SelectedIndex = selected_index_shoulder;
+            cbEllbow.SelectedIndex = selected_index_ellbow;
+            cbWrist.SelectedIndex = selected_index_wrist;
         }
 
-        private void AddKey(ComboBox combo, EConfigState key, string value, IDictionary<EConfigState, string> map) {
+        private void AddKey(ComboBox combo, EConfigState key, int axis, IDictionary<EConfigState, string> map) {
+            string value = Translate.Instance.Apply(key.GetTranslationKey(axis));
             combo.Items.Add(value);
             map.Add(key, value);
 

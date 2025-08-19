@@ -1,9 +1,7 @@
 ﻿using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -60,7 +58,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void Update() {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 lblGridCellId.Content = Cell.Id;
-                lblGridCellState.TranslationKey = "[$" + Cell.CellState.GetTranslationKey() + "]";
+                lblGridCellState.TranslationKey = Cell.CellState.GetTranslationKey();
                 lblGridCellContent.Content = Cell.CellContent;
                 Background = GridCellColoring.BackgroundBrush[Cell.CellState];
                 Foreground = GridCellColoring.ForegroundBrush[Cell.CellState];
