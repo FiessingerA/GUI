@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.IO;
 using System.ComponentModel;

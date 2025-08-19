@@ -24,7 +24,7 @@ namespace HMIGuiLibrary.Windows {
             lblGridLayer.Content = Translate.Instance.Apply("[$LAYER]") + " " + cell_.ParentGridLayer.Id;
             cells.Add(cell_);
             lblCellId.Content = cell_.Id;
-            cmbNewCellState.SelectedItem = Translate.Instance.Apply("[$" + cell_.CellState.GetTranslationKey() + "]");
+            cmbNewCellState.SelectedItem = Translate.Instance.Apply(cell_.CellState.GetTranslationKey());
             tbNewCellContent.Text = cell_.CellContent;
             tbNewCellContent.IsEnabled = true;
         }
@@ -102,13 +102,13 @@ namespace HMIGuiLibrary.Windows {
             cmbNewCellState.Items.Clear();
             str_to_enum.Clear();
             enum_to_str.Clear();
-            AddKey(cmbNewCellState, EGridCellState.Empty, Translate.Instance.Apply("[$" + EGridCellState.Empty.GetTranslationKey() + "]"));
-            AddKey(cmbNewCellState, EGridCellState.Raw, Translate.Instance.Apply("[$" + EGridCellState.Raw.GetTranslationKey() + "]"));
-            AddKey(cmbNewCellState, EGridCellState.Processed, Translate.Instance.Apply("[$" + EGridCellState.Processed.GetTranslationKey() + "]"));
-            AddKey(cmbNewCellState, EGridCellState.Good, Translate.Instance.Apply("[$" + EGridCellState.Good.GetTranslationKey() + "]"));
-            AddKey(cmbNewCellState, EGridCellState.Bad, Translate.Instance.Apply("[$" + EGridCellState.Bad.GetTranslationKey() + "]"));
-            AddKey(cmbNewCellState, EGridCellState.Deactivated, Translate.Instance.Apply("[$" + EGridCellState.Deactivated.GetTranslationKey() + "]"));
-            AddKey(cmbNewCellState, EGridCellState.Custom, Translate.Instance.Apply("[$" + EGridCellState.Custom.GetTranslationKey() + "]"));
+            AddKey(cmbNewCellState, EGridCellState.Empty, Translate.Instance.Apply(EGridCellState.Empty.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Raw, Translate.Instance.Apply(EGridCellState.Raw.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Processed, Translate.Instance.Apply(EGridCellState.Processed.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Good, Translate.Instance.Apply(EGridCellState.Good.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Bad, Translate.Instance.Apply(EGridCellState.Bad.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Deactivated, Translate.Instance.Apply(EGridCellState.Deactivated.GetTranslationKey()));
+            AddKey(cmbNewCellState, EGridCellState.Custom, Translate.Instance.Apply(EGridCellState.Custom.GetTranslationKey()));
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e) {

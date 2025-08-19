@@ -92,7 +92,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            
+
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {
