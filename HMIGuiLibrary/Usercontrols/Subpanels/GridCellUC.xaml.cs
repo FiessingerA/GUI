@@ -1,8 +1,10 @@
-﻿using HMIGuiLibrary.Elements;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIGuiLibrary.Elements;
 using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
+using System.Collections;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -51,6 +53,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
 
             Cell.PropertyChanged += Cell_PropertyChanged;
+            Cell.GridCellDisposed += Cell_GridCellDisposed;
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
@@ -73,6 +76,10 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             Update();
         }
 
+        private void Cell_GridCellDisposed(object? sender, EventArgs e) {
+            Dispose();
+        }
+
         private void btnChange_Click(object sender, RoutedEventArgs e) {
             ChangeGridCellWindow cgc_w = new ChangeGridCellWindow(Cell);
             cgc_w.ShowDialog();
@@ -84,8 +91,30 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void Dispose() {
             Cell.PropertyChanged -= Cell_PropertyChanged;
+            Cell.GridCellDisposed -= Cell_GridCellDisposed;
+
+            foreach (Control child in GetLogicalChildCollection<Control>(this)) {
+                if (child is IDisposable disposable) disposable.Dispose();
+            }
+
             window_watcher?.Dispose();
             window_watcher = null;
+        }
+
+        private static List<T> GetLogicalChildCollection<T>(DependencyObject parent) where T : DependencyObject {
+            List<T> logicalCollection = new List<T>();
+            GetLogicalChildCollection(parent, logicalCollection);
+            return logicalCollection;
+        }
+
+        private static void GetLogicalChildCollection<T>(DependencyObject parent, List<T> logicalCollection) where T : DependencyObject {
+            IEnumerable children = LogicalTreeHelper.GetChildren(parent);
+            foreach (object child in children) {
+                if (child is DependencyObject depChild) {
+                    if (child is T tchild) logicalCollection.Add(tchild);
+                    GetLogicalChildCollection(depChild, logicalCollection);
+                }
+            }
         }
     }
 }
