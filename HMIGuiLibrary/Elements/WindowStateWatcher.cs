@@ -40,6 +40,7 @@ namespace HMIGuiLibrary.Elements {
 
         public WindowStateWatcher(Window window_) {
             parent_window = window_;
+            parent_window.Closed += Window_OnClosed;
         }
 
         public void LinkListToCollection<T>(ItemsControl list_element, ICollection<T> collection, bool evaluate_licence_for_linking) {
