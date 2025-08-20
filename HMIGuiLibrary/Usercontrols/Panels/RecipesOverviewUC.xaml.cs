@@ -32,7 +32,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnDelete.IsEnabled = false;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
-            cbListRecipeSchemas.SelectedIndex = 0;
+            cbListRecipeSchemas.SelectedIndex = -1;
+            cbListRecipes.SelectedIndex = -1;
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
