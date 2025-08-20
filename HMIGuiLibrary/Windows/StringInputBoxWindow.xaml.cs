@@ -28,7 +28,7 @@ namespace HMIGuiLibrary.Windows {
             Close();
         }
 
-        private void btnConfirm_Click(object sender, RoutedEventArgs e) {
+        private void btnApply_Click(object sender, RoutedEventArgs e) {
             Applied = true;
             Close();
         }
