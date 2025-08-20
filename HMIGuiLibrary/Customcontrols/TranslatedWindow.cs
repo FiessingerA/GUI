@@ -21,7 +21,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty KeyProperty = DependencyProperty.Register("TranslationKeyTitle", typeof(string), typeof(TranslatedWindow), new PropertyMetadata("", TranslationKeyChanged));
 
         protected static void TranslationKeyChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
-            if (obj is TranslatedWindow t) t.SetValue(ContentProperty, t.GetTranslation());
+            if (obj is TranslatedWindow t) t.SetValue(TitleProperty, t.GetTranslation());
         }
 
         public TranslatedWindow() : base() {
@@ -34,7 +34,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
-            SetValue(ContentProperty, GetTranslation());
+            SetValue(TitleProperty, GetTranslation());
         }
 
         private string GetTranslation() {
