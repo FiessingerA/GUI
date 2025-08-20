@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
@@ -21,9 +22,27 @@
             <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbShoulder" Grid.Row="0" Grid.Column="1" Margin="2"/>
-        <ComboBox x:Name="cbEllbow" Grid.Row="0" Grid.Column="3" Margin="2"/>
-        <ComboBox x:Name="cbWrist" Grid.Row="0" Grid.Column="5" Margin="2"/>
+        <ComboBox x:Name="cbShoulder" Grid.Row="0" Grid.Column="1" Margin="2">
+            <ComboBox.Resources>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
+                    <TextBlock Text="{Binding Path=ConfigStateText}"/>
+                </DataTemplate>
+            </ComboBox.Resources>
+        </ComboBox>
+        <ComboBox x:Name="cbEllbow" Grid.Row="0" Grid.Column="3" Margin="2">
+            <ComboBox.Resources>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
+                    <TextBlock Text="{Binding Path=ConfigStateText}"/>
+                </DataTemplate>
+            </ComboBox.Resources>
+        </ComboBox>
+        <ComboBox x:Name="cbWrist" Grid.Row="0" Grid.Column="5" Margin="2">
+            <ComboBox.Resources>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
+                    <TextBlock Text="{Binding Path=ConfigStateText}"/>
+                </DataTemplate>
+            </ComboBox.Resources>
+        </ComboBox>
 
         <custom:TranslatedLabel TranslationKey="[$CONFIG_TYPE_SHOULDER]:" Grid.Row="0" Grid.Column="0" Margin="2"/>
         <custom:TranslatedLabel TranslationKey="[$CONFIG_TYPE_ELLBOW]:" Grid.Row="0" Grid.Column="2" Margin="2"/>
