@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Datatypes.Interfaces;
@@ -11,10 +10,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class NotificationsOverviewUC : UserControl, INotifyChildPropertyChanged {
 
         public bool AcknowledgeAllowed { get; private set; } = false;
-        public TranslateableProperty AcknowledgeButtonText { get; private set; }
-        public TranslateableProperty SeverityHeader { get; private set; }
-        public TranslateableProperty DisplayNameHeader { get; private set; }
-        public TranslateableProperty DescriptionHeader { get; private set; }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -22,11 +17,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             InitializeComponent();
 
             CellSetup.LicenceCheckLazy(false);
-
-            AcknowledgeButtonText = new TranslateableProperty("ACKNOWLEDGE", this, nameof(AcknowledgeButtonText), false);
-            SeverityHeader = new TranslateableProperty("SEVERITY", this, nameof(SeverityHeader), false);
-            DisplayNameHeader = new TranslateableProperty("DISPLAY_NAME", this, nameof(DisplayNameHeader), false);
-            DescriptionHeader = new TranslateableProperty("DESCRIPTION", this, nameof(DescriptionHeader), false);
 
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 

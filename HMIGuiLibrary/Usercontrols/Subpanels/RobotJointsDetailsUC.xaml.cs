@@ -3,8 +3,7 @@ using HMIUtilLibrary.Robots;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
-
+using System.Windows.Threading;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class RobotJointsDetailsUC : UserControl {
@@ -16,26 +15,35 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             CellSetup.LicenceCheckLazy(false);
             ucJoints.SetEditable(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
             Load();
         }
 
         private void Load() {
         }
 
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblCurrentJointsHeader.Content = Translate.ApplyCore("CURRENT_JOINTS") + ":";
-            btnCopyJoints.Content = Translate.ApplyCore("COPY");
-        }
-
         private void OnLoaded(object sender, RoutedEventArgs e) {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
+        public void SetRobotController(IRobotController controller) {
+            if (CellSetup.LicenceCheckLazy(false)) {
+                Controller = controller;
+                if (Controller != null) {
+                    Controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
+                }
+            }
+        }
+
+        private void Controller_RobotStateUpdatedEvent(object? sender, EventArgs e) {
+            if (Controller != null) {
+                this.Dispatcher.InvokeAsync(new Action(() => {
+                    ucJoints.SetFrom(Controller.Joints);
+                }), DispatcherPriority.Normal);
+            }
+        }
+
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+
         }
 
         private void btnCopyJoints_Click(object sender, RoutedEventArgs e) {

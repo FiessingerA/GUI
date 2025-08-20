@@ -4,7 +4,6 @@ using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class MovementDynamicsOverviewUC : UserControl {
@@ -21,10 +20,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -36,12 +33,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
             cbList.SelectedIndex = -1;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnEdit.Content = Translate.ApplyCore("EDIT");
-            btnApply.Content = Translate.ApplyCore("APPLY");
-            btnCancel.Content = Translate.ApplyCore("CANCEL");
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -69,9 +60,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Apply_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is MovementDynamics) {
-                ucDetails.SetTo(cbList.SelectedItem as MovementDynamics);
-                ucDetails.SetFrom(cbList.SelectedItem as MovementDynamics);
+            if (cbList.SelectedItem is MovementDynamics dynamics) {
+                ucDetails.SetTo(dynamics);
+                ucDetails.SetFrom(dynamics);
                 CellSetup.SaveDynamics();
             }
             btnEdit.IsEnabled = true;
@@ -82,8 +73,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Cancel_Click(object sender, RoutedEventArgs e) {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
-            if (cbList.SelectedItem != null && cbList.SelectedItem is MovementDynamics) {
-                ucDetails.SetFrom(cbList.SelectedItem as MovementDynamics);
+            if (cbList.SelectedItem is MovementDynamics dynamics) {
+                ucDetails.SetFrom(dynamics);
             }
             btnEdit.IsEnabled = true;
             btnApply.IsEnabled = false;
@@ -91,9 +82,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem != null && cbList.SelectedItem is MovementDynamics) {
-                MovementDynamics md = (MovementDynamics)cbList.SelectedItem;
-                ucDetails.SetFrom(md);
+            if (cbList.SelectedItem is MovementDynamics dynamics) {
+                ucDetails.SetFrom(dynamics);
                 btnEdit.IsEnabled = EditAllowed;
             } else {
                 ucDetails.SetFrom(null);
@@ -104,7 +94,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }

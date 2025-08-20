@@ -26,11 +26,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             running_timer.AutoReset = true;
 
             CellSetup.CellTaskEndedEvent += ExecuteFinally;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             CellSetup.CellRunConditionChanged += RunConditionChanged;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -38,12 +36,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Load() {
             lbList.ItemsSource = CellSetup.CellTasks;
             Update();
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblCurrentlyExecutedHeader.Content = Translate.ApplyCore("CURRENTLY_EXECUTED_TASK") + ":";
-            btnPlay.Content = Translate.ApplyCore("TASK_PLAY");
-            btnStop.Content = Translate.ApplyCore("TASK_STOP");
         }
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
@@ -77,7 +69,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void ExecuteFinally(object? sender, CellTaskEndedEventArgs args) {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 Update();
-                lblRunningTime.Content = Translate.ApplyCore("LAST_TASK") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
+                lblRunningTime.Content = Translate.Instance.Apply("[$LAST_TASK]") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
                 lblResultInformation.Content = args.AdditionalInformation;
             }), DispatcherPriority.Normal);
         }
@@ -96,7 +88,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Update() {
             if (CellSetup.CurrentTask == null) {
-                lblCurrentlyExecuted.Content = Translate.ApplyCore("NO_TASK_RUNNING");
+                lblCurrentlyExecuted.Content = Translate.Instance.Apply("[$NO_TASK_RUNNING]");
                 running_timer.Stop();
             } else {
                 lbList.SelectedItem = CellSetup.CurrentTask;
@@ -119,7 +111,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             CellSetup.CellTaskEndedEvent -= ExecuteFinally;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellRunConditionChanged -= RunConditionChanged;
         }

@@ -6,7 +6,6 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
@@ -19,10 +18,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -38,17 +35,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             btnSelectTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             btnRemoveTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
             cbPreviewToolList.SelectedIndex = 0;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblCurrentToolHeader.Content = Translate.ApplyCore("CURRENT_TOOL") + ":";
-            lblCurrentToolIDHeader.Content = Translate.ApplyCore("ID") + ":";
-            lblCurrentToolFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
-            lblPreviewToolHeader.Content = Translate.ApplyCore("PREVIEW_TOOL") + ":";
-            lblPreviewToolIDHeader.Content = Translate.ApplyCore("ID") + ":";
-            lblPreviewToolFrameHeader.Content = Translate.ApplyCore("FRAME") + ":";
-            btnSelectTool.Content = Translate.ApplyCore("SELECT_TOOL");
-            btnRemoveTool.Content = Translate.ApplyCore("REMOVE_TOOL");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -83,15 +69,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void LoadCurrentTool() {
             if (Controller != null && Controller.ActiveTool != null) {
-                tbCurrentToolDisplayName.Text = Controller.ActiveTool.DisplayName.Text;
+                tbCurrentToolDisplayName.TranslationKey = Controller.ActiveTool.DisplayName.Key;
                 tbCurrentToolID.Text = Controller.ActiveTool.Id;
-                tbCurrentToolFrame.Text = Controller.ActiveTool.FrameData.DisplayName.Text;
+                tbCurrentToolFrame.TranslationKey = Controller.ActiveTool.FrameData.DisplayName.Key;
                 ucCurrentPose.SetFrom(Controller.ActiveTool.FrameData.Pose);
                 LastTool = Controller.ActiveTool;
             } else {
-                tbCurrentToolDisplayName.Text = "";
+                tbCurrentToolDisplayName.TranslationKey = "";
                 tbCurrentToolID.Text = "";
-                tbCurrentToolFrame.Text = "";
+                tbCurrentToolFrame.TranslationKey = "";
                 ucCurrentPose.SetFrom(null);
                 LastTool = null;
             }
@@ -100,11 +86,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void LoadPreviewTool(Tool preview_tool) {
             if (preview_tool != null) {
                 tbPreviewToolID.Text = preview_tool.Id;
-                tbPreviewToolFrame.Text = preview_tool.FrameData.DisplayName.Text;
+                tbPreviewToolFrame.TranslationKey = preview_tool.FrameData.DisplayName.Key;
                 ucPreviewPose.SetFrom(preview_tool.FrameData.Pose);
             } else {
                 tbPreviewToolID.Text = "";
-                tbPreviewToolFrame.Text = "";
+                tbPreviewToolFrame.TranslationKey = "";
                 ucPreviewPose.SetFrom(null);
             }
         }
@@ -121,7 +107,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void OnClosing(object? sender, CancelEventArgs e) {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }

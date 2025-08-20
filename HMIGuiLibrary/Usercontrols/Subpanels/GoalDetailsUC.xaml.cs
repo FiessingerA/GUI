@@ -7,7 +7,6 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
@@ -20,24 +19,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             ucRobotInteraction.CallbackTeachCurrentPosition = CallbackTeachCurrentPosition;
             ucRobotInteraction.CallbackGetMoveToPositionGoal = CallbackGetMoveToPositionGoal;
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-
-            LoadTranslation(null, EventArgs.Empty);
             Load();
         }
 
         private void Load() {
             cbParentFrame.ItemsSource = CellSetup.Frames;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            lblDisplayNameHeader.Content = Translate.ApplyCore("DISPLAY_NAME") + ":";
-            lblIDHeader.Content = Translate.ApplyCore("ID") + ":";
-            lblGoalTypeHeader.Content = Translate.ApplyCore("GOAL_TYPE") + ":";
-            lblParentFrameHeader.Content = Translate.ApplyCore("PARENT_FRAME") + ":";
-            tbkRobotInteraction.Text = Translate.ApplyCore("ROBOT_INTERACTION");
-            rbPose.Content = Translate.ApplyCore("POSE");
-            rbJoints.Content = Translate.ApplyCore("JOINTS");
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -46,7 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public void SetFrom(CellGoal? g) {
             if (g != null) {
-                tbDisplayName.Text = g.DisplayName.Text;
+                tbDisplayName.TranslationKey = g.DisplayName.Key;
                 tbId.Text = g.Id;
 
                 if (g is CartesianCellGoal cg) {
@@ -61,7 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
                 Visibility = Visibility.Visible;
             } else {
-                tbDisplayName.Text = "";
+                tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
                 rbPose.IsChecked = true;
                 cbParentFrame.SelectedIndex = -1;
@@ -106,7 +92,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {

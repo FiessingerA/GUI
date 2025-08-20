@@ -1,9 +1,7 @@
 ﻿using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Datatypes.Interfaces;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -35,17 +33,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
     }
 
-    public partial class GridCellUC : UserControl, INotifyChildPropertyChanged, IDisposable {
-
-        public event PropertyChangedEventHandler? PropertyChanged;
+    public partial class GridCellUC : UserControl, IDisposable {
 
         public GridCell Cell { get; private set; }
 
-        public TranslateableProperty TranslatedGridCellState { get; set; }
-
         public GridCellUC(GridCell cell_) {
             Cell = cell_;
-            TranslatedGridCellState = new TranslateableProperty(Cell.CellState.GetTranslationKey(), this, nameof(TranslatedGridCellState), false);
 
             InitializeComponent();
             Update();
@@ -64,7 +57,9 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void Update() {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                TranslatedGridCellState.Key = Cell.CellState.GetTranslationKey();
+                lblGridCellId.Content = Cell.Id;
+                lblGridCellState.TranslationKey = Cell.CellState.GetTranslationKey();
+                lblGridCellContent.Content = Cell.CellContent;
                 Background = GridCellColoring.BackgroundBrush[Cell.CellState];
                 Foreground = GridCellColoring.ForegroundBrush[Cell.CellState];
             }), DispatcherPriority.Normal);
@@ -88,11 +83,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing -= OnClosing;
             Cell.PropertyChanged -= Cell_PropertyChanged;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
-            TranslatedGridCellState.Dispose();
-        }
-
-        public void OnPropertyChanged(string property_name) {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
         public void Dispose() {

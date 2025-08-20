@@ -6,7 +6,6 @@ using HMIUtilLibrary.Datatypes.Enums;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
@@ -19,11 +18,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.UserRoleChangedEvent += ConfigureUserRole;
             CellSetup.CellGridStructureModified += CellGridStructureModified;
 
-            LoadTranslation(null, EventArgs.Empty);
             ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
@@ -34,10 +31,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
             btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            btnSetAllGridCells.Content = Translate.ApplyCore("SET_ALL_GRID_LAYER_CELLS");
         }
 
         public void SetGridLayer(GridLayer? grid_layer) {
@@ -93,7 +86,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
             CellSetup.CellGridStructureModified -= CellGridStructureModified;
             SetGridLayer(null);

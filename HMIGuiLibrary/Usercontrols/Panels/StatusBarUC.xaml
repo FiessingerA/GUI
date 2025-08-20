@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="1200" Loaded="OnLoaded">
     <Grid>
@@ -22,12 +23,14 @@
             <RowDefinition Height="35"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblNotificationLevelHeader" Content="Notification Level:" FontSize="16" Grid.Row="0" Grid.Column="1" Margin="2"/>
-        <Label x:Name="lblNotificationLevel" Content="No notifications" FontSize="16" Grid.Row="0" Grid.Column="2" Margin="2" />
-        <Label x:Name="lblRunningTaskHeader" Content="Running Task:" FontSize="16" Grid.Row="0" Grid.Column="3" Margin="2"/>
-        <Label x:Name="lblRunningTask" Content="No task running" FontSize="16" Grid.Row="0" Grid.Column="4" Margin="2" />
-        <Label x:Name="lblCurrentUserHeader" Content="Current User:" FontSize="16" Grid.Row="0" Grid.Column="5" Margin="2"/>
-        <Label x:Name="lblCurrentUser" Content="No user" FontSize="16" Grid.Row="0" Grid.Column="6" Margin="2" />
-        <Button x:Name="btnLogout" Content="Logout" Grid.Row="0" Grid.Column="7" Margin="2" Click="btnLogout_Click" />
+        <custom:TranslatedLabel TranslationKey="[$NOTIFICATION_LEVEL]:" FontSize="16" Grid.Row="0" Grid.Column="1" Margin="2"/>
+        <custom:TranslatedLabel TranslationKey="[$RUNNING_TASK]:" FontSize="16" Grid.Row="0" Grid.Column="3" Margin="2"/>
+        <custom:TranslatedLabel TranslationKey="[$CURRENT_USER]:" FontSize="16" Grid.Row="0" Grid.Column="5" Margin="2"/>
+        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" FontSize="16" Grid.Row="0" Grid.Column="2" Margin="2" />
+        <custom:TranslatedLabel x:Name="lblRunningTask" FontSize="16" Grid.Row="0" Grid.Column="4" Margin="2" />
+        
+        <Label x:Name="lblCurrentUser" FontSize="16" Grid.Row="0" Grid.Column="6" Margin="2" />
+
+        <custom:TranslatedButton TranslationKey="[$LOGOUT]" Grid.Row="0" Grid.Column="7" Margin="2" Click="btnLogout_Click" />
     </Grid>
 </UserControl>

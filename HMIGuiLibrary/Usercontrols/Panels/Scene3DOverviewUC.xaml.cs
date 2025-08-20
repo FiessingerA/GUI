@@ -11,7 +11,6 @@ using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class Scene3DOverviewUC : UserControl, INotifyPropertyChanged {
@@ -125,32 +124,19 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.LanguageChangedEvent += LoadTranslation;
             CellSetup.CellGridStructureModified += CellGridStructureModified;
-
-            LoadTranslation(null, EventArgs.Empty);
 
             Load();
         }
 
         private void Load() {
             FillViewport();
-            cbShowFrames.IsChecked = true;
-            cbShowGoals.IsChecked = true;
-            cbShowGrids.IsChecked = true;
-            cbShowCuboidZones.IsChecked = true;
-            cbShowTraces.IsChecked = true;
-            cbShowParentArrows.IsChecked = true;
-        }
-
-        private void LoadTranslation(object? sender, EventArgs e) {
-            cbOrthographicCamera.Content = Translate.ApplyCore("ORTHOGRAPHIC_CAMERA");
-            cbShowFrames.Content = Translate.ApplyCore("SHOW_FRAMES");
-            cbShowGoals.Content = Translate.ApplyCore("SHOW_GOALS");
-            cbShowGrids.Content = Translate.ApplyCore("SHOW_GRIDS");
-            cbShowParentArrows.Content = Translate.ApplyCore("SHOW_PARENT_ARROWS");
-            cbShowCuboidZones.Content = Translate.ApplyCore("SHOW_CUBOID_ZONES");
-            cbShowTraces.Content = Translate.ApplyCore("SHOW_TRACES");
+            chkShowFrames.IsChecked = true;
+            chkShowGoals.IsChecked = true;
+            chkShowGrids.IsChecked = true;
+            chkShowCuboidZones.IsChecked = true;
+            chkShowTraces.IsChecked = true;
+            chkShowParentArrows.IsChecked = true;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
@@ -181,35 +167,35 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             vpViewport.Children.Add(grid3d);
 
             foreach (Frame f in CellSetup.Frames) {
-                CoordinateSystem3D cssv3d = CreateCoordinateSystem(f.Pose, f.DisplayName);
-                BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("FrameCosysVisible"), Mode = BindingMode.OneWay });
-                BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = f, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+                CoordinateSystem3D cs3d = CreateCoordinateSystem(f.Pose, f.DisplayName);
+                BindingOperations.SetBinding(cs3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("FrameCosysVisible"), Mode = BindingMode.OneWay });
+                BindingOperations.SetBinding(cs3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = f, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
 
                 if (f.ParentFrame != null && frame_cosys.ContainsKey(f.ParentFrame)) {
                     BaseArrow3D ba3d = CreatePoseParentArrow(f.Pose);
                     BindingOperations.SetBinding(ba3d, BaseArrow3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("FrameArrowsVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(ba3d, BaseArrow3D.IsIndividualVisibleProperty, new Binding() { Source = f, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-                    frame_cosys[f.ParentFrame].Children.Add(cssv3d);
+                    frame_cosys[f.ParentFrame].Children.Add(cs3d);
                     frame_cosys[f.ParentFrame].Children.Add(ba3d);
                     frame_arrows.Add(f, ba3d);
                 } else {
-                    vpViewport.Children.Add(cssv3d);
+                    vpViewport.Children.Add(cs3d);
                 }
 
-                frame_cosys.Add(f, cssv3d);
+                frame_cosys.Add(f, cs3d);
             }
 
             foreach (CellGoal g in CellSetup.Goals) {
                 if ((g is CartesianCellGoal cg) && frame_cosys.ContainsKey(cg.ParentFrame)) {
-                    CoordinateSystem3D cssv3d = CreateCoordinateSystem(cg.Pose, g.DisplayName);
-                    BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
-                    BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
+                    CoordinateSystem3D cs3d = CreateCoordinateSystem(cg.Pose, g.DisplayName);
+                    BindingOperations.SetBinding(cs3d, CoordinateSystem3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalCosysVisible"), Mode = BindingMode.OneWay });
+                    BindingOperations.SetBinding(cs3d, CoordinateSystem3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
                     BaseArrow3D ba3d = CreatePoseParentArrow(cg.Pose);
                     BindingOperations.SetBinding(ba3d, BaseArrow3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("GoalArrowsVisible"), Mode = BindingMode.OneWay });
                     BindingOperations.SetBinding(ba3d, BaseArrow3D.IsIndividualVisibleProperty, new Binding() { Source = g, Path = new PropertyPath("Visible"), Mode = BindingMode.OneWay });
-                    frame_cosys[cg.ParentFrame].Children.Add(cssv3d);
+                    frame_cosys[cg.ParentFrame].Children.Add(cs3d);
                     frame_cosys[cg.ParentFrame].Children.Add(ba3d);
-                    goal_cosys.Add(cg, cssv3d);
+                    goal_cosys.Add(cg, cs3d);
                     goal_arrows.Add(cg, ba3d);
                 }
             }
@@ -232,9 +218,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
             }
 
-            cbShowGrids.Visibility = grids_3d.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            cbShowCuboidZones.Visibility = cuboid_boxes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            cbShowTraces.Visibility = traces.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            chkShowGrids.Visibility = grids_3d.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            chkShowCuboidZones.Visibility = cuboid_boxes.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            chkShowTraces.Visibility = traces.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public void AddRobotTrace(IRobotController controller, Frame reference_frame, Frame acting_frame, Color color) {
@@ -247,7 +233,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 BindingOperations.SetBinding(trace_3d, Trace3D.AreAllVisibleProperty, new Binding() { Source = this, Path = new PropertyPath("TracesVisible"), Mode = BindingMode.OneWay });
 
                 controller.RobotStateUpdatedEvent += Controller_RobotStateUpdatedEvent;
-                cbShowTraces.Visibility = Visibility.Visible;
+                chkShowTraces.Visibility = Visibility.Visible;
             }
         }
 
@@ -287,13 +273,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private CoordinateSystem3D CreateCoordinateSystem(Pose pose, TranslateableProperty name) {
-            CoordinateSystem3D cssv3d = new CoordinateSystem3D();
+            CoordinateSystem3D cs3d = new CoordinateSystem3D();
 
-            cssv3d.Transform = CreateTransform3DGroupWithBinding(pose);
-            cssv3d.ArrowLength = 0.1;
+            cs3d.Transform = CreateTransform3DGroupWithBinding(pose);
+            cs3d.ArrowLength = 0.1;
 
-            BindingOperations.SetBinding(cssv3d, CoordinateSystem3D.NameProperty, new Binding() { Source = name, Path = new PropertyPath("Text"), Mode = BindingMode.OneWay });
-            return cssv3d;
+            BindingOperations.SetBinding(cs3d, CoordinateSystem3D.NameProperty, new Binding() { Source = name, Path = new PropertyPath("Text"), Mode = BindingMode.OneWay });
+            return cs3d;
         }
 
         private BaseArrow3D CreatePoseParentArrow(Pose pose) {
@@ -348,17 +334,16 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Show_Changed(object sender, RoutedEventArgs e) {
-            FrameCosysVisible = (cbShowFrames.IsChecked == true);
-            FrameArrowsVisible = (cbShowFrames.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
-            GoalCosysVisible = (cbShowGoals.IsChecked == true);
-            GoalArrowsVisible = (cbShowGoals.IsChecked == true) && (cbShowParentArrows.IsChecked == true);
-            GridCosysVisible = (cbShowGrids.IsChecked == true);
-            CuboidZonesVisible = (cbShowCuboidZones.IsChecked == true);
-            TracesVisible = (cbShowTraces.IsChecked == true);
+            FrameCosysVisible = (chkShowFrames.IsChecked == true);
+            FrameArrowsVisible = (chkShowFrames.IsChecked == true) && (chkShowParentArrows.IsChecked == true);
+            GoalCosysVisible = (chkShowGoals.IsChecked == true);
+            GoalArrowsVisible = (chkShowGoals.IsChecked == true) && (chkShowParentArrows.IsChecked == true);
+            GridCosysVisible = (chkShowGrids.IsChecked == true);
+            CuboidZonesVisible = (chkShowCuboidZones.IsChecked == true);
+            TracesVisible = (chkShowTraces.IsChecked == true);
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
             CellSetup.CellGridStructureModified -= CellGridStructureModified;
         }
 

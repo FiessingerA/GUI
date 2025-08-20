@@ -4,9 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
-             xmlns:subelem="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
-             mc:Ignorable="d" 
+             mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800" Loaded="OnLoaded">
     <Grid>
         <Grid.ColumnDefinitions>
@@ -34,12 +35,12 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <subelem:GoalDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"/>
+        <subpanels:GoalDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"/>
 
-        <Button x:Name="btnEdit" Content="Edit" Grid.Column="1" Grid.Row="2" Margin="2" Click="Edit_Click" />
-        <Button x:Name="btnApply" Content="Apply" Grid.Column="2" Grid.Row="2" Margin="2" Click="Apply_Click" Height="26" VerticalAlignment="Top"/>
-        <Button x:Name="btnCancel" Content="Cancel" Grid.Column="3" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
+        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="2" Margin="2" Click="Edit_Click"/>
+        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="2" Margin="2" Click="Apply_Click"/>
+        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
 
-        <CheckBox x:Name="chkVisible" Content="Visible in 3D scene" Grid.Column="4" Grid.Row="2" Margin="2" Checked="Visible_Changed" Unchecked="Visible_Changed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="4" Grid.Row="2" Margin="2" Checked="Visible_Changed" Unchecked="Visible_Changed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
     </Grid>
 </UserControl>
