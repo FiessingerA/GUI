@@ -18,6 +18,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
             window_watcher.LinkListToCollection(cbIODevice, CellSetup.IOControllers, true);
             window_watcher.RegisterListForShutdownClearing(cbIOGroup);
+            window_watcher.RegisterListForShutdownClearing(icIOPins);
             if (cbIODevice.Items.Count > 0) cbIODevice.SelectedIndex = 0;
             SelectIODevice();
         }
