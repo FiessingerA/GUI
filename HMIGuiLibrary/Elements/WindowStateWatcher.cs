@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +13,7 @@ namespace HMIGuiLibrary.Elements {
     public delegate void GridStructureModifiedCallback(GridStructureModifiedEventArgs e);
     public delegate void NotificationLevelChangedCallback(NotificationLevelChangedEventArgs e);
 
-    public class WindowStateWatcher {
+    public class WindowStateWatcher : IDisposable {
 
         private Window? parent_window;
         private UserControl? user_control;
@@ -43,7 +42,7 @@ namespace HMIGuiLibrary.Elements {
             parent_window = window_;
         }
 
-        public void LinkListToCollection<T>(ItemsControl list_element, ObservableCollection<T> collection, bool evaluate_licence_for_linking) {
+        public void LinkListToCollection<T>(ItemsControl list_element, ICollection<T> collection, bool evaluate_licence_for_linking) {
             if (!evaluate_licence_for_linking || CellSetup.LicenceCheckLazy(false)) list_element.ItemsSource = collection;
             RegisterListForShutdownClearing(list_element);
         }
@@ -126,6 +125,41 @@ namespace HMIGuiLibrary.Elements {
         }
 
         private void Window_OnClosed(object? sender, EventArgs e) {
+            Dispose();
+        }
+
+        private void CellSetup_UserRoleChangedEvent(object? sender, UserRoleChangedEventArgs e) {
+            userrole_changed_callback?.Invoke(e);
+        }
+
+        private void CellSetup_LanguageChangedEvent(object? sender, EventArgs e) {
+            language_changed_callback?.Invoke();
+        }
+
+        private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
+            task_starting_callback_with_params?.Invoke(e);
+            task_starting_callback_without_params?.Invoke();
+        }
+
+        private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
+            task_ended_callback_with_params?.Invoke(e);
+            task_ended_callback_without_params?.Invoke();
+        }
+
+        private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
+            run_condition_changed_callback_with_params?.Invoke(e);
+            run_condition_changed_callback_without_params?.Invoke();
+        }
+
+        private void CellSetup_CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
+            grid_structure_modified_callback?.Invoke(e);
+        }
+
+        private void CellSetup_NotificationLevelChangedEvent(object? sender, NotificationLevelChangedEventArgs e) {
+            notfication_level_changed_callback?.Invoke(e);
+        }
+
+        public void Dispose() {
             foreach (ItemsControl items_control in ui_list_elements) {
                 items_control.ItemsSource = null;
             }
@@ -167,37 +201,6 @@ namespace HMIGuiLibrary.Elements {
             if (parent_window != null) parent_window.Closing -= Window_OnClosing;
             if (parent_window != null) parent_window.Closed -= Window_OnClosed;
             parent_window = null;
-        }
-
-        private void CellSetup_UserRoleChangedEvent(object? sender, UserRoleChangedEventArgs e) {
-            userrole_changed_callback?.Invoke(e);
-        }
-
-        private void CellSetup_LanguageChangedEvent(object? sender, EventArgs e) {
-            language_changed_callback?.Invoke();
-        }
-
-        private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
-            task_starting_callback_with_params?.Invoke(e);
-            task_starting_callback_without_params?.Invoke();
-        }
-
-        private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
-            task_ended_callback_with_params?.Invoke(e);
-            task_ended_callback_without_params?.Invoke();
-        }
-
-        private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
-            run_condition_changed_callback_with_params?.Invoke(e);
-            run_condition_changed_callback_without_params?.Invoke();
-        }
-
-        private void CellSetup_CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
-            grid_structure_modified_callback?.Invoke(e);
-        }
-
-        private void CellSetup_NotificationLevelChangedEvent(object? sender, NotificationLevelChangedEventArgs e) {
-            notfication_level_changed_callback?.Invoke(e);
         }
     }
 }

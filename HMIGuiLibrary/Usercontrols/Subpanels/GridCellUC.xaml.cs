@@ -1,4 +1,5 @@
-﻿using HMIGuiLibrary.Windows;
+﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
@@ -37,19 +38,22 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public GridCell Cell { get; private set; }
 
+        private WindowStateWatcher? window_watcher;
+
         public GridCellUC(GridCell cell_) {
             Cell = cell_;
 
             InitializeComponent();
             Update();
 
-            Cell.PropertyChanged += Cell_PropertyChanged;
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
+            window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
 
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
+            Cell.PropertyChanged += Cell_PropertyChanged;
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             bool enabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
             btnChange.IsEnabled = enabled;
             btnChange.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
@@ -65,10 +69,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }), DispatcherPriority.Normal);
         }
 
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
-        }
-
         private void Cell_PropertyChanged(object? sender, PropertyChangedEventArgs e) {
             Update();
         }
@@ -78,15 +78,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             cgc_w.ShowDialog();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            // unsubscribe from all events
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing -= OnClosing;
+        private void OnWindowClosed() {
             Cell.PropertyChanged -= Cell_PropertyChanged;
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
 
         public void Dispose() {
-            OnClosing(this, new CancelEventArgs());
+            Cell.PropertyChanged -= Cell_PropertyChanged;
+            window_watcher?.Dispose();
+            window_watcher = null;
         }
     }
 }
