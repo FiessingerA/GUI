@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class TwoStateCustomControl : CheckBox {
+    public class TwoStateCustomControl : CheckBox, IDisposable {
         static TwoStateCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TwoStateCustomControl), new FrameworkPropertyMetadata(typeof(TwoStateCustomControl)));
         }
@@ -73,8 +73,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            Loaded -= OnLoaded;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+            Dispose();
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -93,6 +92,11 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private string GetTranslationOff() {
             return Translate.Instance.Apply(TranslationKeyOff);
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }

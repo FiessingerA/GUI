@@ -7,7 +7,7 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 using Xceed.Wpf.Toolkit;
 
 namespace HMIGuiLibrary.Customcontrols {
-    internal class AnalogIOCustomControl : DoubleUpDown {
+    internal class AnalogIOCustomControl : DoubleUpDown, IDisposable {
 
         static AnalogIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
@@ -94,8 +94,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            Loaded -= OnLoaded;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+            Dispose();
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -115,7 +114,12 @@ namespace HMIGuiLibrary.Customcontrols {
         private string GetTranslationSimulated() {
             return Translate.Instance.Apply(TranslationKeySimulated);
         }
-        
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
         public void Bind(AnalogIO aio, bool translate_display_name = false) {
             BindingOperations.SetBinding(this, IsOutputProperty, new Binding() { Source = aio, Path = new PropertyPath("IsOutput"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsSimulatedProperty, new Binding() { Source = aio, Path = new PropertyPath("Simulated"), Mode = BindingMode.OneWay });

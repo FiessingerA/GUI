@@ -7,7 +7,7 @@ using System.Windows.Data;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class DigitalIOCustomControl : CheckBox {
+    public class DigitalIOCustomControl : CheckBox, IDisposable {
         static DigitalIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(DigitalIOCustomControl), new FrameworkPropertyMetadata(typeof(DigitalIOCustomControl)));
         }
@@ -125,8 +125,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private void OnClosing(object? sender, CancelEventArgs e) {
-            Loaded -= OnLoaded;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
+            Dispose();
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
@@ -155,6 +154,11 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private string GetTranslationSimulated() {
             return Translate.Instance.Apply(TranslationKeySimulated);
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         public void Bind(DigitalIO dio, bool translate_display_name = false) {
