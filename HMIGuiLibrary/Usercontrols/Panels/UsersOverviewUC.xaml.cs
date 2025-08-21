@@ -1,8 +1,8 @@
-﻿using HMIGuiLibrary.Windows;
+﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -16,24 +16,16 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public UsersOverviewUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
-
-            ucDetails.SetEditable(false);
-            btnCreate.IsEnabled = false;
-            btnEdit.IsEnabled = false;
-            btnDelete.IsEnabled = false;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-            cbList.ItemsSource = CellSetup.Users;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.LinkListToCollection(cbList, CellSetup.Users, false);
+
+            ucDetails.SetEditable(false);
             ucDetails.SetFrom(null);
             btnCreate.IsEnabled = CreateAllowed;
             btnEdit.IsEnabled = false;
@@ -43,7 +35,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbList.SelectedIndex = -1;
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             CreateAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AddUsers);
             EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.EditUsers);
             DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.DeleteUsers);
@@ -52,10 +44,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;
             cbList.SelectedItem = CellSetup.CurrentUser;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         private void Create_Click(object sender, RoutedEventArgs e) {
@@ -131,10 +119,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     btnDelete.IsEnabled = false;
                 }
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }
 }

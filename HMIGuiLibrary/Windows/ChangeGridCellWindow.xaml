@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+        xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
         mc:Ignorable="d"
         TranslationKeyTitle="[$CHANGE_GRID_CELL_HEADER]" Height="310" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Grid>
@@ -41,18 +42,23 @@
         <custom:TranslatedLabel TranslationKey="[$GRID_CELL_ID]:" Grid.Row="3" Grid.Column="1" Margin="2"/>
         <custom:TranslatedLabel TranslationKey="[$GRID_CELL_STATE]:" Grid.Row="4" Grid.Column="1" Margin="2"/>
         <custom:TranslatedLabel TranslationKey="[$GRID_CELL_CONTENT]:" Grid.Row="5" Grid.Column="1" Margin="2"/>
-        
-        <Label x:Name="lblGridName" Grid.Row="1" Grid.Column="2" Margin="2"/>
-        <Label x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Margin="2"/>
-        <Label x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Margin="2"/>
-        
-        <ComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center"/>
-        
+        <custom:TranslatedLabel x:Name="lblGridName" Grid.Row="1" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Margin="2"/>
+
+        <ComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center">
+            <ComboBox.Resources>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:GridCell}">
+                    <TextBlock Text="{Binding Path=CellStateText}"/>
+                </DataTemplate>
+            </ComboBox.Resources>
+        </ComboBox>
+
         <TextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Margin="2" VerticalContentAlignment="Center"/>
 
         <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center"/>
 
-        <custom:TranslatedButton TranslationKey="APPLY" Grid.Row="7" Grid.Column="1" Margin="2" Click="btnApply_Click" IsDefault="True"/>
-        <custom:TranslatedButton TranslationKey="CANCEL" Grid.Row="7" Grid.Column="2" Margin="2" Click="btnCancel_Click"/>
+        <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="7" Grid.Column="1" Margin="2" Click="btnApply_Click" IsDefault="True"/>
+        <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="7" Grid.Column="2" Margin="2" Click="btnCancel_Click"/>
     </Grid>
 </custom:TranslatedWindow>

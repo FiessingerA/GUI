@@ -23,25 +23,23 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            TranslatedTrue = new TranslateableProperty("[$YES}", this, nameof(TranslatedTrue));
-            TranslatedFalse = new TranslateableProperty("[$NO}", this, nameof(TranslatedFalse));
+            TranslatedTrue = new TranslateableProperty("[$YES]", this, nameof(TranslatedTrue));
+            TranslatedFalse = new TranslateableProperty("[$NO]", this, nameof(TranslatedFalse));
 
             SetEditable(false);
-
-            CellSetup.LanguageChangedEvent += LoadTranslation;
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-
-            LoadTranslation(null, EventArgs.Empty);
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
 
             Load();
         }
 
         private void Load() {
-            dgRoles.ItemsSource = CellSetup.Roles;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToCellLanguageChangedEvent(OnLanguageChanged);
+            window_watcher.LinkListToCollection(dgRoles, CellSetup.Roles, false);
         }
 
-        private void LoadTranslation(object? sender, EventArgs e) {
+        private void OnLanguageChanged() {
             BoolToTranslatedStringConverter bool_str_converter = new BoolToTranslatedStringConverter(TranslatedFalse, TranslatedTrue);
 
             dgRoles.Columns.Clear();
@@ -53,7 +51,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             if (e.NewRole != null) {
                 SetEditable(e.NewRole.CheckGranted(EPermission.ModifyRoles));
                 Visibility = e.NewRole.CheckGranted(EPermission.SeeRoles) ? Visibility.Visible : Visibility.Hidden;
@@ -61,10 +59,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 SetEditable(false);
                 Visibility = Visibility.Hidden;
             }
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         public void SetEditable(bool editable) {
@@ -81,9 +75,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+        private void OnWindowClosed() {
             TranslatedTrue.Dispose();
             TranslatedFalse.Dispose();
         }

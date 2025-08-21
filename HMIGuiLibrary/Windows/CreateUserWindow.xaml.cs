@@ -1,4 +1,5 @@
 ﻿using HMIGuiLibrary.Customcontrols;
+using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Exceptions;
@@ -9,7 +10,8 @@ namespace HMIGuiLibrary.Windows {
     public partial class CreateUserWindow : TranslatedWindow {
         public CreateUserWindow() {
             InitializeComponent();
-            cbRole.ItemsSource = CellSetup.Roles;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.LinkListToCollection(cbRole, CellSetup.Roles, false);
             cbRole.SelectedIndex = 0;
         }
 

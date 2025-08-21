@@ -1,7 +1,7 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Robots;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -15,21 +15,18 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public RobotPoseDetailsUC() {
             InitializeComponent();
-
             CellSetup.LicenceCheckLazy(false);
-
-            ucPose.SetEditable(false);
-            ucConfig.SetEditable(false);
             Load();
         }
 
         private void Load() {
-            cbReferenceFrame.ItemsSource = CellSetup.Frames;
-            cbReferenceFrame.SelectedIndex = 0;
-        }
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
+            window_watcher.LinkListToCollection(cbReferenceFrame, CellSetup.Frames, false);
 
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            cbReferenceFrame.SelectedIndex = 0;
+            ucPose.SetEditable(false);
+            ucConfig.SetEditable(false);
         }
 
         public void SetRobotController(IRobotController controller) {
@@ -57,9 +54,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
+        private void OnWindowClosed() {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
-            cbReferenceFrame.ItemsSource = null;
         }
 
         private void btnCopyPose_Click(object sender, RoutedEventArgs e) {

@@ -1,13 +1,12 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.IO;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class DigitalIOCustomControl : CheckBox {
+    public class DigitalIOCustomControl : CheckBox, IDisposable {
         static DigitalIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(DigitalIOCustomControl), new FrameworkPropertyMetadata(typeof(DigitalIOCustomControl)));
         }
@@ -115,21 +114,31 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is DigitalIOCustomControl t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
         }
 
-        public DigitalIOCustomControl() {
+        public DigitalIOCustomControl() : base() {
             Loaded += OnLoaded;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            Unloaded += OnUnloaded;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            Loaded -= OnLoaded;
+        private void OnUnloaded(object sender, RoutedEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
+            LoadTranslation();
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            Unloaded -= OnUnloaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void LoadTranslation() {
             SetValue(DisplayNameProperty, GetTranslationDisplayName());
             SetValue(ApplicationNameProperty, GetTranslationApplicationName());
             SetValue(OnTextProperty, GetTranslationOn());

@@ -1,8 +1,8 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -34,19 +34,19 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             CellSetup.LicenceCheckLazy(false);
 
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-            CellSetup.CellTaskStartingEvent += CellSetup_CellTaskStartingEvent;
-            CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
-            CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
-
             btnMoveToGoal.CallbackGetMoveToPositionGoal += TriggerGetMoveToPositionGoal;
 
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-            cbRobotController.ItemsSource = CellSetup.RobotControllers;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToCellTaskStartingEvent(SetMoveToButtonEnabled);
+            window_watcher.SubscribeToCellTaskEndedEvent(SetMoveToButtonEnabled);
+            window_watcher.SubscribeToCellRunConditionChangedEvent(SetMoveToButtonEnabled);
+            window_watcher.LinkListToCollection(cbRobotController, CellSetup.RobotControllers, false);
             rbMoveToPositionPtP.IsChecked = true;
             if (cbRobotController.Items.Count > 0) cbRobotController.SelectedIndex = 0;
 
@@ -61,38 +61,18 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             MovingAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.MoveRobots);
             btnMoveToGoal.MovingAllowed = MovingAllowed;
             SetMoveToButtonEnabled();
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         public void SetEditable(bool editable) {
             btnTakeCurrentPosition.IsEnabled = editable;
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
-            CellSetup.CellTaskStartingEvent -= CellSetup_CellTaskStartingEvent;
-            CellSetup.CellTaskEndedEvent -= CellSetup_CellTaskEndedEvent;
-            CellSetup.CellRunConditionChanged -= CellSetup_CellRunConditionChanged;
+        private void OnWindowClosed() {
             BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);
-        }
-
-        private void CellSetup_CellTaskEndedEvent(object? sender, CellTaskEndedEventArgs e) {
-            SetMoveToButtonEnabled();
-        }
-
-        private void CellSetup_CellTaskStartingEvent(object? sender, CellTaskStartingEventArgs e) {
-            SetMoveToButtonEnabled();
-        }
-
-        private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
-            SetMoveToButtonEnabled();
         }
 
         private void btnTeachCurrentTCP_Click(object sender, RoutedEventArgs e) {

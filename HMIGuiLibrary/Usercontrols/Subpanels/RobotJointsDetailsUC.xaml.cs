@@ -1,6 +1,6 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Robots;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -13,16 +13,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public RobotJointsDetailsUC() {
             InitializeComponent();
             CellSetup.LicenceCheckLazy(false);
-            ucJoints.SetEditable(false);
-
             Load();
         }
 
         private void Load() {
-        }
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
 
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            ucJoints.SetEditable(false);
         }
 
         public void SetRobotController(IRobotController controller) {
@@ -42,8 +40,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-
+        private void OnWindowClosed() {
+            if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
         }
 
         private void btnCopyJoints_Click(object sender, RoutedEventArgs e) {

@@ -1,8 +1,8 @@
-﻿using HMIGuiLibrary.Windows;
+﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -13,21 +13,17 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public GridDetailsUC() {
             InitializeComponent();
-
-            CellSetup.LicenceCheckLazy(false);
-
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-            CellSetup.CellGridStructureModified += CellGridStructureModified;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToCellGridStructureModifiedEvent(OnGridStructureModified);
+            window_watcher.RegisterListForShutdownClearing(cmbGridLayer);
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
         }
 
@@ -44,17 +40,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
 
-        private void CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
+        private void OnGridStructureModified(GridStructureModifiedEventArgs e) {
             SetGrid(e.ModifiedGrid);
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
-            CellSetup.CellGridStructureModified -= CellGridStructureModified;
         }
 
         private void btnSetAllGridCells_Click(object sender, RoutedEventArgs e) {

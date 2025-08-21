@@ -1,9 +1,9 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Robots;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
@@ -23,11 +23,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Load() {
-            cbParentFrame.ItemsSource = CellSetup.Frames;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.LinkListToCollection(cbParentFrame, CellSetup.Frames, false);
         }
 
         public void SetFrom(Frame? f) {
@@ -59,10 +56,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 f.ParentFrame = (Frame)cbParentFrame.SelectedItem;
                 ucPose.SetTo(f.Pose);
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-
         }
 
         private void CallbackTeachCurrentPosition(IRobotController controller) {

@@ -1,11 +1,10 @@
 ﻿using HMIUtilLibrary.Application;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class TranslatedTextBlock : TextBlock {
+    public class TranslatedTextBlock : TextBlock, IDisposable {
 
         public string TranslationKey {
             get { return (string)GetValue(KeyProperty); }
@@ -26,19 +25,29 @@ namespace HMIGuiLibrary.Customcontrols {
 
         public TranslatedTextBlock() : base() {
             Loaded += OnLoaded;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            Unloaded += OnUnloaded;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            Loaded -= OnLoaded;
+        private void OnUnloaded(object sender, RoutedEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
+            LoadTranslation();
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            Unloaded -= OnUnloaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void LoadTranslation() {
             SetValue(TextProperty, GetTranslation());
         }
 

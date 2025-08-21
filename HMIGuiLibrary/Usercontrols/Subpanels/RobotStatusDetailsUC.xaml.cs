@@ -1,7 +1,6 @@
-﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Interfaces;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Robots;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,9 +8,8 @@ using System.Windows.Threading;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
-    public partial class RobotStatusDetailsUC : UserControl, INotifyChildPropertyChanged {
+    public partial class RobotStatusDetailsUC : UserControl {
 
-        public event PropertyChangedEventHandler? PropertyChanged;
         private bool powering_on = false;
 
         public IRobotController? Controller { get; private set; }
@@ -25,10 +23,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Load() {
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
         }
 
         public void SetRobotController(IRobotController controller) {
@@ -58,14 +54,9 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
+        private void OnWindowClosed() {
             if (Controller != null) Controller.RobotStateUpdatedEvent -= Controller_RobotStateUpdatedEvent;
             BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);
-        }
-
-        /// <inheritdoc/>
-        public void OnPropertyChanged(string property_name) {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
         }
 
         private void ClearError_Click(object sender, RoutedEventArgs e) {

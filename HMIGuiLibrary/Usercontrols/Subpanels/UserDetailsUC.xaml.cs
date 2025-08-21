@@ -1,7 +1,7 @@
-﻿using HMIGuiLibrary.Windows;
+﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -20,11 +20,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Load() {
-            cbRole.ItemsSource = CellSetup.Roles;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.LinkListToCollection(cbRole, CellSetup.Roles, false);
         }
 
         public void SetFrom(User? u) {
@@ -65,10 +62,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 ChangePasswordWindow cp_w = new ChangePasswordWindow(user);
                 cp_w.ShowDialog();
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-
         }
     }
 }

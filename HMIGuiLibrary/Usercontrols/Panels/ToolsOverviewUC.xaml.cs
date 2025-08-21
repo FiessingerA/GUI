@@ -1,7 +1,7 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -12,21 +12,15 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         public ToolsOverviewUC() {
             InitializeComponent();
-            CellSetup.LicenceCheckLazy(false);
-
-            ucDetails.SetEditable(false);
-            btnEdit.IsEnabled = false;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
-
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
             Load();
         }
 
         private void Load() {
-            if (CellSetup.LicenceCheckLazy(false)) cbList.ItemsSource = CellSetup.Tools;
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.LinkListToCollection(cbList, CellSetup.Tools, true);
+
+            ucDetails.SetEditable(false);
             ucDetails.SetFrom(null);
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;
@@ -34,16 +28,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbList.SelectedIndex = -1;
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTools) && e.NewRole.CheckGranted(EPermission.ModifyFrames);
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;
             cbList.SelectedIndex = 0;
-        }
-
-        private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e) {
@@ -90,10 +80,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 btnApply.IsEnabled = false;
                 btnCancel.IsEnabled = false;
             }
-        }
-
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
         }
     }
 }

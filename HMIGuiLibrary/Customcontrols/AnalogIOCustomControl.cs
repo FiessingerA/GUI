@@ -1,13 +1,12 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.IO;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Data;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 using Xceed.Wpf.Toolkit;
+using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    internal class AnalogIOCustomControl : DoubleUpDown {
+    internal class AnalogIOCustomControl : DoubleUpDown, IDisposable {
 
         static AnalogIOCustomControl() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(AnalogIOCustomControl), new FrameworkPropertyMetadata(typeof(AnalogIOCustomControl)));
@@ -84,21 +83,31 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is AnalogIOCustomControl t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
         }
 
-        public AnalogIOCustomControl() {
+        public AnalogIOCustomControl() : base() {
             Loaded += OnLoaded;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            Unloaded += OnUnloaded;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            Loaded -= OnLoaded;
+        private void OnUnloaded(object sender, RoutedEventArgs e) {
             CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
+            LoadTranslation();
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            Unloaded -= OnUnloaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void LoadTranslation() {
             SetValue(DisplayNameProperty, GetTranslationDisplayName());
             SetValue(ApplicationNameProperty, GetTranslationApplicationName());
             SetValue(SimulatedTextProperty, GetTranslationSimulated());
@@ -115,7 +124,7 @@ namespace HMIGuiLibrary.Customcontrols {
         private string GetTranslationSimulated() {
             return Translate.Instance.Apply(TranslationKeySimulated);
         }
-        
+
         public void Bind(AnalogIO aio, bool translate_display_name = false) {
             BindingOperations.SetBinding(this, IsOutputProperty, new Binding() { Source = aio, Path = new PropertyPath("IsOutput"), Mode = BindingMode.OneWay });
             BindingOperations.SetBinding(this, IsSimulatedProperty, new Binding() { Source = aio, Path = new PropertyPath("Simulated"), Mode = BindingMode.OneWay });
@@ -124,7 +133,6 @@ namespace HMIGuiLibrary.Customcontrols {
 
             TranslationKeyDisplayName = (!translate_display_name ? "~" : "") + aio.DisplayName;
             TranslationKeyApplicationName = aio.ApplicationName.Key!;
-
         }
     }
 }

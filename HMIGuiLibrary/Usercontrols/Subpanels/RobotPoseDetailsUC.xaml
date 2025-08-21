@@ -7,8 +7,9 @@
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="900" Loaded="OnLoaded">
+             d:DesignHeight="600" d:DesignWidth="900">
     
     <Grid>
         <Grid.ColumnDefinitions>
@@ -27,7 +28,13 @@
         <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_TCP_IN_REF_FRAME]:"/>
         <custom:TranslatedLabel x:Name="lblConfigHeader" Grid.Row="3" Grid.Column="0" TranslationKey="[$CURRENT_CONFIG]:"/>
 
-        <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" />
+        <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" >
+            <ComboBox.Resources>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:Frame}">
+                    <TextBlock Text="{Binding Path=DisplayName}"/>
+                </DataTemplate>
+            </ComboBox.Resources>
+        </ComboBox>
 
         <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyPose_Click"/>
 
