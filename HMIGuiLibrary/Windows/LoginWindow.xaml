@@ -27,7 +27,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-
         <Label x:Name="labelTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold"  Foreground="White" Content="Bavarian Robotik">
             <Label.RenderTransform>
                 <TranslateTransform x:Name="txtTransform"/>
@@ -49,11 +48,6 @@
                 <TranslateTransform x:Name="imgLogoTransform" />
             </Image.RenderTransform>
         </Image>
-
-        
-
-
-
 
         <custom:TranslatedLabel TranslationKey="[$USERNAME]:" Grid.Row="2" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>
         <custom:TranslatedLabel TranslationKey="[$PASSWORD]:" Grid.Row="4" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>

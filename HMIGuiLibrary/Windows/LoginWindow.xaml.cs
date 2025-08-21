@@ -54,22 +54,17 @@ namespace HMIGuiLibrary.Windows {
         private void Password_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) {
             tbPassword.Password = "";
         }
-
-
-
         private void image_animation() {
             var grid = (Grid)imgLogo.Parent;
             double imageWidth = imgLogo.ActualWidth;
             double textwidth = labelTitel.ActualWidth;
 
-            // Spaltenbreiten
             var col1 = grid.ColumnDefinitions[1].ActualWidth;
             var col2 = grid.ColumnDefinitions[2].ActualWidth;
 
-            // Ziel X berechnen (zentriert in Spalten 1+2)
             double targetX = (col1 + col2 - imageWidth) / 2;
             double targetXText = (col1 - col2 - textwidth) / 2;
-            // Animation erstellen
+
             var anim = new DoubleAnimation {
                 To = targetX,
                 Duration = TimeSpan.FromSeconds(1),
@@ -82,7 +77,6 @@ namespace HMIGuiLibrary.Windows {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
             };
 
-            // Event, wenn Animation fertig ist
             animtext.Completed += (s, e) =>
             {
                 try {
@@ -95,7 +89,6 @@ namespace HMIGuiLibrary.Windows {
                     Thread.Sleep(1000);
                 }
             };
-
             imgLogoTransform.BeginAnimation(TranslateTransform.XProperty, anim);
             txtTransform.BeginAnimation(TranslateTransform.XProperty, animtext);
             Rectangle_transform.BeginAnimation(TranslateTransform.XProperty, anim);
