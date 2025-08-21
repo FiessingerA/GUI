@@ -1,6 +1,5 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.IO;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -115,20 +114,31 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is DigitalIOCustomControl t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
         }
 
-        public DigitalIOCustomControl() {
+        public DigitalIOCustomControl() : base() {
             Loaded += OnLoaded;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            Unloaded += OnUnloaded;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            Dispose();
+        private void OnUnloaded(object sender, RoutedEventArgs e) {
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
+            LoadTranslation();
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            Unloaded -= OnUnloaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void LoadTranslation() {
             SetValue(DisplayNameProperty, GetTranslationDisplayName());
             SetValue(ApplicationNameProperty, GetTranslationApplicationName());
             SetValue(OnTextProperty, GetTranslationOn());
@@ -154,11 +164,6 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private string GetTranslationSimulated() {
             return Translate.Instance.Apply(TranslationKeySimulated);
-        }
-
-        public void Dispose() {
-            Loaded -= OnLoaded;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         public void Bind(DigitalIO dio, bool translate_display_name = false) {

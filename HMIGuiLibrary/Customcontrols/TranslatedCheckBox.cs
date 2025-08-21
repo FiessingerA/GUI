@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -25,30 +24,36 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is TranslatedCheckBox t) t.SetValue(ContentProperty, t.GetTranslation());
         }
 
-        public TranslatedCheckBox() {
+        public TranslatedCheckBox() : base() {
             Loaded += OnLoaded;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            Unloaded += OnUnloaded;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            Dispose();
+        private void OnUnloaded(object sender, RoutedEventArgs e) {
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
+            LoadTranslation();
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            Unloaded -= OnUnloaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void LoadTranslation() {
             SetValue(ContentProperty, GetTranslation());
         }
 
         private string GetTranslation() {
             return Translate.Instance.Apply(TranslationKey);
-        }
-
-        public void Dispose() {
-            Loaded -= OnLoaded;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }

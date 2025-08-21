@@ -1,5 +1,4 @@
 ﻿using HMIUtilLibrary.Application;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
@@ -63,20 +62,31 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is TwoStateCustomControl t) t.SetValue(OffTextProperty, t.GetTranslationOff());
         }
 
-        public TwoStateCustomControl() {
+        public TwoStateCustomControl() : base() {
             Loaded += OnLoaded;
-            CellSetup.LanguageChangedEvent += LoadTranslation;
+            Unloaded += OnUnloaded;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e) {
-            if (Window.GetWindow(this) != null) Window.GetWindow(this).Closing += OnClosing;
+            CellSetup.LanguageChangedEvent += LoadTranslation;
+            LoadTranslation();
         }
 
-        private void OnClosing(object? sender, CancelEventArgs e) {
-            Dispose();
+        private void OnUnloaded(object sender, RoutedEventArgs e) {
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
 
         private void LoadTranslation(object? sender, EventArgs e) {
+            LoadTranslation();
+        }
+
+        public void Dispose() {
+            Loaded -= OnLoaded;
+            Unloaded -= OnUnloaded;
+            CellSetup.LanguageChangedEvent -= LoadTranslation;
+        }
+
+        private void LoadTranslation() {
             SetValue(DisplayNameProperty, GetTranslationDisplayName());
             SetValue(OnTextProperty, GetTranslationOn());
             SetValue(OffTextProperty, GetTranslationOff());
@@ -92,11 +102,6 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private string GetTranslationOff() {
             return Translate.Instance.Apply(TranslationKeyOff);
-        }
-
-        public void Dispose() {
-            Loaded -= OnLoaded;
-            CellSetup.LanguageChangedEvent -= LoadTranslation;
         }
     }
 }
