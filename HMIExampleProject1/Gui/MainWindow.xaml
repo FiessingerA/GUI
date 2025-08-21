@@ -4,9 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HMIExampleProject1.Windows"
+        xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols;assembly=HMIGuiLibrary"
         xmlns:hmi_panels="clr-namespace:HMIGuiLibrary.Usercontrols.Panels;assembly=HMIGuiLibrary"
         mc:Ignorable="d"
-        Title="MainWindow" x:Name="wnWindow" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Closing="OnClosing">
+        Title="MainWindow" x:Name="wnWindow" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -36,27 +37,26 @@
 
             <TabItem x:Name="tiLicence" MinHeight="40" MaxWidth="200">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=wnWindow, Path=TitleLicence.Text}" FontSize="16" TextWrapping="Wrap" />
+                    <custom:TranslatedTextBlock TranslationKey="[%TAB_LICENCE]" FontSize="16" TextWrapping="Wrap" />
                 </TabItem.Header>
                 <hmi_panels:LicenceInfoUC x:Name="ucLicence"/>
             </TabItem>
 
             <TabItem x:Name="tiGeneralInfo" MinHeight="40" MaxWidth="200">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=wnWindow, Path=TitleGeneralInfo.Text}" FontSize="16" TextWrapping="Wrap" />
+                    <custom:TranslatedTextBlock TranslationKey="[%TAB_GENERAL_INFO]" FontSize="16" TextWrapping="Wrap" />
                 </TabItem.Header>
                 <hmi_panels:GeneralInfoUC x:Name="ucGeneralInfo"/>
             </TabItem>
 
             <TabItem x:Name="tiLogs" MinHeight="40" MaxWidth="200">
                 <TabItem.Header>
-                    <TextBlock Text="{Binding ElementName=wnWindow, Path=TitleLogs.Text}" FontSize="16" TextWrapping="Wrap" />
+                    <custom:TranslatedTextBlock TranslationKey="[%TAB_LOGS]" FontSize="16" TextWrapping="Wrap" />
                 </TabItem.Header>
                 <hmi_panels:LogsOverviewUC x:Name="ucLogs"/>
             </TabItem>
             
             <!--ToDo: Configure more tab items with panels.-->
-            <!--Reminder: Don't forget to add the respective translateables as headers.-->
         </TabControl>
     </Grid>
 </Window>

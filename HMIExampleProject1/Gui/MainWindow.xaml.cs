@@ -1,44 +1,33 @@
-﻿using HMIUtilLibrary.Application;
-using HMIUtilLibrary.Datatypes.Basic;
+﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Enums;
-using HMIUtilLibrary.Datatypes.Interfaces;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIExampleProject1.Windows {
-    public partial class MainWindow : Window, INotifyChildPropertyChanged {
+    public partial class MainWindow : Window {
 
-        public TranslateableProperty TitleLicence { get; private set; }
-        public TranslateableProperty TitleGeneralInfo { get; private set; }
-        public TranslateableProperty TitleLogs { get; private set; }
-        // ToDo: Add more translateable properties for the tab headers
-
-        public event PropertyChangedEventHandler? PropertyChanged;
+        private bool is_close_button_not_clicked = false;
 
         public MainWindow() {
-            TitleLicence = new TranslateableProperty("TAB_LICENCE", this, nameof(TitleLicence), false);
-            TitleGeneralInfo = new TranslateableProperty("TAB_GENERAL_INFO", this, nameof(TitleGeneralInfo), false);
-            TitleLogs = new TranslateableProperty("TAB_LOGS", this, nameof(TitleLogs), false);
-            // ToDo: Configure more translateable properties for the tab headers
-
             InitializeComponent();
 
             WindowState = CellSetup.GeneralMainWindowState;
             WindowStyle = CellSetup.GeneralMainWindowStyle;
             ResizeMode = CellSetup.GeneralMainWindowResizeMode;
 
-            CellSetup.OnLogout += OnLogout;
-            CellSetup.UserRoleChangedEvent += ConfigureUserRole;
+            CellSetup.OnLogoutRequest += OnLogout;
 
-            ConfigureUserRole(null, new UserRoleChangedEventArgs(CellSetup.CurrentUserRole));
+            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
+            window_watcher.SubscribeToWindowClosingEvent(OnWindowClosing);
 
             // ToDo: Bind application properties to UI properties, e.g.:
             // ApplicationProperties properties = ApplicationProgram.Instance.Properties;
             // properties.AddBinding("CycleStopRequest", ucApplication, BasicApplicationDetailsUC.CycleStopRequestProperty);
         }
 
-        private void ConfigureUserRole(object? sender, UserRoleChangedEventArgs e) {
+        private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             // ToDo: Configure TabItem visibilites respective to the configured user role
             tiLicence.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ManageLicence) ? Visibility.Visible : Visibility.Collapsed;
             tiLogs.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.SeeLogs) ? Visibility.Visible : Visibility.Collapsed;
@@ -55,17 +44,13 @@ namespace HMIExampleProject1.Windows {
         }
 
         private void OnLogout(object? sender, EventArgs e) {
+            CellSetup.OnLogoutRequest -= OnLogout;
+            is_close_button_not_clicked = true;
             Close();
         }
 
-        /// <inheritdoc/>
-        public void OnPropertyChanged(string property_name) {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property_name));
-        }
-
-        private void OnClosing(object sender, CancelEventArgs e) {
-            CellSetup.OnLogout -= OnLogout;
-            CellSetup.UserRoleChangedEvent -= ConfigureUserRole;
+        private void OnWindowClosing() {
+            if (!is_close_button_not_clicked) Application.Current.Shutdown();
         }
     }
 }

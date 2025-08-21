@@ -3,9 +3,8 @@ using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using HMIUtilLibrary.Logging;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
-using Grid = HMIUtilLibrary.Datatypes.Cell.Grid;
+using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIExampleProject1 {
     public class ApplicationProgram {
@@ -26,13 +25,13 @@ namespace HMIExampleProject1 {
             Logger.StartNewLogSession();
 
             // ToDo: Remove loading of custom translation file, if not needed.
-            Translate.CustomTranslationFile = "TranslationCustom.csv";
-            Translate.LoadLanguageCodes();
+            Translate.Instance.CustomTranslationFile = "TranslationCustom.csv";
+            Translate.Instance.LoadLanguageCodes();
 
             if (!CellSetup.LoadGeneral()) {
-                Translate.LoadTranslation("en");
+                Translate.Instance.LoadTranslation("en");
             } else {
-                Translate.LoadTranslation(Translate.CurrentLanguageCode);
+                Translate.Instance.LoadTranslation(Translate.Instance.CurrentLanguageCode);
             }
 
             if (!CellSetup.LoadAccessData(CellSetup.SkipFileLoading)) {
