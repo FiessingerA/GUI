@@ -52,8 +52,9 @@
                         <custom:AnalogIOCustomControl 
                             TranslationKeyDisplayName="{Binding DisplayName, Converter={StaticResource UntranslatedConverter}}" 
                             TranslationKeyApplicationName="{Binding ApplicationName.Key}" 
-                            Value="{Binding AnalogValueTrigger}"      
-                            IsSimulated="{Binding Simulated}"
+                            Value="{Binding AnalogValueTrigger}" 
+                            IsEnabled="{Binding IsSwitchable}" 
+                            IsSimulated="{Binding Simulated}" 
                             IsOutput="{Binding IsOutput}" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

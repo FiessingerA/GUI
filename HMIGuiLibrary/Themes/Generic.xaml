@@ -113,7 +113,7 @@
                                           Grid.Row="0"
                                           Grid.Column="0"
                                           IsTabStop="False"
-                                          IsEnabled="False"
+                                          IsEnabled="{TemplateBinding IsEnabled}"
                                           Background="{TemplateBinding Background}"
                                           BorderThickness="{TemplateBinding BorderThickness}"
                                           BorderBrush="{TemplateBinding BorderBrush}"
@@ -127,6 +127,7 @@
                             <wpfext:WatermarkTextBox x:Name="PART_TextBox"
                                             BorderThickness="0"
                                             Background="Transparent"
+                                            IsEnabled="{TemplateBinding IsEnabled}"
                                             CaretBrush="{Binding CaretBrush, RelativeSource={RelativeSource TemplatedParent}}" 
                                             ContextMenu="{TemplateBinding ContextMenu}"
                                             FontFamily="{TemplateBinding FontFamily}"
@@ -157,12 +158,6 @@
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsOutput" Value="False">
-                            <Setter Property="IsEnabled" TargetName="PART_Spinner" Value="False"/>
-                        </Trigger>
-                        <Trigger Property="IsOutput" Value="True">
-                            <Setter Property="IsEnabled" TargetName="PART_Spinner" Value="True"/>
-                        </Trigger>
                         <Trigger Property="IsSimulated" Value="True">
                             <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
                             <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
