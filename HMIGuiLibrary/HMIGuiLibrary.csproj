@@ -34,4 +34,16 @@
 		</ContentWithTargetPath>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <None Remove="Resources\bavarian_robotik_logo.jpeg" />
+	  <None Remove="Resources\bavarian_robotik_logo_new.jpeg" />
+	  <None Remove="Resources\CompanyLogo.jpeg" />
+	  <None Remove="Resources\TranslationCore.csv" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Resource Include="Resources\bavarian_robotik_logo.jpeg" />
+	  <Resource Include="Resources\TranslationCore.csv" />
+	</ItemGroup>
+
 </Project>
