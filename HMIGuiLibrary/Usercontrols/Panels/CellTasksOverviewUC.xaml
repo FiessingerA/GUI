@@ -42,8 +42,8 @@
         </ListBox>
 
         <custom:TranslatedLabel TranslationKey="[$CURRENTLY_EXECUTED_TASK]:" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
+        <custom:TranslatedLabel x:Name="lblCurrentlyExecuted" TranslationKey="[$NO_TASK_RUNNING]" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
         
-        <Label x:Name="lblCurrentlyExecuted" Content="No task running" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
         <Label x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
         <Label x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="4"/>
 

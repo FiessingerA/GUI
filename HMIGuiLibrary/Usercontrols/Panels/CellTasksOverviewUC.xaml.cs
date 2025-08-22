@@ -81,11 +81,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Update() {
             if (CellSetup.CurrentTask == null) {
-                lblCurrentlyExecuted.Content = Translate.Instance.Apply("[$NO_TASK_RUNNING]");
+                lblCurrentlyExecuted.TranslationKey = "[$NO_TASK_RUNNING]";
                 running_timer.Stop();
             } else {
                 lbList.SelectedItem = CellSetup.CurrentTask;
-                lblCurrentlyExecuted.Content = CellSetup.CurrentTask.ToString();
+                lblCurrentlyExecuted.TranslationKey = CellSetup.CurrentTask.DisplayName.Key;
                 running_timer.Start();
             }
 
