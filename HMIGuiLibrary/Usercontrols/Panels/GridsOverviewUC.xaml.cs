@@ -22,7 +22,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            btnSetAllGridCells.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
+            btnSetAllGridCells.IsEnabled = CellSetup.CheckGranted(e.NewRole, EPermission.ChangeGrids);
         }
 
         private void OnGridStructureModified(GridStructureModifiedEventArgs e) {

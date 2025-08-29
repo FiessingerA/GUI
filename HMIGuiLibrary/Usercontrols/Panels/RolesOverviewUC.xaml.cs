@@ -143,7 +143,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            bool modify_roles_sllowed = Role.CheckPermissionGranted(e.NewRole, EPermission.ModifyRoles);
+            bool modify_roles_sllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyRoles);
             foreach (object? gc in gGrid.Children) {
                 if (gc is CheckBox chk) {
                     chk.IsEnabled = modify_roles_sllowed;

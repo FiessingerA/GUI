@@ -30,7 +30,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyFrames);
+            EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyFrames);
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;

@@ -36,9 +36,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            CreateAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AddUsers);
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.EditUsers);
-            DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.DeleteUsers);
+            CreateAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.AddUsers);
+            EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.EditUsers);
+            DeleteAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.DeleteUsers);
             btnCreate.IsEnabled = CreateAllowed;
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);

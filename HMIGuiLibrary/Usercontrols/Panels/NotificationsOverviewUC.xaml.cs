@@ -22,7 +22,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            AcknowledgeAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AcknowledgeNotifications);
+            AcknowledgeAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.AcknowledgeNotifications);
         }
 
         private void btnAcknowledge_Click(object? sender, RoutedEventArgs e) {

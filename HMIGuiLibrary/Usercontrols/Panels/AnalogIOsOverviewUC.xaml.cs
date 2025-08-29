@@ -24,7 +24,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            icIOPins.IsEnabled = e.NewRole != null ? e.NewRole.CheckGranted(EPermission.ToggleIOs) : false;
+            icIOPins.IsEnabled = CellSetup.CheckGranted(e.NewRole, EPermission.ToggleIOs);
         }
 
         private void IODevices_SelectionChanged(object sender, SelectionChangedEventArgs e) {

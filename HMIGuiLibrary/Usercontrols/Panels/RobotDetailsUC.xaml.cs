@@ -26,7 +26,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            tiTCP.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.SeeTCPSelection) ? Visibility.Visible : Visibility.Collapsed;
+            tiTCP.Visibility = CellSetup.CheckGranted(e.NewRole, EPermission.SeeTCPSelection) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public void SetRobotController(IRobotController controller) {

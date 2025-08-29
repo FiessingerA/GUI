@@ -56,7 +56,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            bool enabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ChangeGrids);
+            bool enabled = CellSetup.CheckGranted(e.NewRole, EPermission.ChangeGrids);
             btnChange.IsEnabled = enabled;
             btnChange.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
         }

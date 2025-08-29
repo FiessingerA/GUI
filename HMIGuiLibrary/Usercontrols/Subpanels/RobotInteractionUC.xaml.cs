@@ -62,7 +62,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            MovingAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.MoveRobots);
+            MovingAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.MoveRobots);
             btnMoveToGoal.MovingAllowed = MovingAllowed;
             SetMoveToButtonEnabled();
         }

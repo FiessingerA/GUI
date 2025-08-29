@@ -91,7 +91,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            PlayAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.StartTasks);
+            PlayAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.StartTasks);
             Update();
         }
 

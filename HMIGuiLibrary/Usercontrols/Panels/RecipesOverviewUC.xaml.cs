@@ -37,9 +37,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            CreateAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.AddRecipes);
-            EditAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyRecipes);
-            DeleteAllowed = e.NewRole != null && e.NewRole.CheckGranted(EPermission.DeleteRecipes);
+            CreateAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.AddRecipes);
+            EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyRecipes);
+            DeleteAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.DeleteRecipes);
             btnCreate.IsEnabled = CreateAllowed;
             cbListRecipeSchemas.IsEnabled = true;
             cbListRecipes.IsEnabled = true;

@@ -30,8 +30,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            btnSelectTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
-            btnRemoveTool.IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ModifyTCPSelection);
+            btnSelectTool.IsEnabled = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyTCPSelection);
+            btnRemoveTool.IsEnabled = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyTCPSelection);
             cbPreviewToolList.SelectedIndex = 0;
         }
 

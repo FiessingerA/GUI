@@ -35,7 +35,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            EditAllowed = Role.CheckPermissionGranted(e.NewRole, EPermission.ChangeOwnUsername) || Role.CheckPermissionGranted(e.NewRole, EPermission.ChangeOwnUserPassword);
+            EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ChangeOwnUsername) || CellSetup.CheckGranted(e.NewRole, EPermission.ChangeOwnUserPassword);
             btnEdit.IsEnabled = EditAllowed;
             btnApply.IsEnabled = false;
         }

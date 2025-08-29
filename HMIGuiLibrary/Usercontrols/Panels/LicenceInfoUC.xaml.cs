@@ -31,7 +31,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
         }
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            IsEnabled = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ManageLicence);
+            IsEnabled = CellSetup.CheckGranted(e.NewRole, EPermission.ManageLicence);
         }
 
         private void btnRequestLicenceClearance_Click(object sender, RoutedEventArgs e) {
