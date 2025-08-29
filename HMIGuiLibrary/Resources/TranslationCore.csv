@@ -51,6 +51,7 @@
 "BLENDING";"Blending";"Überschleifen"
 "ACKNOWLEDGE";"Acknowledge";"Bestätigen"
 "PERMISSION";"Permission";"Berechtigung"
+"GRANTED_PERMISSIONS";"Granted permissions";"Gewährte Berechtigungen"
 "FIXED_ROLE";"Fixed Role";"Feste Berechtigung"
 "TRUE";"True";"Wahr"
 "FALSE";"False";"Falsch"

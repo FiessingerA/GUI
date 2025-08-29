@@ -22,6 +22,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.LinkListToCollection(cbRole, CellSetup.Roles, false);
+            window_watcher.RegisterListForShutdownClearing(icGrantedPermissions);
         }
 
         public void SetFrom(User? u) {
@@ -31,6 +32,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 foreach (Role role in CellSetup.Roles) {
                     if (role.Id.Equals(u.RoleId)) {
                         cbRole.SelectedItem = role;
+                        icGrantedPermissions.ItemsSource = role.ListGrantedPermissions();
                     }
                 }
 
@@ -39,6 +41,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             } else {
                 tbUsername.Text = "";
                 cbRole.SelectedItem = null;
+                icGrantedPermissions.ItemsSource = null;
                 user = null;
                 Visibility = Visibility.Hidden;
             }
@@ -48,6 +51,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             tbUsername.IsEnabled = editable;
             cbRole.IsEnabled = editable;
             btnChangePassword.IsEnabled = editable;
+        }
+
+        public void SetEditable(bool change_display_name_enabled, bool change_password_enabled) {
+            tbUsername.IsEnabled = change_display_name_enabled;
+            cbRole.IsEnabled = false;
+            btnChangePassword.IsEnabled = change_password_enabled;
         }
 
         public void SetTo(User? u) {
@@ -61,6 +70,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (user != null) {
                 ChangePasswordWindow cp_w = new ChangePasswordWindow(user);
                 cp_w.ShowDialog();
+            }
+        }
+
+        private void cbRole_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (cbRole.SelectedItem is Role role) {
+                icGrantedPermissions.ItemsSource = role.ListGrantedPermissions();
+            } else {
+                icGrantedPermissions.ItemsSource = null;
             }
         }
     }
