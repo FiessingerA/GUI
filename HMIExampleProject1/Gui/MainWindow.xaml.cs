@@ -29,8 +29,8 @@ namespace HMIExampleProject1.Windows {
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             // ToDo: Configure TabItem visibilites respective to the configured user role
-            tiLicence.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.ManageLicence) ? Visibility.Visible : Visibility.Collapsed;
-            tiLogs.Visibility = e.NewRole != null && e.NewRole.CheckGranted(EPermission.SeeLogs) ? Visibility.Visible : Visibility.Collapsed;
+            tiLicence.Visibility = CellSetup.CheckGranted(e.NewRole, EPermission.ManageLicence) ? Visibility.Visible : Visibility.Collapsed;
+            tiLogs.Visibility = CellSetup.CheckGranted(e.NewRole, EPermission.SeeLogs) ? Visibility.Visible : Visibility.Collapsed;
 
             // select the first visible tab
             for (int i = 0; i < tcTabs.Items.Count; i++) {

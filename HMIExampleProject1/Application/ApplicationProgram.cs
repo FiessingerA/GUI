@@ -36,10 +36,10 @@ namespace HMIExampleProject1 {
 
             if (!CellSetup.LoadAccessData(CellSetup.SkipFileLoading)) {
                 CellSetup.Roles.Clear();
-                CellSetup.Roles.Add(new Role("<ROLE_ADMIN>", "admin", PermissionExtensions.AllPermissions()));
+                CellSetup.Roles.Add(new Role("[%ROLE_ADMIN]", "admin", PermissionExtensions.GetAdminStandardPermissions()));
                 // ToDo: Add new user roles, e.g.:
-                // CellSetup.Roles.Add(new Role("<ROLE_TECHNICIAN>", "technician", [EPermission.StartTasks, EPermission.SeeRobots, EPermission.MoveRobots, EPermission.SeeIOs, EPermission.ToggleIOs, EPermission.SeeGrids, EPermission.ChangeGrids, EPermission.SeeGoals, EPermission.SeeNotifications, EPermission.SeeLogs], false));
-                // CellSetup.Roles.Add(new Role("<ROLE_OPERATOR>", "operator", [EPermission.StartTasks, EPermission.SeeRobots, EPermission.MoveRobots, EPermission.SeeIOs, EPermission.ToggleIOs, EPermission.SeeGrids, EPermission.ChangeGrids, EPermission.SeeNotifications, EPermission.SeeLogs], false));
+                // CellSetup.Roles.Add(new Role("[%ROLE_TECHNICIAN]", "technician", PermissionExtensions.GetTechnicianStandardPermissions()));
+                // CellSetup.Roles.Add(new Role("[%ROLE_OPERATOR]", "operator", PermissionExtensions.GetOperatorStandardPermissions()));
 
                 CellSetup.ClearUsers();
                 CellSetup.AddUser(new User("Admin", "admin_pw", "admin"));
@@ -49,38 +49,38 @@ namespace HMIExampleProject1 {
 
             if (!CellSetup.LoadFrames(CellSetup.SkipFileLoading)) {
                 CellSetup.Frames.Clear();
-                CellSetup.Frames.Add(new Frame("<FRAME_WORLD>", "world", null, new Pose(0, 0, 0, 0, 0, 0), false));
+                CellSetup.Frames.Add(new Frame("[%FRAME_WORLD]", "world", null, new Pose(0, 0, 0, 0, 0, 0), false));
                 // ToDo: Add new frames, e.g.:
-                // CellSetup.Frames.Add(new Frame("<FRAME_ROBOT_BASE>", "robot_base", CellSetup.GetFrame("world"), new Pose(...), true));
-                // CellSetup.Frames.Add(new Frame("<FRAME_FLANGE>", "flange", CellSetup.GetFrame("robot_base"), new Pose(...), false));
-                // CellSetup.Frames.Add(new Frame("<FRAME_TCP>", "tcp", CellSetup.GetFrame("flange"), new Pose(...), true));
+                // CellSetup.Frames.Add(new Frame("[%FRAME_ROBOT_BASE]", "robot_base", CellSetup.GetFrame("world"), new Pose(...), true));
+                // CellSetup.Frames.Add(new Frame("[%FRAME_FLANGE]", "flange", CellSetup.GetFrame("robot_base"), new Pose(...), false));
+                // CellSetup.Frames.Add(new Frame("[%FRAME_TCP]", "tcp", CellSetup.GetFrame("flange"), new Pose(...), true));
                 CellSetup.SaveFrames();
             }
 
             if (!CellSetup.LoadGoals(CellSetup.SkipFileLoading)) {
                 CellSetup.Goals.Clear();
                 // ToDo: Add new goals, e.g.:
-                // CellSetup.Goals.Add(new JointsCellGoal("<GOAL_HOME>", "home", new Joints6R(...)));
-                // CellSetup.Goals.Add(new CartesianCellGoal("<SOME_CARTESIAN_GOAL>", "some_cartesian_goal", CellSetup.GetFrame("world"), new Pose(...)));
+                // CellSetup.Goals.Add(new JointsCellGoal("[%GOAL_HOME]", "home", new Joints6R(...)));
+                // CellSetup.Goals.Add(new CartesianCellGoal("[%SOME_CARTESIAN_GOAL]", "some_cartesian_goal", CellSetup.GetFrame("world"), new Pose(...)));
                 CellSetup.SaveGoals();
             }
 
             if (!CellSetup.LoadDynamics(CellSetup.SkipFileLoading)) {
                 CellSetup.MovementDynamics.Clear();
                 // ToDo: Add new movement dynamics, e.g.:
-                // CellSetup.MovementDynamics.Add(new MovementDynamics("<DYNAMICS_STANDARD>", "standard", ...));
-                // CellSetup.MovementDynamics.Add(new MovementDynamics("<DYNAMICS_FAST>", "fast", ...));
-                // CellSetup.MovementDynamics.Add(new MovementDynamics("<DYNAMICS_SLOW>", "slow", ...));
+                // CellSetup.MovementDynamics.Add(new MovementDynamics("[%DYNAMICS_STANDARD]", "standard", ...));
+                // CellSetup.MovementDynamics.Add(new MovementDynamics("[%DYNAMICS_FAST]", "fast", ...));
+                // CellSetup.MovementDynamics.Add(new MovementDynamics("[%DYNAMICS_SLOW]", "slow", ...));
                 CellSetup.SaveDynamics();
             }
 
             CellSetup.CellTasks.Clear();
-            CellSetup.CellTasks.Add(new CellTask("<TASK_EXAMPLE>", "example_task", ExampleTask));
+            CellSetup.CellTasks.Add(new CellTask("[%TASK_EXAMPLE]", "example_task", ExampleTask));
             // ToDo: Add new cell tasks
 
             CellSetup.RobotControllers.Clear();
             // ToDo: Add robots to the setup and configure it, e.g.:
-            // UniversalRobotsController robot = new UniversalRobotsController("<ROBOT_ROBOT>", "robot", CellSetup.GetFrame("world"), CellSetup.GetFrame("robot_base"), CellSetup.GetFrame("flange"), CellSetup.GetFrame("tcp"));
+            // UniversalRobotsController robot = new UniversalRobotsController("[%ROBOT_ROBOT]", "robot", CellSetup.GetFrame("world"), CellSetup.GetFrame("robot_base"), CellSetup.GetFrame("flange"), CellSetup.GetFrame("tcp"));
             // robot.MoveToDynamic = CellSetup.GetMovementDynamics("slow");
             // CellSetup.RobotControllers.Add(robot);
             // CellSetup.AddRunConditionSource(robot)
@@ -91,9 +91,9 @@ namespace HMIExampleProject1 {
             // CellSetup.IOControllers.Add(CellSetup.GetRobotController("robot").IOs);
             // IOManager robot_ios = CellSetup.GetRobotController("robot").IOs;
             // IOGroup robot_di_group = robot_ios.Database.GetIOGroup("DI");
-            // robot_di_group.GetIO(0).ApplicationName.Key = "<MY_INPUT>";
+            // robot_di_group.GetIO(0).ApplicationName.Key = "[%MY_INPUT]";
             // IOGroup robot_do_group = robot_ios.Database.GetIOGroup("DO");
-            // robot_do_group.GetIO(0).ApplicationName.Key = "<MY_OUTPUT>";
+            // robot_do_group.GetIO(0).ApplicationName.Key = "[%MY_OUTPUT]";
         }
 
         private void ExampleTask(CancellationToken cancel_token) {
