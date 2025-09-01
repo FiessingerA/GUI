@@ -54,6 +54,10 @@ namespace HMIGuiLibrary.Windows {
         private void Password_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) {
             tbPassword.Password = "";
         }
+
+
+
+
         private void image_animation() {
             var grid = (Grid)imgLogo.Parent;
             double imageWidth = imgLogo.ActualWidth;
@@ -93,5 +97,11 @@ namespace HMIGuiLibrary.Windows {
             txtTransform.BeginAnimation(TranslateTransform.XProperty, animtext);
             Rectangle_transform.BeginAnimation(TranslateTransform.XProperty, anim);
         }
+
+
+
+
+
+
     }
 }
