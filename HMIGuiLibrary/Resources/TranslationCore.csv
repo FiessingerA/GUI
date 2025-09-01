@@ -187,6 +187,8 @@
 "LICENCE_DELETED";"Licence successfully deleted.";"Lizenz erfolgreich entfernt."
 "LICENCE_DELETION";"Licence deletion";"Lizenzentfernung"
 "LICENCE_DELETE_CONFIRM_{key}";"Do you really want to delete the licence key {key}? \r\n\r\nThis action is permanent and can not be reversed. \r\n\r\nRemoving the license may disable functions of the software and render the software itself unusable.";"Möchten Sie die Lizenz {key} wirklich löschen? \r\n\r\nDiese Aktion ist dauerhaft und kann nicht rückgängig gemacht werden. \r\n\r\nDurch das Entfernen der Lizenz können Funktionen der Software deaktiviert und die Software selbst unbrauchbar gemacht werden.  "
+"LICENCE_EXPIRY";"Licence expiry";"Lizenzablauf"
+"LICENCE_UNLIMITED";"licence unlimited in time";"Lizenz zeitlich unbegrenzt"
 "PASTE";"Paste";"Einfügen"
 "RESTART_APPLICATION";"Please restart the application.";"Bitte starten sie die Applikation neu."
 "EXPORT_LOGS";"Export Logs";"Protokoll exportieren"

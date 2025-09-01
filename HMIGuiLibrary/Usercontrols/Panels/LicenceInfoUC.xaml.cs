@@ -3,6 +3,7 @@ using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Enums;
 using LicencingLib;
+using LicencingLib.Elements;
 using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,13 +24,30 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
 
+            SetLicenceText();
+        }
+
+        private void SetLicenceText() {
             try {
                 LicenceData ld = LicenceManagement.GetLicenceData();
-                tbLicenceKey.Text = ld.LicenceId;
+                tbLicenceKey.TranslationKey = "~" + ld.LicenceId;
+
+                if (ld.LicenceStructureVersion <= new LicenceVersion("V1.x")) {
+                    tbLicenceExpiry.TranslationKey = "[$LICENCE_UNLIMITED]";
+                } else {
+                    if (ld.LicenceTTL > 0 && ld.LicenceExpiry != null) {
+                        tbLicenceExpiry.TranslationKey = "~" + ld.LicenceExpiry?.ToString("dd.MM.yyyy");
+                    } else {
+                        tbLicenceExpiry.TranslationKey = "[$LICENCE_UNLIMITED]";
+                    }
+                }
+
             } catch {
-                tbLicenceKey.Text = Translate.Instance.Apply("[$NO_ACTIVATED_LICENCE]");
+                tbLicenceKey.TranslationKey = "[$NO_ACTIVATED_LICENCE]";
+                tbLicenceExpiry.TranslationKey = "";
             }
         }
+
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             IsEnabled = CellSetup.CheckGranted(e.NewRole, EPermission.ManageLicence);
         }
@@ -52,7 +70,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 } catch (LicenceException le) {
                     MessageBox.Show(le.Message, "Licence Exception", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-                Load();
+                SetLicenceText();
                 CellSetup.LicenceCheckStrict(true);
             }
         }
@@ -65,11 +83,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 if (result != MessageBoxResult.Yes) return;
 
                 LicenceManagement.DeleteLicence(ld.LicenceId);
-                Load();
+                SetLicenceText();
                 MessageBox.Show(Translate.Instance.Apply("[$LICENCE_DELETED]"), Translate.Instance.Apply("[$LICENCE_DELETION]"), MessageBoxButton.OK, MessageBoxImage.Information);
                 CellSetup.LicenceCheckStrict(true);
             } catch {
-                tbLicenceKey.Text = Translate.Instance.Apply("[$NO_ACTIVATED_LICENCE]");
+                tbLicenceKey.TranslationKey = "[$NO_ACTIVATED_LICENCE]";
             }
         }
     }
