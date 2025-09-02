@@ -231,3 +231,7 @@
 "RECIPE";"Recipe";"Rezept"
 "SUPER_ADMIN";"SuperAdmin";"Super-Administrator"
 "PERMISSIONS";"Permissions";"Berechtigungen"
+"COMMIT_UTIL_LIBRARY";"Git commit 'UtilLibrary'";"Git Commit 'UtilLibrary'"
+"COMMIT_GUI_LIBRARY";"Git commit 'GuiLibrary'";"Git Commit 'GuiLibrary'"
+"COMMIT_APPLICATION";"Git commit 'Application'";"Git Commit 'Application'"
+"UNKNOWN_COMMIT";"Unknown commit";"Unbekannter Commit"

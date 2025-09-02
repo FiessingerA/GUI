@@ -19,6 +19,15 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             window_watcher.LinkListToCollection(cbLanguages, Translate.Instance.LanguageCodes, false);
 
             cbLanguages.SelectedItem = Translate.Instance.CurrentLanguageCode;
+
+            GitCommitInquiry.SetupForAssemblyFromType(GitCommitInquiry.ASSEMBLY_GUI_LIBRARY, GetType());
+
+            string? tmp = GitCommitInquiry.GetCommitForAssembly(GitCommitInquiry.ASSEMBLY_UTIL_LIBRARY);
+            tbCommitUtilLibrary.TranslationKey = tmp != null ? "~" + tmp : "[$UNKNOWN_COMMIT]";
+            tmp = GitCommitInquiry.GetCommitForAssembly(GitCommitInquiry.ASSEMBLY_GUI_LIBRARY);
+            tbCommitGuiLibrary.TranslationKey = tmp != null ? "~" + tmp : "[$UNKNOWN_COMMIT]";
+            tmp = GitCommitInquiry.GetCommitForAssembly(GitCommitInquiry.ASSEMBLY_APPLICATION);
+            tbCommitApplication.TranslationKey = tmp != null ? "~" + tmp : "[$UNKNOWN_COMMIT]";
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {

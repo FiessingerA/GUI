@@ -11,6 +11,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="150"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
@@ -18,12 +19,22 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="3"/>
             <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$LANGUAGE]:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" Margin="2" TranslationKey="[$LANGUAGE]:"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_UTIL_LIBRARY]:"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_GUI_LIBRARY]:"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_APPLICATION]:"/>
 
-        <ComboBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="5" Margin="2" SelectionChanged="List_SelectionChanged"/>
+        <custom:TranslatedLabel x:Name="tbCommitUtilLibrary" Grid.Row="2" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="2" Margin="2"/>
+
+        <ComboBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="2" Margin="2" SelectionChanged="List_SelectionChanged"/>
     </Grid>
 </UserControl>
