@@ -8,6 +8,7 @@ namespace HMIExampleProject1 {
         public void Application_Startup(object sender, StartupEventArgs e) {
             // initial entrypoint of the entire application, configured in the App.xaml
             ApplicationProgram.Instance.Setup();
+            GitCommitInquiry.SetupForAssemblyFromType(GitCommitInquiry.ASSEMBLY_APPLICATION, GetType());
 
             CellSetup.OnLogin += CellSetup_OnLogin;
             CellSetup.OnLoggedOut += CellSetup_OnLoggedOut;
