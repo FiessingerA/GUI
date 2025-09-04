@@ -17,6 +17,8 @@
     <PackageReference Include="HelixToolkit.Wpf" Version="2.27.3" />
     <PackageReference Include="Microsoft.WindowsAPICodePack.Shell" Version="1.1.0" />
     <PackageReference Include="S7netplus" Version="0.20.0" />
+    <PackageReference Include="SharpVectors" Version="1.8.5" />
+    <PackageReference Include="SharpVectors.Wpf" Version="1.8.5" />
     <PackageReference Include="System.Management" Version="9.0.8" />
     <PackageReference Include="System.Text.Json" Version="9.0.8" />
   </ItemGroup>
@@ -40,12 +42,13 @@
 	<ItemGroup>
 	  <None Remove="Resources\bavarian_robotik_logo.jpeg" />
 	  <None Remove="Resources\bavarian_robotik_logo_new.jpeg" />
+	  <None Remove="Resources\Bavarian_Robotik_Logo_Transparent.svg" />
 	  <None Remove="Resources\CompanyLogo.jpeg" />
 	  <None Remove="Resources\TranslationCore.csv" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Resource Include="Resources\bavarian_robotik_logo.jpeg" />
+	  <Resource Include="Resources\Bavarian_Robotik_Logo_Transparent.svg" />
 	  <Resource Include="Resources\TranslationCore.csv" />
 	</ItemGroup>
 
