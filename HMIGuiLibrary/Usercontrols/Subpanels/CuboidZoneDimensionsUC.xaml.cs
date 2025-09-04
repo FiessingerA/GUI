@@ -53,15 +53,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             dudZAxisUpperBound.IsEnabled = editable;
         }
 
-        private void LengthValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+        private void Length_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
             tbCuboidLength.Text = (dudXAxisUpperBound.Value - dudXAxisLowerBound.Value).ToString();
         }
 
-        private void WidthValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+        private void Width_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
             tbCuboidWidth.Text = (dudYAxisUpperBound.Value - dudYAxisLowerBound.Value).ToString();
         }
 
-        private void HeightValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+        private void Height_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
             tbCuboidHeight.Text = (dudZAxisUpperBound.Value - dudZAxisLowerBound.Value).ToString();
         }
 
