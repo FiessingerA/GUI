@@ -40,13 +40,15 @@
             </Rectangle.RenderTransform>
         </Rectangle>
 
-        <Image x:Name="imgLogo"
+
+
+        <Image x:Name="imgBavarianRobotikLogo"
             Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8"
             HorizontalAlignment="Left" VerticalAlignment="Center"
             Height="50" Stretch="Uniform"
             Source="{svgc:SvgImage Source=/Resources/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}">
             <Image.RenderTransform>
-                <TranslateTransform x:Name="imgLogoTransform" />
+                <TranslateTransform x:Name="transBavarianRobotikLogoTransform" />
             </Image.RenderTransform>
         </Image>
 

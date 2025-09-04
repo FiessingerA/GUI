@@ -66,8 +66,8 @@ namespace HMIGuiLibrary.Windows {
         }
 
         private void image_animation() {
-            var grid = (Grid)imgLogo.Parent;
-            double imageWidth = imgLogo.ActualWidth;
+            var grid = (Grid)imgBavarianRobotikLogo.Parent;
+            double imageWidth = imgBavarianRobotikLogo.ActualWidth;
             double textwidth = labelTitel.ActualWidth;
 
             var col1 = grid.ColumnDefinitions[1].ActualWidth;
@@ -92,6 +92,7 @@ namespace HMIGuiLibrary.Windows {
             {
                 try {
                     CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
+                    is_close_button_not_clicked = true;
                     Close();
                 } catch (InvalidCredentials) {
                     lblMessage.TranslationKey = "INVALID_USERNAME_OR_PASSWORD";
@@ -100,7 +101,7 @@ namespace HMIGuiLibrary.Windows {
                     Thread.Sleep(1000);
                 }
             };
-            imgLogoTransform.BeginAnimation(TranslateTransform.XProperty, anim);
+            transBavarianRobotikLogoTransform.BeginAnimation(TranslateTransform.XProperty, anim);
             txtTransform.BeginAnimation(TranslateTransform.XProperty, animtext);
             Rectangle_transform.BeginAnimation(TranslateTransform.XProperty, anim);
         }
