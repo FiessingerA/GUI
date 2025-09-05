@@ -66,29 +66,29 @@ namespace HMIGuiLibrary.Windows {
         }
 
         private void image_animation() {
-            var grid = (Grid)imgBavarianRobotikLogo.Parent;
-            double imageWidth = imgBavarianRobotikLogo.ActualWidth;
-            double textwidth = labelTitel.ActualWidth;
+            Grid grid = (Grid)imgBavarianRobotikLogo.Parent;
+            double bavarian_robotik_logo_image_width = imgBavarianRobotikLogo.ActualWidth;
+            double bavarian_robotik_titel_label_width = lblBavarianRobotikTitel.ActualWidth;
+            
+            double grid_column_1_width = grid.ColumnDefinitions[1].ActualWidth;
+            double grid_column_2_width = grid.ColumnDefinitions[2].ActualWidth;
+            
+            double image_target_x_position = (grid_column_1_width + grid_column_2_width - bavarian_robotik_logo_image_width) / 2;
+            double label_target_x_position = (grid_column_1_width - grid_column_2_width - bavarian_robotik_titel_label_width) / 2;
 
-            var col1 = grid.ColumnDefinitions[1].ActualWidth;
-            var col2 = grid.ColumnDefinitions[2].ActualWidth;
-
-            double targetX = (col1 + col2 - imageWidth) / 2;
-            double targetXText = (col1 - col2 - textwidth) / 2;
-
-            var anim = new DoubleAnimation {
-                To = targetX,
+            DoubleAnimation image_animation = new DoubleAnimation {
+                To = image_target_x_position,
                 Duration = TimeSpan.FromSeconds(1),
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
             };
 
-            var animtext = new DoubleAnimation {
-                To = targetXText,
+            DoubleAnimation text_animation = new DoubleAnimation {
+                To = label_target_x_position,
                 Duration = TimeSpan.FromSeconds(1),
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
             };
 
-            animtext.Completed += (s, e) =>
+            text_animation.Completed += (s, e) =>
             {
                 try {
                     CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
@@ -101,9 +101,9 @@ namespace HMIGuiLibrary.Windows {
                     Thread.Sleep(1000);
                 }
             };
-            transBavarianRobotikLogoTransform.BeginAnimation(TranslateTransform.XProperty, anim);
-            txtTransform.BeginAnimation(TranslateTransform.XProperty, animtext);
-            Rectangle_transform.BeginAnimation(TranslateTransform.XProperty, anim);
+            transimgBavarianRobotikLogo.BeginAnimation(TranslateTransform.XProperty, image_animation);
+            translblBavarianRobotikTitel.BeginAnimation(TranslateTransform.XProperty, text_animation);
+            transrecLabelCover.BeginAnimation(TranslateTransform.XProperty, image_animation);
         }
     }
 }
