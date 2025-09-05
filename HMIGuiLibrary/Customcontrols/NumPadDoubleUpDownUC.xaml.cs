@@ -63,12 +63,12 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
-        public static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(0.0, OnValueChanged));
-        public static readonly DependencyProperty IncrementProperty = DependencyProperty.Register("Increment", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(1.0, OnIncrementChanged));
-        public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(1000000.0, OnMaximumChanged));
-        public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register("Minimum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(-1000000.0, OnMinimumChanged));
+        public static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueChanged));
+        public static readonly DependencyProperty IncrementProperty = DependencyProperty.Register("Increment", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnIncrementChanged));
+        public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnMaximumChanged));
+        public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register("Minimum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnMinimumChanged));
         public static readonly DependencyProperty DisplayNameKeyProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(""));
-        public static readonly DependencyProperty FormatStringProperty = DependencyProperty.Register("FormatString", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata("F1", OnFormatChanged));
+        public static readonly DependencyProperty FormatStringProperty = DependencyProperty.Register("FormatString", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnFormatChanged));
         public static readonly DependencyProperty ValueBackgroundProperty = DependencyProperty.Register("ValueBackground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueBackgroundChanged));
         public static readonly DependencyProperty ValueForegroundProperty = DependencyProperty.Register("ValueForeground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueForegroundChanged));
         public static readonly DependencyProperty ShowControlsProperty = DependencyProperty.Register("ShowControls", typeof(bool), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(true, OnShowControlsChanged));
