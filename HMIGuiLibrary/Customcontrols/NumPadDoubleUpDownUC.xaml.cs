@@ -137,7 +137,7 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private void NumpadBtton_Click(object sender, RoutedEventArgs e) {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                NumPadWindow np_w = new NumPadWindow(TranslationKey, UpDown.Value ?? 0.0, UpDown.FormatString, UpDown.Minimum, UpDown.Maximum);
+                NumPadDoubleWindow np_w = new NumPadDoubleWindow(TranslationKey, UpDown.Value ?? 0.0, UpDown.FormatString, UpDown.Minimum, UpDown.Maximum);
                 np_w.ShowDialog();
 
                 if (np_w.Applied) UpDown.Value = np_w.ResultValue;

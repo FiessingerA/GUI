@@ -3,35 +3,24 @@ using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace HMIGuiLibrary.Windows {
-    public partial class NumPadWindow : Window {
+    public partial class NumPadIntegerWindow : Window {
 
         public bool Applied { get; private set; } = false;
-        public double ResultValue { get; private set; }
+        public int ResultValue { get; private set; }
 
-        private string FormatString;
-        private double? Minimum = null;
-        private double? Maximum = null;
+        private int? Minimum = null;
+        private int? Maximum = null;
 
-        public NumPadWindow(string display_name_translation_key, double default_value, string format_string, double? min, double? max) {
+        public NumPadIntegerWindow(string display_name_translation_key, int default_value, int? min, int? max) {
             InitializeComponent();
             tbDisplayName.TranslationKey = display_name_translation_key;
 
-            FormatString = format_string;
+            tbValue.Text = default_value.ToString();
+            Minimum = min;
+            Maximum = max;
 
-            if (FormatString.StartsWith('F')) {
-                tbValue.Text = default_value.ToString();
-                Minimum = min;
-                Maximum = max;
-            } else if (FormatString.StartsWith('P')) {
-                tbValue.Text = (default_value * 100.0).ToString();
-                Minimum = min != null ? min * 100 : null;
-                Maximum = max != null ? max * 100 : null;
-            } else {
-                throw new NotImplementedException("FormatString " + FormatString + " is not implemented.");
-            }
-
-            tbMin.TranslationKey = "[$MIN]: " + (Minimum != null ? Minimum?.ToString()! : "---");
-            tbMax.TranslationKey = "[$MAX]: " + (Maximum != null ? Maximum?.ToString()! : "---");
+            tbMin.TranslationKey = "[$MIN]: " + (Minimum != null ? (Minimum == int.MinValue ? "-∞" : Minimum?.ToString()!) : "---");
+            tbMax.TranslationKey = "[$MAX]: " + (Maximum != null ? (Maximum == int.MaxValue ? "∞" : Maximum?.ToString()!) : "---");
 
             tbValue.Focus();
             tbValue.Select(tbValue.Text.Length, 0);
@@ -60,14 +49,8 @@ namespace HMIGuiLibrary.Windows {
             }
         }
 
-        private void btnComma_Click(object sender, RoutedEventArgs e) {
-            if (!tbValue.Text.Contains(",")) {
-                tbValue.Text += ",";
-            }
-        }
-
         private void btnPlusMinus_Click(object sender, RoutedEventArgs e) {
-            if (double.TryParse(tbValue.Text, out double value)) {
+            if (int.TryParse(tbValue.Text, out int value)) {
                 value *= -1;
                 tbValue.Text = value.ToString();
             }
@@ -78,23 +61,17 @@ namespace HMIGuiLibrary.Windows {
         }
 
         private void btnApply_Click(object sender, RoutedEventArgs e) {
-            if (double.TryParse(tbValue.Text, out double value)) {
+            if (int.TryParse(tbValue.Text, out int value)) {
 
                 if (Minimum != null) {
-                    value = Math.Max((double)Minimum, value);
+                    value = Math.Max((int)Minimum, value);
                 }
 
                 if (Maximum != null) {
-                    value = Math.Min((double)Maximum, value);
+                    value = Math.Min((int)Maximum, value);
                 }
 
-                if (FormatString.StartsWith('F')) {
-                    ResultValue = value;
-                } else if (FormatString.StartsWith('P')) {
-                    ResultValue = value / 100.0;
-                } else {
-                    throw new NotImplementedException("FormatString " + FormatString + " is not implemented.");
-                }
+                ResultValue = value;
 
                 Applied = true;
             }
@@ -103,7 +80,7 @@ namespace HMIGuiLibrary.Windows {
         }
 
         private void tbValue_TextChanged(object sender, TextChangedEventArgs e) {
-            if (!double.TryParse(tbValue.Text, out double parsed_value)) {
+            if (!int.TryParse(tbValue.Text, out int parsed_value)) {
                 Dispatcher.BeginInvoke(new Action(() => tbValue.Undo()));
             }
 

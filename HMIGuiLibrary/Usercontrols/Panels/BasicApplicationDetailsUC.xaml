@@ -41,6 +41,6 @@
         <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="4" Grid.Column="1" Margin="2" Click="btnPlay_Click" FontSize="16" FontWeight="Bold" />
         <custom:TranslatedButton x:Name="btnCycleStop" TranslationKey="[$TASK_STOP]" Grid.Row="4" Grid.Column="2" Margin="2" Click="btnCycleStop_Click" FontSize="16" FontWeight="Bold" />
 
-        <wpfTool:IntegerUpDown x:Name="iudRequestedParts" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="0" ValueChanged="iudRequestedParts_ValueChanged"/>
+        <custom:NumPadIntegerUpDownUC x:Name="iudRequestedParts" Grid.Row="1" Grid.Column="2" Margin="2" Increment="1" Minimum="0" ValueChanged="iudRequestedParts_ValueChanged"/>
     </Grid>
 </UserControl>
