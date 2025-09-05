@@ -49,14 +49,20 @@ namespace HMIGuiLibrary.Customcontrols {
             set { UpDown.SetValue(DoubleUpDown.ForegroundProperty, value); }
         }
 
+        public bool ShowControls {
+            get { return (bool)GetValue(ShowControlsProperty); }
+            set { SetValue(ShowControlsProperty, value); }
+        }
+
         public static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(0.0, OnValueChanged));
         public static readonly DependencyProperty IncrementProperty = DependencyProperty.Register("Increment", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(1.0, OnIncrementChanged));
-        public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(double.MaxValue, OnMinimumChanged));
-        public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register("Minimum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(double.MinValue, OnMaximumChanged));
-        public static readonly DependencyProperty DisplayNameKeyProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(""));        
+        public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(1000000.0, OnMaximumChanged));
+        public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register("Minimum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(-1000000.0, OnMinimumChanged));
+        public static readonly DependencyProperty DisplayNameKeyProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(""));
         public static readonly DependencyProperty FormatStringProperty = DependencyProperty.Register("FormatString", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata("F1", OnFormatChanged));
         public static readonly DependencyProperty ValueBackgroundProperty = DependencyProperty.Register("ValueBackground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueBackgroundChanged));
         public static readonly DependencyProperty ValueForegroundProperty = DependencyProperty.Register("ValueForeground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueForegroundChanged));
+        public static readonly DependencyProperty ShowControlsProperty = DependencyProperty.Register("ShowControls", typeof(bool), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(true, OnShowControlsChanged));
         public static readonly RoutedEvent ValueChangedEvent = EventManager.RegisterRoutedEvent("ValueChanged", RoutingStrategy.Bubble, typeof(RoutedPropertyChangedEventHandler<object>), typeof(NumPadDoubleUpDownUC));
 
         private static void OnValueChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
@@ -87,6 +93,14 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is NumPadDoubleUpDownUC dud && e.NewValue is Brush b) dud.UpDown.SetValue(DoubleUpDown.ForegroundProperty, b);
         }
 
+        private static void OnShowControlsChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is NumPadDoubleUpDownUC dud) {
+                dud.UpDown.SetValue(DoubleUpDown.ShowButtonSpinnerProperty, e.NewValue);
+
+                if (e.NewValue is bool new_value) dud.NumpadButton.SetValue(DoubleUpDown.VisibilityProperty, new_value ? Visibility.Visible : Visibility.Collapsed);
+            }
+        }
+
         public event RoutedPropertyChangedEventHandler<object> ValueChanged {
             add { AddHandler(ValueChangedEvent, value); }
             remove { RemoveHandler(ValueChangedEvent, value); }
@@ -98,17 +112,15 @@ namespace HMIGuiLibrary.Customcontrols {
             UpDown.Background = ValueBackground;
             UpDown.VerticalContentAlignment = VerticalAlignment.Center;
             FormatString = "F1";
-
-            UpDown.ValueChanged += dudUpDown_ValueChanged;
         }
 
-        private void dudUpDown_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+        private void UpDown_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
             RaiseEvent(new RoutedPropertyChangedEventArgs<object>(e.OldValue, e.NewValue, ValueChangedEvent));
         }
 
-        private void btnNumpad_Click(object sender, RoutedEventArgs e) {
+        private void NumpadBtton_Click(object sender, RoutedEventArgs e) {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                NumPadWindow np_w = new NumPadWindow(TranslationKey, UpDown.Value ?? 0.0, UpDown.FormatString, UpDown.Minimum, UpDown.Maximum, UpDown.Increment);
+                NumPadWindow np_w = new NumPadWindow(TranslationKey, UpDown.Value ?? 0.0, UpDown.FormatString, UpDown.Minimum, UpDown.Maximum);
                 np_w.ShowDialog();
 
                 if (np_w.Applied) UpDown.Value = np_w.ResultValue;
