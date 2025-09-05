@@ -54,6 +54,15 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(ShowControlsProperty, value); }
         }
 
+        public bool IsReadOnly {
+            get { return (bool)GetValue(IsReadOnlyProperty); }
+            set {
+                SetValue(IsReadOnlyProperty, value);
+                UpDown.SetValue(DoubleUpDown.IsReadOnlyProperty, value);
+                NumpadButton.SetValue(Button.IsEnabledProperty, !value);
+            }
+        }
+
         public static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(0.0, OnValueChanged));
         public static readonly DependencyProperty IncrementProperty = DependencyProperty.Register("Increment", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(1.0, OnIncrementChanged));
         public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(1000000.0, OnMaximumChanged));
@@ -63,6 +72,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty ValueBackgroundProperty = DependencyProperty.Register("ValueBackground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueBackgroundChanged));
         public static readonly DependencyProperty ValueForegroundProperty = DependencyProperty.Register("ValueForeground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueForegroundChanged));
         public static readonly DependencyProperty ShowControlsProperty = DependencyProperty.Register("ShowControls", typeof(bool), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(true, OnShowControlsChanged));
+        public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.Register("IsReadOnly", typeof(bool), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(true, OnIsReadOnlyChanged));
         public static readonly RoutedEvent ValueChangedEvent = EventManager.RegisterRoutedEvent("ValueChanged", RoutingStrategy.Bubble, typeof(RoutedPropertyChangedEventHandler<object>), typeof(NumPadDoubleUpDownUC));
 
         private static void OnValueChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
@@ -98,6 +108,13 @@ namespace HMIGuiLibrary.Customcontrols {
                 dud.UpDown.SetValue(DoubleUpDown.ShowButtonSpinnerProperty, e.NewValue);
 
                 if (e.NewValue is bool new_value) dud.NumpadButton.SetValue(DoubleUpDown.VisibilityProperty, new_value ? Visibility.Visible : Visibility.Collapsed);
+            }
+        }
+
+        private static void OnIsReadOnlyChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is NumPadDoubleUpDownUC dud && e.NewValue is bool b) {
+                dud.UpDown.SetValue(DoubleUpDown.IsReadOnlyProperty, b);
+                dud.NumpadButton.SetValue(Button.IsEnabledProperty, !b);
             }
         }
 

@@ -73,16 +73,16 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public void SetEditable(bool editable) {
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
-            dudSpeedCartMMpS.IsEnabled = editable;
-            dudSpeedCartDegpS.IsEnabled = editable;
-            dudSpeedJointsDegpS.IsEnabled = editable;
-            dudSpeedPercent.IsEnabled = editable;
-            dudAccCartMMpS2.IsEnabled = editable;
-            dudAccJointsDegpS2.IsEnabled = editable;
-            dudAccPercent.IsEnabled = editable;
-            dudBlendingMM.IsEnabled = editable;
-            dudBlendingDeg.IsEnabled = editable;
-            dudBlendingPercent.IsEnabled = editable;
+            dudSpeedCartMMpS.IsReadOnly = !editable;
+            dudSpeedCartDegpS.IsReadOnly = !editable;
+            dudSpeedJointsDegpS.IsReadOnly = !editable;
+            dudSpeedPercent.IsReadOnly = !editable;
+            dudAccCartMMpS2.IsReadOnly = !editable;
+            dudAccJointsDegpS2.IsReadOnly = !editable;
+            dudAccPercent.IsReadOnly = !editable;
+            dudBlendingMM.IsReadOnly = !editable;
+            dudBlendingDeg.IsReadOnly = !editable;
+            dudBlendingPercent.IsReadOnly = !editable;
 
             ShowUpDownControls = editable;
         }

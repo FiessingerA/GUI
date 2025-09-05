@@ -63,14 +63,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         public void SetEditable(bool editable) {
-            dudXAxisLowerBound.IsEnabled = editable;
-            dudXAxisUpperBound.IsEnabled = editable;
+            dudXAxisLowerBound.IsReadOnly = !editable;
+            dudXAxisUpperBound.IsReadOnly = !editable;
 
-            dudYAxisLowerBound.IsEnabled = editable;
-            dudYAxisUpperBound.IsEnabled = editable;
+            dudYAxisLowerBound.IsReadOnly = !editable;
+            dudYAxisUpperBound.IsReadOnly = !editable;
 
-            dudZAxisLowerBound.IsEnabled = editable;
-            dudZAxisUpperBound.IsEnabled = editable;
+            dudZAxisLowerBound.IsReadOnly = !editable;
+            dudZAxisUpperBound.IsReadOnly = !editable;
 
             ShowUpDownControls = editable;
         }

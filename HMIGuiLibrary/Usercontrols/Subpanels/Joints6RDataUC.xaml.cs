@@ -54,12 +54,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         public void SetEditable(bool editable) {
-            dudJ1.IsEnabled = editable;
-            dudJ2.IsEnabled = editable;
-            dudJ3.IsEnabled = editable;
-            dudJ4.IsEnabled = editable;
-            dudJ5.IsEnabled = editable;
-            dudJ6.IsEnabled = editable;
+            dudJ1.IsReadOnly = !editable;
+            dudJ2.IsReadOnly = !editable;
+            dudJ3.IsReadOnly = !editable;
+            dudJ4.IsReadOnly = !editable;
+            dudJ5.IsReadOnly = !editable;
+            dudJ6.IsReadOnly = !editable;
 
             ShowUpDownControls = editable;
         }
