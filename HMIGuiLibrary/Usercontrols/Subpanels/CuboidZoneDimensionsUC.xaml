@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
@@ -40,9 +41,9 @@
         <custom:NumPadDoubleUpDownUC x:Name="dudYAxisUpperBound" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm)" Grid.Row="1" Grid.Column="3" Margin="2" ValueChanged="Width_ValueChanged" ValueBackground="#AFFFAF" />
         <custom:NumPadDoubleUpDownUC x:Name="dudZAxisUpperBound" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm)" Grid.Row="1" Grid.Column="5" Margin="2" ValueChanged="Height_ValueChanged" ValueBackground="#AFAFFF" />
 
-        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" IsReadOnly="True"/>
-        <TextBox x:Name="tbCuboidWidth" Grid.Row="2" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" IsReadOnly="True"/>
-        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" IsReadOnly="True"/>
+        <wpfext:DoubleUpDown x:Name="dudCuboidLength" Grid.Row="2" Grid.Column="1" Margin="2" Background="#FFAFAF" IsReadOnly="True" FormatString="F1" ShowButtonSpinner="False"/>
+        <wpfext:DoubleUpDown x:Name="dudCuboidWidth" Grid.Row="2" Grid.Column="3" Margin="2" Background="#AFFFAF" IsReadOnly="True" FormatString="F1" ShowButtonSpinner="False"/>
+        <wpfext:DoubleUpDown x:Name="dudCuboidHeight" Grid.Row="2" Grid.Column="5" Margin="2" Background="#AFAFFF" IsReadOnly="True" FormatString="F1" ShowButtonSpinner="False"/>
 
     </Grid>
 </UserControl>
