@@ -1,4 +1,5 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using System.Windows;
 using System.Windows.Controls;
@@ -6,6 +7,25 @@ using System.Windows.Controls;
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class CuboidZoneDimensionsUC : UserControl {
+
+        public bool ShowUpDownControls {
+            get { return (bool)GetValue(ShowUpDownControlsProperty); }
+            set { SetValue(ShowUpDownControlsProperty, value); }
+        }
+
+        public static readonly DependencyProperty ShowUpDownControlsProperty = DependencyProperty.Register("ShowUpDownControls", typeof(bool), typeof(CuboidZoneDimensionsUC), new PropertyMetadata(true, OnShowUpDownControlsChanged));
+
+        private static void OnShowUpDownControlsChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is CuboidZoneDimensionsUC czd) {
+                czd.dudXAxisLowerBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudXAxisUpperBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudYAxisLowerBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudYAxisUpperBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudZAxisLowerBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudZAxisUpperBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+            }
+        }
+
         public CuboidZoneDimensionsUC() {
             InitializeComponent();
 
@@ -51,6 +71,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
             dudZAxisLowerBound.IsEnabled = editable;
             dudZAxisUpperBound.IsEnabled = editable;
+
+            ShowUpDownControls = editable;
         }
 
         private void Length_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {

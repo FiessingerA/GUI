@@ -29,11 +29,11 @@
         <Label Grid.Row="1" Grid.Column="2" Content="RY (deg):"/>
         <Label Grid.Row="1" Grid.Column="4" Content="RZ (deg):"/>
 
-        <custom:NumPadDoubleUpDownUC x:Name="dudX" Grid.Row="0" Grid.Column="1" Margin="2" ValueBackground="#FFAFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudY" Grid.Row="0" Grid.Column="3" Margin="2" ValueBackground="#AFFFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudZ" Grid.Row="0" Grid.Column="5" Margin="2" ValueBackground="#AFAFFF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudRX" Grid.Row="1" Grid.Column="1" Margin="2" ValueBackground="#FFAFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudRY" Grid.Row="1" Grid.Column="3" Margin="2" ValueBackground="#AFFFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudRZ" Grid.Row="1" Grid.Column="5" Margin="2" ValueBackground="#AFAFFF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudX"  TranslationKey="~X (mm)" Grid.Row="0" Grid.Column="1" Margin="2" ValueBackground="#FFAFAF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudY"  TranslationKey="~Y (mm)" Grid.Row="0" Grid.Column="3" Margin="2" ValueBackground="#AFFFAF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudZ"  TranslationKey="~Z (mm)" Grid.Row="0" Grid.Column="5" Margin="2" ValueBackground="#AFAFFF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudRX" TranslationKey="~RX (deg)" Grid.Row="1" Grid.Column="1" Margin="2" ValueBackground="#FFAFAF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudRY" TranslationKey="~RY (deg)" Grid.Row="1" Grid.Column="3" Margin="2" ValueBackground="#AFFFAF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudRZ" TranslationKey="~RZ (deg)" Grid.Row="1" Grid.Column="5" Margin="2" ValueBackground="#AFAFFF" />
     </Grid>
 </UserControl>

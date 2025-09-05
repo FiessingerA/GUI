@@ -1,10 +1,31 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class Joints6RDataUC : UserControl {
+
+        public bool ShowUpDownControls {
+            get { return (bool)GetValue(ShowUpDownControlsProperty); }
+            set { SetValue(ShowUpDownControlsProperty, value); }
+        }
+
+        public static readonly DependencyProperty ShowUpDownControlsProperty = DependencyProperty.Register("ShowUpDownControls", typeof(bool), typeof(Joints6RDataUC), new PropertyMetadata(true, OnShowUpDownControlsChanged));
+
+        private static void OnShowUpDownControlsChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is Joints6RDataUC j6r) {
+                j6r.dudJ1.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                j6r.dudJ2.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                j6r.dudJ3.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                j6r.dudJ4.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                j6r.dudJ5.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                j6r.dudJ6.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+            }
+        }
+
         public Joints6RDataUC() {
             InitializeComponent();
 
@@ -39,6 +60,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             dudJ4.IsEnabled = editable;
             dudJ5.IsEnabled = editable;
             dudJ6.IsEnabled = editable;
+
+            ShowUpDownControls = editable;
         }
 
         public void SetTo(Joints6R? j) {

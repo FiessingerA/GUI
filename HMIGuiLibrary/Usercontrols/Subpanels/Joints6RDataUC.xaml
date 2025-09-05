@@ -29,11 +29,11 @@
         <Label Grid.Row="1" Grid.Column="2" Content="J5 (deg):"/>
         <Label Grid.Row="1" Grid.Column="4" Content="J6 (deg):"/>
 
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ1" Grid.Row="0" Grid.Column="1" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ2" Grid.Row="0" Grid.Column="3" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ3" Grid.Row="0" Grid.Column="5" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ4" Grid.Row="1" Grid.Column="1" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ5" Grid.Row="1" Grid.Column="3" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ6" Grid.Row="1" Grid.Column="5" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ1" TranslationKey="~J1 (deg)" Grid.Row="0" Grid.Column="1" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ2" TranslationKey="~J2 (deg)" Grid.Row="0" Grid.Column="3" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ3" TranslationKey="~J3 (deg)" Grid.Row="0" Grid.Column="5" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ4" TranslationKey="~J4 (deg)" Grid.Row="1" Grid.Column="1" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ5" TranslationKey="~J5 (deg)" Grid.Row="1" Grid.Column="3" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ6" TranslationKey="~J6 (deg)" Grid.Row="1" Grid.Column="5" Margin="2" />
     </Grid>
 </UserControl>
