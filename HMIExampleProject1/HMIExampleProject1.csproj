@@ -38,15 +38,25 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ContentWithTargetPath Include="Resources\*">
-	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	    <TargetPath>%(RecursiveDir)\config\%(Filename)%(Extension)</TargetPath>
-      </ContentWithTargetPath>
+    <ContentWithTargetPath Include="Resources\Icons\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Custom\Icons\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
 
-	  <ContentWithTargetPath Include="..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\Resources\*">
-		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		  <TargetPath>%(RecursiveDir)\config\%(Filename)%(Extension)</TargetPath>
-	  </ContentWithTargetPath>
+    <ContentWithTargetPath Include="Resources\Translation\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Custom\Translation\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+
+    <ContentWithTargetPath Include="..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\Resources\Core\Icons\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Core\Icons\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+
+    <ContentWithTargetPath Include="..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\Resources\Core\Translation\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Core\Translation\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
   </ItemGroup>
 
 </Project>
