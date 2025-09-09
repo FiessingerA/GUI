@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
@@ -27,28 +28,30 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="labelTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold"  Foreground="White" Content="Bavarian Robotik">
+        <Label x:Name="lblBavarianRobotikTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold"  Foreground="White" Content="Bavarian Robotik">
             <Label.RenderTransform>
-                <TranslateTransform x:Name="txtTransform"/>
+                <TranslateTransform x:Name="translblBavarianRobotikTitel"/>
             </Label.RenderTransform>
         </Label>
-        
-        <Rectangle x:Name="Rectangle" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1" Margin="-400 0 -0 0" Width="460" Fill="#082444">
+
+        <Rectangle x:Name="recLabelCover" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1" Margin="-400 0 -0 0" Width="360" Fill="#082444">
             <Rectangle.RenderTransform>
-                <TranslateTransform x:Name="Rectangle_transform"/>
+                <TranslateTransform x:Name="transrecLabelCover"/>
             </Rectangle.RenderTransform>
         </Rectangle>
 
-        <Image x:Name="imgLogo"
+        <Image x:Name="imgBavarianRobotikLogo"
             Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8"
             HorizontalAlignment="Left" VerticalAlignment="Center"
             Height="50" Stretch="Uniform"
-            Source="/HMIGuiLibrary;component/Resources/bavarian_robotik_logo.jpeg">
+            Source="{svgc:SvgImage Source=/Resources/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}">
             <Image.RenderTransform>
-                <TranslateTransform x:Name="imgLogoTransform" />
+                <TranslateTransform x:Name="transimgBavarianRobotikLogo" />
             </Image.RenderTransform>
         </Image>
 
+        
+        
         <custom:TranslatedLabel TranslationKey="[$USERNAME]:" Grid.Row="2" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>
         <custom:TranslatedLabel TranslationKey="[$PASSWORD]:" Grid.Row="4" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>
         <custom:TranslatedLabel x:Name="lblMessage" TranslationKey="" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" HorizontalAlignment="Center"/>
