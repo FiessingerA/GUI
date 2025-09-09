@@ -44,16 +44,11 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Remove="Resources\bavarian_robotik_logo.jpeg" />
-	  <None Remove="Resources\bavarian_robotik_logo_new.jpeg" />
-	  <None Remove="Resources\Bavarian_Robotik_Logo_Transparent.svg" />
-	  <None Remove="Resources\CompanyLogo.jpeg" />
-	  <None Remove="Resources\TranslationCore.csv" />
+	  <None Remove="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Resource Include="Resources\Bavarian_Robotik_Logo_Transparent.svg" />
-	  <Resource Include="Resources\TranslationCore.csv" />
+	  <Resource Include="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
 	</ItemGroup>
 
 </Project>

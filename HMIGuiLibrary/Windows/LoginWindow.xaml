@@ -44,7 +44,7 @@
             Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8"
             HorizontalAlignment="Left" VerticalAlignment="Center"
             Height="50" Stretch="Uniform"
-            Source="{svgc:SvgImage Source=/Resources/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}">
+            Source="{svgc:SvgImage Source=/Resources/Core/Icons/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}">
             <Image.RenderTransform>
                 <TranslateTransform x:Name="transimgBavarianRobotikLogo" />
             </Image.RenderTransform>
