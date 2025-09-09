@@ -31,9 +31,13 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<ContentWithTargetPath Include="Resources\*">
+		<ContentWithTargetPath Include="Resources\Core\Icons\*">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<TargetPath>%(RecursiveDir)\Resources\%(Filename)%(Extension)</TargetPath>
+			<TargetPath>%(RecursiveDir)\Resources\Core\Icons\%(Filename)%(Extension)</TargetPath>
+		</ContentWithTargetPath>
+		<ContentWithTargetPath Include="Resources\Core\Translation\*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<TargetPath>%(RecursiveDir)\Resources\Core\Translation\%(Filename)%(Extension)</TargetPath>
 		</ContentWithTargetPath>
 	</ItemGroup>
 
