@@ -55,8 +55,8 @@
         
         <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content=""/>
 
-        <custom:TranslatedButton x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$CLEAR_ERROR}" Click="ClearError_Click"/>
-        <custom:TranslatedButton x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$POWER_ON}" Click="PowerOn_Click"/>
+        <custom:TranslatedButton x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$CLEAR_ERROR]" Click="ClearError_Click"/>
+        <custom:TranslatedButton x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$POWER_ON]" Click="PowerOn_Click"/>
 
         <DockPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <custom:TranslatedLabel TranslationKey="[$SPEED] (%):"/>
