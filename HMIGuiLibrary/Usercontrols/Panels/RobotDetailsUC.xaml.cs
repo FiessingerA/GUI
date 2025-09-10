@@ -33,6 +33,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (CellSetup.LicenceCheckLazy(false)) {
                 Controller = controller;
                 ucStatusDetails.SetRobotController(controller);
+                ucJointsDetails.SetRobotController(controller);
                 ucPoseDetails.SetRobotController(controller);
                 ucToolDetails.SetRobotController(controller);
                 if (Controller != null) {
