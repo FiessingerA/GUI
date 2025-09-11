@@ -37,11 +37,11 @@
                 <RowDefinition Height="20"/>
             </Grid.RowDefinitions>
 
-            <Rectangle Grid.Row="2" Grid.Column="1" Grid.RowSpan="3" Stroke="#FFAFAF" Fill="#FFAFAF"/>
-            <Rectangle Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Stroke="#AFFFAF" Fill="#AFFFAF"/>
+            <Rectangle Grid.Row="2" Grid.Column="1" Grid.RowSpan="3" Stroke="{StaticResource BrushX}" Fill="{StaticResource BrushX}"/>
+            <Rectangle Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Stroke="{StaticResource BrushY}" Fill="{StaticResource BrushY}"/>
 
-            <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="X" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-            <Label Grid.Row="0" Grid.Column="3" Grid.RowSpan="3" Content="Y" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="X" HorizontalContentAlignment="Center" Foreground="{StaticResource BrushX.Foreground}"/>
+            <Label Grid.Row="0" Grid.Column="3" Grid.RowSpan="3" Content="Y" HorizontalContentAlignment="Center" Foreground="{StaticResource BrushY.Foreground}"/>
 
             <ScrollViewer Grid.Row="3" Grid.Column="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                 <Grid x:Name="gGrid"/>

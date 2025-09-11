@@ -2,6 +2,48 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:System="clr-namespace:System;assembly=mscorlib">
 
+    <Color x:Key="ColorBad">#FFAFAF</Color>
+    <Color x:Key="ColorBad.Foreground">Black</Color>
+    <Color x:Key="ColorWarning">#FFE37F</Color>
+    <Color x:Key="ColorWarning.Foreground">Black</Color>
+    <Color x:Key="ColorGood">#AFFFAF</Color>
+    <Color x:Key="ColorGood.Foreground">Black</Color>
+    <Color x:Key="ColorPending">#8EC9DD</Color>
+    <Color x:Key="ColorPending.Foreground">Black</Color>
+    <Color x:Key="ColorRaw">#ADD8E6</Color>
+    <Color x:Key="ColorRaw.Foreground">Black</Color>
+    <Color x:Key="ColorX">#FFAFAF</Color>
+    <Color x:Key="ColorX.Foreground">Black</Color>
+    <Color x:Key="ColorY">#AFFFAF</Color>
+    <Color x:Key="ColorY.Foreground">Black</Color>
+    <Color x:Key="ColorZ">#ADD8E6</Color>
+    <Color x:Key="ColorZ.Foreground">Black</Color>
+    <Color x:Key="ColorEmpty">#D3D3D3</Color>
+    <Color x:Key="ColorEmpty.Foreground">Black</Color>
+    <Color x:Key="ColorDeactivated">#A9A9A9</Color>
+    <Color x:Key="ColorDeactivated.Foreground">Black</Color>
+
+    <SolidColorBrush x:Key="BrushBad" Color="{StaticResource ColorBad}" />
+    <SolidColorBrush x:Key="BrushBad.Foreground" Color="{StaticResource ColorBad.Foreground}" />
+    <SolidColorBrush x:Key="BrushWarning" Color="{StaticResource ColorWarning}" />
+    <SolidColorBrush x:Key="BrushWarning.Foreground" Color="{StaticResource ColorWarning.Foreground}" />
+    <SolidColorBrush x:Key="BrushGood" Color="{StaticResource ColorGood}" />
+    <SolidColorBrush x:Key="BrushGood.Foreground" Color="{StaticResource ColorGood.Foreground}" />
+    <SolidColorBrush x:Key="BrushPending" Color="{StaticResource ColorPending}" />
+    <SolidColorBrush x:Key="BrushPending.Foreground" Color="{StaticResource ColorPending.Foreground}" />
+    <SolidColorBrush x:Key="BrushRaw" Color="{StaticResource ColorRaw}" />
+    <SolidColorBrush x:Key="BrushRaw.Foreground" Color="{StaticResource ColorRaw.Foreground}" />
+    <SolidColorBrush x:Key="BrushX" Color="{StaticResource ColorX}" />
+    <SolidColorBrush x:Key="BrushX.Foreground" Color="{StaticResource ColorX.Foreground}" />
+    <SolidColorBrush x:Key="BrushY" Color="{StaticResource ColorY}" />
+    <SolidColorBrush x:Key="BrushY.Foreground" Color="{StaticResource ColorY.Foreground}" />
+    <SolidColorBrush x:Key="BrushZ" Color="{StaticResource ColorZ}" />
+    <SolidColorBrush x:Key="BrushZ.Foreground" Color="{StaticResource ColorZ.Foreground}" />
+    <SolidColorBrush x:Key="BrushEmpty" Color="{StaticResource ColorEmpty}" />
+    <SolidColorBrush x:Key="BrushEmpty.Foreground" Color="{StaticResource ColorEmpty.Foreground}" />
+    <SolidColorBrush x:Key="BrushDeactivated" Color="{StaticResource ColorDeactivated}" />
+    <SolidColorBrush x:Key="BrushDeactivated.Foreground" Color="{StaticResource ColorDeactivated.Foreground}" />
+
     <System:Double x:Key="TitelFontSize">16</System:Double>
     <System:Double x:Key="HeadLineFontSize">14</System:Double>
     <System:Double x:Key="TextFontSize">12</System:Double>
