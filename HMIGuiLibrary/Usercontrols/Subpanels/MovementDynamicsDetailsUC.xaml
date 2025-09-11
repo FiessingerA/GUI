@@ -58,7 +58,7 @@
         <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" TranslationKey="[$BLENDING] (mm):" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="6" Grid.Column="2" TranslationKey="[$BLENDING] (deg):*" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="6" Grid.Column="8" TranslationKey="[$BLENDING] (%):" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]"  Style="{StaticResource NormalLabel}" Background="{StaticResource BrushWarning}" Foreground="{StaticResource BrushWarning.Foreground}"/>
+        <custom:TranslatedLabel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]"  Style="{StaticResource NormalLabel}" Background="{StaticResource Brushes.Warning}" Foreground="{StaticResource Brushes.Warning.Foreground}"/>
         <custom:TranslatedLabel Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="* [$TOOLTIP_PURE_ROTATION]" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalTextBox}"/>

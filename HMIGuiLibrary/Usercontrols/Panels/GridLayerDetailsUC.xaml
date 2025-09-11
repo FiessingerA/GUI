@@ -46,11 +46,11 @@
                 <RowDefinition Height="20"/>
             </Grid.RowDefinitions>
 
-            <Rectangle Grid.Row="2" Grid.Column="1" Grid.RowSpan="3" Stroke="{StaticResource BrushX}" Fill="{StaticResource BrushX}"/>
-            <Rectangle Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Stroke="{StaticResource BrushY}" Fill="{StaticResource BrushY}"/>
+            <Rectangle Grid.Row="2" Grid.Column="1" Grid.RowSpan="3" Stroke="{StaticResource Brushes.X}" Fill="{StaticResource Brushes.X}"/>
+            <Rectangle Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Stroke="{StaticResource Brushes.Y}" Fill="{StaticResource Brushes.Y}"/>
 
-            <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="X" HorizontalContentAlignment="Center" Margin="0" Foreground="{StaticResource BrushX.Foreground}" Style="{StaticResource NormalLabel}"/>
-            <Label Grid.Row="0" Grid.Column="3" Grid.RowSpan="3" Content="Y" HorizontalContentAlignment="Center" Margin="0" Foreground="{StaticResource BrushY.Foreground}" Style="{StaticResource NormalLabel}"/>
+            <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="X" HorizontalContentAlignment="Center" Margin="0" Foreground="{StaticResource Brushes.X.Foreground}" Style="{StaticResource NormalLabel}"/>
+            <Label Grid.Row="0" Grid.Column="3" Grid.RowSpan="3" Content="Y" HorizontalContentAlignment="Center" Margin="0" Foreground="{StaticResource Brushes.Y.Foreground}" Style="{StaticResource NormalLabel}"/>
 
             <ScrollViewer Grid.Row="3" Grid.Column="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                 <Grid x:Name="gGrid"/>

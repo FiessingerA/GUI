@@ -43,16 +43,16 @@
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="2" TranslationKey="[$CUBOID_WIDTH] (mm):" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="4" TranslationKey="[$CUBOID_HEIGHT] (mm):" Style="{StaticResource NormalLabel}"/>
 
-        <wpfTool:DoubleUpDown x:Name="dudXAxisLowerBound" ValueChanged="LengthValueChanged" Grid.Row="0" Grid.Column="1" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
-        <wpfTool:DoubleUpDown x:Name="dudYAxisLowerBound" ValueChanged="WidthValueChanged" Grid.Row="0" Grid.Column="3"  Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
-        <wpfTool:DoubleUpDown x:Name="dudZAxisLowerBound" ValueChanged="HeightValueChanged" Grid.Row="0" Grid.Column="5" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
-        <wpfTool:DoubleUpDown x:Name="dudXAxisUpperBound" ValueChanged="LengthValueChanged" Grid.Row="1" Grid.Column="1" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
-        <wpfTool:DoubleUpDown x:Name="dudYAxisUpperBound" ValueChanged="WidthValueChanged" Grid.Row="1" Grid.Column="3"  Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
-        <wpfTool:DoubleUpDown x:Name="dudZAxisUpperBound" ValueChanged="HeightValueChanged" Grid.Row="1" Grid.Column="5" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudXAxisLowerBound" ValueChanged="LengthValueChanged" Grid.Row="0" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudYAxisLowerBound" ValueChanged="WidthValueChanged" Grid.Row="0" Grid.Column="3"  Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudZAxisLowerBound" ValueChanged="HeightValueChanged" Grid.Row="0" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudXAxisUpperBound" ValueChanged="LengthValueChanged" Grid.Row="1" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudYAxisUpperBound" ValueChanged="WidthValueChanged" Grid.Row="1" Grid.Column="3"  Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudZAxisUpperBound" ValueChanged="HeightValueChanged" Grid.Row="1" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
 
-        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
-        <TextBox x:Name="tbCuboidWidth"  Grid.Row="2" Grid.Column="3" Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
-        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbCuboidWidth"  Grid.Row="2" Grid.Column="3" Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
 
     </Grid>
 </UserControl>

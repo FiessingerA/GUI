@@ -18,21 +18,21 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public static IDictionary<EGridCellState, Brush> ForegroundBrush { get; private set; } = new Dictionary<EGridCellState, Brush>();
 
         static GridCellColoring() {
-            BackgroundBrush.Add(EGridCellState.Empty, StylingHelper.GetBrush("BrushEmpty"));
-            BackgroundBrush.Add(EGridCellState.Raw, StylingHelper.GetBrush("BrushRaw"));
-            BackgroundBrush.Add(EGridCellState.Processed, StylingHelper.GetBrush("BrushGood"));
-            BackgroundBrush.Add(EGridCellState.Good, StylingHelper.GetBrush("BrushGood"));
-            BackgroundBrush.Add(EGridCellState.Bad, StylingHelper.GetBrush("BrushBad"));
-            BackgroundBrush.Add(EGridCellState.Deactivated, StylingHelper.GetBrush("BrushDeactivated"));
-            BackgroundBrush.Add(EGridCellState.Custom, StylingHelper.GetBrush("BrushRaw"));
+            BackgroundBrush.Add(EGridCellState.Empty, StylingHelper.GetBrush("Brushes.Empty"));
+            BackgroundBrush.Add(EGridCellState.Raw, StylingHelper.GetBrush("Brushes.Raw"));
+            BackgroundBrush.Add(EGridCellState.Processed, StylingHelper.GetBrush("Brushes.Good"));
+            BackgroundBrush.Add(EGridCellState.Good, StylingHelper.GetBrush("Brushes.Good"));
+            BackgroundBrush.Add(EGridCellState.Bad, StylingHelper.GetBrush("Brushes.Bad"));
+            BackgroundBrush.Add(EGridCellState.Deactivated, StylingHelper.GetBrush("Brushes.Deactivated"));
+            BackgroundBrush.Add(EGridCellState.Custom, StylingHelper.GetBrush("Brushes.Raw"));
 
-            ForegroundBrush.Add(EGridCellState.Empty, StylingHelper.GetBrush("BrushEmpty.Foreground"));
-            ForegroundBrush.Add(EGridCellState.Raw, StylingHelper.GetBrush("BrushRaw.Foreground"));
-            ForegroundBrush.Add(EGridCellState.Processed, StylingHelper.GetBrush("BrushGood.Foreground"));
-            ForegroundBrush.Add(EGridCellState.Good, StylingHelper.GetBrush("BrushGood.Foreground"));
-            ForegroundBrush.Add(EGridCellState.Bad, StylingHelper.GetBrush("BrushBad.Foreground"));
-            ForegroundBrush.Add(EGridCellState.Deactivated, StylingHelper.GetBrush("BrushDeactivated.Foreground"));
-            ForegroundBrush.Add(EGridCellState.Custom, StylingHelper.GetBrush("BrushRaw.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Empty, StylingHelper.GetBrush("Brushes.Empty.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Raw, StylingHelper.GetBrush("Brushes.Raw.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Processed, StylingHelper.GetBrush("Brushes.Good.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Good, StylingHelper.GetBrush("Brushes.Good.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Bad, StylingHelper.GetBrush("Brushes.Bad.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Deactivated, StylingHelper.GetBrush("Brushes.Deactivated.Foreground"));
+            ForegroundBrush.Add(EGridCellState.Custom, StylingHelper.GetBrush("Brushes.Raw.Foreground"));
         }
     }
 

@@ -110,7 +110,7 @@
                             <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding OnText}" FontSize="14" Name="texton" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
-                            <Border Name="sim_border" BorderBrush="Black" Background="{StaticResource BrushWarning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
+                            <Border Name="sim_border" BorderBrush="Black" Background="{StaticResource Brushes.Warning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
                                 <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
@@ -208,7 +208,7 @@
                                             Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </wpfext:ButtonSpinner>
 
-                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="Black" Background="{StaticResource BrushWarning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
+                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="Black" Background="{StaticResource Brushes.Warning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
                             <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                         </Border>
 
@@ -313,7 +313,7 @@
                                 <ContentPresenter x:Name="content_presenter" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </DockPanel>
-                        <Rectangle x:Name="overlayRect" HorizontalAlignment="Left" VerticalAlignment="Stretch" Fill="{StaticResource BrushPending}" Opacity="0.2" Visibility="Collapsed" IsHitTestVisible="False">
+                        <Rectangle x:Name="overlayRect" HorizontalAlignment="Left" VerticalAlignment="Stretch" Fill="{StaticResource Brushes.Pending}" Opacity="0.2" Visibility="Collapsed" IsHitTestVisible="False">
                             <Rectangle.Tag>
                                 <sys:Double>0.0</sys:Double>
                             </Rectangle.Tag>
@@ -344,7 +344,7 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.MOVING}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource BrushPending}"/>
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Pending}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="#FF707070"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard x:Name="pulse_storyboard">
@@ -358,15 +358,15 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.SUCCEEDED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource BrushGood}"/>
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Good}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="#FF707070"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.ABORTED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource BrushWarning}"/>
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Warning}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="#FF707070"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.FAILED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource BrushBad}"/>
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Bad}"/>
                             <Setter Property="BorderBrush" TargetName="border" Value="#FF707070"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -410,7 +410,7 @@
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -421,7 +421,7 @@
         <Setter Property="FontSize" Value="16"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -432,7 +432,7 @@
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
         <Setter Property="Margin" Value="2"/>
     </Style>
 
@@ -440,15 +440,15 @@
         <Setter Property="FontSize" Value="16"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
     </Style>
 
     <Style x:Key="NormalTextBox" TargetType="TextBox">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
@@ -457,9 +457,9 @@
     <Style x:Key="MultilineTextBox" TargetType="TextBox">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
         <Setter Property="AcceptsReturn" Value="True"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
@@ -469,9 +469,9 @@
     <Style x:Key="NormalPasswordBox" TargetType="PasswordBox">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
@@ -480,9 +480,9 @@
     <Style x:Key="NormalRadioButton" TargetType="RadioButton">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
@@ -491,9 +491,9 @@
     <Style x:Key="NormalCheckBox" TargetType="CheckBox">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
@@ -502,9 +502,9 @@
     <Style x:Key="NormalDoubleUpDown" TargetType="wpfext:DoubleUpDown">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Right"/>
         <Setter Property="Margin" Value="2"/>
@@ -513,9 +513,9 @@
     <Style x:Key="NormalIntegerUpDown" TargetType="wpfext:IntegerUpDown">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="White"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF888888"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Right"/>
         <Setter Property="Margin" Value="2"/>
@@ -524,9 +524,9 @@
     <Style x:Key="NormalButton" TargetType="Button">
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Background" Value="#DDDDDD"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF707070"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2"/>
@@ -536,9 +536,9 @@
     <Style x:Key="ImportantButton" TargetType="Button">
         <Setter Property="FontSize" Value="20"/>
         <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Background" Value="#DDDDDD"/>
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="BorderBrush" Value="#FF707070"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Foreground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Border}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2"/>
