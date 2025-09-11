@@ -8,6 +8,15 @@
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
@@ -20,19 +29,19 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$NAME]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$SCHEMA]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARAMETERS]:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$SCHEMA]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARAMETERS]:" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible" />
+        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource MultilineTextBox}" />
 
         <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cbSchema_SelectionChanged" >
             <ComboBox.Resources>
@@ -42,6 +51,6 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <custom:TranslatedButton x:Name="btnParametersReset" TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="4" Margin="2" Click="btnParametersReset_Click" />
+        <custom:TranslatedButton x:Name="btnParametersReset" TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="4" Style="{StaticResource NormalButton}" Click="btnParametersReset_Click" />
     </Grid>
 </UserControl>

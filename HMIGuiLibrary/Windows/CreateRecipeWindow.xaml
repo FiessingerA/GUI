@@ -7,6 +7,15 @@
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
         TranslationKeyTitle="[$CREATE_RECIPE]" Height="500" Width="900" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <custom:TranslatedWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </custom:TranslatedWindow.Resources>
+    
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -19,47 +28,43 @@
         
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="550"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="250"/>
             <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$NAME]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$SCHEMA]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARAMETERS]:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$SCHEMA]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARAMETERS]:" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Visible" />
+        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
+        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource MultilineTextBox}" />
 
         <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cbSchema_SelectionChanged" />
 
-        <custom:TranslatedButton TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="2" Margin="2" Click="btnParametersReset_Click" />
+        <custom:TranslatedButton TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnParametersReset_Click" />
 
-        <Grid Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2">
+        <Grid Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="10"/>
                 <ColumnDefinition Width="150"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="30"/>
-            </Grid.RowDefinitions>
-
-            <custom:TranslatedButton x:Name="btnConfirm" TranslationKey="[$CONFIRM]" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnConfirm_Click" IsDefault="True"/>
-            <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Row="0" Grid.Column="3" Margin="2" Click="btnCancel_Click"/>
+            <custom:TranslatedButton x:Name="btnConfirm" TranslationKey="[$CONFIRM]" Grid.Column="1" IsDefault="True" Style="{StaticResource NormalButton}" Click="btnConfirm_Click"/>
+            <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
         </Grid>
     </Grid>
 </custom:TranslatedWindow>

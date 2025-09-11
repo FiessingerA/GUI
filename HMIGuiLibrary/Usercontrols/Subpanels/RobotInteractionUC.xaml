@@ -8,6 +8,15 @@
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Robots;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -15,11 +24,11 @@
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged">
@@ -30,26 +39,23 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="30"/>
-            </Grid.RowDefinitions>
-
-            <custom:TranslatedRadioButton x:Name="rbMoveToPositionPtP" TranslationKey="[$POINT_TO_POINT]" Grid.Row="2" Grid.Column="0" Margin="2" VerticalContentAlignment="Center" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
-            <custom:TranslatedRadioButton x:Name="rbMoveToPositionLin" TranslationKey="[$LINEAR]" Grid.Row="2" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
+            <custom:TranslatedRadioButton x:Name="rbMoveToPositionPtP" TranslationKey="[$POINT_TO_POINT]" Grid.Column="0" Style="{StaticResource NormalRadioButton}" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
+            <custom:TranslatedRadioButton x:Name="rbMoveToPositionLin" TranslationKey="[$LINEAR]" Grid.Column="1" Style="{StaticResource NormalRadioButton}" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
         </Grid>
-        <custom:TranslatedButton x:Name="btnTakeCurrentPosition" TranslationKey="[$TEACH_CURRENT_TCP]" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnTeachCurrentTCP_Click"/>
+        <custom:TranslatedButton x:Name="btnTakeCurrentPosition" TranslationKey="[$TEACH_CURRENT_TCP]" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource NormalButton}" Click="btnTeachCurrentTCP_Click"/>
 
         <DockPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
-            <custom:TranslatedLabel TranslationKey="[$SPEED] (%):"/>
+            <custom:TranslatedLabel TranslationKey="[$SPEED] (%):" Style="{StaticResource NormalLabel}"/>
+            <Label x:Name="lblSpeed" Style="{StaticResource NormalLabel}" Content="{Binding Value, ElementName=sldSpeed}"/>
             <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
         </DockPanel>
 
-        <custom:MoveToButtonControl x:Name="btnMoveToGoal" TranslationKey="[$MOVE_TO_POSITION]" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
+        <custom:MoveToButtonControl x:Name="btnMoveToGoal" TranslationKey="[$MOVE_TO_POSITION]" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"/>
     </Grid>
 </UserControl>

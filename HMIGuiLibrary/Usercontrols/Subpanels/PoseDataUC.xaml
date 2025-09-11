@@ -18,31 +18,31 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Content="X (mm):"/>
-        <Label Grid.Row="0" Grid.Column="2" Content="Y (mm):"/>
-        <Label Grid.Row="0" Grid.Column="4" Content="Z (mm):"/>
-        <Label Grid.Row="1" Grid.Column="0" Content="RX (deg):"/>
-        <Label Grid.Row="1" Grid.Column="2" Content="RY (deg):"/>
-        <Label Grid.Row="1" Grid.Column="4" Content="RZ (deg):"/>
+        <Label Grid.Row="0" Grid.Column="0" Content="X (mm):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="0" Grid.Column="2" Content="Y (mm):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="0" Grid.Column="4" Content="Z (mm):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="1" Grid.Column="0" Content="RX (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="1" Grid.Column="2" Content="RY (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="1" Grid.Column="4" Content="RZ (deg):" Style="{StaticResource NormalLabel}"/>
 
-        <wpfext:DoubleUpDown x:Name="dudX" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" FormatString="F1" />
-        <wpfext:DoubleUpDown x:Name="dudY" Grid.Row="0" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" FormatString="F1" />
-        <wpfext:DoubleUpDown x:Name="dudZ" Grid.Row="0" Grid.Column="5" Margin="2" VerticalContentAlignment="Center" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" FormatString="F1" />
-        <wpfext:DoubleUpDown x:Name="dudRX" Grid.Row="1" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" FormatString="F1" />
-        <wpfext:DoubleUpDown x:Name="dudRY" Grid.Row="1" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" FormatString="F1" />
-        <wpfext:DoubleUpDown x:Name="dudRZ" Grid.Row="1" Grid.Column="5" Margin="2" VerticalContentAlignment="Center" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" FormatString="F1" />
+        <wpfext:DoubleUpDown x:Name="dudX" Grid.Row="0" Grid.Column="1" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfext:DoubleUpDown x:Name="dudY" Grid.Row="0" Grid.Column="3" Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfext:DoubleUpDown x:Name="dudZ" Grid.Row="0" Grid.Column="5" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfext:DoubleUpDown x:Name="dudRX" Grid.Row="1" Grid.Column="1" Background="{StaticResource BrushX}" Foreground="{StaticResource BrushX.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfext:DoubleUpDown x:Name="dudRY" Grid.Row="1" Grid.Column="3" Background="{StaticResource BrushY}" Foreground="{StaticResource BrushY.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfext:DoubleUpDown x:Name="dudRZ" Grid.Row="1" Grid.Column="5" Background="{StaticResource BrushZ}" Foreground="{StaticResource BrushZ.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
     </Grid>
 </UserControl>

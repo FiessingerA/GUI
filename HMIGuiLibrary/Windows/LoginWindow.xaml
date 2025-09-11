@@ -23,7 +23,7 @@
             <RowDefinition Height="40"/>
             <RowDefinition Height="15"/>
             <RowDefinition Height="40"/>
-            <RowDefinition Height="20"/>
+            <RowDefinition Height="15"/>
             <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
@@ -49,8 +49,6 @@
                 <TranslateTransform x:Name="transimgBavarianRobotikLogo" />
             </Image.RenderTransform>
         </Image>
-
-        
         
         <custom:TranslatedLabel TranslationKey="[$USERNAME]:" Grid.Row="2" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>
         <custom:TranslatedLabel TranslationKey="[$PASSWORD]:" Grid.Row="4" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>

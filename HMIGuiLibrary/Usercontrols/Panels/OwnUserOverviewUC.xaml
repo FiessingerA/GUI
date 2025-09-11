@@ -9,6 +9,15 @@
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
@@ -20,15 +29,15 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
         <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5"/>
 
-        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="1" Margin="2" Click="Edit_Click" />
-        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="1" Margin="2" Click="Apply_Click" Height="26" VerticalAlignment="Top"/>
-        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="1" Margin="2" Click="Cancel_Click"/>
+        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="1" Style="{StaticResource NormalButton}" Click="Edit_Click" />
+        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="1" Style="{StaticResource NormalButton}" Click="Apply_Click" />
+        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="1" Style="{StaticResource NormalButton}" Click="Cancel_Click" />
     </Grid>
 </UserControl>

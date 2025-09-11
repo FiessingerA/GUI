@@ -10,8 +10,15 @@
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
 
-    <Grid>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
+    <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="auto"/>
@@ -34,13 +41,13 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="1" TranslationKey="[$CURRENT_TOOL]:"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$ID]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$FRAME]:"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="1" TranslationKey="[$CURRENT_TOOL]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$FRAME]:" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedTextBox x:Name="tbCurrentToolDisplayName" Grid.Row="0" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <TextBox x:Name="tbCurrentToolID" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <custom:TranslatedTextBox x:Name="tbCurrentToolFrame" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <custom:TranslatedTextBox x:Name="tbCurrentToolDisplayName" Grid.Row="0" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
+        <TextBox x:Name="tbCurrentToolID" Grid.Row="1" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
+        <custom:TranslatedTextBox x:Name="tbCurrentToolFrame" Grid.Row="2" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
 
         <subpanels:PoseDataUC x:Name="ucCurrentPose" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 
@@ -54,17 +61,17 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <custom:TranslatedLabel Grid.Row="5" Grid.Column="1" TranslationKey="[$PREVIEW_TOOL]:"/>
-        <custom:TranslatedLabel Grid.Row="6" Grid.Column="1" TranslationKey="[$ID]:"/>
-        <custom:TranslatedLabel Grid.Row="7" Grid.Column="1" TranslationKey="[$FRAME]:"/>
+        <custom:TranslatedLabel Grid.Row="5" Grid.Column="1" TranslationKey="[$PREVIEW_TOOL]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="6" Grid.Column="1" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="7" Grid.Column="1" TranslationKey="[$FRAME]:" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbPreviewToolID" Grid.Row="6" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
-        <custom:TranslatedTextBox x:Name="tbPreviewToolFrame" Grid.Row="7" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" IsReadOnly="True" />
+        <TextBox x:Name="tbPreviewToolID" Grid.Row="6" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
+        <custom:TranslatedTextBox x:Name="tbPreviewToolFrame" Grid.Row="7" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
 
         <subpanels:PoseDataUC x:Name="ucPreviewPose" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 
-        <custom:TranslatedButton x:Name="btnSelectTool" TranslationKey="[$SELECT_TOOL]" Grid.Row="5" Grid.Column="3" Margin="2" Click="SelectTool_Click" />
-        <custom:TranslatedButton x:Name="btnRemoveTool" TranslationKey="[$REMOVE_TOOL]" Grid.Row="6" Grid.Column="3" Margin="2" Click="RemoveTool_Click" />
+        <custom:TranslatedButton x:Name="btnSelectTool" TranslationKey="[$SELECT_TOOL]" Grid.Row="5" Grid.Column="3" Style="{StaticResource NormalButton}" Click="SelectTool_Click" />
+        <custom:TranslatedButton x:Name="btnRemoveTool" TranslationKey="[$REMOVE_TOOL]" Grid.Row="6" Grid.Column="3" Style="{StaticResource NormalButton}" Click="RemoveTool_Click" />
     </Grid>
 </UserControl>
 
