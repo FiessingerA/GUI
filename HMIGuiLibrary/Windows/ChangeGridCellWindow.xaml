@@ -8,6 +8,15 @@
         xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
         mc:Ignorable="d"
         TranslationKeyTitle="[$CHANGE_GRID_CELL_HEADER]" Height="310" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <custom:TranslatedWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </custom:TranslatedWindow.Resources>
+
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -20,31 +29,32 @@
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="250"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel TranslationKey="[$GRID]:" Grid.Row="1" Grid.Column="1" Margin="2"/>
-        <custom:TranslatedLabel TranslationKey="[$LAYER]:" Grid.Row="2" Grid.Column="1" Margin="2"/>
-        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_ID]:" Grid.Row="3" Grid.Column="1" Margin="2"/>
-        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_STATE]:" Grid.Row="4" Grid.Column="1" Margin="2"/>
-        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_CONTENT]:" Grid.Row="5" Grid.Column="1" Margin="2"/>
-        <custom:TranslatedLabel x:Name="lblGridName" Grid.Row="1" Grid.Column="2" Margin="2"/>
-        <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Margin="2"/>
-        <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID]:" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel TranslationKey="[$LAYER]:" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_ID]:" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_STATE]:" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_CONTENT]:" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblGridName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
 
         <ComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center">
             <ComboBox.Resources>
@@ -54,11 +64,20 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <TextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Margin="2" VerticalContentAlignment="Center"/>
+        <TextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
 
-        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center"/>
+        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBox}"/>
 
-        <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="7" Grid.Column="1" Margin="2" Click="btnApply_Click" IsDefault="True"/>
-        <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="7" Grid.Column="2" Margin="2" Click="btnCancel_Click"/>
+        <Grid Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="8" Grid.Column="1" IsDefault="True" Style="{StaticResource NormalButton}" Click="btnApply_Click"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="8" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
+        </Grid>
     </Grid>
 </custom:TranslatedWindow>

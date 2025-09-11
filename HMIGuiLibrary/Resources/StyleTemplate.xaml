@@ -2,6 +2,65 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:System="clr-namespace:System;assembly=mscorlib">
 
+    <Color x:Key="Colors.Bad">#FFAFAF</Color>
+    <Color x:Key="Colors.Bad.Foreground">Black</Color>
+    <Color x:Key="Colors.Warning">#FFE37F</Color>
+    <Color x:Key="Colors.Warning.Foreground">Black</Color>
+    <Color x:Key="Colors.Good">#AFFFAF</Color>
+    <Color x:Key="Colors.Good.Foreground">Black</Color>
+    <Color x:Key="Colors.Pending">#8EC9DD</Color>
+    <Color x:Key="Colors.Pending.Foreground">Black</Color>
+    <Color x:Key="Colors.Raw">#ADD8E6</Color>
+    <Color x:Key="Colors.Raw.Foreground">Black</Color>
+    <Color x:Key="Colors.X">#FFAFAF</Color>
+    <Color x:Key="Colors.X.Foreground">Black</Color>
+    <Color x:Key="Colors.Y">#AFFFAF</Color>
+    <Color x:Key="Colors.Y.Foreground">Black</Color>
+    <Color x:Key="Colors.Z">#ADD8E6</Color>
+    <Color x:Key="Colors.Z.Foreground">Black</Color>
+    <Color x:Key="Colors.Empty">#D3D3D3</Color>
+    <Color x:Key="Colors.Empty.Foreground">Black</Color>
+    <Color x:Key="Colors.Deactivated">#A9A9A9</Color>
+    <Color x:Key="Colors.Deactivated.Foreground">Black</Color>
+    
+    <Color x:Key="Colors.NormalTransparentControl.Foreground">Black</Color>
+    
+    <Color x:Key="Colors.NormalColoredControl.Background">White</Color>
+    <Color x:Key="Colors.NormalColoredControl.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalColoredControl.Border">#FF888888</Color>
+
+    <Color x:Key="Colors.NormalButton.Background">#DDDDDD</Color>
+    <Color x:Key="Colors.NormalButton.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalButton.Border">#FF707070</Color>
+
+    <SolidColorBrush x:Key="Brushes.Bad" Color="{StaticResource Colors.Bad}" />
+    <SolidColorBrush x:Key="Brushes.Bad.Foreground" Color="{StaticResource Colors.Bad.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Warning" Color="{StaticResource Colors.Warning}" />
+    <SolidColorBrush x:Key="Brushes.Warning.Foreground" Color="{StaticResource Colors.Warning.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Good" Color="{StaticResource Colors.Good}" />
+    <SolidColorBrush x:Key="Brushes.Good.Foreground" Color="{StaticResource Colors.Good.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Pending" Color="{StaticResource Colors.Pending}" />
+    <SolidColorBrush x:Key="Brushes.Pending.Foreground" Color="{StaticResource Colors.Pending.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Raw" Color="{StaticResource Colors.Raw}" />
+    <SolidColorBrush x:Key="Brushes.Raw.Foreground" Color="{StaticResource Colors.Raw.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.X" Color="{StaticResource Colors.X}" />
+    <SolidColorBrush x:Key="Brushes.X.Foreground" Color="{StaticResource Colors.X.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Y" Color="{StaticResource Colors.Y}" />
+    <SolidColorBrush x:Key="Brushes.Y.Foreground" Color="{StaticResource Colors.Y.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Z" Color="{StaticResource Colors.Z}" />
+    <SolidColorBrush x:Key="Brushes.Z.Foreground" Color="{StaticResource Colors.Z.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Empty" Color="{StaticResource Colors.Empty}" />
+    <SolidColorBrush x:Key="Brushes.Empty.Foreground" Color="{StaticResource Colors.Empty.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.Deactivated" Color="{StaticResource Colors.Deactivated}" />
+    <SolidColorBrush x:Key="Brushes.Deactivated.Foreground" Color="{StaticResource Colors.Deactivated.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalTransparentControl.Foreground" Color="{StaticResource Colors.NormalTransparentControl.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalColoredControl.Background" Color="{StaticResource Colors.NormalColoredControl.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalColoredControl.Foreground" Color="{StaticResource Colors.NormalColoredControl.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalColoredControl.Border" Color="{StaticResource Colors.NormalColoredControl.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Background" Color="{StaticResource Colors.NormalButton.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Foreground" Color="{StaticResource Colors.NormalButton.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Border" Color="{StaticResource Colors.NormalButton.Border}" />
+
     <System:Double x:Key="TitelFontSize">16</System:Double>
     <System:Double x:Key="HeadLineFontSize">14</System:Double>
     <System:Double x:Key="TextFontSize">12</System:Double>

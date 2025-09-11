@@ -8,42 +8,51 @@
              xmlns:wpfTool="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" Margin="2" TranslationKey="[$CUBOID_X_AXIS_LOWER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="2" Margin="2" TranslationKey="[$CUBOID_Y_AXIS_LOWER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="4" Margin="2" TranslationKey="[$CUBOID_Z_AXIS_LOWER_BOUND] (mm)"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" Margin="2" TranslationKey="[$CUBOID_X_AXIS_UPPER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="2" Margin="2" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="4" Margin="2" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" Margin="2" TranslationKey="[$CUBOID_LENGTH] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="2" Margin="2" TranslationKey="[$CUBOID_WIDTH] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="4" Margin="2" TranslationKey="[$CUBOID_HEIGHT] (mm):"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CUBOID_X_AXIS_LOWER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="2" TranslationKey="[$CUBOID_Y_AXIS_LOWER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="4" TranslationKey="[$CUBOID_Z_AXIS_LOWER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$CUBOID_X_AXIS_UPPER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="2" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="4" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$CUBOID_LENGTH] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="2" TranslationKey="[$CUBOID_WIDTH] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="4" TranslationKey="[$CUBOID_HEIGHT] (mm):" Style="{StaticResource NormalLabel}"/>
 
-        <wpfTool:DoubleUpDown x:Name="dudXAxisLowerBound" ValueChanged="LengthValueChanged" Grid.Row="0" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudYAxisLowerBound" ValueChanged="WidthValueChanged" Grid.Row="0" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudZAxisLowerBound" ValueChanged="HeightValueChanged" Grid.Row="0" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudXAxisUpperBound" ValueChanged="LengthValueChanged" Grid.Row="1" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudYAxisUpperBound" ValueChanged="WidthValueChanged" Grid.Row="1" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudZAxisUpperBound" ValueChanged="HeightValueChanged" Grid.Row="1" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" FormatString="F1" />
+        <wpfTool:DoubleUpDown x:Name="dudXAxisLowerBound" ValueChanged="LengthValueChanged" Grid.Row="0" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudYAxisLowerBound" ValueChanged="WidthValueChanged" Grid.Row="0" Grid.Column="3"  Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudZAxisLowerBound" ValueChanged="HeightValueChanged" Grid.Row="0" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudXAxisUpperBound" ValueChanged="LengthValueChanged" Grid.Row="1" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudYAxisUpperBound" ValueChanged="WidthValueChanged" Grid.Row="1" Grid.Column="3"  Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
+        <wpfTool:DoubleUpDown x:Name="dudZAxisUpperBound" ValueChanged="HeightValueChanged" Grid.Row="1" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}" />
 
-        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#FFAFAF" IsReadOnly="True"/>
-        <TextBox x:Name="tbCuboidWidth" Grid.Row="2" Grid.Column="3" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFFFAF" IsReadOnly="True"/>
-        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Margin="2" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Background="#AFAFFF" IsReadOnly="True"/>
+        <TextBox x:Name="tbCuboidLength" Grid.Row="2" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbCuboidWidth"  Grid.Row="2" Grid.Column="3" Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbCuboidHeight" Grid.Row="2" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" IsReadOnly="True" HorizontalContentAlignment="Right" Style="{StaticResource NormalTextBox}"/>
 
     </Grid>
 </UserControl>

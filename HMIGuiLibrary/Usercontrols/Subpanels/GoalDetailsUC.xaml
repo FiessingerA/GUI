@@ -8,6 +8,15 @@
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
@@ -20,24 +29,24 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$DISPLAY_NAME]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$ID]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$GOAL_TYPE]:"/>
-        <custom:TranslatedLabel x:Name="lblParentFrameHeader" Grid.Row="4" Grid.Column="1" TranslationKey="[$PARENT_FRAME]:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$DISPLAY_NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$GOAL_TYPE]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblParentFrameHeader" Grid.Row="4" Grid.Column="1" TranslationKey="[$PARENT_FRAME]:" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
+
+        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
 
         <Grid Grid.Row="3" Grid.Column="2">
             <Grid.ColumnDefinitions>
@@ -51,8 +60,8 @@
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
 
-            <custom:TranslatedRadioButton x:Name="rbPose" Grid.Row="0" Grid.Column="0" TranslationKey="[$POSE]" Margin="2" GroupName="GoalType" IsChecked="True" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
-            <custom:TranslatedRadioButton x:Name="rbJoints" Grid.Row="0" Grid.Column="2" TranslationKey="[$JOINTS]" Margin="2" GroupName="GoalType" VerticalContentAlignment="Center" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
+            <custom:TranslatedRadioButton x:Name="rbPose" Grid.Row="0" Grid.Column="0" TranslationKey="[$POSE]" GroupName="GoalType" IsChecked="True" Style="{StaticResource NormalRadioButton}" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
+            <custom:TranslatedRadioButton x:Name="rbJoints" Grid.Row="0" Grid.Column="2" TranslationKey="[$JOINTS]" GroupName="GoalType" Style="{StaticResource NormalRadioButton}" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
         </Grid>
 
         <ComboBox x:Name="cbParentFrame" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" >
@@ -69,7 +78,7 @@
         
         <Expander Grid.Row="1" Grid.RowSpan="7" Grid.Column="4" Margin="2" ExpandDirection="Left">
             <Expander.Header>
-                <custom:TranslatedTextBlock TranslationKey="[$ROBOT_INTERACTION]">
+                <custom:TranslatedTextBlock TranslationKey="[$ROBOT_INTERACTION]" Style="{StaticResource HeaderTextBlock}">
                     <custom:TranslatedTextBlock.LayoutTransform>
                         <RotateTransform Angle="90"/>
                     </custom:TranslatedTextBlock.LayoutTransform>

@@ -7,7 +7,16 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:wpfTool="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="1000">
+             d:DesignHeight="450" d:DesignWidth="1100">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
@@ -23,38 +32,38 @@
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="10"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$DISPLAY_NAME]:"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$ID]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="[$LIN_MOVEMENTS]:" FontWeight="Bold"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="5" Grid.ColumnSpan="2" TranslationKey="[$PTP_MOVEMENTS]:" FontWeight="Bold"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="8" Grid.ColumnSpan="2" TranslationKey="[$PERCENT_OF_MAX]:" FontWeight="Bold"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$TRANSLATORY_SPEED] (mm/s):"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="2" TranslationKey="[$ROTATORY_SPEED] (deg/s)*:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="5" TranslationKey="[$SPEED] (deg/s):"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="8" TranslationKey="[$SPEED] (%):"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" TranslationKey="[$ACCELERATION] (mm/s²):"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="5" TranslationKey="[$ACCELERATION] (deg/s²):"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="8" TranslationKey="[$ACCELERATION] (%):"/>
-        <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" TranslationKey="[$BLENDING] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="6" Grid.Column="2" TranslationKey="[$BLENDING] (deg):*"/>
-        <custom:TranslatedLabel Grid.Row="6" Grid.Column="8" TranslationKey="[$BLENDING] (%):"/>
-        <custom:TranslatedLabel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]" Background="LightYellow"/>
-        <custom:TranslatedLabel Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="* [$TOOLTIP_PURE_ROTATION]"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$DISPLAY_NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="[$LIN_MOVEMENTS]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="5" Grid.ColumnSpan="2" TranslationKey="[$PTP_MOVEMENTS]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="8" Grid.ColumnSpan="2" TranslationKey="[$PERCENT_OF_MAX]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$TRANSLATORY_SPEED] (mm/s):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="2" TranslationKey="[$ROTATORY_SPEED] (deg/s)*:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="5" TranslationKey="[$SPEED] (deg/s):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="8" TranslationKey="[$SPEED] (%):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" TranslationKey="[$ACCELERATION] (mm/s²):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="5" TranslationKey="[$ACCELERATION] (deg/s²):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="8" TranslationKey="[$ACCELERATION] (%):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" TranslationKey="[$BLENDING] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="6" Grid.Column="2" TranslationKey="[$BLENDING] (deg):*" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="6" Grid.Column="8" TranslationKey="[$BLENDING] (%):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]"  Style="{StaticResource NormalLabel}" Background="{StaticResource Brushes.Warning}" Foreground="{StaticResource Brushes.Warning.Foreground}"/>
+        <custom:TranslatedLabel Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="10" TranslationKey="* [$TOOLTIP_PURE_ROTATION]" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" />
-        
-        <TextBox x:Name="tbId" Grid.Row="1" Grid.Column="1"  Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" />
+        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalTextBox}"/>
+
+        <TextBox x:Name="tbId" Grid.Row="1" Grid.Column="1"  Grid.ColumnSpan="2" Style="{StaticResource NormalTextBox}"/>
 
         <Separator Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="7"/>
         <Separator Grid.Row="2" Grid.Column="4" Grid.RowSpan="3">
@@ -68,15 +77,15 @@
             </Separator.LayoutTransform>
         </Separator>
 
-        <wpfTool:DoubleUpDown x:Name="dudSpeedCartMMpS" Grid.Row="3" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudSpeedCartDegpS" Grid.Row="3" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudSpeedPercent" Grid.Row="3" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
-        <wpfTool:DoubleUpDown x:Name="dudAccCartMMpS2" Grid.Row="4" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudAccJointsDegpS2" Grid.Row="4" Grid.Column="6" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudAccPercent" Grid.Row="4" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
-        <wpfTool:DoubleUpDown x:Name="dudBlendingMM" Grid.Row="6" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudBlendingDeg" Grid.Row="6" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudBlendingPercent" Grid.Row="6" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1" />
+        <wpfTool:DoubleUpDown x:Name="dudSpeedCartMMpS" Grid.Row="3" Grid.Column="1" Increment="1" Minimum="1" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudSpeedCartDegpS" Grid.Row="3" Grid.Column="3" Increment="1" Minimum="1" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" Increment="1" Minimum="1" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudSpeedPercent" Grid.Row="3" Grid.Column="9" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudAccCartMMpS2" Grid.Row="4" Grid.Column="1" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudAccJointsDegpS2" Grid.Row="4" Grid.Column="6" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudAccPercent" Grid.Row="4" Grid.Column="9" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudBlendingMM" Grid.Row="6" Grid.Column="1" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudBlendingDeg" Grid.Row="6" Grid.Column="3" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <wpfTool:DoubleUpDown x:Name="dudBlendingPercent" Grid.Row="6" Grid.Column="9" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1" Style="{StaticResource NormalDoubleUpDown}"/>
     </Grid>
 </UserControl>

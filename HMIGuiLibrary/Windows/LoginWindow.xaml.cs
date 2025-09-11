@@ -3,10 +3,10 @@ using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Exceptions;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Windows {
     public partial class LoginWindow : TranslatedWindow {
@@ -39,7 +39,7 @@ namespace HMIGuiLibrary.Windows {
         private void btnLogin_Click(object sender, RoutedEventArgs e) {
 
             image_animation();
-            
+
             /*
             try {
                 CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
@@ -61,7 +61,7 @@ namespace HMIGuiLibrary.Windows {
             tbPassword.Password = "";
         }
 
-        private void OnWindowClosing () {
+        private void OnWindowClosing() {
             if (!is_close_button_not_clicked) Application.Current.Shutdown();
         }
 
@@ -69,10 +69,10 @@ namespace HMIGuiLibrary.Windows {
             Grid grid = (Grid)imgBavarianRobotikLogo.Parent;
             double bavarian_robotik_logo_image_width = imgBavarianRobotikLogo.ActualWidth;
             double bavarian_robotik_titel_label_width = lblBavarianRobotikTitel.ActualWidth;
-            
+
             double grid_column_1_width = grid.ColumnDefinitions[1].ActualWidth;
             double grid_column_2_width = grid.ColumnDefinitions[2].ActualWidth;
-            
+
             double image_target_x_position = (grid_column_1_width + grid_column_2_width - bavarian_robotik_logo_image_width) / 2;
             double label_target_x_position = (grid_column_1_width - grid_column_2_width - bavarian_robotik_titel_label_width) / 2;
 
@@ -88,8 +88,7 @@ namespace HMIGuiLibrary.Windows {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
             };
 
-            text_animation.Completed += (s, e) =>
-            {
+            text_animation.Completed += (s, e) => {
                 try {
                     CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
                     is_close_button_not_clicked = true;

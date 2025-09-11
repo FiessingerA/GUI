@@ -7,6 +7,15 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
@@ -18,22 +27,22 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" Margin="2" TranslationKey="[$LANGUAGE]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_UTIL_LIBRARY]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_GUI_LIBRARY]:"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_APPLICATION]:"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalLabel}" TranslationKey="[$LANGUAGE]:"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalLabel}" TranslationKey="[$COMMIT_UTIL_LIBRARY]:"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabel}" TranslationKey="[$COMMIT_GUI_LIBRARY]:"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel}" TranslationKey="[$COMMIT_APPLICATION]:"/>
 
-        <custom:TranslatedLabel x:Name="tbCommitUtilLibrary" Grid.Row="2" Grid.Column="2" Margin="2"/>
-        <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="2" Margin="2"/>
-        <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel x:Name="tbCommitUtilLibrary" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
 
         <ComboBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="2" Margin="2" SelectionChanged="List_SelectionChanged"/>
     </Grid>
