@@ -407,8 +407,8 @@
 
 
     <Style x:Key="NormalLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
@@ -418,8 +418,8 @@
     </Style>
 
     <Style x:Key="HeadingLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="16"/>
-        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Heading}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Heading}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
@@ -428,24 +428,32 @@
         <Setter Property="Margin" Value="2"/>
     </Style>
 
+    <Style x:Key="SmallTextBlock" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
+        <Setter Property="Margin" Value="2"/>
+    </Style>
+
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
         <Setter Property="Margin" Value="2"/>
     </Style>
 
     <Style x:Key="HeaderTextBlock" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="16"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Header}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Header}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
     </Style>
 
     <Style x:Key="NormalTextBox" TargetType="TextBox">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -455,8 +463,8 @@
     </Style>
 
     <Style x:Key="MultilineTextBox" TargetType="TextBox">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -467,8 +475,8 @@
     </Style>
 
     <Style x:Key="NormalPasswordBox" TargetType="PasswordBox">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -478,8 +486,8 @@
     </Style>
 
     <Style x:Key="NormalRadioButton" TargetType="RadioButton">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -489,8 +497,8 @@
     </Style>
 
     <Style x:Key="NormalCheckBox" TargetType="CheckBox">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -500,8 +508,8 @@
     </Style>
 
     <Style x:Key="NormalDoubleUpDown" TargetType="wpfext:DoubleUpDown">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -511,8 +519,8 @@
     </Style>
 
     <Style x:Key="NormalIntegerUpDown" TargetType="wpfext:IntegerUpDown">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
@@ -522,8 +530,8 @@
     </Style>
 
     <Style x:Key="NormalButton" TargetType="Button">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Border}"/>
@@ -534,8 +542,8 @@
     </Style>
 
     <Style x:Key="ImportantButton" TargetType="Button">
-        <Setter Property="FontSize" Value="20"/>
-        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.ImportantButton}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.ImportantButton}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Background}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Foreground}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Border}"/>
