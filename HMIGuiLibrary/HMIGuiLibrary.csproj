@@ -44,11 +44,54 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Remove="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
+	  <None Remove="Resources\3D_Scene_Tab.svg" />
+	  <None Remove="Resources\Analog_Tab.svg" />
+	  <None Remove="Resources\Application_Tab.svg" />
+	  <None Remove="Resources\bavarian_robotik_logo.jpeg" />
+	  <None Remove="Resources\bavarian_robotik_logo_new.jpeg" />
+	  <None Remove="Resources\Bavarian_Robotik_Logo_Transparent.svg" />
+	  <None Remove="Resources\CompanyLogo.jpeg" />
+	  <None Remove="Resources\Cuboid_Zones_Tab.svg" />
+	  <None Remove="Resources\Digital_Tab.svg" />
+	  <None Remove="Resources\Frames_Tab.svg" />
+	  <None Remove="Resources\General_Tab.svg" />
+	  <None Remove="Resources\Goals_Tab.svg" />
+	  <None Remove="Resources\Grids_Tab.svg" />
+	  <None Remove="Resources\Licence_Tab.svg" />
+	  <None Remove="Resources\Logs_Tab.svg" />
+	  <None Remove="Resources\Recipes_Tab.svg" />
+	  <None Remove="Resources\Robot_Movement_Dynamics_Tab.svg" />
+	  <None Remove="Resources\Robot_Tab.svg" />
+	  <None Remove="Resources\Roles_tab.svg" />
+	  <None Remove="Resources\Settings_Tab.svg" />
+	  <None Remove="Resources\Tasks_Tab.svg" />
+	  <None Remove="Resources\Tools_Tab.svg" />
+	  <None Remove="Resources\TranslationCore.csv" />
+	  <None Remove="Resources\User_tab.svg" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Resource Include="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
+	  <Resource Include="Resources\3D_Scene_Tab.svg" />
+	  <Resource Include="Resources\Analog_Tab.svg" />
+	  <Resource Include="Resources\Application_Tab.svg" />
+	  <Resource Include="Resources\Bavarian_Robotik_Logo_Transparent.svg" />
+	  <Resource Include="Resources\Cuboid_Zones_Tab.svg" />
+	  <Resource Include="Resources\Digital_Tab.svg" />
+	  <Resource Include="Resources\Frames_Tab.svg" />
+	  <Resource Include="Resources\General_Tab.svg" />
+	  <Resource Include="Resources\Goals_Tab.svg" />
+	  <Resource Include="Resources\Grids_Tab.svg" />
+	  <Resource Include="Resources\Licence_Tab.svg" />
+	  <Resource Include="Resources\Logs_Tab.svg" />
+	  <Resource Include="Resources\Recipes_Tab.svg" />
+	  <Resource Include="Resources\Robot_Movement_Dynamics_Tab.svg" />
+	  <Resource Include="Resources\Robot_Tab.svg" />
+	  <Resource Include="Resources\Roles_tab.svg" />
+	  <Resource Include="Resources\Settings_Tab.svg" />
+	  <Resource Include="Resources\Tasks_Tab.svg" />
+	  <Resource Include="Resources\Tools_Tab.svg" />
+	  <Resource Include="Resources\TranslationCore.csv" />
+	  <Resource Include="Resources\User_tab.svg" />
 	</ItemGroup>
 
 </Project>
