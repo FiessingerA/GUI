@@ -72,22 +72,4 @@
     <FontWeight  x:Key="FontWeight.Header">Normal</FontWeight>
     <FontWeight  x:Key="FontWeight.Heading">Bold</FontWeight>
     <FontWeight  x:Key="FontWeight.ImportantButton">Bold</FontWeight>
-
-    <System:Double x:Key="TitelFontSize">16</System:Double>
-    <System:Double x:Key="HeadLineFontSize">14</System:Double>
-    <System:Double x:Key="TextFontSize">12</System:Double>
-
-    <FontWeight  x:Key="TitelFontWeight">Bold</FontWeight>
-    <FontWeight x:Key="HeadLineFontWeight">Bold</FontWeight>
-    <FontWeight x:Key="TextFontWeight">Normal</FontWeight>
-
-    <System:Double x:Key="ButtonFontSize">16</System:Double>
-
-    <FontWeight  x:Key="ButtonFontWeight">Bold</FontWeight>
-    <Thickness x:Key="ButtonMargin">5</Thickness>
-    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="LightBlue" />
-
-    <System:Double x:Key="ButtonNumPadFontSize">25</System:Double>
-    <Thickness x:Key="ButtonNumPadMargin">2</Thickness>
-
 </ResourceDictionary>
