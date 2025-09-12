@@ -49,7 +49,7 @@
         <TextBox x:Name="tbCurrentToolID" Grid.Row="1" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
         <custom:TranslatedTextBox x:Name="tbCurrentToolFrame" Grid.Row="2" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
 
-        <subpanels:PoseDataUC x:Name="ucCurrentPose" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
+        <subpanels:PoseDataUC x:Name="ucCurrentToolPose" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" ShowUpDownControls="False"/>
 
         <Separator Grid.Row="4" Grid.ColumnSpan="5" Margin="0"  HorizontalAlignment="Stretch" />
 
@@ -68,7 +68,7 @@
         <TextBox x:Name="tbPreviewToolID" Grid.Row="6" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
         <custom:TranslatedTextBox x:Name="tbPreviewToolFrame" Grid.Row="7" Grid.Column="2" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
 
-        <subpanels:PoseDataUC x:Name="ucPreviewPose" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
+        <subpanels:PoseDataUC x:Name="ucPreviewToolPose" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" ShowUpDownControls="False"/>
 
         <custom:TranslatedButton x:Name="btnSelectTool" TranslationKey="[$SELECT_TOOL]" Grid.Row="5" Grid.Column="3" Style="{StaticResource NormalButton}" Click="SelectTool_Click" />
         <custom:TranslatedButton x:Name="btnRemoveTool" TranslationKey="[$REMOVE_TOOL]" Grid.Row="6" Grid.Column="3" Style="{StaticResource NormalButton}" Click="RemoveTool_Click" />

@@ -1,4 +1,5 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using System.Windows;
 using System.Windows.Controls;
@@ -6,6 +7,25 @@ using System.Windows.Controls;
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class CuboidZoneDimensionsUC : UserControl {
+
+        public bool ShowUpDownControls {
+            get { return (bool)GetValue(ShowUpDownControlsProperty); }
+            set { SetValue(ShowUpDownControlsProperty, value); }
+        }
+
+        public static readonly DependencyProperty ShowUpDownControlsProperty = DependencyProperty.Register("ShowUpDownControls", typeof(bool), typeof(CuboidZoneDimensionsUC), new PropertyMetadata(true, OnShowUpDownControlsChanged));
+
+        private static void OnShowUpDownControlsChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is CuboidZoneDimensionsUC czd) {
+                czd.dudXAxisLowerBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudXAxisUpperBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudYAxisLowerBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudYAxisUpperBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudZAxisLowerBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                czd.dudZAxisUpperBound.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+            }
+        }
+
         public CuboidZoneDimensionsUC() {
             InitializeComponent();
 
@@ -43,26 +63,28 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         public void SetEditable(bool editable) {
-            dudXAxisLowerBound.IsEnabled = editable;
-            dudXAxisUpperBound.IsEnabled = editable;
+            dudXAxisLowerBound.IsReadOnly = !editable;
+            dudXAxisUpperBound.IsReadOnly = !editable;
 
-            dudYAxisLowerBound.IsEnabled = editable;
-            dudYAxisUpperBound.IsEnabled = editable;
+            dudYAxisLowerBound.IsReadOnly = !editable;
+            dudYAxisUpperBound.IsReadOnly = !editable;
 
-            dudZAxisLowerBound.IsEnabled = editable;
-            dudZAxisUpperBound.IsEnabled = editable;
+            dudZAxisLowerBound.IsReadOnly = !editable;
+            dudZAxisUpperBound.IsReadOnly = !editable;
+
+            ShowUpDownControls = editable;
         }
 
-        private void LengthValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            tbCuboidLength.Text = (dudXAxisUpperBound.Value - dudXAxisLowerBound.Value).ToString();
+        private void Length_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+            dudCuboidLength.Value = dudXAxisUpperBound.Value - dudXAxisLowerBound.Value;
         }
 
-        private void WidthValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            tbCuboidWidth.Text = (dudYAxisUpperBound.Value - dudYAxisLowerBound.Value).ToString();
+        private void Width_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+            dudCuboidWidth.Value = dudYAxisUpperBound.Value - dudYAxisLowerBound.Value;
         }
 
-        private void HeightValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            tbCuboidHeight.Text = (dudZAxisUpperBound.Value - dudZAxisLowerBound.Value).ToString();
+        private void Height_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
+            dudCuboidHeight.Value = dudZAxisUpperBound.Value - dudZAxisLowerBound.Value;
         }
 
         public void SetTo(CuboidZone? c) {

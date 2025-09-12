@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
-             xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
 
@@ -38,11 +38,11 @@
         <Label Grid.Row="1" Grid.Column="2" Content="RY (deg):" Style="{StaticResource NormalLabel}"/>
         <Label Grid.Row="1" Grid.Column="4" Content="RZ (deg):" Style="{StaticResource NormalLabel}"/>
 
-        <wpfext:DoubleUpDown x:Name="dudX" Grid.Row="0" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
-        <wpfext:DoubleUpDown x:Name="dudY" Grid.Row="0" Grid.Column="3" Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
-        <wpfext:DoubleUpDown x:Name="dudZ" Grid.Row="0" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
-        <wpfext:DoubleUpDown x:Name="dudRX" Grid.Row="1" Grid.Column="1" Background="{StaticResource Brushes.X}" Foreground="{StaticResource Brushes.X.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
-        <wpfext:DoubleUpDown x:Name="dudRY" Grid.Row="1" Grid.Column="3" Background="{StaticResource Brushes.Y}" Foreground="{StaticResource Brushes.Y.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
-        <wpfext:DoubleUpDown x:Name="dudRZ" Grid.Row="1" Grid.Column="5" Background="{StaticResource Brushes.Z}" Foreground="{StaticResource Brushes.Z.Foreground}" FormatString="F1" Style="{StaticResource NormalDoubleUpDown}"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudX" Grid.Row="0" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudY" Grid.Row="0" Grid.Column="3" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudZ" Grid.Row="0" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudRX" Grid.Row="1" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudRY" Grid.Row="1" Grid.Column="3" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudRZ" Grid.Row="1" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
     </Grid>
 </UserControl>

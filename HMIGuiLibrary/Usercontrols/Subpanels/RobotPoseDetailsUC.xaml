@@ -46,7 +46,7 @@
 
         <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Click="btnCopyPose_Click" Style="{StaticResource NormalButton}"/>
 
-        <subpanels:PoseDataUC x:Name="ucPose" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
+        <subpanels:PoseDataUC x:Name="ucPose" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" ShowUpDownControls="False"/>
         <subpanels:ConfigDataUC x:Name="ucConfig" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
     </Grid>
 </UserControl>

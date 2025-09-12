@@ -1,10 +1,31 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Basic;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class PoseDataUC : UserControl {
+
+        public bool ShowUpDownControls {
+            get { return (bool)GetValue(ShowUpDownControlsProperty); }
+            set { SetValue(ShowUpDownControlsProperty, value); }
+        }
+
+        public static readonly DependencyProperty ShowUpDownControlsProperty = DependencyProperty.Register("ShowUpDownControls", typeof(bool), typeof(PoseDataUC), new PropertyMetadata(true, OnShowUpDownControlsChanged));
+
+        private static void OnShowUpDownControlsChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is PoseDataUC pd) {
+                pd.dudX.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                pd.dudY.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                pd.dudZ.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                pd.dudRX.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                pd.dudRY.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                pd.dudRZ.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+            }
+        }
+
         public PoseDataUC() {
             InitializeComponent();
 
@@ -36,12 +57,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         public void SetEditable(bool editable) {
-            dudX.IsEnabled = editable;
-            dudY.IsEnabled = editable;
-            dudZ.IsEnabled = editable;
-            dudRX.IsEnabled = editable;
-            dudRY.IsEnabled = editable;
-            dudRZ.IsEnabled = editable;
+            dudX.IsReadOnly = !editable;
+            dudY.IsReadOnly = !editable;
+            dudZ.IsReadOnly = !editable;
+            dudRX.IsReadOnly = !editable;
+            dudRY.IsReadOnly = !editable;
+            dudRZ.IsReadOnly = !editable;
+
+            ShowUpDownControls = editable;
         }
 
         public void SetTo(Pose? p) {
