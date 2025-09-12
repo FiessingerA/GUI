@@ -22,16 +22,24 @@
     <Color x:Key="Colors.Empty.Foreground">Black</Color>
     <Color x:Key="Colors.Deactivated">#A9A9A9</Color>
     <Color x:Key="Colors.Deactivated.Foreground">Black</Color>
-    
+
     <Color x:Key="Colors.NormalTransparentControl.Foreground">Black</Color>
-    
+
     <Color x:Key="Colors.NormalColoredControl.Background">White</Color>
     <Color x:Key="Colors.NormalColoredControl.Foreground">Black</Color>
     <Color x:Key="Colors.NormalColoredControl.Border">#FF888888</Color>
 
     <Color x:Key="Colors.NormalButton.Background">#DDDDDD</Color>
     <Color x:Key="Colors.NormalButton.Foreground">Black</Color>
-    <Color x:Key="Colors.NormalButton.Border">#FF707070</Color>
+    <Color x:Key="Colors.NormalButton.Border">#FF888888</Color>
+
+    <Color x:Key="Colors.NormalDigitalIO.Unchecked.Background">#B1B1B1</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Unchecked.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Checked.Background">#DDDDDD</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Checked.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Null.Background">#8E8E8E</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Null.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Border.Normal">#FF888888</Color>
 
     <SolidColorBrush x:Key="Brushes.Bad" Color="{StaticResource Colors.Bad}" />
     <SolidColorBrush x:Key="Brushes.Bad.Foreground" Color="{StaticResource Colors.Bad.Foreground}" />
@@ -53,13 +61,24 @@
     <SolidColorBrush x:Key="Brushes.Empty.Foreground" Color="{StaticResource Colors.Empty.Foreground}" />
     <SolidColorBrush x:Key="Brushes.Deactivated" Color="{StaticResource Colors.Deactivated}" />
     <SolidColorBrush x:Key="Brushes.Deactivated.Foreground" Color="{StaticResource Colors.Deactivated.Foreground}" />
+    
     <SolidColorBrush x:Key="Brushes.NormalTransparentControl.Foreground" Color="{StaticResource Colors.NormalTransparentControl.Foreground}" />
+    
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Background" Color="{StaticResource Colors.NormalColoredControl.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Foreground" Color="{StaticResource Colors.NormalColoredControl.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Border" Color="{StaticResource Colors.NormalColoredControl.Border}" />
+    
     <SolidColorBrush x:Key="Brushes.NormalButton.Background" Color="{StaticResource Colors.NormalButton.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Foreground" Color="{StaticResource Colors.NormalButton.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Border" Color="{StaticResource Colors.NormalButton.Border}" />
+
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Background" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Checked.Background" Color="{StaticResource Colors.NormalDigitalIO.Checked.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Checked.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Checked.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Null.Background" Color="{StaticResource Colors.NormalDigitalIO.Null.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Null.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Null.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Border.Normal" Color="{StaticResource Colors.NormalDigitalIO.Border.Normal}" />
 
     <System:Double x:Key="FontSize.Small">12</System:Double>
     <System:Double x:Key="FontSize.Normal">14</System:Double>
