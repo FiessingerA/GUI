@@ -1,4 +1,5 @@
-﻿using HMIUtilLibrary.Application;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using System.Windows;
 using System.Windows.Controls;
@@ -6,6 +7,29 @@ using System.Windows.Controls;
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class MovementDynamicsDetailsUC : UserControl {
+
+        public bool ShowUpDownControls {
+            get { return (bool)GetValue(ShowUpDownControlsProperty); }
+            set { SetValue(ShowUpDownControlsProperty, value); }
+        }
+
+        public static readonly DependencyProperty ShowUpDownControlsProperty = DependencyProperty.Register("ShowUpDownControls", typeof(bool), typeof(MovementDynamicsDetailsUC), new PropertyMetadata(true, OnShowUpDownControlsChanged));
+
+        private static void OnShowUpDownControlsChanged(DependencyObject obj, DependencyPropertyChangedEventArgs e) {
+            if (obj is MovementDynamicsDetailsUC mdd) {
+                mdd.dudSpeedCartMMpS.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudSpeedCartDegpS.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudSpeedJointsDegpS.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudSpeedPercent.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudAccCartMMpS2.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudAccJointsDegpS2.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudAccPercent.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudBlendingMM.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudBlendingDeg.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+                mdd.dudBlendingPercent.SetValue(NumPadDoubleUpDownUC.ShowControlsProperty, e.NewValue);
+            }
+        }
+
         public MovementDynamicsDetailsUC() {
             InitializeComponent();
 
@@ -49,16 +73,18 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public void SetEditable(bool editable) {
             tbDisplayName.IsEnabled = false;
             tbId.IsEnabled = false;
-            dudSpeedCartMMpS.IsEnabled = editable;
-            dudSpeedCartDegpS.IsEnabled = editable;
-            dudSpeedJointsDegpS.IsEnabled = editable;
-            dudSpeedPercent.IsEnabled = editable;
-            dudAccCartMMpS2.IsEnabled = editable;
-            dudAccJointsDegpS2.IsEnabled = editable;
-            dudAccPercent.IsEnabled = editable;
-            dudBlendingMM.IsEnabled = editable;
-            dudBlendingDeg.IsEnabled = editable;
-            dudBlendingPercent.IsEnabled = editable;
+            dudSpeedCartMMpS.IsReadOnly = !editable;
+            dudSpeedCartDegpS.IsReadOnly = !editable;
+            dudSpeedJointsDegpS.IsReadOnly = !editable;
+            dudSpeedPercent.IsReadOnly = !editable;
+            dudAccCartMMpS2.IsReadOnly = !editable;
+            dudAccJointsDegpS2.IsReadOnly = !editable;
+            dudAccPercent.IsReadOnly = !editable;
+            dudBlendingMM.IsReadOnly = !editable;
+            dudBlendingDeg.IsReadOnly = !editable;
+            dudBlendingPercent.IsReadOnly = !editable;
+
+            ShowUpDownControls = editable;
         }
 
         public void SetTo(MovementDynamics? md) {

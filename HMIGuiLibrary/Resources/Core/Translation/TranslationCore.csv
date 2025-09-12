@@ -235,3 +235,5 @@
 "COMMIT_GUI_LIBRARY";"Git commit 'GuiLibrary'";"Git Commit 'GuiLibrary'"
 "COMMIT_APPLICATION";"Git commit 'Application'";"Git Commit 'Application'"
 "UNKNOWN_COMMIT";"Unknown commit";"Unbekannter Commit"
+"MIN";"min";"min"
+"MAX";"max";"max"

@@ -5,7 +5,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
-             xmlns:wpfTool="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="1000">
     <Grid>
@@ -68,15 +67,15 @@
             </Separator.LayoutTransform>
         </Separator>
 
-        <wpfTool:DoubleUpDown x:Name="dudSpeedCartMMpS" Grid.Row="3" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudSpeedCartDegpS" Grid.Row="3" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" Margin="2" VerticalContentAlignment="Center" Increment="1" Minimum="1" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudSpeedPercent" Grid.Row="3" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
-        <wpfTool:DoubleUpDown x:Name="dudAccCartMMpS2" Grid.Row="4" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudAccJointsDegpS2" Grid.Row="4" Grid.Column="6" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudAccPercent" Grid.Row="4" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0.01" FormatString="P1" />
-        <wpfTool:DoubleUpDown x:Name="dudBlendingMM" Grid.Row="6" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudBlendingDeg" Grid.Row="6" Grid.Column="3" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1" />
-        <wpfTool:DoubleUpDown x:Name="dudBlendingPercent" Grid.Row="6" Grid.Column="9" Margin="2" VerticalContentAlignment="Center" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartMMpS"    Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$TRANSLATORY_SPEED] (mm/s)" FormatString="F1" Increment="1" Minimum="1" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartDegpS"   Grid.Row="3" Grid.Column="3" Margin="2" TranslationKey="[$ROTATORY_SPEED] (deg/s)" FormatString="F1" Increment="1" Minimum="1" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" Margin="2" TranslationKey="[$SPEED] (deg/s)" FormatString="F1" Increment="1" Minimum="1" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedPercent"     Grid.Row="3" Grid.Column="9" Margin="2" TranslationKey="[$SPEED] (deg/s)" FormatString="P1" Increment="0.1" Minimum="0.01" Maximum="1" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccCartMMpS2"     Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$SPEED] (%)" FormatString="F1" Increment="0.1" Minimum="0.01" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccJointsDegpS2"  Grid.Row="4" Grid.Column="6" Margin="2" TranslationKey="[$ACCELERATION] (mm/s²)" FormatString="F1" Increment="0.1" Minimum="0.01" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccPercent"       Grid.Row="4" Grid.Column="9" Margin="2" TranslationKey="[$ACCELERATION] (deg/s²)" FormatString="P1" Increment="0.1" Minimum="0.01" Maximum="1" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingMM"       Grid.Row="6" Grid.Column="1" Margin="2" TranslationKey="[$BLENDING] (mm)" FormatString="F1" Increment="0.1" Minimum="0" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingDeg"      Grid.Row="6" Grid.Column="3" Margin="2" TranslationKey="[$BLENDING] (deg)" FormatString="F1" Increment="0.1" Minimum="0" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingPercent"  Grid.Row="6" Grid.Column="9" Margin="2" TranslationKey="[$BLENDING] (%)" FormatString="P1" Increment="0.1" Minimum="0" Maximum="1" />
     </Grid>
 </UserControl>
