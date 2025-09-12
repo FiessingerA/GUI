@@ -1,0 +1,77 @@
+﻿<Window x:Class="HMIGuiLibrary.Windows.NumPadDoubleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
+        xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+        xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
+        xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        mc:Ignorable="d"
+        Title="NumPad" Height="300" Width="250" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" WindowStyle="None">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border BorderBrush="Black" BorderThickness="1" Background="White">
+        <Grid Background="White" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Margin="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <custom:TranslatedTextBlock x:Name="tbDisplayName" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center" Style="{StaticResource NormalTextBlock}"/>
+                <custom:TranslatedTextBlock x:Name="tbMin" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlock}"/>
+                <custom:TranslatedTextBlock x:Name="tbMax" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlock}"/>
+
+                <TextBox x:Name="tbValue" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalTextBox}" TextChanged="tbValue_TextChanged"/>
+            </Grid>
+
+            <Button x:Name="btnOne"   Grid.Row="1" Grid.Column="0" Content="1" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnTwo"   Grid.Row="1" Grid.Column="1" Content="2" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnTree"  Grid.Row="1" Grid.Column="2" Content="3" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnFour"  Grid.Row="2" Grid.Column="0" Content="4" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnFive"  Grid.Row="2" Grid.Column="1" Content="5" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnSix"   Grid.Row="2" Grid.Column="2" Content="6" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnSeven" Grid.Row="3" Grid.Column="0" Content="7" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnEigth" Grid.Row="3" Grid.Column="1" Content="8" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnNine"  Grid.Row="3" Grid.Column="2" Content="9" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnZero"  Grid.Row="4" Grid.Column="1" Content="0" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnComma" Grid.Row="4" Grid.Column="0" Content="," Style="{StaticResource NormalButton}" Click="btnComma_Click"/>
+
+            <Button x:Name="btnPlusMinus" Grid.Row="1" Grid.Column="3" Content="+/-" Style="{StaticResource NormalButton}" Click="btnPlusMinus_Click"/>
+            <Button x:Name="btnDeleteDigit" Grid.Row="4" Grid.Column="2" Content="⌫" Style="{StaticResource NormalButton}" Click="btnDeleteDigit_Click"/>
+            <Button x:Name="btnApply" Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Content="✔" Style="{StaticResource NormalButton}" Click="btnApply_Click"/>
+            <Button x:Name="btnCancel" Grid.Row="2" Grid.Column="3" Grid.RowSpan="1" Content="✖" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
+
+        </Grid>
+    </Border>
+
+</Window>

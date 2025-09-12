@@ -45,13 +45,9 @@
 
 	<ItemGroup>
 	  <None Remove="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
-	  <None Remove="Resources\Core\Icons\TabIconTools.svg" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <Resource Include="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
 	</ItemGroup>
-
-	
-
 </Project>

@@ -25,8 +25,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             window_watcher.LinkListToCollection(cbPreviewToolList, CellSetup.Tools, true);
 
             LoadCurrentTool();
-            ucCurrentPose.SetEditable(false);
-            ucPreviewPose.SetEditable(false);
+            ucCurrentToolPose.SetEditable(false);
+            ucPreviewToolPose.SetEditable(false);
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
@@ -66,26 +66,26 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 tbCurrentToolDisplayName.TranslationKey = Controller.ActiveTool.DisplayName.Key;
                 tbCurrentToolID.Text = Controller.ActiveTool.Id;
                 tbCurrentToolFrame.TranslationKey = Controller.ActiveTool.FrameData.DisplayName.Key;
-                ucCurrentPose.SetFrom(Controller.ActiveTool.FrameData.Pose);
+                ucCurrentToolPose.SetFrom(Controller.ActiveTool.FrameData.Pose);
                 LastTool = Controller.ActiveTool;
             } else {
                 tbCurrentToolDisplayName.TranslationKey = "";
                 tbCurrentToolID.Text = "";
                 tbCurrentToolFrame.TranslationKey = "";
-                ucCurrentPose.SetFrom(null);
+                ucCurrentToolPose.SetFrom(null);
                 LastTool = null;
             }
         }
 
-        private void LoadPreviewTool(Tool preview_tool) {
+        private void LoadPreviewTool(Tool? preview_tool) {
             if (preview_tool != null) {
                 tbPreviewToolID.Text = preview_tool.Id;
                 tbPreviewToolFrame.TranslationKey = preview_tool.FrameData.DisplayName.Key;
-                ucPreviewPose.SetFrom(preview_tool.FrameData.Pose);
+                ucPreviewToolPose.SetFrom(preview_tool.FrameData.Pose);
             } else {
                 tbPreviewToolID.Text = "";
                 tbPreviewToolFrame.TranslationKey = "";
-                ucPreviewPose.SetFrom(null);
+                ucPreviewToolPose.SetFrom(null);
             }
         }
 

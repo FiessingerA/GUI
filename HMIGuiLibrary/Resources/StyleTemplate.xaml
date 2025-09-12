@@ -61,21 +61,15 @@
     <SolidColorBrush x:Key="Brushes.NormalButton.Foreground" Color="{StaticResource Colors.NormalButton.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Border" Color="{StaticResource Colors.NormalButton.Border}" />
 
-    <System:Double x:Key="TitelFontSize">16</System:Double>
-    <System:Double x:Key="HeadLineFontSize">14</System:Double>
-    <System:Double x:Key="TextFontSize">12</System:Double>
+    <System:Double x:Key="FontSize.Small">12</System:Double>
+    <System:Double x:Key="FontSize.Normal">14</System:Double>
+    <System:Double x:Key="FontSize.Header">16</System:Double>
+    <System:Double x:Key="FontSize.Heading">16</System:Double>    
+    <System:Double x:Key="FontSize.ImportantButton">18</System:Double>
 
-    <FontWeight  x:Key="TitelFontWeight">Bold</FontWeight>
-    <FontWeight x:Key="HeadLineFontWeight">Bold</FontWeight>
-    <FontWeight x:Key="TextFontWeight">Normal</FontWeight>
-
-    <System:Double x:Key="ButtonFontSize">16</System:Double>
-
-    <FontWeight  x:Key="ButtonFontWeight">Bold</FontWeight>
-    <Thickness x:Key="ButtonMargin">5</Thickness>
-    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="LightBlue" />
-
-    <System:Double x:Key="ButtonNumPadFontSize">25</System:Double>
-    <Thickness x:Key="ButtonNumPadMargin">2</Thickness>
-
+    <FontWeight  x:Key="FontWeight.Small">Normal</FontWeight>
+    <FontWeight  x:Key="FontWeight.Normal">Normal</FontWeight>
+    <FontWeight  x:Key="FontWeight.Header">Normal</FontWeight>
+    <FontWeight  x:Key="FontWeight.Heading">Bold</FontWeight>
+    <FontWeight  x:Key="FontWeight.ImportantButton">Bold</FontWeight>
 </ResourceDictionary>
