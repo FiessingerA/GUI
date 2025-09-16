@@ -33,14 +33,14 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbIODevice" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" SelectionChanged="IODevices_SelectionChanged" >
+        <ComboBox x:Name="cbIODevice" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IODevices_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:IOManager}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
             </ComboBox.Resources>
         </ComboBox>
-        <ComboBox x:Name="cbIOGroup" Grid.Row="1" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" SelectionChanged="IOGroups_SelectionChanged" />
+        <ComboBox x:Name="cbIOGroup" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IOGroups_SelectionChanged" />
 
         <custom:TranslatedLabel TranslationKey="[$IO_DEVICE]:" Grid.Column="0" Grid.Row="0" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$IO_GROUP]:" Grid.Column="0" Grid.Row="1" Style="{StaticResource NormalLabel}"/>

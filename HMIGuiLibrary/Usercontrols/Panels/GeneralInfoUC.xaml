@@ -44,6 +44,6 @@
         <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="2" Margin="2" SelectionChanged="List_SelectionChanged"/>
+        <ComboBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="List_SelectionChanged"/>
     </Grid>
 </UserControl>

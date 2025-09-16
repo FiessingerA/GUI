@@ -57,7 +57,7 @@
         <PasswordBox x:Name="tbPassword" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
         <PasswordBox x:Name="tbPasswordConfirmed" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="4" Grid.Column="2" Margin="2" >
+        <ComboBox x:Name="cbRole" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>

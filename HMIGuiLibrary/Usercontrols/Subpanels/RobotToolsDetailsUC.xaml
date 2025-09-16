@@ -53,7 +53,7 @@
 
         <Separator Grid.Row="4" Grid.ColumnSpan="5" Margin="0"  HorizontalAlignment="Stretch" />
 
-        <ComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="2"  Margin="2" SelectionChanged="PreviewToolList_SelectionChanged" >
+        <ComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="PreviewToolList_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>

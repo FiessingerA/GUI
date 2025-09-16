@@ -31,7 +31,7 @@
 
         <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRID_CELLS]" Grid.Row="0" Grid.Column="2" MinWidth="150" Style="{StaticResource NormalButton}" Click="btnSetAllGridCells_Click"/>
 
-        <ComboBox x:Name="cmbGridLayer" Grid.Row="0" Grid.Column="0" Margin="2" SelectionChanged="cmbGridLayer_SelectionChanged">
+        <ComboBox x:Name="cmbGridLayer" Grid.Row="0" Grid.Column="0" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbGridLayer_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:GridLayer}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>

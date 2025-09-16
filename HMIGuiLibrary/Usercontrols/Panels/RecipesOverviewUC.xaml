@@ -38,7 +38,7 @@
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbListRecipeSchemas" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="5" Margin="2" SelectionChanged="ListRecipeSchemas_SelectionChanged">
+        <ComboBox x:Name="cbListRecipeSchemas" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="5" Style="{StaticResource NormalComboBox}" SelectionChanged="ListRecipeSchemas_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:RecipeSchema}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -46,7 +46,7 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <ComboBox x:Name="cbListRecipes" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5" Margin="2" SelectionChanged="ListRecipes_SelectionChanged">
+        <ComboBox x:Name="cbListRecipes" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5" Style="{StaticResource NormalComboBox}" SelectionChanged="ListRecipes_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Recipe}">
                     <TextBlock Text="{Binding Path=Name}"/>

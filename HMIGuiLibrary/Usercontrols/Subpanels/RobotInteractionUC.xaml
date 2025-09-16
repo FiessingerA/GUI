@@ -31,7 +31,7 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged">
+        <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbRobotController_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:RobotController}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
