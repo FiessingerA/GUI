@@ -27,11 +27,18 @@
 
     <Color x:Key="Colors.NormalColoredControl.Background">White</Color>
     <Color x:Key="Colors.NormalColoredControl.Foreground">Black</Color>
-    <Color x:Key="Colors.NormalColoredControl.Border">#FF888888</Color>
+    <Color x:Key="Colors.NormalColoredControl.Border">#888888</Color>
 
-    <Color x:Key="Colors.NormalButton.Background">#DDDDDD</Color>
-    <Color x:Key="Colors.NormalButton.Foreground">Black</Color>
-    <Color x:Key="Colors.NormalButton.Border">#FF888888</Color>
+    <Color x:Key="Colors.NormalButton.Static.Background">#DDDDDD</Color>
+    <Color x:Key="Colors.NormalButton.Static.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalButton.Static.Border">#888888</Color>
+    <Color x:Key="Colors.NormalButton.MouseOver.Background">#BEE6FD</Color>
+    <Color x:Key="Colors.NormalButton.MouseOver.Border">#3C7FB1</Color>
+    <Color x:Key="Colors.NormalButton.Pressed.Background">#C4E5F6</Color>
+    <Color x:Key="Colors.NormalButton.Pressed.Border">#2C628B</Color>
+    <Color x:Key="Colors.NormalButton.Disabled.Background">#F4F4F4</Color>
+    <Color x:Key="Colors.NormalButton.Disabled.Foreground">#838383</Color>
+    <Color x:Key="Colors.NormalButton.Disabled.Border">#ADB2B5</Color>
 
     <Color x:Key="Colors.NormalDigitalIO.Unchecked.Background">#B1B1B1</Color>
     <Color x:Key="Colors.NormalDigitalIO.Unchecked.Foreground">Black</Color>
@@ -68,9 +75,16 @@
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Foreground" Color="{StaticResource Colors.NormalColoredControl.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Border" Color="{StaticResource Colors.NormalColoredControl.Border}" />
     
-    <SolidColorBrush x:Key="Brushes.NormalButton.Background" Color="{StaticResource Colors.NormalButton.Background}" />
-    <SolidColorBrush x:Key="Brushes.NormalButton.Foreground" Color="{StaticResource Colors.NormalButton.Foreground}" />
-    <SolidColorBrush x:Key="Brushes.NormalButton.Border" Color="{StaticResource Colors.NormalButton.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Static.Background" Color="{StaticResource Colors.NormalButton.Static.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Static.Foreground" Color="{StaticResource Colors.NormalButton.Static.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Static.Border" Color="{StaticResource Colors.NormalButton.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.MouseOver.Background" Color="{StaticResource Colors.NormalButton.MouseOver.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.MouseOver.Border" Color="{StaticResource Colors.NormalButton.MouseOver.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Pressed.Background" Color="{StaticResource Colors.NormalButton.Pressed.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Pressed.Border" Color="{StaticResource Colors.NormalButton.Pressed.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Background" Color="{StaticResource Colors.NormalButton.Disabled.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Foreground" Color="{StaticResource Colors.NormalButton.Disabled.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Border" Color="{StaticResource Colors.NormalButton.Disabled.Border}" />
 
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Background" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Foreground}" />
