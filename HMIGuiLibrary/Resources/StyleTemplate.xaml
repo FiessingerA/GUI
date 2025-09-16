@@ -40,6 +40,27 @@
     <Color x:Key="Colors.NormalButton.Disabled.Foreground">#838383</Color>
     <Color x:Key="Colors.NormalButton.Disabled.Border">#ADB2B5</Color>
 
+    <Color x:Key="Colors.NormalOptionMark.Static.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalOptionMark.Static.Border">#707070</Color>
+    <Color x:Key="Colors.NormalOptionMark.Static.Glyph.Selected">#00AC00</Color>
+    <Color x:Key="Colors.NormalOptionMark.Static.Glyph.Unselected">#AC0000</Color>
+    <Color x:Key="Colors.NormalOptionMark.Static.Glyph">#212121</Color>
+    <Color x:Key="Colors.NormalOptionMark.MouseOver.Background">#F3F9FF</Color>
+    <Color x:Key="Colors.NormalOptionMark.MouseOver.Border">#5593FF</Color>
+    <Color x:Key="Colors.NormalOptionMark.MouseOver.Glyph.Selected">#00AC00</Color>
+    <Color x:Key="Colors.NormalOptionMark.MouseOver.Glyph.Unselected">#AC0000</Color>
+    <Color x:Key="Colors.NormalOptionMark.MouseOver.Glyph">#212121</Color>
+    <Color x:Key="Colors.NormalOptionMark.Pressed.Background">#D9ECFF</Color>
+    <Color x:Key="Colors.NormalOptionMark.Pressed.Border">#3C77DD</Color>
+    <Color x:Key="Colors.NormalOptionMark.Pressed.Glyph.Selected">#00AC00</Color>
+    <Color x:Key="Colors.NormalOptionMark.Pressed.Glyph.Unselected">#AC0000</Color>
+    <Color x:Key="Colors.NormalOptionMark.Pressed.Glyph">#212121</Color>
+    <Color x:Key="Colors.NormalOptionMark.Disabled.Background">#E6E6E6</Color>
+    <Color x:Key="Colors.NormalOptionMark.Disabled.Border">#BCBCBC</Color>
+    <Color x:Key="Colors.NormalOptionMark.Disabled.Glyph.Selected">#707070</Color>
+    <Color x:Key="Colors.NormalOptionMark.Disabled.Glyph.Unselected">#707070</Color>
+    <Color x:Key="Colors.NormalOptionMark.Disabled.Glyph">#707070</Color>
+
     <Color x:Key="Colors.NormalDigitalIO.Unchecked.Background">#B1B1B1</Color>
     <Color x:Key="Colors.NormalDigitalIO.Unchecked.Foreground">Black</Color>
     <Color x:Key="Colors.NormalDigitalIO.Checked.Background">#DDDDDD</Color>
@@ -85,6 +106,27 @@
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Background" Color="{StaticResource Colors.NormalButton.Disabled.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Foreground" Color="{StaticResource Colors.NormalButton.Disabled.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Border" Color="{StaticResource Colors.NormalButton.Disabled.Border}" />
+
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Background" Color="{StaticResource Colors.NormalOptionMark.Static.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Border" Color="{StaticResource Colors.NormalOptionMark.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Glyph.Selected" Color="{StaticResource Colors.NormalOptionMark.Static.Glyph.Selected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Glyph.Unselected" Color="{StaticResource Colors.NormalOptionMark.Static.Glyph.Unselected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Glyph" Color="{StaticResource Colors.NormalOptionMark.Static.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.MouseOver.Background" Color="{StaticResource Colors.NormalOptionMark.MouseOver.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.MouseOver.Border" Color="{StaticResource Colors.NormalOptionMark.MouseOver.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.MouseOver.Glyph.Selected" Color="{StaticResource Colors.NormalOptionMark.MouseOver.Glyph.Selected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.MouseOver.Glyph.Unselected" Color="{StaticResource Colors.NormalOptionMark.MouseOver.Glyph.Unselected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.MouseOver.Glyph" Color="{StaticResource Colors.NormalOptionMark.MouseOver.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Pressed.Background" Color="{StaticResource Colors.NormalOptionMark.Pressed.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Pressed.Border" Color="{StaticResource Colors.NormalOptionMark.Pressed.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Pressed.Glyph.Selected" Color="{StaticResource Colors.NormalOptionMark.Pressed.Glyph.Selected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Pressed.Glyph.Unselected" Color="{StaticResource Colors.NormalOptionMark.Pressed.Glyph.Unselected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Pressed.Glyph" Color="{StaticResource Colors.NormalOptionMark.Pressed.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Background" Color="{StaticResource Colors.NormalOptionMark.Disabled.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Border" Color="{StaticResource Colors.NormalOptionMark.Disabled.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Glyph.Selected" Color="{StaticResource Colors.NormalOptionMark.Disabled.Glyph.Selected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Glyph.Unselected" Color="{StaticResource Colors.NormalOptionMark.Disabled.Glyph.Unselected}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Glyph" Color="{StaticResource Colors.NormalOptionMark.Disabled.Glyph}" />
 
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Background" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Foreground}" />
