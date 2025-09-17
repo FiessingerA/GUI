@@ -33,8 +33,8 @@
         </Grid.RowDefinitions>
 
         <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$Robot]:" Style="{StaticResource NormalLabel}"/>
-        
-        <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="1" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged">
+
+        <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="1" Margin="2" Style="{StaticResource NormalComboBox}" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:RobotController}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>

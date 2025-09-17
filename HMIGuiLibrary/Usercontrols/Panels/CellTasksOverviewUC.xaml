@@ -42,7 +42,7 @@
             <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <ListBox x:Name="lbList" Grid.Row="1" Grid.Column="1" Grid.RowSpan="8" Margin="2" SelectionChanged="List_SelectionChanged" >
+        <ListBox x:Name="lbList" Grid.Row="1" Grid.Column="1" Grid.RowSpan="8" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
             <ListBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:CellTask}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>

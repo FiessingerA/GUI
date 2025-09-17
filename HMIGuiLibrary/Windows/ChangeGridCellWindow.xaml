@@ -56,7 +56,7 @@
         <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Margin="2" VerticalContentAlignment="Center">
+        <ComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:GridCell}">
                     <TextBlock Text="{Binding Path=CellStateText}"/>
@@ -66,7 +66,7 @@
 
         <TextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
 
-        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBox}"/>
+        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
 
         <Grid Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>

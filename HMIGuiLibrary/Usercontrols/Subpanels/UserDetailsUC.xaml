@@ -39,7 +39,7 @@
 
         <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="2" Grid.Column="1" Margin="2" SelectionChanged="cbRole_SelectionChanged" >
+        <ComboBox x:Name="cbRole" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>

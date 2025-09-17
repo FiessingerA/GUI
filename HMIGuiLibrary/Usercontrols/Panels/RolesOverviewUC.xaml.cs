@@ -113,7 +113,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             AddToGrid(gGrid, rect, row, column);
 
             CheckBox checkbox = new CheckBox();
-            checkbox.Style = StylingHelper.GetStyle("NormalCheckBox");
+            checkbox.Style = StylingHelper.GetStyle("NormalCheckBoxTwoStatesVisual");
             checkbox.IsChecked = role.CheckGranted(permission);
             checkbox.Tag = role.Id + " " + permission.ToString();
             checkbox.Margin = new Thickness(2);

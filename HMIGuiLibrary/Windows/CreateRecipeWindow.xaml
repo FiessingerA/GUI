@@ -51,7 +51,7 @@
         <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
         <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource MultilineTextBox}" />
 
-        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" SelectionChanged="cbSchema_SelectionChanged" />
+        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" />
 
         <custom:TranslatedButton TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnParametersReset_Click" />
 

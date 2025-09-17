@@ -31,21 +31,21 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbShoulder" Grid.Row="0" Grid.Column="1" Margin="2">
+        <ComboBox x:Name="cbShoulder" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
                     <TextBlock Text="{Binding Path=ConfigStateText}"/>
                 </DataTemplate>
             </ComboBox.Resources>
         </ComboBox>
-        <ComboBox x:Name="cbEllbow" Grid.Row="0" Grid.Column="3" Margin="2">
+        <ComboBox x:Name="cbEllbow" Grid.Row="0" Grid.Column="3" Style="{StaticResource NormalComboBox}">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
                     <TextBlock Text="{Binding Path=ConfigStateText}"/>
                 </DataTemplate>
             </ComboBox.Resources>
         </ComboBox>
-        <ComboBox x:Name="cbWrist" Grid.Row="0" Grid.Column="5" Margin="2">
+        <ComboBox x:Name="cbWrist" Grid.Row="0" Grid.Column="5" Style="{StaticResource NormalComboBox}">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
                     <TextBlock Text="{Binding Path=ConfigStateText}"/>
