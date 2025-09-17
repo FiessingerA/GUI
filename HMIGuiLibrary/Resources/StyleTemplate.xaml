@@ -49,6 +49,35 @@
     <Color x:Key="Colors.NormalButton.Disabled.Foreground">#838383</Color>
     <Color x:Key="Colors.NormalButton.Disabled.Border">#ADB2B5</Color>
 
+    <Color x:Key="Colors.NormalComboBox.Static.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalComboBox.Static.Border">#ACACAC</Color>
+    <Color x:Key="Colors.NormalComboBox.Static.Glyph">#606060</Color>
+    <Color x:Key="Colors.NormalComboBox.Static.Editable.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalComboBox.Static.Editable.Border">#ABADB3</Color>
+    <Color x:Key="Colors.NormalComboBox.Static.Editable.Button.Background">Transparent</Color>
+    <Color x:Key="Colors.NormalComboBox.Static.Editable.Button.Border">Transparent</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Background">#ECF4FC</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Border">#7EB4EA</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Glyph">#000000</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Editable.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Editable.Border">#7EB4EA</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Editable.Button.Background">#EBF4FC</Color>
+    <Color x:Key="Colors.NormalComboBox.MouseOver.Editable.Button.Border">#7EB4EA</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Background">#DAECFC</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Border">#569DE5</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Glyph">#000000</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Editable.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Editable.Border">#569DE5</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Editable.Button.Background">#DAEBFC</Color>
+    <Color x:Key="Colors.NormalComboBox.Pressed.Editable.Button.Border">#569DE5</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Background">#F0F0F0</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Border">#D9D9D9</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Glyph">#BFBFBF</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Editable.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Editable.Border">#BFBFBF</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Editable.Button.Background">Transparent</Color>
+    <Color x:Key="Colors.NormalComboBox.Disabled.Editable.Button.Border">Transparent</Color>
+
     <Color x:Key="Colors.NormalOptionMark.Static.Background">#FFFFFF</Color>
     <Color x:Key="Colors.NormalOptionMark.Static.Border">#707070</Color>
     <Color x:Key="Colors.NormalOptionMark.Static.Glyph.Selected">#00AC00</Color>
@@ -124,6 +153,35 @@
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Background" Color="{StaticResource Colors.NormalButton.Disabled.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Foreground" Color="{StaticResource Colors.NormalButton.Disabled.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Border" Color="{StaticResource Colors.NormalButton.Disabled.Border}" />
+
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Background" Color="{StaticResource Colors.NormalComboBox.Static.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Border" Color="{StaticResource Colors.NormalComboBox.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Glyph" Color="{StaticResource Colors.NormalComboBox.Static.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Editable.Background" Color="{StaticResource Colors.NormalComboBox.Static.Editable.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Editable.Border" Color="{StaticResource Colors.NormalComboBox.Static.Editable.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Editable.Button.Background" Color="{StaticResource Colors.NormalComboBox.Static.Editable.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Editable.Button.Border" Color="{StaticResource Colors.NormalComboBox.Static.Editable.Button.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Background" Color="{StaticResource Colors.NormalComboBox.MouseOver.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Border" Color="{StaticResource Colors.NormalComboBox.MouseOver.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Glyph" Color="{StaticResource Colors.NormalComboBox.MouseOver.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Editable.Background" Color="{StaticResource Colors.NormalComboBox.MouseOver.Editable.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Editable.Border" Color="{StaticResource Colors.NormalComboBox.MouseOver.Editable.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Editable.Button.Background" Color="{StaticResource Colors.NormalComboBox.MouseOver.Editable.Button.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.MouseOver.Editable.Button.Border" Color="{StaticResource Colors.NormalComboBox.MouseOver.Editable.Button.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Background" Color="{StaticResource Colors.NormalComboBox.Pressed.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Border" Color="{StaticResource Colors.NormalComboBox.Pressed.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Glyph" Color="{StaticResource Colors.NormalComboBox.Pressed.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Editable.Background" Color="{StaticResource Colors.NormalComboBox.Pressed.Editable.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Editable.Border" Color="{StaticResource Colors.NormalComboBox.Pressed.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Editable.Button.Background" Color="{StaticResource Colors.NormalComboBox.Pressed.Editable.Button.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Pressed.Editable.Button.Border" Color="{StaticResource Colors.NormalComboBox.Pressed.Editable.Button.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Background" Color="{StaticResource Colors.NormalComboBox.Disabled.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Border" Color="{StaticResource Colors.NormalComboBox.Disabled.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Glyph" Color="{StaticResource Colors.NormalComboBox.Disabled.Glyph}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Editable.Background" Color="{StaticResource Colors.NormalComboBox.Disabled.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Editable.Border" Color="{StaticResource Colors.NormalComboBox.Disabled.Editable.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Editable.Button.Background" Color="{StaticResource Colors.NormalComboBox.Disabled.Editable.Button.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBox.Disabled.Editable.Button.Border" Color="{StaticResource Colors.NormalComboBox.Disabled.Editable.Button.Border}" />
 
     <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Background" Color="{StaticResource Colors.NormalOptionMark.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Border" Color="{StaticResource Colors.NormalOptionMark.Static.Border}" />
