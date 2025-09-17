@@ -4,11 +4,63 @@
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:elem="clr-namespace:HMIGuiLibrary.Elements"
     xmlns:local="clr-namespace:HMIGuiLibrary.Customcontrols"
-    xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit">
+    xmlns:themes="clr-namespace:HMIGuiLibrary.Themes"
+    xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:wpfext_prim="clr-namespace:Xceed.Wpf.Toolkit.Primitives;assembly=Xceed.Wpf.Toolkit">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/HMIGuiLibrary;component/Resources/StyleTemplate.xaml" />
     </ResourceDictionary.MergedDictionaries>
+
+    <Geometry x:Key="CheckmarkGeometry">F1 M19.95 2.4467L9.3966 18.1967L9.0433 18.1967L0 10.3866L2.5533 7.0433L8.51 12.1767L16.6666 0L19.95 2.4467Z</Geometry>
+    <Geometry x:Key="CheckmarkGeometryBig">F1 M19.95 2.4467L9.3966 18.1967L9.0433 18.1967L0 10.3866L2.5533 7.0433L8.51 12.1767L16.6666 0L19.95 2.4467Z</Geometry>
+    <Geometry x:Key="CrossGeometry">M1 7.75L2.25 9L5 6.25L7.75 9L9 7.75L6.25 5L9 2.25L7.75 1L5 3.75L2.25 1L1 2.25L3.75 5Z</Geometry>
+    <Geometry x:Key="CrossGeometryBig">F1 M2 15.5L4.5 18L10 12.5L15.5 18L18 15.5L12.5 10L18 4.5L15.5 2L10 7.5L4.5 2L2 4.5L7.5 10Z</Geometry>
+    <Geometry x:Key="UpArrowGeometry">M0,5 L4.5,.5 9,5 6,5 z</Geometry>
+    <Geometry x:Key="DownArrowGeometry">M0,0 L9,0 4.5,4.5 z</Geometry>
+
+    <DataTemplate x:Key="IncreaseGlyphNormalKey">
+        <Path Width="9"
+            Height="5"
+            Data="{StaticResource UpArrowGeometry}"
+            Fill="{StaticResource Brushes.TextBox.Static.Glyph}"
+            SnapsToDevicePixels="True"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Focusable="False" />
+    </DataTemplate>
+    <DataTemplate x:Key="IncreaseGlyphDisabledKey">
+        <Path Width="9"
+            Height="5"
+            Data="{StaticResource UpArrowGeometry}"
+            Fill="{StaticResource Brushes.TextBox.Disabled.Glyph}"
+            SnapsToDevicePixels="True"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Focusable="False" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="DecreaseGlyphNormalKey">
+        <Path Width="9"
+            Height="5"
+            Data="{StaticResource DownArrowGeometry}"
+            Fill="{StaticResource Brushes.TextBox.Static.Glyph}"
+            SnapsToDevicePixels="True"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Focusable="False" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="DecreaseGlyphDisabledKey">
+        <Path Width="9"
+            Height="5"
+            Data="{StaticResource DownArrowGeometry}"
+            Fill="{StaticResource Brushes.TextBox.Disabled.Glyph}"
+            SnapsToDevicePixels="True"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Focusable="False" />
+    </DataTemplate>
 
     <Style x:Key="FocusVisual">
         <Setter Property="Control.Template">
@@ -29,6 +81,10 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <DataTemplate x:Key="DefaultWatermarkTemplate">
+        <ContentControl Content="{Binding}" Foreground="{StaticResource Brushes.TextBox.Static.Watermark}" Focusable="False" Margin="0,0,3,0" />
+    </DataTemplate>
 
     <Style x:Key="NormalLabel" TargetType="Label">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
@@ -224,6 +280,193 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="RepeatButtonStyle" TargetType="{x:Type ButtonBase}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="1"/>
+        <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ButtonBase}">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding themes:ThemeProperties.CornerRadius}">
+                        <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Button.IsDefaulted" Value="true">
+                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.MouseOver.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.MouseOver.Border}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.Pressed.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Pressed.Border}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NormalButtonSpinner" TargetType="{x:Type wpfext:ButtonSpinner}">
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="SpinnerUpContentTemplate" Value="{StaticResource IncreaseGlyphNormalKey}" />
+        <Setter Property="SpinnerDownContentTemplate" Value="{StaticResource DecreaseGlyphNormalKey}" />
+        <Setter Property="SpinnerUpDisabledContentTemplate" Value="{StaticResource IncreaseGlyphDisabledKey}" />
+        <Setter Property="SpinnerDownDisabledContentTemplate" Value="{StaticResource DecreaseGlyphDisabledKey}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type wpfext:ButtonSpinner}">
+                    <Border x:Name="Border" SnapsToDevicePixels="True" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">  
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="firstContentColumn" Width="*" />
+                                <ColumnDefinition x:Name="secondContentColumn" Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter x:Name="contentPresenter" Focusable="False" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            <Grid x:Name="gridContent" Grid.Column="1" Width="{TemplateBinding SpinnerWidth}" Height="{TemplateBinding SpinnerHeight}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <RepeatButton x:Name="PART_IncreaseButton" Style="{StaticResource RepeatButtonStyle}" themes:ThemeProperties.CornerRadius="4,4,0,0" IsTabStop="{TemplateBinding IsTabStop}" ContentTemplate="{TemplateBinding SpinnerUpContentTemplate}"/>
+                                <RepeatButton x:Name="PART_DecreaseButton" Grid.Row="1" Style="{StaticResource RepeatButtonStyle}" themes:ThemeProperties.CornerRadius="0,0,4,4" IsTabStop="{TemplateBinding IsTabStop}" ContentTemplate="{TemplateBinding SpinnerDownContentTemplate}"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ShowSpinner" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="gridContent" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Disabled.Background}" />
+                        </Trigger>
+                        <Trigger SourceName="PART_IncreaseButton" Property="IsEnabled" Value="False">
+                            <Setter TargetName="PART_IncreaseButton" Property="ContentTemplate" Value="{Binding SpinnerUpDisabledContentTemplate, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Trigger>
+                        <Trigger SourceName="PART_DecreaseButton" Property="IsEnabled" Value="False">
+                            <Setter TargetName="PART_DecreaseButton" Property="ContentTemplate" Value="{Binding SpinnerDownDisabledContentTemplate, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Trigger>
+                        <Trigger Property="SpinnerLocation" Value="Left">
+                            <Setter TargetName="firstContentColumn" Property="Width" Value="Auto" />
+                            <Setter TargetName="secondContentColumn" Property="Width" Value="*" />
+                            <Setter TargetName="contentPresenter" Property="Grid.Column" Value="1" />
+                            <Setter TargetName="gridContent" Property="Grid.Column" Value="0" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NormalUpDown" TargetType="{x:Type wpfext_prim:InputBase}">
+        <Setter Property="Background" Value="{StaticResource Brushes.TextBox.Static.Background}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBox.Static.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource Brushes.TextBox.Static.Foreground}" />
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Right" />
+        <Setter Property="WatermarkTemplate" Value="{StaticResource DefaultWatermarkTemplate}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <wpfext:ButtonSpinner x:Name="PART_Spinner"
+                        IsTabStop="False"
+                        Background="{TemplateBinding Background}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch"
+                        AllowSpin="{Binding AllowSpin, RelativeSource={RelativeSource TemplatedParent}}"
+                        ShowSpinner="{Binding ShowButtonSpinner, RelativeSource={RelativeSource TemplatedParent}}"
+                        SpinnerLocation="{Binding ButtonSpinnerLocation, RelativeSource={RelativeSource TemplatedParent}}"
+                        SpinnerWidth="{Binding ButtonSpinnerWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                        SpinnerHeight="{Binding ButtonSpinnerHeight, RelativeSource={RelativeSource TemplatedParent}}"
+                        SpinnerUpContentTemplate="{Binding ButtonSpinnerUpContentTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource IncreaseGlyphNormalKey}}"
+                        SpinnerDownContentTemplate="{Binding ButtonSpinnerDownContentTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DecreaseGlyphNormalKey}}"
+                        SpinnerUpDisabledContentTemplate="{Binding ButtonSpinnerUpDisabledContentTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource IncreaseGlyphDisabledKey}}"
+                        SpinnerDownDisabledContentTemplate="{Binding ButtonSpinnerDownDisabledContentTemplate, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource DecreaseGlyphDisabledKey}}"
+                        Style="{StaticResource NormalButtonSpinner}">
+                        <wpfext:WatermarkTextBox x:Name="PART_TextBox"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            CaretBrush="{Binding CaretBrush, RelativeSource={RelativeSource TemplatedParent}}" 
+                            ContextMenu="{TemplateBinding ContextMenu}"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            FontSize="{TemplateBinding FontSize}"
+                            FontStretch="{TemplateBinding FontStretch}"
+                            FontStyle="{TemplateBinding FontStyle}"
+                            FontWeight="{TemplateBinding FontWeight}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            IsUndoEnabled="{Binding IsUndoEnabled, RelativeSource={RelativeSource TemplatedParent}}"
+                            IsTabStop="True"
+                            MinWidth="20"
+                            AcceptsReturn="False"
+                            Padding="{TemplateBinding Padding}"
+                            AutoSelectBehavior="{Binding AutoSelectBehavior, RelativeSource={RelativeSource TemplatedParent}}"
+                            AutoMoveFocus="{Binding AutoMoveFocus, RelativeSource={RelativeSource TemplatedParent}}"
+                            TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
+                            TextWrapping="NoWrap"
+                            TabIndex="{TemplateBinding TabIndex}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"
+                            WatermarkTemplate="{Binding WatermarkTemplate, RelativeSource={RelativeSource TemplatedParent}}"
+                            MaxLength="{Binding MaxLength, RelativeSource={RelativeSource TemplatedParent}}">
+                        </wpfext:WatermarkTextBox>
+                    </wpfext:ButtonSpinner>
+                    <ControlTemplate.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" Value="False" />
+                                <Condition Binding="{Binding AllowTextInput, RelativeSource={RelativeSource Self}}" Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="IsReadOnly" Value="True" TargetName="PART_TextBox" />
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}" Value="True">
+                            <Setter Property="IsReadOnly" Value="True" TargetName="PART_TextBox" />
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.56"/>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="PART_TextBox" Property="FocusManager.FocusedElement" Value="{Binding ElementName=PART_TextBox}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NormalDoubleUpDown" TargetType="{x:Type wpfext:DoubleUpDown}" BasedOn="{StaticResource NormalUpDown}"/>
+
+    <Style x:Key="NormalIntegerUpDown" TargetType="{x:Type wpfext:IntegerUpDown}" BasedOn="{StaticResource NormalUpDown}"/>
+
     <Style x:Key="NormalRadioButton" TargetType="{x:Type RadioButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="Background" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
@@ -305,7 +548,7 @@
                         </Grid.ColumnDefinitions>
                         <Border x:Name="checkBoxBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="5">
                             <Grid x:Name="markGrid">
-                                <Path x:Name="optionMark" Data="F1 M19.95 2.4467L9.3966 18.1967L9.0433 18.1967L0 10.3866L2.5533 7.0433L8.51 12.1767L16.6666 0L19.95 2.4467Z" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Selected}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Path x:Name="optionMark" Data="{StaticResource CheckmarkGeometry}" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Selected}" Margin="2" Opacity="0" Stretch="None"/>
                                 <Rectangle x:Name="indeterminateMark" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph}" Margin="4" Opacity="0"/>
                             </Grid>
                         </Border>
@@ -370,8 +613,8 @@
                         </Grid.ColumnDefinitions>
                         <Border x:Name="checkBoxBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="5">
                             <Grid x:Name="markGrid">
-                                <Path x:Name="optionMark" Data="F1 M19.95 2.4467L9.3966 18.1967L9.0433 18.1967L0 10.3866L2.5533 7.0433L8.51 12.1767L16.6666 0L19.95 2.4467Z" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Selected}" Margin="2" Opacity="0" Stretch="None"/>
-                                <Path x:Name="negoptionMark" Data="F1 M2 15.5L4.5 18L10 12.5L15.5 18L18 15.5L12.5 10L18 4.5L15.5 2L10 7.5L4.5 2L2 4.5L7.5 10Z" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unselected}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Path x:Name="optionMark" Data="{StaticResource CheckmarkGeometryBig}" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Selected}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Path x:Name="negoptionMark" Data="{StaticResource CrossGeometryBig}" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unselected}" Margin="2" Opacity="0" Stretch="None"/>
                                 <Rectangle x:Name="indeterminateMark" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph}" Margin="4" Opacity="0"/>
                             </Grid>
                         </Border>
@@ -422,28 +665,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
-
-    <Style x:Key="NormalDoubleUpDown" TargetType="wpfext:DoubleUpDown">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Right"/>
-        <Setter Property="Margin" Value="2"/>
-    </Style>
-
-    <Style x:Key="NormalIntegerUpDown" TargetType="wpfext:IntegerUpDown">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalColoredControl.Background}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalColoredControl.Foreground}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalColoredControl.Border}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Right"/>
-        <Setter Property="Margin" Value="2"/>
     </Style>
 
     <Style x:Key="NormalButton" TargetType="{x:Type Button}">

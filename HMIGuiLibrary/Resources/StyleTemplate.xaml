@@ -31,9 +31,12 @@
 
     <Color x:Key="Colors.TextBox.Static.Background">White</Color>
     <Color x:Key="Colors.TextBox.Static.Foreground">Black</Color>
-    <Color x:Key="Colors.TextBox.Static.Border">#ABAdB3</Color>
+    <Color x:Key="Colors.TextBox.Static.Glyph">Black</Color>
+    <Color x:Key="Colors.TextBox.Static.Border">#ABADB3</Color>
+    <Color x:Key="Colors.TextBox.Static.Watermark">#808080</Color>
     <Color x:Key="Colors.TextBox.MouseOver.Border">#7EB4EA</Color>
     <Color x:Key="Colors.TextBox.Focus.Border">#569DE5</Color>
+    <Color x:Key="Colors.TextBox.Disabled.Glyph">#707070</Color>
 
     <Color x:Key="Colors.NormalButton.Static.Background">#DDDDDD</Color>
     <Color x:Key="Colors.NormalButton.Static.Foreground">Black</Color>
@@ -104,9 +107,12 @@
 
     <SolidColorBrush x:Key="Brushes.TextBox.Static.Background" Color="{StaticResource Colors.TextBox.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.TextBox.Static.Foreground" Color="{StaticResource Colors.TextBox.Static.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.TextBox.Static.Glyph" Color="{StaticResource Colors.TextBox.Static.Glyph}" />
     <SolidColorBrush x:Key="Brushes.TextBox.Static.Border" Color="{StaticResource Colors.TextBox.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.TextBox.Static.Watermark" Color="{StaticResource Colors.TextBox.Static.Watermark}" />
     <SolidColorBrush x:Key="Brushes.TextBox.MouseOver.Border" Color="{StaticResource Colors.TextBox.MouseOver.Border}" />
     <SolidColorBrush x:Key="Brushes.TextBox.Focus.Border" Color="{StaticResource Colors.TextBox.Focus.Border}" />
+    <SolidColorBrush x:Key="Brushes.TextBox.Disabled.Glyph" Color="{StaticResource Colors.TextBox.Disabled.Glyph}" />
 
     <SolidColorBrush x:Key="Brushes.NormalButton.Static.Background" Color="{StaticResource Colors.NormalButton.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Static.Foreground" Color="{StaticResource Colors.NormalButton.Static.Foreground}" />
