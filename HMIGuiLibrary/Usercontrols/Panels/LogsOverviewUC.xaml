@@ -35,7 +35,7 @@
 
         <custom:TranslatedLabel TranslationKey="[$KEEP_LINES]:" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
 
-        <custom:NumPadIntegerUpDownUC x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="2" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
+        <custom:NumPadIntegerUpDownUC x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="2" TranslationKey="[$KEEP_LINES]" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
         
         <ListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
 

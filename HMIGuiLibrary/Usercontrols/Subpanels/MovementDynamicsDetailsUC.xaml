@@ -76,15 +76,15 @@
             </Separator.LayoutTransform>
         </Separator>
 
-        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartMMpS"    Grid.Row="3" Grid.Column="1" Increment="1" Minimum="1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartDegpS"   Grid.Row="3" Grid.Column="3" Increment="1" Minimum="1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" Increment="1" Minimum="1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedPercent"     Grid.Row="3" Grid.Column="9" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudAccCartMMpS2"     Grid.Row="4" Grid.Column="1" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudAccJointsDegpS2"  Grid.Row="4" Grid.Column="6" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudAccPercent"       Grid.Row="4" Grid.Column="9" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingMM"       Grid.Row="6" Grid.Column="1" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingDeg"      Grid.Row="6" Grid.Column="3" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingPercent"  Grid.Row="6" Grid.Column="9" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartMMpS"    Grid.Row="3" Grid.Column="1" TranslationKey="[$TRANSLATORY_SPEED] (mm/s)" Increment="1" Minimum="1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartDegpS"   Grid.Row="3" Grid.Column="3" TranslationKey="[$ROTATORY_SPEED] (deg/s)" Increment="1" Minimum="1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedJointsDegpS" Grid.Row="3" Grid.Column="6" TranslationKey="[$SPEED] (deg/s)" Increment="1" Minimum="1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedPercent"     Grid.Row="3" Grid.Column="9" TranslationKey="[$SPEED] (%)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccCartMMpS2"     Grid.Row="4" Grid.Column="1" TranslationKey="[$ACCELERATION] (mm/s²)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccJointsDegpS2"  Grid.Row="4" Grid.Column="6" TranslationKey="[$ACCELERATION] (deg/s²)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccPercent"       Grid.Row="4" Grid.Column="9" TranslationKey="[$ACCELERATION] (%)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingMM"       Grid.Row="6" Grid.Column="1" TranslationKey="[$BLENDING] (mm)" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingDeg"      Grid.Row="6" Grid.Column="3" TranslationKey="[$BLENDING] (deg)" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingPercent"  Grid.Row="6" Grid.Column="9" TranslationKey="[$BLENDING] (%)" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1"/>
     </Grid>
 </UserControl>

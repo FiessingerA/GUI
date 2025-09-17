@@ -38,11 +38,11 @@
         <Label Grid.Row="1" Grid.Column="2" Content="RY (deg):" Style="{StaticResource NormalLabel}"/>
         <Label Grid.Row="1" Grid.Column="4" Content="RZ (deg):" Style="{StaticResource NormalLabel}"/>
 
-        <custom:NumPadDoubleUpDownUC x:Name="dudX" Grid.Row="0" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudY" Grid.Row="0" Grid.Column="3" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudZ" Grid.Row="0" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudRX" Grid.Row="1" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudRY" Grid.Row="1" Grid.Column="3" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudRZ" Grid.Row="1" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudX" Grid.Row="0" Grid.Column="1" TranslationKey="~X (mm)" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudY" Grid.Row="0" Grid.Column="3" TranslationKey="~Y (mm)" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudZ" Grid.Row="0" Grid.Column="5" TranslationKey="~Z (mm)" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudRX" Grid.Row="1" Grid.Column="1" TranslationKey="~RX (mm)" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudRY" Grid.Row="1" Grid.Column="3" TranslationKey="~RY (mm)" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudRZ" Grid.Row="1" Grid.Column="5" TranslationKey="~RZ (mm)" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
     </Grid>
 </UserControl>
