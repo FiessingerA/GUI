@@ -4,6 +4,7 @@ using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class GoalsOverviewUC : UserControl {
@@ -21,13 +22,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
                 window_watcher.LinkListToCollection(cbList, CellSetup.Goals, true);
             }
-
             ucDetails.SetEditable(false);
             ucDetails.SetFrom(null);
             btnEdit.IsEnabled = false;
+            svgbtnEdit.Fill = Brushes.Gray;
             btnApply.IsEnabled = false;
+            svgbtnApply.Fill = Brushes.Gray;
             btnCancel.IsEnabled = false;
-            chkVisible.IsEnabled = false;
+            svgbtnCancel.Fill = Brushes.Gray;
             cbList.SelectedIndex = -1;
         }
 
@@ -36,6 +38,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             cbList.IsEnabled = true;
             ucDetails.SetEditable(false);
             btnApply.IsEnabled = false;
+            svgbtnApply.Fill = Brushes.Gray;
             cbList.SelectedIndex = 0;
         }
 
@@ -44,8 +47,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 cbList.IsEnabled = false;
                 ucDetails.SetEditable(true);
                 btnEdit.IsEnabled = false;
+                svgbtnEdit.Fill = Brushes.Gray;
                 btnApply.IsEnabled = true;
+                svgbtnApply.Fill = Brushes.Black;
                 btnCancel.IsEnabled = true;
+                svgbtnCancel.Fill = Brushes.Black;
             }
         }
 
@@ -58,8 +64,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 CellSetup.SaveGoals();
             }
             btnEdit.IsEnabled = true;
+            svgbtnEdit.Fill = Brushes.Black;
             btnApply.IsEnabled = false;
+            svgbtnApply.Fill = Brushes.Gray;
             btnCancel.IsEnabled = false;
+            svgbtnCancel.Fill = Brushes.Gray;
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) {
@@ -69,28 +78,26 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 ucDetails.SetFrom(goal);
             }
             btnEdit.IsEnabled = true;
+            svgbtnEdit.Fill = Brushes.Black;
             btnApply.IsEnabled = false;
+            svgbtnApply.Fill = Brushes.Gray;
             btnCancel.IsEnabled = false;
+            svgbtnCancel.Fill = Brushes.Gray;
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbList.SelectedItem is CellGoal goal) {
                 ucDetails.SetFrom(goal);
-                chkVisible.IsChecked = goal.Visible;
                 btnEdit.IsEnabled = EditAllowed;
-                chkVisible.IsEnabled = true;
+                svgbtnEdit.Fill = EditAllowed ? Brushes.Black : Brushes.Gray;
             } else {
                 ucDetails.SetFrom(null);
                 btnEdit.IsEnabled = false;
+                svgbtnEdit.Fill = Brushes.Gray;
                 btnApply.IsEnabled = false;
+                svgbtnApply.Fill = Brushes.Gray;
                 btnCancel.IsEnabled = false;
-                chkVisible.IsEnabled = false;
-            }
-        }
-
-        private void Visible_Changed(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem is CellGoal goal) {
-                goal.Visible = chkVisible.IsChecked == true;
+                svgbtnCancel.Fill = Brushes.Gray;
             }
         }
     }

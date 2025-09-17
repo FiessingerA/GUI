@@ -31,6 +31,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (g != null) {
                 tbDisplayName.TranslationKey = g.DisplayName.Key;
                 tbId.Text = g.Id;
+                chkVisible.IsChecked = g.Visible;
 
                 if (g is CartesianCellGoal cg) {
                     rbPose.IsChecked = true;
@@ -65,6 +66,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             ucConfig.SetEditable(editable);
             ucJoints.SetEditable(editable);
             ucRobotInteraction.SetEditable(editable);
+            chkVisible.IsEnabled = editable;
         }
 
         public void SetTo(CellGoal? g) {
@@ -76,15 +78,16 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             } else if (g is JointsCellGoal jg) {
                 ucJoints.SetTo(jg.Joints);
             }
+            g.Visible = chkVisible.IsChecked == true;
         }
 
         private void GoalTypeChanged(object sender, RoutedEventArgs e) {
             if (ucPose != null && ucJoints != null) {
-                lblParentFrameHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+                lblParentFrameHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
                 cbParentFrame.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
                 ucPose.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
                 ucJoints.Visibility = rbJoints.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                ucConfig.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+                ucConfig.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
             }
         }
 
