@@ -51,8 +51,8 @@
         <custom:TranslatedLabel x:Name="lblParentFrameHeader" Grid.Row="5" Grid.Column="1" TranslationKey="[$PARENT_FRAME]:" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
-        
-        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="2" Grid.Row="1" Margin="2" HorizontalAlignment="Left" Style="{StaticResource NormalCheckBox}"/>
+
+        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="2" Grid.Row="1" Margin="2" HorizontalAlignment="Left" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
 
         <TextBox x:Name="tbId" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
         
