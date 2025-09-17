@@ -879,7 +879,8 @@
                                           ShowSpinner="{Binding ShowButtonSpinner, RelativeSource={RelativeSource TemplatedParent}}"
                                           SpinnerLocation="{Binding ButtonSpinnerLocation, RelativeSource={RelativeSource TemplatedParent}}"
                                           SpinnerWidth="{Binding ButtonSpinnerWidth, RelativeSource={RelativeSource TemplatedParent}}"
-                                          SpinnerHeight="{Binding ButtonSpinnerHeight, RelativeSource={RelativeSource TemplatedParent}}">
+                                          SpinnerHeight="{Binding ButtonSpinnerHeight, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Style="{StaticResource NormalButtonSpinner}">
                             <wpfext:WatermarkTextBox x:Name="PART_TextBox"
                                             BorderThickness="0"
                                             Background="{StaticResource Brushes.NormalColoredControl.Background}"
