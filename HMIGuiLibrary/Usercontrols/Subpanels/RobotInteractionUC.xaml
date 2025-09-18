@@ -19,8 +19,8 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="170"/>
-            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
+            <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -29,12 +29,12 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$Robot]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$ROBOT_INTERACTION]" Style="{StaticResource HeadingLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$ROBOT]:" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cbRobotController" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="1" Margin="2" Style="{StaticResource NormalComboBox}" VerticalContentAlignment="Center" SelectionChanged="cmbRobotController_SelectionChanged">
+        <ComboBox x:Name="cbRobotController" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbRobotController_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:RobotController}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -42,11 +42,11 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <custom:TranslatedButton x:Name="btnTakeCurrentPosition" TranslationKey="[$TEACH_CURRENT_TCP]" Grid.Row="0" Grid.Column="2" Margin="10 0 0 0" Style="{StaticResource NormalButton}" Click="btnTeachCurrentTCP_Click"/>
+        <custom:TranslatedButton x:Name="btnTakeCurrentPosition" TranslationKey="[$TEACH_CURRENT_TCP]" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnTeachCurrentTCP_Click"/>
 
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[Path]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$MOVEMENT_TYPE]:" Style="{StaticResource NormalLabel}"/>
 
-        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Margin="2">
+        <Grid Grid.Row="3" Grid.Column="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -56,17 +56,35 @@
             <custom:TranslatedRadioButton x:Name="rbMoveToPositionLin" TranslationKey="[$LINEAR]" Grid.Column="1" Style="{StaticResource NormalRadioButton}" Checked="MovementType_Changed" Unchecked="MovementType_Changed"/>
         </Grid>
 
-        <DockPanel Grid.Row="1" Grid.Column="0">
-            <custom:TranslatedLabel  TranslationKey="[$SPEED] (%):" Style="{StaticResource NormalLabel}"/>
-            <Label x:Name="lblSpeed" Style="{StaticResource NormalLabel}" Content="{Binding Value, ElementName=sldSpeed}"/>
-        </DockPanel>
-        
-        <DockPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
-            <Label Content="0" DockPanel.Dock="Left"/>
-            <Label Content="100" DockPanel.Dock="Right"/>
-            <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
-        </DockPanel>
+        <Grid Grid.Row="2" Grid.Column="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>                
+            </Grid.ColumnDefinitions>
+            
+            <custom:TranslatedLabel TranslationKey="[$SPEED]:" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
+            <Label x:Name="lblSpeed" Grid.Column="1" Content="{Binding Value, ElementName=sldSpeed}" Style="{StaticResource NormalLabel}"/>
+            <Label Content="%" Grid.Column="2" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+        </Grid>
 
-        <custom:MoveToButtonControl x:Name="btnMoveToGoal" TranslationKey="[$MOVE_TO_POSITION]" Grid.Row="2" Grid.Column="2" Margin="10 0 0 0"/>
+        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label Content="{Binding Minimum, ElementName=sldSpeed}" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
+            <Label Content="%" Grid.Column="1" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+            <Slider x:Name="sldSpeed" Grid.Column="2" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
+            <Label Content="{Binding Maximum, ElementName=sldSpeed}" Grid.Column="3" Style="{StaticResource NormalLabel}"/>
+            <Label Content="%" Grid.Column="4" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+        </Grid>
+
+        <custom:MoveToButtonControl x:Name="btnMoveToGoal" TranslationKey="[$MOVE_TO_POSITION]" Grid.Row="3" Grid.Column="2"/>
     </Grid>
 </UserControl>

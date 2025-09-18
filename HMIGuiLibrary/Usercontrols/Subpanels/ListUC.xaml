@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.ListUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="250"
+             Width="250">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="cbList" Grid.Row="0" Margin="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged"/>
+
+        <StackPanel Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Orientation="Horizontal">
+            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnNew" Height="60" Grid.Column="0" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnNew" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconAdd.svg"/>
+                    <custom:TranslatedLabel TranslationKey="[$CREATE]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="btnEdit" Height="60" Grid.Column="1" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnEdit" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconEdit.svg"/>
+                    <custom:TranslatedLabel TranslationKey="[$EDIT]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="btnDelete" Height="60" Grid.Column="2" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnDelete" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconTrash.svg"/>
+                    <custom:TranslatedLabel TranslationKey="[$DELETE]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnApply" Height="60" Grid.Column="0" Margin="2" Style="{StaticResource NormalButton}" Click="Apply_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnApply" Height="25" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" />
+                    <custom:TranslatedLabel TranslationKey="[$APPLY]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="btnCancel" Height="60" Grid.Column="1" Margin="2" Style="{StaticResource NormalButton}" Click="Cancel_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnCancel" Height="25" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg"/>
+                    <custom:TranslatedLabel TranslationKey="[$CANCEL]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>
