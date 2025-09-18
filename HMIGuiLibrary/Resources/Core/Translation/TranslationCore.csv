@@ -241,3 +241,5 @@
 "MOVEMENT_TYPE";"Movement type";"Bewegungsart"
 "ROBOT";"Robot";"Roboter"
 "DETAILS";"Details";"Details"
+"COORDINATES";"Coordinates";"Koordinaten"
+"ARM_CONFIG";"Arm configuration";"Armkonfiguration"

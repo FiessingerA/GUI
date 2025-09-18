@@ -84,8 +84,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void GoalTypeChanged(object sender, RoutedEventArgs e) {
             if (ucPose != null && ucJoints != null) {
-                lblParentFrameHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                cbParentFrame.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+                lblParentFrameHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                lblCartesianCoordinatesHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                lblArmConfigHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                lblJointCoordinatesHeader.Visibility = rbJoints.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                cbParentFrame.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
                 ucPose.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
                 ucJoints.Visibility = rbJoints.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
                 ucConfig.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;

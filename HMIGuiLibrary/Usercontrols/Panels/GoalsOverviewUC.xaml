@@ -9,7 +9,7 @@
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d"
-             d:DesignHeight="800" d:DesignWidth="1280">
+             d:DesignHeight="800" d:DesignWidth="1280" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -32,7 +32,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4">
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Margin="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="40"/>
                 <ColumnDefinition Width="*"/>
