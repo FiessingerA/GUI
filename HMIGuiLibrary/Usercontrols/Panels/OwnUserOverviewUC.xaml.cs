@@ -37,6 +37,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ChangeOwnUsername) || CellSetup.CheckGranted(e.NewRole, EPermission.ChangeOwnUserPassword);
             btnEdit.IsEnabled = EditAllowed;
+            btnEdit.Visibility = EditAllowed ? Visibility.Visible : Visibility.Hidden;
             btnApply.IsEnabled = false;
         }
 
@@ -48,6 +49,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     btnEdit.IsEnabled = false;
                     btnApply.IsEnabled = true;
                     btnCancel.IsEnabled = true;
+                    btnEdit.Visibility = Visibility.Hidden;
+                    btnApply.Visibility = Visibility.Visible;
+                    btnCancel.Visibility = Visibility.Visible;
                 }
             }
         }
@@ -62,6 +66,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnEdit.IsEnabled = EditAllowed;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
+            btnEdit.Visibility = EditAllowed ? Visibility.Visible : Visibility.Hidden;
+            btnApply.Visibility = Visibility.Hidden;
+            btnCancel.Visibility = Visibility.Hidden;
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) {
@@ -72,6 +79,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnEdit.IsEnabled = EditAllowed;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
+            btnEdit.Visibility = EditAllowed ? Visibility.Visible : Visibility.Hidden;
+            btnApply.Visibility = Visibility.Hidden;
+            btnCancel.Visibility = Visibility.Hidden;
         }
     }
 }

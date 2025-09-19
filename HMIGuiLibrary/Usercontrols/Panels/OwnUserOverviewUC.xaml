@@ -7,8 +7,9 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -20,24 +21,44 @@
     
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[%TAB_USER]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="1" Style="{StaticResource NormalButton}" Click="Edit_Click" />
-        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="1" Style="{StaticResource NormalButton}" Click="Apply_Click" />
-        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="1" Style="{StaticResource NormalButton}" Click="Cancel_Click" />
+        <Grid Grid.Row="0" Grid.Column="1" MinWidth="250">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnEdit" Height="60" Grid.Row="0" Grid.ColumnSpan="2" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnEdit" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconEdit.svg"/>
+                    <custom:TranslatedLabel TranslationKey="[$EDIT]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="btnApply" Height="60" Grid.Column="0" Margin="2" Style="{StaticResource NormalButton}" Visibility="Hidden" Click="Apply_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnApply" Height="25" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" />
+                    <custom:TranslatedLabel TranslationKey="[$APPLY]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="btnCancel" Height="60" Grid.Column="1" Margin="2" Style="{StaticResource NormalButton}" Visibility="Hidden" Click="Cancel_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <svgc:SvgIcon x:Name="svgbtnCancel" Height="25" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg"/>
+                    <custom:TranslatedLabel TranslationKey="[$CANCEL]" FontSize="16" Margin="-3 -4 0 0" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"/>
     </Grid>
 </UserControl>
