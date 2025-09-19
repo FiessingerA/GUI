@@ -5,20 +5,42 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <ScrollViewer Grid.Row="0" Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-            <Grid x:Name="gGrid"/>
-        </ScrollViewer>
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Margin="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <svgc:SvgIcon Grid.Column="0" Margin="0 5 0 5" Height="45" Stretch="Uniform" UriSource="/Resources/Core/Icons/TabIconRoles.svg"/>
+            <custom:TranslatedLabel Grid.Column="1" TranslationKey="[%TAB_ROLES]" Style="{StaticResource MajorHeadingLabel}"/>
+        </Grid>
+
+        <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Brushes.NormalListBox.Static.Background}" BorderBrush="{StaticResource Brushes.NormalListBox.Static.Border}" BorderThickness="1" SnapsToDevicePixels="True" CornerRadius="5">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="gGrid" Margin="2"/>
+            </ScrollViewer>
+        </Border>
     </Grid>
 
 </UserControl>
