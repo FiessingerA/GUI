@@ -19,8 +19,8 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
+            <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -28,18 +28,20 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$USERNAME]:" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$ROLE]:" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$GRANTED_PERMISSIONS]:" VerticalContentAlignment="Top" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$DETAILS]" Style="{StaticResource HeadingLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$USERNAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$ROLE]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" TranslationKey="[$GRANTED_PERMISSIONS]:" VerticalContentAlignment="Top" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbUsername" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+        <TextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
-        <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
+        <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
+        <ComboBox x:Name="cbRole" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -47,7 +49,7 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <ScrollViewer Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <ScrollViewer Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
             <ItemsControl x:Name="icGrantedPermissions">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
