@@ -1,5 +1,4 @@
 ﻿using HMIGuiLibrary.Elements;
-using HMIGuiLibrary.Usercontrols.Subpanels;
 using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
