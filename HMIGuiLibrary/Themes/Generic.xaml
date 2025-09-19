@@ -109,6 +109,33 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
     </Style>
 
+    <Style x:Key="NormalIconLabel" TargetType="{x:Type local:IconLabel}" BasedOn="{StaticResource NormalLabel}">
+        <Setter Property="IconColor" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
+        <Setter Property="IconHeight" Value="30"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:IconLabel}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <svgc:SvgIcon x:Name="icon" Grid.Column="0" Margin="0,5,0,5" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="7,0,0,0" TextElement.FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MajorHeadingIconLabel" TargetType="{x:Type local:IconLabel}" BasedOn="{StaticResource NormalIconLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.MajorHeading}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
+        <Setter Property="IconHeight" Value="45"/>
+        <Setter Property="Margin" Value="4"/>
+    </Style>
+
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
@@ -668,7 +695,7 @@
                 <ControlTemplate TargetType="{x:Type local:IconButton}">
                     <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}">
-                            <svgc:SvgIcon x:Name="SvgIcon" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <svgc:SvgIcon x:Name="icon" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <ContentPresenter x:Name="contentPresenter" TextElement.FontSize="{StaticResource FontSize.Small}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </StackPanel>
                     </Border>
@@ -683,7 +710,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="border" Property="Background" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
-                            <Setter TargetName="SvgIcon" Property="Fill" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
+                            <Setter TargetName="icon" Property="Fill" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
                             <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
                             <Setter TargetName="border" Property="TextElement.Foreground" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
                         </Trigger>
