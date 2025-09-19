@@ -30,7 +30,7 @@
             <ColumnDefinition Width="10"/>
         </Grid.ColumnDefinitions>
 
-        <ListBox x:Name="cbList" Grid.Row="0" Margin="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged"/>
+        <ListBox x:Name="lbList" Grid.Row="0" Margin="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged"/>
 
         <StackPanel Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Orientation="Horizontal">
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
@@ -43,7 +43,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button x:Name="btnNew" Height="60" Grid.Column="0" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
+            <Button x:Name="btnNew" Height="60" Grid.Column="0" Margin="2" Style="{StaticResource NormalButton}" Click="New_Click">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
                     <svgc:SvgIcon x:Name="svgbtnNew" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconAdd.svg"/>
                     <custom:TranslatedLabel TranslationKey="[$CREATE]" FontSize="16" Margin="-3 -4 0 0" />
@@ -57,7 +57,7 @@
                 </StackPanel>
             </Button>
 
-            <Button x:Name="btnDelete" Height="60" Grid.Column="2" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
+            <Button x:Name="btnDelete" Height="60" Grid.Column="2" Margin="2" Style="{StaticResource NormalButton}" Click="Delete_Click">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
                     <svgc:SvgIcon x:Name="svgbtnDelete" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconTrash.svg"/>
                     <custom:TranslatedLabel TranslationKey="[$DELETE]" FontSize="16" Margin="-3 -4 0 0" />

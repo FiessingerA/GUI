@@ -10,6 +10,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public delegate void SetDetailsEditable(bool editable);
     public delegate void ElementAction(object? element);
     public delegate bool ElementRequest(object element);
+    public delegate void NewElementRequest();
 
     public partial class ListUC : UserControl {
 
@@ -21,6 +22,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public bool ShowDelete {
             get { return (bool)GetValue(ShowDeleteProperty); }
             set { SetValue(ShowDeleteProperty, value); }
+        }
+
+        public object? SelectedItem {
+            get { return lbList.SelectedItem; }
+            set {
+                lbList.SelectedItem = value;
+                UpdateSelectedListSelection();
+            }
         }
 
         public static readonly DependencyProperty ShowNewProperty = DependencyProperty.Register("ShowNew", typeof(bool), typeof(ListUC), new PropertyMetadata(true, OnShowNewChanged));
@@ -48,14 +57,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public ElementRequest? CallbackIsElementOfType { get; set; } = null;
         public ElementRequest? CallbackCanDeleteElement { get; set; } = null;
         public ElementRequest? CallbackRequestDeleteElement { get; set; } = null;
+        public NewElementRequest? CallbackRequestNewElement { get; set; } = null;
 
         public ListUC() {
             InitializeComponent();
         }
 
-        public void ConfigureList<T>(ObservableCollection<T> collection) {
+        public void ConfigureList<T>(ObservableCollection<T> collection, bool evaluate_licence_for_list) {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
-            window_watcher.LinkListToCollection(cbList, collection, true);
+            window_watcher.LinkListToCollection(lbList, collection, evaluate_licence_for_list);
 
             CallbackSetDetailsEditable?.Invoke(false);
             CallbackSetElementFrom?.Invoke(null);
@@ -64,20 +74,24 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             btnDelete.IsEnabled = false;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
-            cbList.SelectedIndex = 0;
+            lbList.SelectedIndex = 0;
         }
 
         public void UserRoleChanged() {
             btnNew.IsEnabled = CreateAllowed;
-            cbList.IsEnabled = true;
+            lbList.IsEnabled = true;
             CallbackSetDetailsEditable?.Invoke(false);
             btnApply.IsEnabled = false;
         }
 
+        private void New_Click(object sender, RoutedEventArgs e) {
+            CallbackRequestNewElement?.Invoke();
+        }
+
         private void Edit_Click(object sender, RoutedEventArgs e) {
             if (CellSetup.LicenceCheckLazy(true)) {
-                if (cbList.SelectedItem != null) {
-                    cbList.IsEnabled = false;
+                if (lbList.SelectedItem != null) {
+                    lbList.IsEnabled = false;
                     CallbackSetDetailsEditable?.Invoke(true);
                     btnNew.IsEnabled = false;
                     btnEdit.IsEnabled = false;
@@ -88,13 +102,23 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
+        private void Delete_Click(object sender, RoutedEventArgs e) {
+            if (lbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(lbList.SelectedItem))) {
+                if (CallbackRequestDeleteElement != null && CallbackRequestDeleteElement.Invoke(lbList.SelectedItem)) {
+                    lbList.SelectedIndex = 0;
+                    btnEdit.IsEnabled = false;
+                    btnDelete.IsEnabled = false;
+                }
+            }
+        }
+
         private void Apply_Click(object sender, RoutedEventArgs e) {
-            cbList.IsEnabled = true;
+            lbList.IsEnabled = true;
             CallbackSetDetailsEditable?.Invoke(false);
-            if (cbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(cbList.SelectedItem))) {
-                CallbackSetElementTo?.Invoke(cbList.SelectedItem);
-                CallbackSetElementFrom?.Invoke(cbList.SelectedItem);
-                btnDelete.IsEnabled = DeleteAllowed && (CallbackCanDeleteElement == null || CallbackCanDeleteElement.Invoke(cbList.SelectedItem));
+            if (lbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(lbList.SelectedItem))) {
+                CallbackSetElementTo?.Invoke(lbList.SelectedItem);
+                CallbackSetElementFrom?.Invoke(lbList.SelectedItem);
+                btnDelete.IsEnabled = DeleteAllowed && (CallbackCanDeleteElement == null || CallbackCanDeleteElement.Invoke(lbList.SelectedItem));
             }
             btnNew.IsEnabled = CreateAllowed;
             btnEdit.IsEnabled = EditAllowed;
@@ -103,11 +127,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) {
-            cbList.IsEnabled = true;
+            lbList.IsEnabled = true;
             CallbackSetDetailsEditable?.Invoke(false);
-            if (cbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(cbList.SelectedItem))) {
-                CallbackSetElementFrom?.Invoke(cbList.SelectedItem);
-                btnDelete.IsEnabled = DeleteAllowed && (CallbackCanDeleteElement == null || CallbackCanDeleteElement.Invoke(cbList.SelectedItem));
+            if (lbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(lbList.SelectedItem))) {
+                CallbackSetElementFrom?.Invoke(lbList.SelectedItem);
+                btnDelete.IsEnabled = DeleteAllowed && (CallbackCanDeleteElement == null || CallbackCanDeleteElement.Invoke(lbList.SelectedItem));
             }
             btnNew.IsEnabled = CreateAllowed;
             btnEdit.IsEnabled = EditAllowed;
@@ -116,10 +140,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(cbList.SelectedItem))) {
-                CallbackSetElementFrom?.Invoke(cbList.SelectedItem);
+            UpdateSelectedListSelection();
+        }
+
+        private void UpdateSelectedListSelection() {
+            if (lbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(lbList.SelectedItem))) {
+                CallbackSetElementFrom?.Invoke(lbList.SelectedItem);
                 btnEdit.IsEnabled = EditAllowed;
-                btnDelete.IsEnabled = DeleteAllowed && (CallbackCanDeleteElement == null || CallbackCanDeleteElement.Invoke(cbList.SelectedItem));
+                btnDelete.IsEnabled = DeleteAllowed && (CallbackCanDeleteElement == null || CallbackCanDeleteElement.Invoke(lbList.SelectedItem));
             } else {
                 CallbackSetElementFrom?.Invoke(null);
                 btnNew.IsEnabled = CreateAllowed;
@@ -127,15 +155,6 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 btnDelete.IsEnabled = false;
                 btnApply.IsEnabled = false;
                 btnCancel.IsEnabled = false;
-            }
-        }
-
-        private void Delete_Click(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem != null && (CallbackIsElementOfType == null || CallbackIsElementOfType.Invoke(cbList.SelectedItem))) {
-                if (CallbackRequestDeleteElement != null && CallbackRequestDeleteElement.Invoke(cbList.SelectedItem)){
-                    btnEdit.IsEnabled = false;
-                    btnDelete.IsEnabled = false;
-                }
             }
         }
     }
