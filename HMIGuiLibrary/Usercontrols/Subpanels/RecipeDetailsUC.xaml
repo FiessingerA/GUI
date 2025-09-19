@@ -19,31 +19,28 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$NAME]:" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$SCHEMA]:" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARAMETERS]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$DETAILS]" Style="{StaticResource HeadingLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$SCHEMA]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$PARAMETERS]:" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
-        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource MultilineTextBox}" />
+        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
+        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource MultilineTextBox}" />
 
-        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" >
+        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:RecipeSchema}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -51,6 +48,13 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <custom:TranslatedButton x:Name="btnParametersReset" TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="4" Style="{StaticResource NormalButton}" Click="btnParametersReset_Click" />
+        <Grid Grid.Row="3" Grid.Column="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="100"/>
+            </Grid.ColumnDefinitions>
+
+            <custom:TranslatedButton x:Name="btnParametersReset" TranslationKey="[$RESET]" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnParametersReset_Click" />
+        </Grid>
     </Grid>
 </UserControl>

@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -18,28 +18,27 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$LICENCE_KEY]:" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$LICENCE_EXPIRY]:" Style="{StaticResource NormalLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_LICENCE]" IconSource="/Resources/Core/Icons/TabIconLicence.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:TranslatedTextBox x:Name="tbLicenceKey" Grid.Row="1" Grid.Column="2" IsEnabled="False" Style="{StaticResource NormalTextBox}"/>
-        <custom:TranslatedTextBox x:Name="tbLicenceExpiry" Grid.Row="2" Grid.Column="2" IsEnabled="False" Style="{StaticResource NormalTextBox}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$LICENCE_KEY]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$LICENCE_EXPIRY]:" Style="{StaticResource NormalLabel}"/>
 
-        <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+        <custom:TranslatedTextBox x:Name="tbLicenceKey" Grid.Row="1" Grid.Column="1" IsEnabled="False" Style="{StaticResource NormalTextBox}"/>
+        <custom:TranslatedTextBox x:Name="tbLicenceExpiry" Grid.Row="2" Grid.Column="1" IsEnabled="False" Style="{StaticResource NormalTextBox}"/>
+
+        <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>

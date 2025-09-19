@@ -7,7 +7,7 @@
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -19,18 +19,17 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <DataGrid x:Name="dgList" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" AutoGenerateColumns="False" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="Gray" >
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_NOTIFICATIONS]" IconSource="/Resources/Core/Icons/TabIconNotifications.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+
+        <DataGrid x:Name="dgList" Grid.Row="1" Grid.Column="0" Margin="2" AutoGenerateColumns="False" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="Gray" >
             <DataGrid.Columns>
                 <DataGridTemplateColumn Header="" MinWidth="100">
                     <DataGridTemplateColumn.CellTemplate>

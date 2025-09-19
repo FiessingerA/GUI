@@ -1,7 +1,6 @@
 ﻿using System.Windows;
 
-namespace HMIGuiLibrary.Themes
-{
+namespace HMIGuiLibrary.Themes {
     public static class ThemeProperties {
         public static CornerRadius GetCornerRadius(DependencyObject obj) {
             return (CornerRadius)obj.GetValue(CornerRadiusProperty);

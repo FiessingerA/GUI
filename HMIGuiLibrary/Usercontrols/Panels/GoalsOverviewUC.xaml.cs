@@ -21,8 +21,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetElementFrom = OnSetElementFrom;
             ucList.CallbackSetElementTo = OnSetElementTo;
 
-            ucList.ConfigureList<CellGoal>(CellSetup.Goals);
+            ucList.ConfigureList<CellGoal>(CellSetup.Goals, true);
         }
+
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             ucList.EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyGoals);
             ucList.UserRoleChanged();

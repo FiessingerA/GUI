@@ -10,9 +10,6 @@ using Translate = HMIUtilLibrary.Application.CellTranslation;
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
     public partial class UsersOverviewUC : UserControl {
-        public bool CreateAllowed { get; private set; } = false;
-        public bool EditAllowed { get; private set; } = false;
-        public bool DeleteAllowed { get; private set; } = false;
 
         public UsersOverviewUC() {
             InitializeComponent();
@@ -23,101 +20,67 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
-            window_watcher.LinkListToCollection(cbList, CellSetup.Users, false);
 
-            ucDetails.SetEditable(false);
-            ucDetails.SetFrom(null);
-            btnCreate.IsEnabled = CreateAllowed;
-            btnEdit.IsEnabled = false;
-            btnDelete.IsEnabled = false;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-            cbList.SelectedIndex = -1;
+            ucList.CallbackIsElementOfType = OnElementTypeCheck;
+            ucList.CallbackSetDetailsEditable = OnSetDetailsEditable;
+            ucList.CallbackSetElementFrom = OnSetElementFrom;
+            ucList.CallbackSetElementTo = OnSetElementTo;
+            ucList.CallbackCanDeleteElement = OnCanDeleteElement;
+            ucList.CallbackRequestDeleteElement = OnRequestDeleteElement;
+            ucList.CallbackRequestNewElement = OnRequestNewElement;
+
+            ucList.ConfigureList<User>(CellSetup.Users, false);
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            CreateAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.AddUsers);
-            EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.EditUsers);
-            DeleteAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.DeleteUsers);
-            btnCreate.IsEnabled = CreateAllowed;
-            cbList.IsEnabled = true;
-            ucDetails.SetEditable(false);
-            btnApply.IsEnabled = false;
-            cbList.SelectedItem = CellSetup.CurrentUser;
+            ucList.CreateAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.AddUsers);
+            ucList.EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.EditUsers);
+            ucList.DeleteAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.DeleteUsers);
+            ucList.UserRoleChanged();
+            ucList.SelectedItem = CellSetup.CurrentUser;
         }
 
-        private void Create_Click(object sender, RoutedEventArgs e) {
+        private bool OnElementTypeCheck(object? element) {
+            return element is User;
+        }
+
+        private void OnSetDetailsEditable(bool editable) {
+            ucDetails.SetEditable(editable);
+        }
+
+        private void OnSetElementFrom(object? element) {
+            if (element is User u) ucDetails.SetFrom(u);
+        }
+
+        private void OnSetElementTo(object? element) {
+            if (element is User u) {
+                ucDetails.SetTo(u);
+                CellSetup.SaveAccessData();
+            }
+        }
+        private void OnRequestNewElement() {
             if (CellSetup.LicenceCheckLazy(true)) {
                 CreateUserWindow cu_w = new CreateUserWindow();
                 cu_w.ShowDialog();
             }
         }
 
-        private void Edit_Click(object sender, RoutedEventArgs e) {
-            if (CellSetup.LicenceCheckLazy(true)) {
-                if (cbList.SelectedItem != null) {
-                    cbList.IsEnabled = false;
-                    ucDetails.SetEditable(true);
-                    btnCreate.IsEnabled = false;
-                    btnEdit.IsEnabled = false;
-                    btnDelete.IsEnabled = false;
-                    btnApply.IsEnabled = true;
-                    btnCancel.IsEnabled = true;
-                }
-            }
+        private bool OnCanDeleteElement(object element) {
+            return (element is User u) ? CellSetup.CanDeleteUser(u) : false;
         }
 
-        private void Apply_Click(object sender, RoutedEventArgs e) {
-            cbList.IsEnabled = true;
-            ucDetails.SetEditable(false);
-            if (cbList.SelectedItem is User user) {
-                ucDetails.SetTo(user);
-                ucDetails.SetFrom(user);
-                CellSetup.SaveAccessData();
-                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
-            }
-            btnCreate.IsEnabled = CreateAllowed;
-            btnEdit.IsEnabled = EditAllowed;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-        }
-
-        private void Cancel_Click(object sender, RoutedEventArgs e) {
-            cbList.IsEnabled = true;
-            ucDetails.SetEditable(false);
-            if (cbList.SelectedItem is User user) {
-                ucDetails.SetFrom(user);
-                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
-            }
-            btnCreate.IsEnabled = CreateAllowed;
-            btnEdit.IsEnabled = EditAllowed;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-        }
-
-        private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbList.SelectedItem is User user) {
-                ucDetails.SetFrom(user);
-                btnEdit.IsEnabled = EditAllowed;
-                btnDelete.IsEnabled = DeleteAllowed && CellSetup.CanDeleteUser(user);
-            } else {
-                ucDetails.SetFrom(null);
-                btnCreate.IsEnabled = CreateAllowed;
-                btnEdit.IsEnabled = false;
-                btnDelete.IsEnabled = false;
-                btnApply.IsEnabled = false;
-                btnCancel.IsEnabled = false;
-            }
-        }
-
-        private void Delete_Click(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem is User user && CellSetup.LicenceCheckLazy(true)) {
+        private bool OnRequestDeleteElement(object element) {
+            if (element is User user && CellSetup.LicenceCheckLazy(true)) {
                 MessageBoxResult result = MessageBox.Show(Translate.Instance.Apply("[$DELETE_USER_CONFIRM_{user}]", "{user}", user.Username.Text), Translate.Instance.Apply("[$DELETE_USER_HEADER]"), MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result == MessageBoxResult.Yes) {
                     CellSetup.DeleteUser(user);
-                    btnEdit.IsEnabled = false;
-                    btnDelete.IsEnabled = false;
+                    CellSetup.SaveAccessData();
+                    return true;
+                } else {
+                    return false;
                 }
+            } else {
+                return false;
             }
         }
     }
