@@ -32,6 +32,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
+        public int SelectedIndex {
+            get { return lbList.SelectedIndex; }
+            set {
+                lbList.SelectedIndex = value;
+                UpdateSelectedListSelection();
+            }
+        }
+
         public static readonly DependencyProperty ShowNewProperty = DependencyProperty.Register("ShowNew", typeof(bool), typeof(ListUC), new PropertyMetadata(true, OnShowNewChanged));
         public static readonly DependencyProperty ShowDeleteProperty = DependencyProperty.Register("ShowDelete", typeof(bool), typeof(ListUC), new PropertyMetadata(true, OnShowDeleteChanged));
 
@@ -51,6 +59,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         public bool EditAllowed { get; set; } = false;
         public bool DeleteAllowed { get; set; } = false;
 
+        private WindowStateWatcher window_watcher;
+
         public SetDetailsEditable? CallbackSetDetailsEditable { get; set; } = null;
         public ElementAction? CallbackSetElementFrom { get; set; } = null;
         public ElementAction? CallbackSetElementTo { get; set; } = null;
@@ -61,11 +71,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         public ListUC() {
             InitializeComponent();
+            window_watcher = new WindowStateWatcher(this);
+            window_watcher.RegisterListForShutdownClearing(lbList);
         }
 
-        public void ConfigureList<T>(ObservableCollection<T> collection, bool evaluate_licence_for_list) {
-            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
-            window_watcher.LinkListToCollection(lbList, collection, evaluate_licence_for_list);
+        public void ConfigureList<T>(ObservableCollection<T>? collection, bool evaluate_licence_for_list) {
+            if (collection != null) window_watcher.LinkListToCollection(lbList, collection, evaluate_licence_for_list);
 
             CallbackSetDetailsEditable?.Invoke(false);
             CallbackSetElementFrom?.Invoke(null);
