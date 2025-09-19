@@ -39,7 +39,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[%TAB_TASKS]" IconSource="/Resources/Core/Icons/TabIconTasks.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_TASKS]" IconSource="/Resources/Core/Icons/TabIconTasks.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <ListBox x:Name="lbList" Grid.Row="1" Grid.Column="0" Grid.RowSpan="8" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
             <ListBox.Resources>

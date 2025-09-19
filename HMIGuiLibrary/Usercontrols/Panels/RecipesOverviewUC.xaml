@@ -31,7 +31,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[%TAB_RECIPES]" IconSource="/Resources/Core/Icons/TabIconRecipes.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_RECIPES]" IconSource="/Resources/Core/Icons/TabIconRecipes.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <ComboBox x:Name="cbListRecipeSchemas" Grid.Row="1" Grid.Column="0" Margin="2,2,12,2" Style="{StaticResource NormalComboBox}" SelectionChanged="ListRecipeSchemas_SelectionChanged">
             <ComboBox.Resources>

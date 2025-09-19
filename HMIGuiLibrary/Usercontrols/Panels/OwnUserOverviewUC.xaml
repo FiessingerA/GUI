@@ -30,7 +30,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[%TAB_USER]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_USER]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <Grid Grid.Row="0" Grid.Column="1" MinWidth="250">
             <Grid.ColumnDefinitions>

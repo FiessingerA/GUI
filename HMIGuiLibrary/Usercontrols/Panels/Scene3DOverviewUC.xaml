@@ -28,7 +28,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[%TAB_3D_SCENE]" IconSource="/Resources/Core/Icons/TabIcon3DScene.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_3D_SCENE]" IconSource="/Resources/Core/Icons/TabIcon3DScene.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Brushes.NormalListBox.Static.Background}" BorderBrush="{StaticResource Brushes.NormalListBox.Static.Border}" BorderThickness="1" SnapsToDevicePixels="True" CornerRadius="5">
             <Grid>

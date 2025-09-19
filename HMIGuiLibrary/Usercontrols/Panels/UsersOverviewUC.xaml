@@ -30,7 +30,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[%TAB_USERS]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_USERS]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0"/>
 

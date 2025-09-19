@@ -34,7 +34,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[%TAB_DIGITAL_IOS]" IconSource="/Resources/Core/Icons/TabIconDigitalIOs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_DIGITAL_IOS]" IconSource="/Resources/Core/Icons/TabIconDigitalIOs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <ComboBox x:Name="cbIODevice" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IODevices_SelectionChanged" >
             <ComboBox.Resources>

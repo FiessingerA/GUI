@@ -32,7 +32,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[%TAB_ROBOT]" IconSource="/Resources/Core/Icons/TabIconRobot.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$TAB_ROBOT]" IconSource="/Resources/Core/Icons/TabIconRobot.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$DISPLAY_NAME]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
