@@ -3,12 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="800" d:DesignWidth="1280" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -20,34 +21,28 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbList" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource NormalComboBox}" SelectionChanged="List_SelectionChanged" >
-            <ComboBox.Resources>
-                <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
-                    <TextBlock Text="{Binding Path=DisplayName}"/>
-                </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Margin="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <svgc:SvgIcon Grid.Column="0" Margin="0 5 0 5" Height="45" Stretch="Uniform" UriSource="/Resources/Core/Icons/TabIconTools.svg"/>
+            <custom:TranslatedLabel Grid.Column="1" TranslationKey="[%TAB_TOOLS]" Style="{StaticResource MajorHeadingLabel}"/>
+        </Grid>
 
-        <subpanels:ToolDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"/>
+        <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
+        <subpanels:ToolDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"/>
 
-        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="2" Style="{StaticResource NormalButton}" Click="Edit_Click"/>
-        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="2" Style="{StaticResource NormalButton}" Click="Apply_Click"/>
-        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="2" Style="{StaticResource NormalButton}" Click="Cancel_Click"/>
     </Grid>
 </UserControl>
