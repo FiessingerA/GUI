@@ -24,7 +24,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetElementTo = OnSetElementTo;
 
 
-            ucList.ConfigureList<Frame>(CellSetup.Frames);
+            ucList.ConfigureList<Frame>(CellSetup.Frames, true);
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {

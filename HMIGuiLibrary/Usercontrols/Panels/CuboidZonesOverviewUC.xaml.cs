@@ -26,7 +26,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetElementTo = OnSetElementTo;
 
 
-            ucList.ConfigureList<CuboidZone>(CellSetup.CuboidZones);
+            ucList.ConfigureList<CuboidZone>(CellSetup.CuboidZones, true);
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
