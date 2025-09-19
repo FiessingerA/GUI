@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -18,26 +18,25 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="200"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel TranslationKey="[$KEEP_LINES]:" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[%TAB_LOGS]" IconSource="/Resources/Core/Icons/TabIconLogs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:NumPadIntegerUpDownUC x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="2" TranslationKey="[$KEEP_LINES]" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
+        <custom:TranslatedLabel TranslationKey="[$KEEP_LINES]:" Grid.Row="1" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
 
-        <ListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource SmallListBox}"/>
+        <custom:NumPadIntegerUpDownUC x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="1" TranslationKey="[$KEEP_LINES]" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
+
+        <ListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource SmallListBox}"/>
 
         <custom:TranslatedButton TranslationKey="[$EXPORT_LOGS]" Grid.Row="1" Grid.Column="3" Style="{StaticResource NormalButton}" Click="btnExportLogs_Click"/>
     </Grid>

@@ -8,7 +8,7 @@
              xmlns:helix="http://helix-toolkit.org/wpf"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -20,7 +20,6 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -28,38 +27,45 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        
-        <helix:HelixViewport3D 
-            x:Name="vpViewport" 
-            IsHeadLightEnabled="True" 
-            ShowCoordinateSystem="True" 
-            ShowFrameRate="True" 
-            Grid.Column="0"
-            Grid.ColumnSpan="2"
-            Grid.Row="0"
-            Grid.RowSpan="2"
-            Orthographic="{Binding IsChecked, ElementName=chkOrthographicCamera}">
-            <helix:HelixViewport3D.Camera>
-                <PerspectiveCamera Position="2.047 2.235 1.802" LookDirection="-2.085 -2.266 -1.715" UpDirection="0.254 0.276 0.927"/>
-            </helix:HelixViewport3D.Camera>
-            <helix:GridLinesVisual3D Width="5" Normal="0,0,1" Length="5" MinorDistance="0.1" MajorDistance="1.0" Fill="Gray" Thickness="0.005"/>
-        </helix:HelixViewport3D>
 
-        <Expander ExpandDirection="Down" Margin="8" Grid.Column="0" Grid.Row="0">
-            <Expander.Header>
-                <custom:TranslatedTextBlock TranslationKey="[$DISPLAY]" Style="{StaticResource HeaderTextBlock}"/>
-            </Expander.Header>
-            <Expander.Content>
-                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
-                    <custom:TranslatedCheckBox x:Name="chkOrthographicCamera" TranslationKey="[$ORTHOGRAPHIC_CAMERA]" Style="{StaticResource NormalCheckBoxOneStateVisual}" />
-                    <custom:TranslatedCheckBox x:Name="chkShowFrames" TranslationKey="[$SHOW_FRAMES]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
-                    <custom:TranslatedCheckBox x:Name="chkShowGoals" TranslationKey="[$SHOW_GOALS]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
-                    <custom:TranslatedCheckBox x:Name="chkShowGrids" TranslationKey="[$SHOW_GRIDS]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
-                    <custom:TranslatedCheckBox x:Name="chkShowCuboidZones" TranslationKey="[$SHOW_CUBOID_ZONES]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
-                    <custom:TranslatedCheckBox x:Name="chkShowTraces" TranslationKey="[$SHOW_TRACES]"  Visibility="Collapsed" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
-                    <custom:TranslatedCheckBox x:Name="chkShowParentArrows" TranslationKey="[$SHOW_PARENT_ARROWS]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
-                </StackPanel>
-            </Expander.Content>
-        </Expander>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[%TAB_3D_SCENE]" IconSource="/Resources/Core/Icons/TabIcon3DScene.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+
+        <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Brushes.NormalListBox.Static.Background}" BorderBrush="{StaticResource Brushes.NormalListBox.Static.Border}" BorderThickness="1" SnapsToDevicePixels="True" CornerRadius="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>            
+
+                <helix:HelixViewport3D x:Name="vpViewport" IsHeadLightEnabled="True" ShowCoordinateSystem="True" ShowFrameRate="True" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="2" Orthographic="{Binding IsChecked, ElementName=chkOrthographicCamera}">
+                    <helix:HelixViewport3D.Camera>
+                        <PerspectiveCamera Position="2.047 2.235 1.802" LookDirection="-2.085 -2.266 -1.715" UpDirection="0.254 0.276 0.927"/>
+                    </helix:HelixViewport3D.Camera>
+                    <helix:GridLinesVisual3D Width="5" Normal="0,0,1" Length="5" MinorDistance="0.1" MajorDistance="1.0" Fill="Gray" Thickness="0.005"/>
+                </helix:HelixViewport3D>
+
+                <Expander ExpandDirection="Down" Margin="8" Grid.Column="0" Grid.Row="1">
+                    <Expander.Header>
+                        <custom:TranslatedTextBlock TranslationKey="[$DISPLAY]" Style="{StaticResource HeaderTextBlock}"/>
+                    </Expander.Header>
+                    <Expander.Content>
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <custom:TranslatedCheckBox x:Name="chkOrthographicCamera" TranslationKey="[$ORTHOGRAPHIC_CAMERA]" Style="{StaticResource NormalCheckBoxOneStateVisual}" />
+                            <custom:TranslatedCheckBox x:Name="chkShowFrames" TranslationKey="[$SHOW_FRAMES]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
+                            <custom:TranslatedCheckBox x:Name="chkShowGoals" TranslationKey="[$SHOW_GOALS]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
+                            <custom:TranslatedCheckBox x:Name="chkShowGrids" TranslationKey="[$SHOW_GRIDS]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
+                            <custom:TranslatedCheckBox x:Name="chkShowCuboidZones" TranslationKey="[$SHOW_CUBOID_ZONES]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
+                            <custom:TranslatedCheckBox x:Name="chkShowTraces" TranslationKey="[$SHOW_TRACES]"  Visibility="Collapsed" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
+                            <custom:TranslatedCheckBox x:Name="chkShowParentArrows" TranslationKey="[$SHOW_PARENT_ARROWS]" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Show_Changed" Unchecked="Show_Changed" />
+                        </StackPanel>
+                    </Expander.Content>
+                </Expander>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>
