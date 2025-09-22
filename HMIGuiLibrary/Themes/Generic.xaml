@@ -99,6 +99,11 @@
         <Setter Property="Margin" Value="2"/>
     </Style>
 
+    <Style x:Key="SmallLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+    </Style>
+
     <Style x:Key="HeadingLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Heading}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Heading}"/>
