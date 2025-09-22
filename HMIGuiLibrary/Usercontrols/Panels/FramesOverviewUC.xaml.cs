@@ -21,7 +21,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetElementFrom = OnSetElementFrom;
             ucList.CallbackSetElementTo = OnSetElementTo;
 
-
             ucList.ConfigureList<Frame>(CellSetup.Frames, true);
         }
 

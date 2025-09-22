@@ -35,10 +35,7 @@
 
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
 
-        <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1"/>
-
-        <!--<custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="4" Grid.Row="2" HorizontalAlignment="Center" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Visible_Changed" Unchecked="Visible_Changed"/>-->
-
-    
+        <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1"/>
+        
     </Grid>
 </UserControl>

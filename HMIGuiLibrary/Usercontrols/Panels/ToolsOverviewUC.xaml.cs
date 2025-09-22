@@ -21,7 +21,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetElementFrom = OnSetElementFrom;
             ucList.CallbackSetElementTo = OnSetElementTo;
 
-            
             ucList.ConfigureList<Tool>(CellSetup.Tools, true);
         }
 
@@ -46,7 +45,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (element is Tool t) {
 
                 
-                ucDetails.SetFrom(t);
+                ucDetails.SetTo(t);
                 CellSetup.SaveFrames();
                 CellSetup.SaveTools();
             }
