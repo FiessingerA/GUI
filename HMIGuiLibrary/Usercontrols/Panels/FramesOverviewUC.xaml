@@ -32,7 +32,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[TAB_FRAMES]" IconSource="/Resources/Core/Icons/TabIconFrames.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_FRAMES]" IconSource="/Resources/Core/Icons/TabIconFrames.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
         <subpanels:FrameDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"/>
