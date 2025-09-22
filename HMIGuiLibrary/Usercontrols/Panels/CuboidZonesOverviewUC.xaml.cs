@@ -15,7 +15,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             Load();
         }
 
-
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
@@ -24,7 +23,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetDetailsEditable = OnSetDetailsEditable;
             ucList.CallbackSetElementFrom = OnSetElementFrom;
             ucList.CallbackSetElementTo = OnSetElementTo;
-
 
             ucList.ConfigureList<CuboidZone>(CellSetup.CuboidZones, true);
         }
@@ -52,16 +50,5 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 CellSetup.SaveCuboidZones();
             }
         }
-
-
-        /*
-        
-       
-
-        private void Visible_Changed(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem is CuboidZone cuboidzone) {
-                cuboidzone.Visible = chkVisible.IsChecked == true;
-            }
-        }*/
     }
 }
