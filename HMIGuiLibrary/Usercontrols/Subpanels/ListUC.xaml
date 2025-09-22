@@ -43,9 +43,9 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <custom:IconButton x:Name="btnNew" Click="Edit_Click" Height="60" Grid.Column="0" Margin="2" TranslationKey="[$CREATE]" IconSource="/Resources/Core/Icons/ButtonIconAdd.svg" IconHeight="30" />
-            <custom:IconButton x:Name="btnEdit" Click="Edit_Click" Height="60" Grid.Column="1" Margin="2" TranslationKey="[$EDIT]" IconSource="/Resources/Core/Icons/ButtonIconEdit.svg" IconHeight="30" />
-            <custom:IconButton x:Name="btnDelete" Click="Edit_Click" Height="60" Grid.Column="2" Margin="2" TranslationKey="[$DELETE]" IconSource="/Resources/Core/Icons/ButtonIconTrash.svg" IconHeight="30" /> 
+            <custom:IconButton x:Name="btnNew" Click="New_Click" Height="60" Grid.Column="0" TranslationKey="[$CREATE]" IconSource="/Resources/Core/Icons/ButtonIconAdd.svg" IconHeight="30" />
+            <custom:IconButton x:Name="btnEdit" Click="Edit_Click" Height="60" Grid.Column="1" TranslationKey="[$EDIT]" IconSource="/Resources/Core/Icons/ButtonIconEdit.svg" IconHeight="30" />
+            <custom:IconButton x:Name="btnDelete" Click="Delete_Click" Height="60" Grid.Column="2" TranslationKey="[$DELETE]" IconSource="/Resources/Core/Icons/ButtonIconTrash.svg" IconHeight="30" /> 
 
         </Grid>
 
@@ -55,8 +55,8 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <custom:IconButton x:Name="btnApply" Click="Apply_Click" Height="60" Grid.Column="0" Margin="2" TranslationKey="[$APPLY]" IconSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" IconHeight="25" />
-            <custom:IconButton x:Name="btnCancel" Click="Cancel_Click" Height="60" Grid.Column="1" Margin="2" TranslationKey="[$CANCEL]" IconSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg" IconHeight="25" />
+            <custom:IconButton x:Name="btnApply" Click="Apply_Click" Height="60" Grid.Column="0" TranslationKey="[$APPLY]" IconSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" IconHeight="25" />
+            <custom:IconButton x:Name="btnCancel" Click="Cancel_Click" Height="60" Grid.Column="1" TranslationKey="[$CANCEL]" IconSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg" IconHeight="25" />
 
         </Grid>
     </Grid>

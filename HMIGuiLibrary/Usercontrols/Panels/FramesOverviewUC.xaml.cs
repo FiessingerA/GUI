@@ -7,8 +7,6 @@ using Frame = HMIUtilLibrary.Datatypes.Cell.Frame;
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class FramesOverviewUC : UserControl {
 
-        public bool EditAllowed { get; private set; } = false;
-
         public FramesOverviewUC() {
             InitializeComponent();
             Load();
@@ -41,12 +39,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnSetElementFrom(object? element) {
-            if (element is Frame cg) ucDetails.SetFrom(cg);
+            if (element is Frame f) ucDetails.SetFrom(f);
         }
 
         private void OnSetElementTo(object? element) {
-            if (element is Frame cg) {
-                ucDetails.SetTo(cg);
+            if (element is Frame f) {
+                ucDetails.SetTo(f);
                 CellSetup.SaveFrames();
             }
         }
