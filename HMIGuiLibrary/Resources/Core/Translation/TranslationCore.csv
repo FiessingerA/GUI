@@ -195,7 +195,7 @@
 "CELL_TASK_EXCEPTION";"Cell Task Exception";"Zellenaufgabe Ausnahme"
 "LIN_MOVEMENTS";"Linear movements";"Lineare Bewegungen"
 "PTP_MOVEMENTS";"Point-to-point movements";"Punkt-zu-Punkt Bewegungen"
-"PERCENT_OF_MAX";"Percent of maximum value";"Prozent vom Maximalwert"
+"PERCENT_OF_MAX_SPEED_ACC";"Percent of maximum speed / acceleration";"Prozent vom maximaler Geschwindigkeit / Beschleunigung"
 "TRANSLATORY_SPEED";"Translatory Speed";"Tlat. Geschwindigkeit"
 "ROTATORY_SPEED";"Rotatory Speed";"Rot. Geschwindigkeit"
 "WARNING_MOVEMENT_PARAMETERS";"The actual usage of the parameters and movement behavior depends on the individual robot controller executing the movement.";"Die tatsächliche Verwendung der Parameter und das Bewegungsverhalten hängen von der jeweiligen Robotersteuerung ab, die die Bewegung ausführt."

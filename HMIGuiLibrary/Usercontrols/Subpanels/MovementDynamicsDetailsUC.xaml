@@ -18,16 +18,14 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"  MinWidth="150"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
+            <ColumnDefinition Width="150"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
@@ -52,36 +50,36 @@
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalTextBox}"/>
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1"  Grid.ColumnSpan="2" Style="{StaticResource NormalTextBox}"/>
 
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$LIN_MOVEMENTS]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$LIN_MOVEMENTS]:" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
         <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" TranslationKey="[$TRANSLATORY_SPEED] (mm/s):" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="5" Grid.Column="0" TranslationKey="[$ACCELERATION] (mm/s²):" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="2" TranslationKey="[$ROTATORY_SPEED] (deg/s)*:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="2" TranslationKey="[$ACCELERATION] (mm/s²):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="5" Grid.Column="0" TranslationKey="[$ROTATORY_SPEED] (deg/s)*:" Style="{StaticResource NormalLabel}"/>
         <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartMMpS"   Grid.Row="4" Grid.Column="1" TranslationKey="[$TRANSLATORY_SPEED] (mm/s)" Increment="1" Minimum="1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartDegpS"  Grid.Row="4" Grid.Column="3" TranslationKey="[$ROTATORY_SPEED] (deg/s)" Increment="1" Minimum="1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudAccCartMMpS2"    Grid.Row="5" Grid.Column="1" TranslationKey="[$ACCELERATION] (mm/s²)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccCartMMpS2"    Grid.Row="4" Grid.Column="3" TranslationKey="[$ACCELERATION] (mm/s²)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedCartDegpS"  Grid.Row="5" Grid.Column="1" TranslationKey="[$ROTATORY_SPEED] (deg/s)" Increment="1" Minimum="1" FormatString="F1"/>        
 
-        <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$PTP_MOVEMENTS]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="[$PTP_MOVEMENTS]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
         <custom:TranslatedLabel Grid.Row="7" Grid.Column="0" TranslationKey="[$SPEED] (deg/s):" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="8" Grid.Column="0" TranslationKey="[$ACCELERATION] (deg/s²):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="7" Grid.Column="2" TranslationKey="[$ACCELERATION] (deg/s²):" Style="{StaticResource NormalLabel}"/>
         <custom:NumPadDoubleUpDownUC x:Name="dudSpeedJointsDegpS" Grid.Row="7" Grid.Column="1" TranslationKey="[$SPEED] (deg/s)" Increment="1" Minimum="1" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudAccJointsDegpS2"  Grid.Row="8" Grid.Column="1" TranslationKey="[$ACCELERATION] (deg/s²)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccJointsDegpS2"  Grid.Row="7" Grid.Column="3" TranslationKey="[$ACCELERATION] (deg/s²)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="F1"/>
 
-        <custom:TranslatedLabel Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$PERCENT_OF_MAX]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
-        <custom:TranslatedLabel Grid.Row="10" Grid.Column="0" TranslationKey="[$SPEED] (%):" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="11" Grid.Column="0" TranslationKey="[$ACCELERATION] (%):" Style="{StaticResource NormalLabel}"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedPercent" Grid.Row="10" Grid.Column="1" TranslationKey="[$SPEED] (%)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudAccPercent" Grid.Row="11" Grid.Column="1" TranslationKey="[$ACCELERATION] (%)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
+        <custom:TranslatedLabel Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="[$PERCENT_OF_MAX_SPEED_ACC]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="9" Grid.Column="0" TranslationKey="[$SPEED] (%):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="9" Grid.Column="2" TranslationKey="[$ACCELERATION] (%):" Style="{StaticResource NormalLabel}"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudSpeedPercent" Grid.Row="9" Grid.Column="1" TranslationKey="[$SPEED] (%)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudAccPercent" Grid.Row="9" Grid.Column="3" TranslationKey="[$ACCELERATION] (%)" Increment="0.1" Maximum="1" Minimum="0.1" FormatString="P1"/>
 
-        <custom:TranslatedLabel Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$BLENDING]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
-        <custom:TranslatedLabel Grid.Row="13" Grid.Column="0" TranslationKey="[$BLENDING] (mm):" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="13" Grid.Column="2" TranslationKey="[$BLENDING] (deg):*" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel Grid.Row="14" Grid.Column="0" TranslationKey="[$BLENDING] (%):" Style="{StaticResource NormalLabel}"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingMM"       Grid.Row="13" Grid.Column="1" TranslationKey="[$BLENDING] (mm)" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingDeg"      Grid.Row="13" Grid.Column="3" TranslationKey="[$BLENDING] (deg)" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
-        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingPercent"  Grid.Row="14" Grid.Column="1" TranslationKey="[$BLENDING] (%)" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1"/>
+        <custom:TranslatedLabel Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="[$BLENDING]:" Style="{StaticResource NormalLabel}" FontWeight="Bold"/>
+        <custom:TranslatedLabel Grid.Row="11" Grid.Column="0" TranslationKey="[$BLENDING] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="11" Grid.Column="2" TranslationKey="[$BLENDING] (deg):*" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="12" Grid.Column="0" TranslationKey="[$BLENDING] (%):" Style="{StaticResource NormalLabel}"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingMM"       Grid.Row="11" Grid.Column="1" TranslationKey="[$BLENDING] (mm)" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingDeg"      Grid.Row="11" Grid.Column="3" TranslationKey="[$BLENDING] (deg)" Increment="0.1" Maximum="1" Minimum="0" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudBlendingPercent"  Grid.Row="12" Grid.Column="1" TranslationKey="[$BLENDING] (%)" Increment="0.1" Maximum="1" Minimum="0" FormatString="P1"/>
         
-        <custom:TranslatedLabel Grid.Row="15" Grid.Column="0" Grid.ColumnSpan="5" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]"  Style="{StaticResource NormalLabel}" Background="{StaticResource Brushes.Warning}" Foreground="{StaticResource Brushes.Warning.Foreground}"/>
-        <custom:TranslatedLabel Grid.Row="16" Grid.Column="0" Grid.ColumnSpan="5" TranslationKey="* [$TOOLTIP_PURE_ROTATION]" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="13" Grid.Column="0" Grid.ColumnSpan="5" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]"  Style="{StaticResource NormalLabel}" Background="{StaticResource Brushes.Warning}" Foreground="{StaticResource Brushes.Warning.Foreground}"/>
+        <custom:TranslatedLabel Grid.Row="14" Grid.Column="0" Grid.ColumnSpan="5" TranslationKey="* [$TOOLTIP_PURE_ROTATION]" Style="{StaticResource NormalLabel}"/>
         
     </Grid>
 </UserControl>
