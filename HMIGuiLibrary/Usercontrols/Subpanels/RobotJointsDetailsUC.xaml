@@ -22,21 +22,21 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_JOINTS]:" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  Style="{StaticResource NormalButton}" Click="btnCopyJoints_Click"/>
+        <custom:IconButton Click="btnCopyJoints_Click" TranslationKey="[$COPY]" Grid.Row="1" Grid.Column="3" Height="60" Width="60" Margin="2" IconSource="/Resources/Core/Icons/ButtonIconCopy.svg" IconHeight="30" />
 
         <subpanels:Joints6RDataUC x:Name="ucJoints" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" ShowUpDownControls="False"/>
+        
     </Grid>
-
 </UserControl>    
     
     
