@@ -41,6 +41,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 cbParentFrame.SelectedIndex = -1;
                 ucPose.SetFrom(null);
                 Visibility = Visibility.Hidden;
+                chkVisible.IsChecked = false;
             }
         }
 

@@ -43,13 +43,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 dudSpeedCartMMpS.Value = md.SpeedCartesianMMpS;
                 dudSpeedCartDegpS.Value = md.SpeedCartesianDegpS;
                 dudSpeedJointsDegpS.Value = md.SpeedJointsDegpS;
-                dudSpeedPercent.Value = md.SpeedPercent / 100.0;
+                dudSpeedPercent.Value = md.SpeedPercent;
                 dudAccCartMMpS2.Value = md.AccCartesianMMpS2;
                 dudAccJointsDegpS2.Value = md.AccJointsDegpS2;
-                dudAccPercent.Value = md.AccPercent / 100.0;
+                dudAccPercent.Value = md.AccPercent;
                 dudBlendingMM.Value = md.BlendingMM;
                 dudBlendingDeg.Value = md.BlendingDeg;
-                dudBlendingPercent.Value = md.BlendingPercent / 100.0;
+                dudBlendingPercent.Value = md.BlendingPercent;
                 Visibility = Visibility.Visible;
             } else {
                 tbDisplayName.TranslationKey = "";
@@ -58,10 +58,10 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 dudSpeedCartMMpS.Value = 50.0;
                 dudSpeedCartDegpS.Value = 10.0;
                 dudSpeedJointsDegpS.Value = 10.0;
-                dudSpeedPercent.Value = 0.1;
+                dudSpeedPercent.Value = 10.0;
                 dudAccCartMMpS2.Value = 100.0;
                 dudAccJointsDegpS2.Value = 100.0;
-                dudAccPercent.Value = 0.5;
+                dudAccPercent.Value = 50.0;
                 dudBlendingMM.Value = 0.0;
                 dudBlendingDeg.Value = 0.0;
                 dudBlendingPercent.Value = 0.0;
@@ -92,13 +92,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 md.SpeedCartesianMMpS = dudSpeedCartMMpS.Value != null ? (double)dudSpeedCartMMpS.Value : 50.0;
                 md.SpeedCartesianDegpS = dudSpeedCartDegpS.Value != null ? (double)dudSpeedCartDegpS.Value : 10.0;
                 md.SpeedJointsDegpS = dudSpeedCartDegpS.Value != null ? (double)dudSpeedCartDegpS.Value : 10.0;
-                md.SpeedPercent = dudSpeedPercent.Value != null ? 100.0 * (double)dudSpeedPercent.Value : 0.1;
+                md.SpeedPercent = dudSpeedPercent.Value != null ? (double)dudSpeedPercent.Value : 10.0;
                 md.AccCartesianMMpS2 = dudAccCartMMpS2.Value != null ? 100.0 * (double)dudAccCartMMpS2.Value : 100.0;
                 md.AccJointsDegpS2 = dudAccJointsDegpS2.Value != null ? 100.0 * (double)dudAccJointsDegpS2.Value : 100.0;
-                md.AccPercent = dudAccPercent.Value != null ? 100.0 * (double)dudAccPercent.Value : 0.5;
+                md.AccPercent = dudAccPercent.Value != null ? (double)dudAccPercent.Value : 50.0;
                 md.BlendingMM = dudBlendingMM.Value != null ? 100.0 * (double)dudBlendingMM.Value : 0.0;
                 md.BlendingDeg = dudBlendingDeg.Value != null ? 100.0 * (double)dudBlendingDeg.Value : 0.0;
-                md.BlendingPercent = dudBlendingPercent.Value != null ? 100.0 * (double)dudBlendingPercent.Value : 0.0;
+                md.BlendingPercent = dudBlendingPercent.Value != null ? (double)dudBlendingPercent.Value : 0.0;
             }
         }
     }

@@ -2,13 +2,10 @@
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class ToolsOverviewUC : UserControl {
-
-        public bool EditAllowed { get; private set; } = false;
 
         public ToolsOverviewUC() {
             InitializeComponent();
@@ -41,12 +38,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnSetElementFrom(object? element) {
-            if (element is Tool cg) ucDetails.SetFrom(cg);
+            if (element is Tool t) ucDetails.SetFrom(t);
         }
 
         private void OnSetElementTo(object? element) {
-            if (element is Tool cg) {
-                ucDetails.SetFrom(cg);
+            if (element is Tool t) {
+                ucDetails.SetTo(t);
+                ucDetails.SetFrom(t);
                 CellSetup.SaveFrames();
                 CellSetup.SaveTools();
             }
