@@ -30,6 +30,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 tbCuboidZoneFrame.TranslationKey = "";
                 ucCuboidZoneAxis.SetFrom(null);
                 Visibility = Visibility.Visible;
+                chkVisible.IsChecked = false;
             }
         }
 

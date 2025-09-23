@@ -8,8 +8,6 @@ using CuboidZone = HMIUtilLibrary.Datatypes.Cell.CuboidZone;
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class CuboidZonesOverviewUC : UserControl {
 
-        public bool EditAllowed { get; private set; } = false;
-
         public CuboidZonesOverviewUC() {
             InitializeComponent();
             Load();
@@ -41,12 +39,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnSetElementFrom(object? element) {
-            if (element is CuboidZone cg) ucDetails.SetFrom(cg);
+            if (element is CuboidZone cz) ucDetails.SetFrom(cz);
         }
 
         private void OnSetElementTo(object? element) {
-            if (element is CuboidZone cg) {
-                ucDetails.SetTo(cg);
+            if (element is CuboidZone cz) {
+                ucDetails.SetTo(cz);
                 CellSetup.SaveCuboidZones();
             }
         }

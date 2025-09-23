@@ -23,8 +23,6 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -32,11 +30,12 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_CUBOIDZONES]" IconSource="/Resources/Core/Icons/TabIconCuboidZones.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
-        
+
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_ZONES]" IconSource="/Resources/Core/Icons/TabIconCuboidZones.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
 
-        <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"/>
+        <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1"/>
         
     </Grid>
 </UserControl>
