@@ -22,8 +22,6 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -33,7 +31,6 @@
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_MOVEMENT_DYNAMICS]" IconSource="/Resources/Core/Icons/TabIconMovementDynamics.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
-        <subpanels:MovementDynamicsDetailsUC x:Name="ucDetails"  Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"/>
-
+        <subpanels:MovementDynamicsDetailsUC x:Name="ucDetails"  Grid.Row="1" Grid.Column="1"/>
     </Grid>
 </UserControl>

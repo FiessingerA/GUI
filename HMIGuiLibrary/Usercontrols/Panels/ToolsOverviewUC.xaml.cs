@@ -42,7 +42,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnSetElementTo(object? element) {
-            if (element is Tool t) {                
+            if (element is Tool t) {
+                ucDetails.SetTo(t);
                 ucDetails.SetFrom(t);
                 CellSetup.SaveFrames();
                 CellSetup.SaveTools();

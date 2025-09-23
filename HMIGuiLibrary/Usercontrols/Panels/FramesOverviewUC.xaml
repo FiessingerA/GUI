@@ -34,7 +34,7 @@
 
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
 
-        <subpanels:FrameDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1"/>
+        <subpanels:FrameDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1"/>
 
     </Grid>
 </UserControl>

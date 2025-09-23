@@ -34,6 +34,12 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
+        public void SetTo(Tool? t) {
+            if (t != null) {
+                ucPose.SetTo(t.FrameData.Pose);
+            }
+        }
+
         public void SetEditable(bool editable) {
             tbDisplayName.IsEnabled = false;
             tbID.IsEnabled = false;
