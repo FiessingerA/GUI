@@ -51,7 +51,7 @@
 
         <subpanels:PoseDataUC x:Name="ucCurrentToolPose" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" ShowUpDownControls="False"/>
 
-        <Separator Grid.Row="4" Grid.ColumnSpan="5" Margin="0"  HorizontalAlignment="Stretch" />
+        <Separator Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="4" Margin="0"  HorizontalAlignment="Stretch" />
 
         <ComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="PreviewToolList_SelectionChanged" >
             <ComboBox.Resources>
