@@ -18,7 +18,7 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"  MinWidth="150"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
@@ -42,8 +42,8 @@
         <custom:TranslatedTextBox x:Name="tbFrame" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
         <custom:TranslatedLabel x:Name="lblJointCoordinatesHeader" Grid.Row="4" Grid.Column="0"  VerticalContentAlignment="Top" TranslationKey="[$COORDINATES]:" Style="{StaticResource NormalLabel}"/>
-        
+
         <local:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" />
-        
+
     </Grid>
 </UserControl>

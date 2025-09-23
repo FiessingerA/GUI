@@ -53,6 +53,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 ucConfig.SetFrom(null);
                 ucJoints.SetFrom(null);
                 Visibility = Visibility.Hidden;
+                chkVisible.IsChecked = false;
             }
         }
 

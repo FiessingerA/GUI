@@ -27,7 +27,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_NOTIFICATIONS]" IconSource="/Resources/Core/Icons/TabIconNotifications.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_NOTIFICATIONS]" IconSource="/Resources/Core/Icons/TabIconNotification.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <DataGrid x:Name="dgList" Grid.Row="1" Grid.Column="0" Margin="2" AutoGenerateColumns="False" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="Gray" >
             <DataGrid.Columns>

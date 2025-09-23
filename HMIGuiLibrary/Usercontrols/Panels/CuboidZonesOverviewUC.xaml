@@ -23,8 +23,6 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -33,21 +31,11 @@
         </Grid.RowDefinitions>
 
 
-        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Margin="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="40"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <svgc:SvgIcon Grid.Column="0" Margin="0 5 0 5" Height="45" Stretch="Uniform" UriSource="/Resources/Core/Icons/TabIconCuboidZones.svg"/>
-            <custom:TranslatedLabel Grid.Column="1" TranslationKey="[%TAB_CUBOIDZONES]" Style="{StaticResource MajorHeadingLabel}"/>
-        </Grid>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_ZONES]" IconSource="/Resources/Core/Icons/TabIconCuboidZones.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
 
-        <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"/>
-
-        <!--<custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="4" Grid.Row="2" HorizontalAlignment="Center" Style="{StaticResource NormalCheckBoxOneStateVisual}" Checked="Visible_Changed" Unchecked="Visible_Changed"/>-->
-
-    
+        <subpanels:CuboidZoneDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1"/>
+        
     </Grid>
 </UserControl>

@@ -23,12 +23,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 tbCuboidZoneFrame.TranslationKey = c.CuboidZoneFrame.DisplayName.Key;
                 ucCuboidZoneAxis.SetFrom(c);
                 Visibility = Visibility.Visible;
+                chkVisible.IsChecked = c.Visible;
             } else {
                 tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
                 tbCuboidZoneFrame.TranslationKey = "";
                 ucCuboidZoneAxis.SetFrom(null);
                 Visibility = Visibility.Visible;
+                chkVisible.IsChecked = false;
             }
         }
 
@@ -38,11 +40,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             tbDisplayName.IsEnabled = false;
             tbCuboidZoneFrame.IsEnabled = false;
 
+            chkVisible.IsEnabled = editable;
             ucCuboidZoneAxis.SetEditable(editable);
         }
 
         public void SetTo(CuboidZone? c) {
             ucCuboidZoneAxis.SetTo(c);
+            if (c != null) c.Visible = chkVisible.IsChecked == true;
         }
     }
 }

@@ -8,13 +8,10 @@ using CuboidZone = HMIUtilLibrary.Datatypes.Cell.CuboidZone;
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class CuboidZonesOverviewUC : UserControl {
 
-        public bool EditAllowed { get; private set; } = false;
-
         public CuboidZonesOverviewUC() {
             InitializeComponent();
             Load();
         }
-
 
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
@@ -24,7 +21,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             ucList.CallbackSetDetailsEditable = OnSetDetailsEditable;
             ucList.CallbackSetElementFrom = OnSetElementFrom;
             ucList.CallbackSetElementTo = OnSetElementTo;
-
 
             ucList.ConfigureList<CuboidZone>(CellSetup.CuboidZones, true);
         }
@@ -43,25 +39,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnSetElementFrom(object? element) {
-            if (element is CuboidZone cg) ucDetails.SetFrom(cg);
+            if (element is CuboidZone cz) ucDetails.SetFrom(cz);
         }
 
         private void OnSetElementTo(object? element) {
-            if (element is CuboidZone cg) {
-                ucDetails.SetTo(cg);
+            if (element is CuboidZone cz) {
+                ucDetails.SetTo(cz);
                 CellSetup.SaveCuboidZones();
             }
         }
-
-
-        /*
-        
-       
-
-        private void Visible_Changed(object sender, RoutedEventArgs e) {
-            if (cbList.SelectedItem is CuboidZone cuboidzone) {
-                cuboidzone.Visible = chkVisible.IsChecked == true;
-            }
-        }*/
     }
 }
