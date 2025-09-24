@@ -28,7 +28,7 @@
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
@@ -42,34 +42,34 @@
                 </Grid.ColumnDefinitions>
 
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <custom:TranslatedTextBlock x:Name="tbDisplayName" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                <custom:TranslatedTextBlock x:Name="tbMin" FontSize="10" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0"/>
-                <custom:TranslatedTextBlock x:Name="tbMax" FontSize="10" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0"/>
+                <custom:TranslatedTextBlock x:Name="tbDisplayName" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center" Style="{StaticResource NormalTextBlock}"/>
+                <custom:TranslatedTextBlock x:Name="tbMin" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlock}"/>
+                <custom:TranslatedTextBlock x:Name="tbMax" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlock}"/>
 
-                <TextBox x:Name="tbValue" FontSize="14" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Margin="2" VerticalAlignment="Center" HorizontalContentAlignment="Center" TextChanged="tbValue_TextChanged"/>
+                <TextBox x:Name="tbValue" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalTextBox}" TextChanged="tbValue_TextChanged"/>
             </Grid>
 
-            <Button x:Name="btnOne"   Grid.Row="1" Grid.Column="0" Content="1" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnTwo"   Grid.Row="1" Grid.Column="1" Content="2" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnTree"  Grid.Row="1" Grid.Column="2" Content="3" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnFour"  Grid.Row="2" Grid.Column="0" Content="4" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnFive"  Grid.Row="2" Grid.Column="1" Content="5" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnSix"   Grid.Row="2" Grid.Column="2" Content="6" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnSeven" Grid.Row="3" Grid.Column="0" Content="7" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnEigth" Grid.Row="3" Grid.Column="1" Content="8" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnNine"  Grid.Row="3" Grid.Column="2" Content="9" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnZero"  Grid.Row="4" Grid.Column="1" Content="0" Margin="2" Click="btnNumber_Click"/>
-            <Button x:Name="btnComma" Grid.Row="4" Grid.Column="0" Content="," Margin="2" Click="btnComma_Click"/>
+            <Button x:Name="btnOne"   Grid.Row="1" Grid.Column="0" Content="1" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnTwo"   Grid.Row="1" Grid.Column="1" Content="2" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnTree"  Grid.Row="1" Grid.Column="2" Content="3" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnFour"  Grid.Row="2" Grid.Column="0" Content="4" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnFive"  Grid.Row="2" Grid.Column="1" Content="5" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnSix"   Grid.Row="2" Grid.Column="2" Content="6" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnSeven" Grid.Row="3" Grid.Column="0" Content="7" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnEigth" Grid.Row="3" Grid.Column="1" Content="8" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnNine"  Grid.Row="3" Grid.Column="2" Content="9" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnZero"  Grid.Row="4" Grid.Column="1" Content="0" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
+            <Button x:Name="btnComma" Grid.Row="4" Grid.Column="0" Content="," Style="{StaticResource NormalButton}" Click="btnComma_Click"/>
 
-            <Button x:Name="btnPlusMinus" Grid.Row="1" Grid.Column="3" Content="+/-" Margin="2" Click="btnPlusMinus_Click"/>
-            <Button x:Name="btnDeleteDigit" Grid.Row="4" Grid.Column="2" Content="⌫" Margin="2" Click="btnDeleteDigit_Click"/>
-            <Button x:Name="btnApply" Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Content="✔" Margin="2" Click="btnApply_Click"/>
-            <Button x:Name="btnCancel" Grid.Row="2" Grid.Column="3" Grid.RowSpan="1" Content="✖" Margin="2" Click="btnCancel_Click"/>
+            <Button x:Name="btnPlusMinus" Grid.Row="1" Grid.Column="3" Content="+/-" Style="{StaticResource NormalButton}" Click="btnPlusMinus_Click"/>
+            <Button x:Name="btnDeleteDigit" Grid.Row="4" Grid.Column="2" Content="⌫" Style="{StaticResource NormalButton}" Click="btnDeleteDigit_Click"/>
+            <Button x:Name="btnApply" Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Content="✔" Style="{StaticResource NormalButton}" Click="btnApply_Click"/>
+            <Button x:Name="btnCancel" Grid.Row="2" Grid.Column="3" Grid.RowSpan="1" Content="✖" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
 
         </Grid>
     </Border>

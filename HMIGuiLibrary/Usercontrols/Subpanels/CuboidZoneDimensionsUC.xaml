@@ -8,42 +8,51 @@
              xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" Margin="2" TranslationKey="[$CUBOID_X_AXIS_LOWER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="2" Margin="2" TranslationKey="[$CUBOID_Y_AXIS_LOWER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="4" Margin="2" TranslationKey="[$CUBOID_Z_AXIS_LOWER_BOUND] (mm)"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" Margin="2" TranslationKey="[$CUBOID_X_AXIS_UPPER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="2" Margin="2" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="4" Margin="2" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" Margin="2" TranslationKey="[$CUBOID_LENGTH] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="2" Margin="2" TranslationKey="[$CUBOID_WIDTH] (mm):"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="4" Margin="2" TranslationKey="[$CUBOID_HEIGHT] (mm):"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CUBOID_X_AXIS_LOWER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="2" TranslationKey="[$CUBOID_Y_AXIS_LOWER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="4" TranslationKey="[$CUBOID_Z_AXIS_LOWER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$CUBOID_X_AXIS_UPPER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="2" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="4" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$CUBOID_LENGTH] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="2" TranslationKey="[$CUBOID_WIDTH] (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="4" TranslationKey="[$CUBOID_HEIGHT] (mm):" Style="{StaticResource NormalLabel}"/>
 
-        <custom:NumPadDoubleUpDownUC x:Name="dudXAxisLowerBound" TranslationKey="[$CUBOID_X_AXIS_LOWER_BOUND] (mm)" Grid.Row="0" Grid.Column="1" Margin="2" ValueChanged="Length_ValueChanged" ValueBackground="#FFAFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudYAxisLowerBound" TranslationKey="[$CUBOID_Y_AXIS_LOWER_BOUND] (mm)" Grid.Row="0" Grid.Column="3" Margin="2" ValueChanged="Width_ValueChanged" ValueBackground="#AFFFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudZAxisLowerBound" TranslationKey="[$CUBOID_Z_AXIS_LOWER_BOUND] (mm)" Grid.Row="0" Grid.Column="5" Margin="2" ValueChanged="Height_ValueChanged" ValueBackground="#AFAFFF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudXAxisUpperBound" TranslationKey="[$CUBOID_X_AXIS_UPPER_BOUND] (mm)" Grid.Row="1" Grid.Column="1" Margin="2" ValueChanged="Length_ValueChanged" ValueBackground="#FFAFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudYAxisUpperBound" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm)" Grid.Row="1" Grid.Column="3" Margin="2" ValueChanged="Width_ValueChanged" ValueBackground="#AFFFAF" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudZAxisUpperBound" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm)" Grid.Row="1" Grid.Column="5" Margin="2" ValueChanged="Height_ValueChanged" ValueBackground="#AFAFFF" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudXAxisLowerBound" TranslationKey="[$CUBOID_X_AXIS_LOWER_BOUND] (mm)" ValueChanged="Length_ValueChanged" Grid.Row="0" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudYAxisLowerBound" TranslationKey="[$CUBOID_Y_AXIS_LOWER_BOUND] (mm)" ValueChanged="Width_ValueChanged" Grid.Row="0" Grid.Column="3"  ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudZAxisLowerBound" TranslationKey="[$CUBOID_Z_AXIS_LOWER_BOUND] (mm)" ValueChanged="Height_ValueChanged" Grid.Row="0" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudXAxisUpperBound" TranslationKey="[$CUBOID_X_AXIS_UPPER_BOUND] (mm)" ValueChanged="Length_ValueChanged" Grid.Row="1" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudYAxisUpperBound" TranslationKey="[$CUBOID_Y_AXIS_UPPER_BOUND] (mm)" ValueChanged="Width_ValueChanged" Grid.Row="1" Grid.Column="3"  ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudZAxisUpperBound" TranslationKey="[$CUBOID_Z_AXIS_UPPER_BOUND] (mm)" ValueChanged="Height_ValueChanged" Grid.Row="1" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" FormatString="F1"/>
 
-        <wpfext:DoubleUpDown x:Name="dudCuboidLength" Grid.Row="2" Grid.Column="1" Margin="2" Background="#FFAFAF" IsReadOnly="True" FormatString="F1" ShowButtonSpinner="False"/>
-        <wpfext:DoubleUpDown x:Name="dudCuboidWidth" Grid.Row="2" Grid.Column="3" Margin="2" Background="#AFFFAF" IsReadOnly="True" FormatString="F1" ShowButtonSpinner="False"/>
-        <wpfext:DoubleUpDown x:Name="dudCuboidHeight" Grid.Row="2" Grid.Column="5" Margin="2" Background="#AFAFFF" IsReadOnly="True" FormatString="F1" ShowButtonSpinner="False"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudCuboidLength" Grid.Row="2" Grid.Column="1" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" IsReadOnly="True" ShowControls="False" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudCuboidWidth"  Grid.Row="2" Grid.Column="3" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" IsReadOnly="True" ShowControls="False" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudCuboidHeight" Grid.Row="2" Grid.Column="5" ValueBackground="{StaticResource Brushes.Z}" ValueForeground="{StaticResource Brushes.Z.Foreground}" IsReadOnly="True" ShowControls="False" FormatString="F1"/>
 
     </Grid>
 </UserControl>

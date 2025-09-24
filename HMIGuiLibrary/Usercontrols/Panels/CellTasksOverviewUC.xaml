@@ -7,33 +7,41 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
-            <ColumnDefinition Width="200"/>
-            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="30"/>
             <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="35"/>
-            <RowDefinition Height="35"/>
-            <RowDefinition Height="35"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="100"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <ListBox x:Name="lbList" Grid.Row="1" Grid.Column="1" Grid.RowSpan="8" Margin="2" SelectionChanged="List_SelectionChanged" >
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_TASKS]" IconSource="/Resources/Core/Icons/TabIconTasks.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+
+        <ListBox x:Name="lbList" Grid.Row="1" Grid.Column="0" Grid.RowSpan="8" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
             <ListBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:CellTask}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -41,13 +49,13 @@
             </ListBox.Resources>
         </ListBox>
 
-        <custom:TranslatedLabel TranslationKey="[$CURRENTLY_EXECUTED_TASK]:" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
-        <custom:TranslatedLabel x:Name="lblCurrentlyExecuted" TranslationKey="[$NO_TASK_RUNNING]" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
-        
-        <Label x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="4" FontSize="16"/>
-        <Label x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="4"/>
+        <custom:TranslatedLabel TranslationKey="[$CURRENTLY_EXECUTED_TASK]:" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblCurrentlyExecuted" TranslationKey="[$NO_TASK_RUNNING]" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="3" Margin="2" Click="btnPlay_Click" FontSize="16" FontWeight="Bold" />
-        <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="7" Grid.Column="5" Margin="2" Click="btnStop_Click" FontSize="16" FontWeight="Bold" />
+        <Label x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+        <Label x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+
+        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="2" Style="{StaticResource ImportantButton}" Click="btnPlay_Click" />
+        <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="7" Grid.Column="4" Style="{StaticResource ImportantButton}" Click="btnStop_Click" />
     </Grid>
 </UserControl>

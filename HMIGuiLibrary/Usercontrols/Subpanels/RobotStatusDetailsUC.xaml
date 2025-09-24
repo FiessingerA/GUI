@@ -10,6 +10,14 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -21,8 +29,9 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <custom:TwoStateCustomControl x:Name="tsMode" Grid.Column="0" Grid.Row="0" 
@@ -51,15 +60,16 @@
                     TranslationKeyOn="[$PRESSED]" 
                     TranslationKeyOff="[$RELEASED]" />
 
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$ERROR_CODE]:"/>
-        
-        <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content=""/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$ERROR_CODE]:" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedButton x:Name="btnClearError" Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$CLEAR_ERROR]" Click="ClearError_Click"/>
-        <custom:TranslatedButton x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$POWER_ON]" Click="PowerOn_Click"/>
+        <Label x:Name="lblErrorCode" Grid.Row="4" Grid.Column="0" Content="" Style="{StaticResource NormalLabel}"/>
+
+        <custom:TranslatedButton x:Name="btnClearError" Grid.Row="3" Grid.Column="1" TranslationKey="[$CLEAR_ERROR]" Style="{StaticResource NormalButton}" Click="ClearError_Click"/>
+        <custom:TranslatedButton x:Name="btnPowerOn" Grid.Row="4" Grid.Column="1" TranslationKey="[$POWER_ON]" Style="{StaticResource NormalButton}" Click="PowerOn_Click"/>
 
         <DockPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
-            <custom:TranslatedLabel TranslationKey="[$SPEED] (%):"/>
+            <custom:TranslatedLabel TranslationKey="[$SPEED] (%):" Style="{StaticResource NormalLabel}"/>
+            <Label x:Name="lblSpeed" Style="{StaticResource NormalLabel}" Content="{Binding Value, ElementName=sldSpeed}"/>
             <Slider x:Name="sldSpeed" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
         </DockPanel>
     </Grid>

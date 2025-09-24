@@ -1,0 +1,16 @@
+{
+    "languages": [
+        {
+            "language_code": "en",
+            "language_own_name": "English",
+            "translation_key": "[$LANGUAGE_ENGLISH]",
+            "icon_path": "/Resources/Core/Icons/LanguageEnglish.svg"
+        },
+        {
+            "language_code": "de",
+            "language_own_name": "Deutsch",
+            "translation_key": "[$LANGUAGE_GERMAN]",
+            "icon_path": "/Resources/Core/Icons/LanguageGerman.svg"
+        }
+    ]
+}

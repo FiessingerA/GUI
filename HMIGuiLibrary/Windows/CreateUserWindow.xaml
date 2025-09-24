@@ -8,6 +8,15 @@
         xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
         mc:Ignorable="d"
         TranslationKeyTitle="[$CREATE_USER]" Height="300" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <custom:TranslatedWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </custom:TranslatedWindow.Resources>
+
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -20,34 +29,34 @@
         
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="250"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$USERNAME]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$PASSWORD]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PASSWORD_REPEAT]:"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" TranslationKey="[$ROLE]:"/>
-        <custom:TranslatedLabel x:Name="lblMessage" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" TranslationKey=""/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$USERNAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$PASSWORD]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PASSWORD_REPEAT]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" TranslationKey="[$ROLE]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblMessage" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="" HorizontalAlignment="Center" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <TextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
 
-        <PasswordBox x:Name="tbPassword" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        <PasswordBox x:Name="tbPasswordConfirmed" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <PasswordBox x:Name="tbPassword" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
+        <PasswordBox x:Name="tbPasswordConfirmed" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="4" Grid.Column="2" Margin="2" >
+        <ComboBox x:Name="cbRole" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -59,17 +68,12 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="10"/>
                 <ColumnDefinition Width="150"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="30"/>
-            </Grid.RowDefinitions>
-
-            <custom:TranslatedButton TranslationKey="[$CONFIRM]" Grid.Row="0" Grid.Column="1" Margin="2" Click="btnConfirm_Click" IsDefault="True"/>
-            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="0" Grid.Column="3" Margin="2" Click="btnCancel_Click"/>
+            <custom:TranslatedButton TranslationKey="[$CONFIRM]" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnConfirm_Click" IsDefault="True"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
         </Grid>
     </Grid>
 </custom:TranslatedWindow>

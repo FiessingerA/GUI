@@ -31,6 +31,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (g != null) {
                 tbDisplayName.TranslationKey = g.DisplayName.Key;
                 tbId.Text = g.Id;
+                chkVisible.IsChecked = g.Visible;
 
                 if (g is CartesianCellGoal cg) {
                     rbPose.IsChecked = true;
@@ -52,6 +53,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 ucConfig.SetFrom(null);
                 ucJoints.SetFrom(null);
                 Visibility = Visibility.Hidden;
+                chkVisible.IsChecked = false;
             }
         }
 
@@ -65,6 +67,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             ucConfig.SetEditable(editable);
             ucJoints.SetEditable(editable);
             ucRobotInteraction.SetEditable(editable);
+            chkVisible.IsEnabled = editable;
         }
 
         public void SetTo(CellGoal? g) {
@@ -73,18 +76,23 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 ucPose.SetTo(cg.Pose);
                 if (cg.Config == null) cg.Config = new Config();
                 ucConfig.SetTo(cg.Config);
+                cg.Visible = chkVisible.IsChecked == true;
             } else if (g is JointsCellGoal jg) {
                 ucJoints.SetTo(jg.Joints);
+                jg.Visible = chkVisible.IsChecked == true;
             }
         }
 
         private void GoalTypeChanged(object sender, RoutedEventArgs e) {
             if (ucPose != null && ucJoints != null) {
-                lblParentFrameHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                cbParentFrame.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                ucPose.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                ucJoints.Visibility = rbJoints.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                ucConfig.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+                lblParentFrameHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                lblCartesianCoordinatesHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                lblArmConfigHeader.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                lblJointCoordinatesHeader.Visibility = rbJoints.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                cbParentFrame.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                ucPose.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                ucJoints.Visibility = rbJoints.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
+                ucConfig.Visibility = rbPose.IsChecked == true ? Visibility.Visible : Visibility.Hidden;
             }
         }
 

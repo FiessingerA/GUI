@@ -1,10 +1,10 @@
 ﻿using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Themes;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -47,7 +47,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 lblNotificationLevel.TranslationKey = level != null ? ((ENotificationSeverity)level).GetTranslationKey() : "[$NO_NOTIFICATIONS]";
                 lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
-                lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? Brushes.Red : (level >= ENotificationSeverity.Alert ? Brushes.OrangeRed : Brushes.Black));
+                lblNotificationLevel.Foreground = (level >= ENotificationSeverity.Critical ? StylingHelper.GetBrush("Brushes.Bad") : (level >= ENotificationSeverity.Alert ? StylingHelper.GetBrush("Brushes.Warning") : StylingHelper.GetBrush("Brushes.NormalColoredControl.Foreground")));
             }), DispatcherPriority.Normal);
         }
 

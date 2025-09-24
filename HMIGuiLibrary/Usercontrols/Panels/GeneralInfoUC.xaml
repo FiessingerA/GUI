@@ -5,36 +5,76 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto" MinWidth="175"/>
+            <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" Margin="2" TranslationKey="[$LANGUAGE]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_UTIL_LIBRARY]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_GUI_LIBRARY]:"/>
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" Margin="2" TranslationKey="[$COMMIT_APPLICATION]:"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$TAB_GENERAL_INFO]" IconSource="/Resources/Core/Icons/TabIconGeneral.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:TranslatedLabel x:Name="tbCommitUtilLibrary" Grid.Row="2" Grid.Column="2" Margin="2"/>
-        <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="2" Margin="2"/>
-        <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="2" Margin="2"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" Style="{StaticResource NormalLabel}" TranslationKey="[$LANGUAGE]:"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" Style="{StaticResource NormalLabel}" TranslationKey="[$COMMIT_UTIL_LIBRARY]:"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" Style="{StaticResource NormalLabel}" TranslationKey="[$COMMIT_GUI_LIBRARY]:"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" Style="{StaticResource NormalLabel}" TranslationKey="[$COMMIT_APPLICATION]:"/>
 
-        <ComboBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="2" Margin="2" SelectionChanged="List_SelectionChanged"/>
+        <custom:TranslatedLabel x:Name="tbCommitUtilLibrary" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
+
+        <ListBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:TranslationLanguage}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+
+                        <svgc:SvgViewbox x:Name="icon" Grid.Row="0" Source="{Binding IconPath}" Width="100" Height="50" Stretch="Uniform"/>
+                        <Label Grid.Row="1" Content="{Binding LanguagesOwnName}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                        <custom:TranslatedLabel x:Name="translated" Grid.Row="2" TranslationKey="{Binding TranslationKey}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListBoxItem}}, Path=IsSelected}" Value="True">
+                            <Setter Property="Visibility" TargetName="translated" Value="Hidden"/>
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding IconPath}" Value="">
+                            <Setter Property="Visibility" TargetName="icon" Value="Collapsed"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+        </ListBox>
     </Grid>
 </UserControl>

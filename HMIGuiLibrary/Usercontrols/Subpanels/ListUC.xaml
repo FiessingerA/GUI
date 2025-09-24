@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.ListUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="250"
+             Width="250">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="lbList" Grid.Row="0" Margin="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged"/>
+
+        <StackPanel Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Orientation="Horizontal">
+            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <custom:IconButton x:Name="btnNew" Click="New_Click" Height="60" Grid.Column="0" TranslationKey="[$CREATE]" IconSource="/Resources/Core/Icons/ButtonIconAdd.svg" IconHeight="30" />
+            <custom:IconButton x:Name="btnEdit" Click="Edit_Click" Height="60" Grid.Column="1" TranslationKey="[$EDIT]" IconSource="/Resources/Core/Icons/ButtonIconEdit.svg" IconHeight="30" />
+            <custom:IconButton x:Name="btnDelete" Click="Delete_Click" Height="60" Grid.Column="2" TranslationKey="[$DELETE]" IconSource="/Resources/Core/Icons/ButtonIconTrash.svg" IconHeight="30" /> 
+
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <custom:IconButton x:Name="btnApply" Click="Apply_Click" Height="60" Grid.Column="0" TranslationKey="[$APPLY]" IconSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" IconHeight="25" />
+            <custom:IconButton x:Name="btnCancel" Click="Cancel_Click" Height="60" Grid.Column="1" TranslationKey="[$CANCEL]" IconSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg" IconHeight="25" />
+
+        </Grid>
+    </Grid>
+</UserControl>

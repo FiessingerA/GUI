@@ -1,5 +1,6 @@
 ﻿using HMIGuiLibrary.Customcontrols;
 using HMIGuiLibrary.Elements;
+using HMIGuiLibrary.Themes;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
@@ -99,6 +100,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             AddToGrid(gGrid, rect, row, column);
 
             TranslatedLabel label = new TranslatedLabel();
+            label.Style = StylingHelper.GetStyle("NormalLabel");
             label.TranslationKey = translation_key;
             label.Margin = new Thickness(2);
             label.HorizontalContentAlignment = horizontal_alignment!;
@@ -111,6 +113,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             AddToGrid(gGrid, rect, row, column);
 
             CheckBox checkbox = new CheckBox();
+            checkbox.Style = StylingHelper.GetStyle("NormalCheckBoxTwoStatesVisual");
             checkbox.IsChecked = role.CheckGranted(permission);
             checkbox.Tag = role.Id + " " + permission.ToString();
             checkbox.Margin = new Thickness(2);

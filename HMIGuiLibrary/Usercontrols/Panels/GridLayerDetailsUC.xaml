@@ -7,20 +7,33 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRID_LAYER_CELLS]" Grid.Row="0" Grid.Column="1" Margin="2" MinWidth="150" Click="btnSetAllGridCells_Click"/>
+        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRID_LAYER_CELLS]" Grid.Row="0" Grid.Column="3" Style="{StaticResource NormalButton}" Click="btnSetAllGridCells_Click"/>
 
-        <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+        <custom:TranslatedLabel TranslationKey="[$GRID_COORDINATES_HINT]" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+        
+        <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="5"/>
                 <ColumnDefinition Width="20"/>
@@ -37,11 +50,11 @@
                 <RowDefinition Height="20"/>
             </Grid.RowDefinitions>
 
-            <Rectangle Grid.Row="2" Grid.Column="1" Grid.RowSpan="3" Stroke="#FFAFAF" Fill="#FFAFAF"/>
-            <Rectangle Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Stroke="#AFFFAF" Fill="#AFFFAF"/>
+            <Rectangle Grid.Row="2" Grid.Column="1" Grid.RowSpan="3" Stroke="{StaticResource Brushes.X}" Fill="{StaticResource Brushes.X}" RadiusX="5" RadiusY="5"/>
+            <Rectangle Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Stroke="{StaticResource Brushes.Y}" Fill="{StaticResource Brushes.Y}" RadiusX="5" RadiusY="5"/>
 
-            <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="X" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-            <Label Grid.Row="0" Grid.Column="3" Grid.RowSpan="3" Content="Y" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="X" HorizontalContentAlignment="Center" Margin="0" Foreground="{StaticResource Brushes.X.Foreground}" Style="{StaticResource NormalLabel}"/>
+            <Label Grid.Row="0" Grid.Column="3" Grid.RowSpan="3" Content="Y" HorizontalContentAlignment="Center" Margin="0" Foreground="{StaticResource Brushes.Y.Foreground}" Style="{StaticResource NormalLabel}"/>
 
             <ScrollViewer Grid.Row="3" Grid.Column="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                 <Grid x:Name="gGrid"/>

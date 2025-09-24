@@ -1,5 +1,6 @@
 ﻿using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Cell;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
@@ -16,9 +17,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
-            window_watcher.LinkListToCollection(cbLanguages, Translate.Instance.LanguageCodes, false);
+            window_watcher.LinkListToCollection(cbLanguages, Translate.Instance.AvailableLanguages, false);
 
-            cbLanguages.SelectedItem = Translate.Instance.CurrentLanguageCode;
+            cbLanguages.SelectedItem = Translate.Instance.CurrentLanguage;
 
             GitCommitInquiry.SetupForAssemblyFromType(GitCommitInquiry.ASSEMBLY_GUI_LIBRARY, GetType());
 
@@ -31,8 +32,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            if (cbLanguages.SelectedItem is string language_code) {
-                Translate.Instance.LoadTranslation(language_code);
+            if (cbLanguages.SelectedItem is TranslationLanguage language) {
+                Translate.Instance.LoadTranslation(language.LanguageCode);
             } else {
                 Translate.Instance.LoadTranslation("en");
             }

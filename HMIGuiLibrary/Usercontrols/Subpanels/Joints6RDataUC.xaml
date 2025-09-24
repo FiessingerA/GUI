@@ -7,33 +7,42 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Content="J1 (deg):"/>
-        <Label Grid.Row="0" Grid.Column="2" Content="J2 (deg):"/>
-        <Label Grid.Row="0" Grid.Column="4" Content="J3 (deg):"/>
-        <Label Grid.Row="1" Grid.Column="0" Content="J4 (deg):"/>
-        <Label Grid.Row="1" Grid.Column="2" Content="J5 (deg):"/>
-        <Label Grid.Row="1" Grid.Column="4" Content="J6 (deg):"/>
+        <Label Grid.Row="0" Grid.Column="0" Content="J1 (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="0" Grid.Column="2" Content="J2 (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="0" Grid.Column="4" Content="J3 (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="1" Grid.Column="0" Content="J4 (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="1" Grid.Column="2" Content="J5 (deg):" Style="{StaticResource NormalLabel}"/>
+        <Label Grid.Row="1" Grid.Column="4" Content="J6 (deg):" Style="{StaticResource NormalLabel}"/>
 
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ1" TranslationKey="~J1 (deg)" Grid.Row="0" Grid.Column="1" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ2" TranslationKey="~J2 (deg)" Grid.Row="0" Grid.Column="3" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ3" TranslationKey="~J3 (deg)" Grid.Row="0" Grid.Column="5" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ4" TranslationKey="~J4 (deg)" Grid.Row="1" Grid.Column="1" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ5" TranslationKey="~J5 (deg)" Grid.Row="1" Grid.Column="3" Margin="2" />
-        <custom:NumPadDoubleUpDownUC x:Name="dudJ6" TranslationKey="~J6 (deg)" Grid.Row="1" Grid.Column="5" Margin="2" />
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ1" Grid.Row="0" Grid.Column="1" TranslationKey="~J1 (deg)" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ2" Grid.Row="0" Grid.Column="3" TranslationKey="~J2 (deg)" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ3" Grid.Row="0" Grid.Column="5" TranslationKey="~J3 (deg)" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ4" Grid.Row="1" Grid.Column="1" TranslationKey="~J4 (deg)" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ5" Grid.Row="1" Grid.Column="3" TranslationKey="~J5 (deg)" FormatString="F1"/>
+        <custom:NumPadDoubleUpDownUC x:Name="dudJ6" Grid.Row="1" Grid.Column="5" TranslationKey="~J6 (deg)" FormatString="F1"/>
     </Grid>
 </UserControl>

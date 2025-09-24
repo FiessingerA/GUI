@@ -118,6 +118,7 @@ namespace HMIGuiLibrary.Customcontrols {
 
             UpDown.Background = ValueBackground;
             UpDown.VerticalContentAlignment = VerticalAlignment.Center;
+            Margin = new Thickness(2);
         }
 
         private void UpDown_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {

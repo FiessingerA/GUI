@@ -10,25 +10,33 @@
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="900">
-    
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_TCP_IN_REF_FRAME]:"/>
-        <custom:TranslatedLabel x:Name="lblConfigHeader" Grid.Row="3" Grid.Column="0" TranslationKey="[$CURRENT_CONFIG]:"/>
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_TCP_IN_REF_FRAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel x:Name="lblConfigHeader" Grid.Row="2" Grid.Column="0" TranslationKey="[$CURRENT_CONFIG]:" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Margin="2" VerticalContentAlignment="Center" >
+        <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalComboBox}">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Frame}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -36,9 +44,9 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" Click="btnCopyPose_Click"/>
+        <custom:IconButton Click="btnCopyPose_Click" TranslationKey="[$COPY]" Grid.Row="1" Grid.Column="3" Height="60" Width="60" Margin="2" IconSource="/Resources/Core/Icons/ButtonIconCopy.svg" IconHeight="30" />
 
         <subpanels:PoseDataUC x:Name="ucPose" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="2" ShowUpDownControls="False"/>
-        <subpanels:ConfigDataUC x:Name="ucConfig" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="2"/>
+        <subpanels:ConfigDataUC x:Name="ucConfig" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="2"/>
     </Grid>
 </UserControl>

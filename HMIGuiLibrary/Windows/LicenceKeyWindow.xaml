@@ -7,6 +7,15 @@
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
         TranslationKeyTitle="[$LICENCE_KEY]" Height="150" Width="640" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <custom:TranslatedWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </custom:TranslatedWindow.Resources>
+
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -18,29 +27,37 @@
         </Grid.Background>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="50"/>
-            <ColumnDefinition Width="70"/>
-            <ColumnDefinition/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="70"/>
-            <ColumnDefinition Width="50"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="10"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel TranslationKey="[$ENTER_LICENCE_KEY]:" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="2"/>
+        <custom:TranslatedLabel TranslationKey="[$ENTER_LICENCE_KEY]:" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" VerticalContentAlignment="Center"/>
+        <TextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
-        <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Click="btnApply_Click" IsDefault="True"/>
-        <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Margin="2" Click="btnCancel_Click"/>
-        <custom:TranslatedButton TranslationKey="[$PASTE]" Grid.Row="2" Grid.Column="4" Margin="2" Click="btnPaste_Click"/>
+        <custom:TranslatedButton TranslationKey="[$PASTE]" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnPaste_Click"/>
+
+        <Grid Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnApply_Click" IsDefault="True"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
+        </Grid>
     </Grid>
 </custom:TranslatedWindow>

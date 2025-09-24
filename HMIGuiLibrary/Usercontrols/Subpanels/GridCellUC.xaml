@@ -7,26 +7,32 @@
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800" Width="120" Height="90">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="30"/>
-        </Grid.ColumnDefinitions>
+             d:DesignHeight="450" d:DesignWidth="800" Width="124" Height="94" Margin="2" Style="{DynamicResource ColoredUserControl}">
 
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblGridCellId" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-        <Label x:Name="lblGridCellContent" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <Label x:Name="lblGridCellId" Grid.Row="1" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
+        <Label x:Name="lblGridCellContent" Grid.Row="3" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedLabel x:Name="lblGridCellState" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <custom:TranslatedLabel x:Name="lblGridCellState" Grid.Row="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
 
-        <Rectangle Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" Grid.ColumnSpan="2" Stroke="Black"/>
-
-        <Button x:Name="btnChange" Content="..." Grid.Row="0" Margin ="5" Grid.Column="1" Click="btnChange_Click"/>
+        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2" Grid.RowSpan="5">
+            <Button x:Name="btnChange" Content="..." MinWidth="30" MinHeight="30" Style="{StaticResource NormalButton}" Click="btnChange_Click"/>
+        </StackPanel>
     </Grid>
 </UserControl>

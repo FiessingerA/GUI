@@ -34,12 +34,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 cbParentFrame.SelectedItem = f.ParentFrame;
                 ucPose.SetFrom(f.Pose);
                 Visibility = Visibility.Visible;
+                chkVisible.IsChecked = f.Visible;
             } else {
                 tbDisplayName.TranslationKey = "";
                 tbId.Text = "";
                 cbParentFrame.SelectedIndex = -1;
                 ucPose.SetFrom(null);
                 Visibility = Visibility.Hidden;
+                chkVisible.IsChecked = false;
             }
         }
 
@@ -49,12 +51,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             cbParentFrame.IsEnabled = false;
             ucPose.SetEditable(editable);
             ucRobotInteraction.SetEditable(editable);
+            chkVisible.IsEnabled = editable;
         }
 
         public void SetTo(Frame? f) {
             if (f != null) {
                 f.ParentFrame = (Frame)cbParentFrame.SelectedItem;
                 ucPose.SetTo(f.Pose);
+                f.Visible = chkVisible.IsChecked == true;
             }
         }
 

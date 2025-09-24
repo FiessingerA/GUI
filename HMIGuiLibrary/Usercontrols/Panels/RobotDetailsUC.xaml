@@ -8,59 +8,56 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="900">
+             d:DesignHeight="600" d:DesignWidth="900" Margin="5">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$DISPLAY_NAME]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$ID]:"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$TAB_ROBOT]" IconSource="/Resources/Core/Icons/TabIconRobot.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
-        
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$DISPLAY_NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
 
-        <TabControl Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="2">
+        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
-            <TabItem>
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$STATUS]" FontSize="16" />
-                </TabItem.Header>
+        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
+
+        <TabControl Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource NormalTabControl}">
+
+            <custom:TranslatedTabItem TranslationKey="[$STATUS]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotStatusDetailsUC x:Name="ucStatusDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem>
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$POSE]" FontSize="16" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem TranslationKey="[$POSE]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotPoseDetailsUC x:Name="ucPoseDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem>
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$JOINTS]" FontSize="16" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem TranslationKey="[$JOINTS]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotJointsDetailsUC x:Name="ucJointsDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem x:Name="tiTCP">
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$ACTIVE_TOOL]" FontSize="16" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem x:Name="tiTCP" TranslationKey="[$ACTIVE_TOOL]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotToolsDetailsUC  x:Name="ucToolDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
         </TabControl>
     </Grid>

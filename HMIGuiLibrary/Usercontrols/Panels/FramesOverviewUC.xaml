@@ -8,39 +8,32 @@
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="800" d:DesignWidth="1280" Margin="5">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5.2"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbList" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="2" SelectionChanged="List_SelectionChanged" >
-            <ComboBox.Resources>
-                <DataTemplate DataType="{x:Type hmi_util_dtypes:Frame}">
-                    <TextBlock Text="{Binding Path=DisplayName}"/>
-                </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_FRAMES]" IconSource="/Resources/Core/Icons/TabIconFrames.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <subpanels:FrameDetailsUC x:Name="ucDetails" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4"/>
+        <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0" ShowNew="False" ShowDelete="False"/>
 
-        <custom:TranslatedButton x:Name="btnEdit" TranslationKey="[$EDIT]" Grid.Column="1" Grid.Row="2" Margin="2" Click="Edit_Click" />
-        <custom:TranslatedButton x:Name="btnApply" TranslationKey="[$APPLY]" Grid.Column="2" Grid.Row="2" Margin="2" Click="Apply_Click" Height="26" VerticalAlignment="Top"/>
-        <custom:TranslatedButton x:Name="btnCancel" TranslationKey="[$CANCEL]" Grid.Column="3" Grid.Row="2" Margin="2" Click="Cancel_Click"/>
+        <subpanels:FrameDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1"/>
 
-        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="4" Grid.Row="2" Margin="2" Checked="Visible_Changed" Unchecked="Visible_Changed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
     </Grid>
 </UserControl>

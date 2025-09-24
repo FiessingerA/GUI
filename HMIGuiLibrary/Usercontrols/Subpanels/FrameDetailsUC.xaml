@@ -7,36 +7,44 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="550" d:DesignWidth="900">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5.2"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="4.5"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel Grid.Row="1" Grid.Column="1" TranslationKey="[$DISPLAY_NAME]:"/>
-        <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$ID]:"/>
-        <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARENT_FRAME]:"/>
-
-        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$DETAILS]" Style="{StaticResource HeadingLabel}"/>
+        <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$DISPLAY_NAME]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
+        <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$PARENT_FRAME]:" Style="{StaticResource NormalLabel}"/>
         
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" />
+        <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
-        <ComboBox x:Name="cbParentFrame" Grid.Row="3" Grid.Column="2" Margin="2" VerticalContentAlignment="Center" >
+        <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
+
+        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+
+        <ComboBox x:Name="cbParentFrame" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" >
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Frame}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -44,19 +52,10 @@
             </ComboBox.Resources>
         </ComboBox>
 
+        <custom:TranslatedLabel x:Name="lblJointCoordinatesHeader" Grid.Row="4" Grid.Column="0"  VerticalContentAlignment="Top" TranslationKey="[$COORDINATES]:" Style="{StaticResource NormalLabel}"/>
         <local:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" />
 
-        <Expander Grid.Row="1" Grid.RowSpan="5" Grid.Column="4" Margin="2" ExpandDirection="Left">
-            <Expander.Header>
-                <custom:TranslatedTextBlock TranslationKey="[$ROBOT_INTERACTION]">
-                    <custom:TranslatedTextBlock.LayoutTransform>
-                        <RotateTransform Angle="90"/>
-                    </custom:TranslatedTextBlock.LayoutTransform>
-                </custom:TranslatedTextBlock>
-            </Expander.Header>
-            <Expander.Content>
-                <local:RobotInteractionUC x:Name="ucRobotInteraction" MinWidth="250"/>
-            </Expander.Content>
-        </Expander>
+        <local:RobotInteractionUC x:Name="ucRobotInteraction" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" />
+        
     </Grid>
 </UserControl>
