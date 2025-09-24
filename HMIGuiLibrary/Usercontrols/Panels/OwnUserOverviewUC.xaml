@@ -31,8 +31,8 @@
         </Grid.RowDefinitions>
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_USER]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
-        
-        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="0" ShowButton="True"/>
+
+        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="0" ShowButtonRenameUser="True"/>
 
     </Grid>
 </UserControl>

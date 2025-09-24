@@ -12,18 +12,18 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class UserDetailsUC : UserControl {
 
 
-        public static readonly DependencyProperty ShowButtonProperty =  DependencyProperty.Register("ShowButton", typeof(bool), typeof(UserDetailsUC), new PropertyMetadata(true));
+        public static readonly DependencyProperty ShowButtonRenameUserProperty =  DependencyProperty.Register("ShowButtonRenameUser", typeof(bool), typeof(UserDetailsUC), new PropertyMetadata(true));
 
-        public bool ShowButton {
+        public bool ShowButtonRenameUser {
             get {
-                return (bool)GetValue(ShowButtonProperty);
+                return (bool)GetValue(ShowButtonRenameUserProperty);
             }
             set {
-                SetValue(ShowButtonProperty, value);
+                SetValue(ShowButtonRenameUserProperty, value);
             }
         }
 
-
+        
         private User? user = null;
 
         public UserDetailsUC() {
@@ -66,12 +66,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             tbUsername.IsEnabled = editable;
             cbRole.IsEnabled = editable;
             btnChangePassword.IsEnabled = editable;
+            btnChangeUsername.IsEnabled = editable;
         }
 
         public void SetEditable(bool change_display_name_enabled, bool change_password_enabled) {
             tbUsername.IsEnabled = change_display_name_enabled;
             cbRole.IsEnabled = false;
             btnChangePassword.IsEnabled = change_password_enabled;
+            btnChangeUsername.IsEnabled = change_display_name_enabled;
         }
 
         public void SetTo(User? u) {
@@ -95,13 +97,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 icGrantedPermissions.ItemsSource = null;
             }
         }
-
+        
         private void btnChangeUserName_Click (object sender, RoutedEventArgs e) {
             if (user != null) {
-                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USERNAME]","", CellSetup.CurrentUser.Username.Text );
+                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USER_NAME]","[$PLEASE_ENTER_NEW_USERNAME]:", CellSetup.CurrentUser?.Username?.Text ??"");
                 cu_w.ShowDialog();
                 if (cu_w.Input != null) {
-                    CellSetup.CurrentUser.Username.Text = cu_w.Input;
+                    if (CellSetup.CurrentUser != null) {
+                        CellSetup.CurrentUser.Username.Text = cu_w.Input;}
                     CellSetup.SaveAccessData();
                 }
                 SetFrom(user);
