@@ -2,8 +2,6 @@
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.Data;
-using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
@@ -40,39 +38,5 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 ucDetails.SetEditable(role.CheckGranted(EPermission.ChangeOwnUsername), role.CheckGranted(EPermission.ChangeOwnUserPassword));
             }
         }
-
-        
-
-
-
-        /*
-
-        private void Apply_Click(object sender, RoutedEventArgs e) {
-            ucDetails.SetEditable(false);
-            if (user != null) {
-                ucDetails.SetTo(user);
-                ucDetails.SetFrom(user);
-                CellSetup.SaveAccessData();
-            }
-            btnEdit.IsEnabled = EditAllowed;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-            btnEdit.Visibility = EditAllowed ? Visibility.Visible : Visibility.Hidden;
-            btnApply.Visibility = Visibility.Hidden;
-            btnCancel.Visibility = Visibility.Hidden;
-        }
-
-        private void Cancel_Click(object sender, RoutedEventArgs e) {
-            ucDetails.SetEditable(false);
-            if (user != null) {
-                ucDetails.SetFrom(user);
-            }
-            btnEdit.IsEnabled = EditAllowed;
-            btnApply.IsEnabled = false;
-            btnCancel.IsEnabled = false;
-            btnEdit.Visibility = EditAllowed ? Visibility.Visible : Visibility.Hidden;
-            btnApply.Visibility = Visibility.Hidden;
-            btnCancel.Visibility = Visibility.Hidden;
-        }*/
     }
 }
