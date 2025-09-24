@@ -27,6 +27,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnEdit.IsEnabled = false;
             btnApply.IsEnabled = false;
             btnCancel.IsEnabled = false;
+            SetFrom(CellSetup.CurrentUser);
         }
 
         public void SetFrom(User? u) {

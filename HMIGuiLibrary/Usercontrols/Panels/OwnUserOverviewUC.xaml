@@ -59,6 +59,9 @@
             </Button>
         </Grid>
 
-        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"/>
+        
+        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="0" ShowButton="True"/>
+
+       
     </Grid>
 </UserControl>

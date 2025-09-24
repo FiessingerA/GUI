@@ -1,4 +1,5 @@
 ﻿<UserControl x:Class="HMIGuiLibrary.Usercontrols.Subpanels.UserDetailsUC"
+             x:Name="root"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -37,7 +38,40 @@
         <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$ROLE]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" TranslationKey="[$GRANTED_PERMISSIONS]:" VerticalContentAlignment="Top" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+
+        <Grid Grid.Row="1" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0" x:Name="tbUsername">
+                <TextBox.Style>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Grid.ColumnSpan" Value="1"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ShowButton, ElementName=root}" Value="False"> <Setter Property="Grid.ColumnSpan" Value="2"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+
+            <custom:TranslatedButton x:Name="btnChangeUsername" TranslationKey="[$ChangeUsername]" Grid.Column="1" Click="btnChangeUserName_Click">
+                <custom:TranslatedButton.Style>
+                    <Style TargetType="custom:TranslatedButton" BasedOn="{StaticResource NormalButton}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ShowButton, ElementName=root}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </custom:TranslatedButton.Style>
+            </custom:TranslatedButton>
+        </Grid>
+
+        <!--<TextBox Grid.Row="1" Grid.Column="1"  x:Name="tbUsername" Style="{StaticResource NormalTextBox}" />-->
+        
 
         <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
 

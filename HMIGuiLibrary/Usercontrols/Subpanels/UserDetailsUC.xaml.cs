@@ -2,12 +2,26 @@
 using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class UserDetailsUC : UserControl {
+
+
+        public static readonly DependencyProperty ShowButtonProperty =  DependencyProperty.Register("ShowButton", typeof(bool), typeof(UserDetailsUC), new PropertyMetadata(true));
+
+        public bool ShowButton {
+            get {
+                return (bool)GetValue(ShowButtonProperty);
+            }
+            set {
+                SetValue(ShowButtonProperty, value);
+            }
+        }
+
 
         private User? user = null;
 
@@ -78,6 +92,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 icGrantedPermissions.ItemsSource = role.ListGrantedPermissions();
             } else {
                 icGrantedPermissions.ItemsSource = null;
+            }
+        }
+
+        private void btnChangeUserName_Click (object sender, RoutedEventArgs e) {
+            if (user != null) {
+                //ChangePasswordWindow cp_w = new ChangePasswordWindow(user);
+                //cp_w.ShowDialog();
             }
         }
     }
