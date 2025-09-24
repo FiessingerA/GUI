@@ -7,7 +7,6 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:subpanels="clr-namespace:HMIGuiLibrary.Usercontrols.Subpanels"
              xmlns:hmi_util_dtypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
-             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 

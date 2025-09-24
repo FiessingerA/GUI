@@ -1,7 +1,6 @@
 ﻿using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.Windows;
 using System.Windows.Controls;
 using CuboidZone = HMIUtilLibrary.Datatypes.Cell.CuboidZone;
 

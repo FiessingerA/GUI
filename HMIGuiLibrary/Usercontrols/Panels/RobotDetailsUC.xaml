@@ -41,35 +41,23 @@
 
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
-        <TabControl Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="2">
+        <TabControl Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource NormalTabControl}">
 
-            <TabItem>
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$STATUS]" Style="{StaticResource HeaderTextBlock}" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem TranslationKey="[$STATUS]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotStatusDetailsUC x:Name="ucStatusDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem>
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$POSE]" Style="{StaticResource HeaderTextBlock}" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem TranslationKey="[$POSE]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotPoseDetailsUC x:Name="ucPoseDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem>
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$JOINTS]" Style="{StaticResource HeaderTextBlock}" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem TranslationKey="[$JOINTS]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotJointsDetailsUC x:Name="ucJointsDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem x:Name="tiTCP">
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[$ACTIVE_TOOL]" Style="{StaticResource HeaderTextBlock}" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem x:Name="tiTCP" TranslationKey="[$ACTIVE_TOOL]" Style="{StaticResource NormalTabItem}">
                 <subpanels:RobotToolsDetailsUC  x:Name="ucToolDetails" />
-            </TabItem>
+            </custom:TranslatedTabItem>
 
         </TabControl>
     </Grid>

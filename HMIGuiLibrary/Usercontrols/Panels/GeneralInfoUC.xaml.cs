@@ -1,7 +1,6 @@
 ﻿using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using System.Diagnostics;
 using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 

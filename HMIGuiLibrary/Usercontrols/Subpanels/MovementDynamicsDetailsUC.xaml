@@ -92,7 +92,7 @@
             <custom:NumPadDoubleUpDownUC x:Name="dudBlendingPercent"  Grid.Row="9" Grid.Column="1" TranslationKey="[$BLENDING] (%)" Increment="10.0" Maximum="100.0" Minimum="0" FormatString="F1"/>
         </Grid>
 
-        <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]"  Style="{StaticResource SmallColoredLabel}" Background="{StaticResource Brushes.Warning}" Foreground="{StaticResource Brushes.Warning.Foreground}"/>
+        <custom:TranslatedLabel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$WARNING_MOVEMENT_PARAMETERS]" Style="{StaticResource SmallColoredLabel}" Background="{StaticResource Brushes.Warning}" Foreground="{StaticResource Brushes.Warning.Foreground}"/>
         <custom:TranslatedLabel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="* [$TOOLTIP_PURE_ROTATION]" Style="{StaticResource SmallLabel}"/>
     </Grid>
 </UserControl>

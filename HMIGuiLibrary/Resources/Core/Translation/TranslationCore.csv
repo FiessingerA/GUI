@@ -270,5 +270,4 @@
 "LANGUAGE_ENGLISH";"English";"Englisch"
 "LANGUAGE_GERMAN";"German";"Deutsch"
 "CHANGE_USER_NAME";"Change user name";"Benutzernamen ändern"
-
-
+"GRID_COORDINATES_HINT";"Order of coordinates: Layer, X, Y";"Reihenfolge der Koordinaten: Ebene, X, Y"

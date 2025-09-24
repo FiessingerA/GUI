@@ -114,6 +114,17 @@
     <Color x:Key="Colors.NormalDigitalIO.Null.Foreground">Black</Color>
     <Color x:Key="Colors.NormalDigitalIO.Border.Normal">#FF888888</Color>
 
+    <Color x:Key="Colors.NormalTabItem.Static.Background">#F0F0F0</Color>
+    <Color x:Key="Colors.NormalTabItem.Static.Border">#ACACAC</Color>
+    <Color x:Key="Colors.NormalTabItem.Static.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalTabItem.MouseOver.Background">#ECF4FC</Color>
+    <Color x:Key="Colors.NormalTabItem.MouseOver.Border">#7EB4EA</Color>
+    <Color x:Key="Colors.NormalTabItem.Selected.Background">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalTabItem.Selected.Border">#ACACAC</Color>
+    <Color x:Key="Colors.NormalTabItem.Disabled.Background">#F0F0F0</Color>
+    <Color x:Key="Colors.NormalTabItem.Disabled.Border">#D9D9D9</Color>
+    <Color x:Key="Colors.NormalTabItem.Disabled.Foreground">#838383</Color>
+
     <SolidColorBrush x:Key="Brushes.Bad" Color="{StaticResource Colors.Bad}" />
     <SolidColorBrush x:Key="Brushes.Bad.Foreground" Color="{StaticResource Colors.Bad.Foreground}" />
     <SolidColorBrush x:Key="Brushes.Warning" Color="{StaticResource Colors.Warning}" />
@@ -225,6 +236,17 @@
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Null.Background" Color="{StaticResource Colors.NormalDigitalIO.Null.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Null.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Null.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Border.Normal" Color="{StaticResource Colors.NormalDigitalIO.Border.Normal}" />
+
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Static.Background" Color="{StaticResource Colors.NormalTabItem.Static.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Static.Border" Color="{StaticResource Colors.NormalTabItem.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Static.Foreground" Color="{StaticResource Colors.NormalTabItem.Static.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.MouseOver.Background" Color="{StaticResource Colors.NormalTabItem.MouseOver.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.MouseOver.Border" Color="{StaticResource Colors.NormalTabItem.MouseOver.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Selected.Background" Color="{StaticResource Colors.NormalTabItem.Selected.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Selected.Border" Color="{StaticResource Colors.NormalTabItem.Selected.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Disabled.Background" Color="{StaticResource Colors.NormalTabItem.Disabled.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Disabled.Border" Color="{StaticResource Colors.NormalTabItem.Disabled.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalTabItem.Disabled.Foreground" Color="{StaticResource Colors.NormalTabItem.Disabled.Foreground}" />
 
     <System:Double x:Key="FontSize.Small">12</System:Double>
     <System:Double x:Key="FontSize.Normal">14</System:Double>

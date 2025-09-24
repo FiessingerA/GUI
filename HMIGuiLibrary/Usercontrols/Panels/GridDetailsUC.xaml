@@ -19,9 +19,10 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="auto" MinWidth="150"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -29,9 +30,11 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRID_CELLS]" Grid.Row="0" Grid.Column="2" MinWidth="150" Style="{StaticResource NormalButton}" Click="btnSetAllGridCells_Click"/>
+        <custom:TranslatedButton x:Name="btnSetAllGridCells" TranslationKey="[$SET_ALL_GRID_CELLS]" Grid.Row="0" Grid.Column="3" Style="{StaticResource NormalButton}" Click="btnSetAllGridCells_Click"/>
 
-        <ComboBox x:Name="cmbGridLayer" Grid.Row="0" Grid.Column="0" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbGridLayer_SelectionChanged">
+        <custom:TranslatedLabel TranslationKey="[$LAYER]" Grid.Row="0" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
+
+        <ComboBox x:Name="cmbGridLayer" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbGridLayer_SelectionChanged">
             <ComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:GridLayer}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -39,6 +42,6 @@
             </ComboBox.Resources>
         </ComboBox>
 
-        <local:GridLayerDetailsUC x:Name="ucGridLayer" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3"/>
+        <local:GridLayerDetailsUC x:Name="ucGridLayer" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="4"/>
     </Grid>
 </UserControl>

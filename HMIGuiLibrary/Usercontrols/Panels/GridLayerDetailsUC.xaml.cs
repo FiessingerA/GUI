@@ -58,7 +58,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     for (int y = 0; y < GridLayer.CellsY; y++) {
                         for (int x = 0; x < GridLayer.CellsX; x++) {
                             GridCellUC gcucCellState = new GridCellUC(GridLayer.GetGridCell(GridCell.CreateId(GridLayer.Id, x, y)));
-                            gcucCellState.Margin = new Thickness(1);
                             gGrid.Children.Add(gcucCellState);
                             System.Windows.Controls.Grid.SetRow(gcucCellState, x);
                             System.Windows.Controls.Grid.SetColumn(gcucCellState, y);
