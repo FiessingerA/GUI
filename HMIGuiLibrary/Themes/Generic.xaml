@@ -97,11 +97,13 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
     </Style>
 
     <Style x:Key="SmallLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+        <Setter Property="MinHeight" Value="0"/>
     </Style>
 
     <Style x:Key="HeadingLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
@@ -151,6 +153,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Label}">
@@ -165,6 +168,7 @@
     <Style x:Key="SmallColoredLabel" TargetType="{x:Type Label}" BasedOn="{StaticResource NormalColoredLabel}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+        <Setter Property="MinHeight" Value="0"/>
     </Style>
 
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
