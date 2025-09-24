@@ -100,6 +100,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             if (user != null) {
                 StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USERNAME]","", CellSetup.CurrentUser.Username.Text );
                 cu_w.ShowDialog();
+                if (cu_w.Input != null) {
+                    CellSetup.CurrentUser.Username.Text = cu_w.Input;
+                    CellSetup.SaveAccessData();
+                }
+                SetFrom(user);
             }
         }
     }

@@ -31,34 +31,6 @@
         </Grid.RowDefinitions>
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_USER]" IconSource="/Resources/Core/Icons/TabIconUser.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
-
-        <Grid Grid.Row="0" Grid.Column="1" MinWidth="250">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <Button x:Name="btnEdit" Height="60" Grid.Row="0" Grid.ColumnSpan="2" Margin="2" Style="{StaticResource NormalButton}" Click="Edit_Click">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
-                    <svgc:SvgIcon x:Name="svgbtnEdit" Height="30" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconEdit.svg"/>
-                    <custom:TranslatedLabel TranslationKey="[$EDIT]" FontSize="16" Margin="-3 -4 0 0" />
-                </StackPanel>
-            </Button>
-
-            <Button x:Name="btnApply" Height="60" Grid.Column="0" Margin="2" Style="{StaticResource NormalButton}" Visibility="Hidden" Click="Apply_Click">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
-                    <svgc:SvgIcon x:Name="svgbtnApply" Height="25" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" />
-                    <custom:TranslatedLabel TranslationKey="[$APPLY]" FontSize="16" Margin="-3 -4 0 0" />
-                </StackPanel>
-            </Button>
-            <Button x:Name="btnCancel" Height="60" Grid.Column="1" Margin="2" Style="{StaticResource NormalButton}" Visibility="Hidden" Click="Cancel_Click">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
-                    <svgc:SvgIcon x:Name="svgbtnCancel" Height="25" Stretch="Uniform" UriSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg"/>
-                    <custom:TranslatedLabel TranslationKey="[$CANCEL]" FontSize="16" Margin="-3 -4 0 0" />
-                </StackPanel>
-            </Button>
-        </Grid>
-
         
         <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="0" ShowButton="True"/>
 

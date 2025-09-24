@@ -47,7 +47,7 @@
 
             <TextBox Grid.Column="0" x:Name="tbUsername">
                 <TextBox.Style>
-                    <Style TargetType="TextBox">
+                    <Style TargetType="TextBox" BasedOn="{StaticResource NormalTextBox}">
                         <Setter Property="Grid.ColumnSpan" Value="1"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ShowButton, ElementName=root}" Value="False"> <Setter Property="Grid.ColumnSpan" Value="2"/>
@@ -57,7 +57,7 @@
                 </TextBox.Style>
             </TextBox>
 
-            <custom:TranslatedButton x:Name="btnChangeUsername" TranslationKey="[$ChangeUsername]" Grid.Column="1" Click="btnChangeUserName_Click">
+            <custom:TranslatedButton x:Name="btnChangeUsername" TranslationKey="[$CHANGE_USER_NAME]" Grid.Column="1" Click="btnChangeUserName_Click">
                 <custom:TranslatedButton.Style>
                     <Style TargetType="custom:TranslatedButton" BasedOn="{StaticResource NormalButton}">
                         <Style.Triggers>
@@ -69,9 +69,6 @@
                 </custom:TranslatedButton.Style>
             </custom:TranslatedButton>
         </Grid>
-
-        <!--<TextBox Grid.Row="1" Grid.Column="1"  x:Name="tbUsername" Style="{StaticResource NormalTextBox}" />-->
-        
 
         <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
 
