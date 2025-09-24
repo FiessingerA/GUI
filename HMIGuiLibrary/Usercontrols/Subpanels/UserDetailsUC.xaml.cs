@@ -2,6 +2,7 @@
 using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using S7.Net;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -97,8 +98,8 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void btnChangeUserName_Click (object sender, RoutedEventArgs e) {
             if (user != null) {
-                //ChangePasswordWindow cp_w = new ChangePasswordWindow(user);
-                //cp_w.ShowDialog();
+                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USERNAME]","", CellSetup.CurrentUser.Username.Text );
+                cu_w.ShowDialog();
             }
         }
     }
