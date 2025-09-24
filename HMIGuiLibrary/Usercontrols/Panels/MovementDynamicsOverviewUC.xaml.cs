@@ -2,7 +2,6 @@
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
-using System.Windows;
 using System.Windows.Controls;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
