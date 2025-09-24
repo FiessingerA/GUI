@@ -269,3 +269,4 @@
 "TAB_USER";"Own User";"Eigener Benutzer"
 "LANGUAGE_ENGLISH";"English";"Englisch"
 "LANGUAGE_GERMAN";"German";"Deutsch"
+"GRID_COORDINATES_HINT";"Order of coordinates: Layer, X, Y";"Reihenfolge der Koordinaten: Ebene, X, Y"
