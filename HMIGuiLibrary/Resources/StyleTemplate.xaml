@@ -2,6 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:System="clr-namespace:System;assembly=mscorlib">
 
+
+    <Color x:Key="Colors.DialogWindowsBackground">lightgray</Color>
+
     <Color x:Key="Colors.Bad">#FFAFAF</Color>
     <Color x:Key="Colors.Bad.Foreground">Black</Color>
     <Color x:Key="Colors.Warning">#FFE37F</Color>
@@ -124,6 +127,9 @@
     <Color x:Key="Colors.NormalTabItem.Disabled.Background">#F0F0F0</Color>
     <Color x:Key="Colors.NormalTabItem.Disabled.Border">#D9D9D9</Color>
     <Color x:Key="Colors.NormalTabItem.Disabled.Foreground">#838383</Color>
+
+
+    <SolidColorBrush x:Key="Brushes.DialogWindowsBackground" Color="{StaticResource Colors.DialogWindowsBackground}" />
 
     <SolidColorBrush x:Key="Brushes.Bad" Color="{StaticResource Colors.Bad}" />
     <SolidColorBrush x:Key="Brushes.Bad.Foreground" Color="{StaticResource Colors.Bad.Foreground}" />
