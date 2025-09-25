@@ -9,7 +9,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class OwnUserOverviewUC : UserControl {
 
         private User? user = null;
-        public bool EditAllowed { get; private set; } = false;
 
         public OwnUserOverviewUC() {
             InitializeComponent();
@@ -21,7 +20,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
 
-            ucDetails.SetEditable(false);
+            ucDetails.SetEditableWithDirectAccess(false, false);
             ucDetails.SetFrom(null);
             SetFrom(CellSetup.CurrentUser);
         }
@@ -32,10 +31,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            EditAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ChangeOwnUsername) || CellSetup.CheckGranted(e.NewRole, EPermission.ChangeOwnUserPassword);
             if (user != null) {
                 Role role = CellSetup.GetRole(user.RoleId);
-                ucDetails.SetEditable(role.CheckGranted(EPermission.ChangeOwnUsername), role.CheckGranted(EPermission.ChangeOwnUserPassword));
+                ucDetails.SetEditableWithDirectAccess(role.CheckGranted(EPermission.ChangeOwnUsername), role.CheckGranted(EPermission.ChangeOwnUserPassword));
             }
         }
     }

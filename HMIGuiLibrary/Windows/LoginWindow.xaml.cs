@@ -94,7 +94,7 @@ namespace HMIGuiLibrary.Windows {
                     is_close_button_not_clicked = true;
                     Close();
                 } catch (InvalidCredentials) {
-                    lblMessage.TranslationKey = "INVALID_USERNAME_OR_PASSWORD";
+                    lblMessage.TranslationKey = "[$INVALID_USERNAME_OR_PASSWORD]";
                     tbPassword.Password = "";
                     tbPassword.Focus();
                     Thread.Sleep(1000);

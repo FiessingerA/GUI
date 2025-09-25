@@ -2,8 +2,6 @@
 using HMIGuiLibrary.Windows;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using S7.Net;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -12,7 +10,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
     public partial class UserDetailsUC : UserControl {
 
 
-        public static readonly DependencyProperty ShowButtonRenameUserProperty =  DependencyProperty.Register("ShowButtonRenameUser", typeof(bool), typeof(UserDetailsUC), new PropertyMetadata(true));
+        public static readonly DependencyProperty ShowButtonRenameUserProperty = DependencyProperty.Register("ShowButtonRenameUser", typeof(bool), typeof(UserDetailsUC), new PropertyMetadata(true));
 
         public bool ShowButtonRenameUser {
             get {
@@ -23,7 +21,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
-        
+
         private User? user = null;
 
         public UserDetailsUC() {
@@ -62,15 +60,15 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
             }
         }
 
-        public void SetEditable(bool editable) {
+        public void SetEditableWithApplyCancelAccess(bool editable) {
             tbUsername.IsEnabled = editable;
             cbRole.IsEnabled = editable;
             btnChangePassword.IsEnabled = editable;
-            btnChangeUsername.IsEnabled = editable;
+            btnChangeUsername.IsEnabled = false;
         }
 
-        public void SetEditable(bool change_display_name_enabled, bool change_password_enabled) {
-            tbUsername.IsEnabled = change_display_name_enabled;
+        public void SetEditableWithDirectAccess(bool change_display_name_enabled, bool change_password_enabled) {
+            tbUsername.IsEnabled = false;
             cbRole.IsEnabled = false;
             btnChangePassword.IsEnabled = change_password_enabled;
             btnChangeUsername.IsEnabled = change_display_name_enabled;
@@ -97,14 +95,13 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
                 icGrantedPermissions.ItemsSource = null;
             }
         }
-        
-        private void btnChangeUserName_Click (object sender, RoutedEventArgs e) {
+
+        private void btnChangeUsername_Click(object sender, RoutedEventArgs e) {
             if (user != null) {
-                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USER_NAME]","[$PLEASE_ENTER_NEW_USERNAME]:", CellSetup.CurrentUser?.Username?.Text ??"");
+                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USER_NAME]", "[$PLEASE_ENTER_NEW_USERNAME]:", user.Username.Text);
                 cu_w.ShowDialog();
-                if (cu_w.Input != null) {
-                    if (CellSetup.CurrentUser != null) {
-                        CellSetup.CurrentUser.Username.Text = cu_w.Input;}
+                if (cu_w.Applied && cu_w.Input != null) {
+                    user.Username.Text = cu_w.Input;
                     CellSetup.SaveAccessData();
                 }
                 SetFrom(user);
