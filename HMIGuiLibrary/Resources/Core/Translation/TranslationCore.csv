@@ -253,7 +253,7 @@
 "TAB_ANALOG_IOS";"Analog IOs";"Analoge IOs"
 "TAB_GOALS";"Goals";"Zielpunkte"
 "TAB_FRAMES";"Frames";"Koordinatensysteme"
-"TAB_MOVEMENT_DYNAMICS";"Movement Dynamics";"Bewegungsdynamiken"
+"TAB_MOVEMENT_DYNAMICS";"Dynamics";"Dynamik"
 "TAB_NOTIFICATIONS";"Notifications";"Benachrichtigungen"
 "TAB_ROLES";"Roles";"Rollen"
 "TAB_USERS";"Users";"Benutzer"
@@ -272,4 +272,3 @@
 "CHANGE_USER_NAME";"Change user name";"Benutzernamen ändern"
 "GRID_COORDINATES_HINT";"Order of coordinates: Layer, X, Y";"Reihenfolge der Koordinaten: Ebene, X, Y"
 "PLEASE_ENTER_NEW_USERNAME";"Please enter your new username";"Bitte geben Sie ihren neuen Benutzernamen ein"
-
