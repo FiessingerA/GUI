@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
-        TranslationKeyTitle="" Height="150" Width="500" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        TranslationKeyTitle="" Height="250" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
 
     <custom:TranslatedWindow.Resources>
         <ResourceDictionary>

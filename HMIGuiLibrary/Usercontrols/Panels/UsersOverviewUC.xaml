@@ -33,6 +33,6 @@
 
         <subpanels:ListUC x:Name="ucList" Grid.Row="1" Grid.Column="0"/>
 
-        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1"/>
+        <subpanels:UserDetailsUC x:Name="ucDetails" Grid.Row="1" Grid.Column="1" ShowButtonRenameUser="False"/>
     </Grid>
 </UserControl>

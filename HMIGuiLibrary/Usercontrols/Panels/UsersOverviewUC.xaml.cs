@@ -45,7 +45,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnSetDetailsEditable(bool editable) {
-            ucDetails.SetEditable(editable);
+            ucDetails.SetEditableWithApplyCancelAccess(editable);
         }
 
         private void OnSetElementFrom(object? element) {
