@@ -98,7 +98,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void btnChangeUsername_Click(object sender, RoutedEventArgs e) {
             if (user != null) {
-                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USER_NAME]", "[$PLEASE_ENTER_NEW_USERNAME]:", user.Username.Text);
+                StringInputBoxWindow cu_w = new StringInputBoxWindow("[$CHANGE_USER_NAME]", "[$ENTER_NEW_USERNAME]", user.Username.Text);
                 cu_w.ShowDialog();
                 if (cu_w.Applied && cu_w.Input != null) {
                     user.Username.Text = cu_w.Input;

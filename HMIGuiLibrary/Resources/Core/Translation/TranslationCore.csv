@@ -271,4 +271,4 @@
 "LANGUAGE_GERMAN";"German";"Deutsch"
 "CHANGE_USER_NAME";"Change user name";"Benutzernamen ändern"
 "GRID_COORDINATES_HINT";"Order of coordinates: Layer, X, Y";"Reihenfolge der Koordinaten: Ebene, X, Y"
-"PLEASE_ENTER_NEW_USERNAME";"Please enter your new username";"Bitte geben Sie ihren neuen Benutzernamen ein"
+"ENTER_NEW_USERNAME";"Please enter the new username:";"Bitte geben Sie den neuen Benutzernamen ein:"
