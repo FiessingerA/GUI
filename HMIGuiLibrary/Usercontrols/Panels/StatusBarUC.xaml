@@ -34,7 +34,7 @@
         <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" Grid.Column="2" Style="{StaticResource NormalLabel}" />
         <custom:TranslatedLabel x:Name="lblRunningTask" Grid.Column="4" Style="{StaticResource NormalLabel}" />
 
-        <Label x:Name="lblCurrentUser" Grid.Column="6" Style="{StaticResource NormalLabel}" />
+        <custom:ThemedLabel x:Name="lblCurrentUser" Grid.Column="6" Style="{StaticResource NormalLabel}" />
 
         <custom:TranslatedButton TranslationKey="[$LOGOUT]" Grid.Column="7" Style="{StaticResource NormalButton}" Click="btnLogout_Click" />
     </Grid>

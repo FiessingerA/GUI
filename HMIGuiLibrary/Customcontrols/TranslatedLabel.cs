@@ -1,10 +1,9 @@
 ﻿using HMIUtilLibrary.Application;
 using System.Windows;
-using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class TranslatedLabel : Label, IDisposable {
+    public class TranslatedLabel : ThemedLabel, IDisposable {
 
         public string TranslationKey {
             get { return (string)GetValue(KeyProperty); }

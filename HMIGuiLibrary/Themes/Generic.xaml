@@ -88,30 +88,53 @@
         <ContentControl Content="{Binding}" Foreground="{StaticResource Brushes.TextBox.Static.Watermark}" Focusable="False" Margin="0,0,3,0" />
     </DataTemplate>
 
-    <Style x:Key="NormalLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
+    <Style x:Key="LabelTemplateStyle" TargetType="{x:Type local:ThemedLabel}">
+        <Setter Property="Padding" Value="5"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
         <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:ThemedLabel}">
+                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true">
+                        <ContentPresenter x:Name="content" TextBlock.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
-    <Style x:Key="SmallLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
+    <Style x:Key="NormalLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource LabelTemplateStyle}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="StaticBackground" Value="Transparent"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="Transparent"/>
+        <Setter Property="DisabledBackground" Value="Transparent"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="Transparent"/>
+    </Style>
+
+    <Style x:Key="SmallLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
         <Setter Property="MinHeight" Value="0"/>
     </Style>
 
-    <Style x:Key="HeadingLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
+    <Style x:Key="HeadingLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Heading}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Heading}"/>
     </Style>
 
-    <Style x:Key="MajorHeadingLabel" TargetType="Label" BasedOn="{StaticResource NormalLabel}">
+    <Style x:Key="MajorHeadingLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.MajorHeading}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
     </Style>
