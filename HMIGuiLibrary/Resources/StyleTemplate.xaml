@@ -38,6 +38,13 @@
     <Color x:Key="Colors.TextBox.Focus.Border">#569DE5</Color>
     <Color x:Key="Colors.TextBox.Disabled.Glyph">#707070</Color>
 
+    <Color x:Key="Colors.NormalLabel.Static.Background">Transparent</Color>
+    <Color x:Key="Colors.NormalLabel.Static.Foreground">Black</Color>
+    <Color x:Key="Colors.NormalLabel.Static.Border">Transparent</Color>
+    <Color x:Key="Colors.NormalLabel.Disabled.Background">#F4F4F4</Color>
+    <Color x:Key="Colors.NormalLabel.Disabled.Foreground">#838383</Color>
+    <Color x:Key="Colors.NormalLabel.Disabled.Border">#ADB2B5</Color>
+
     <Color x:Key="Colors.NormalButton.Static.Background">#DDDDDD</Color>
     <Color x:Key="Colors.NormalButton.Static.Foreground">Black</Color>
     <Color x:Key="Colors.NormalButton.Static.Border">#888888</Color>
@@ -171,6 +178,13 @@
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Background" Color="{StaticResource Colors.NormalButton.Disabled.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Foreground" Color="{StaticResource Colors.NormalButton.Disabled.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalButton.Disabled.Border" Color="{StaticResource Colors.NormalButton.Disabled.Border}" />
+
+    <SolidColorBrush x:Key="Brushes.NormalLabel.Static.Background" Color="{StaticResource Colors.NormalLabel.Static.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalLabel.Static.Foreground" Color="{StaticResource Colors.NormalLabel.Static.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalLabel.Static.Border" Color="{StaticResource Colors.NormalLabel.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalLabel.Disabled.Background" Color="{StaticResource Colors.NormalLabel.Disabled.Background}" />
+    <SolidColorBrush x:Key="Brushes.NormalLabel.Disabled.Foreground" Color="{StaticResource Colors.NormalLabel.Disabled.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalLabel.Disabled.Border" Color="{StaticResource Colors.NormalLabel.Disabled.Border}" />
 
     <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Background" Color="{StaticResource Colors.NormalComboBox.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalComboBox.Static.Border" Color="{StaticResource Colors.NormalComboBox.Static.Border}" />

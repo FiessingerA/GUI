@@ -65,8 +65,8 @@
             </Grid.ColumnDefinitions>
             
             <custom:TranslatedLabel TranslationKey="[$SPEED]:" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
-            <Label x:Name="lblSpeed" Grid.Column="1" Content="{Binding Value, ElementName=sldSpeed}" Style="{StaticResource NormalLabel}"/>
-            <Label Content="%" Grid.Column="2" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel x:Name="lblSpeed" Grid.Column="1" Content="{Binding Value, ElementName=sldSpeed}" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel Content="%" Grid.Column="2" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
         </Grid>
 
         <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2">

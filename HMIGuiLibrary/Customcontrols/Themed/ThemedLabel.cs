@@ -35,6 +35,11 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(DisabledBorderProperty, value); }
         }
 
+        public CornerRadius CornerRadius {
+            get { return (CornerRadius)GetValue(CornerRadiusProperty); }
+            set { SetValue(CornerRadiusProperty, value); }
+        }
+
         static ThemedLabel() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ThemedLabel), new FrameworkPropertyMetadata(typeof(ThemedLabel)));
         }
@@ -46,5 +51,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty DisabledBackgroundProperty = DependencyProperty.Register("DisabledBackground", typeof(Brush), typeof(ThemedLabel), new PropertyMetadata());
         public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register("DisabledForeground", typeof(Brush), typeof(ThemedLabel), new PropertyMetadata());
         public static readonly DependencyProperty DisabledBorderProperty = DependencyProperty.Register("DisabledBorder", typeof(Brush), typeof(ThemedLabel), new PropertyMetadata());
+
+        public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register("CornerRadius", typeof(CornerRadius), typeof(ThemedLabel), new PropertyMetadata());
     }
 }

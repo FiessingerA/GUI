@@ -97,7 +97,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ThemedLabel}">
-                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true">
+                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
                         <ContentPresenter x:Name="content" TextBlock.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -115,12 +115,13 @@
     <Style x:Key="NormalLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource LabelTemplateStyle}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="StaticBackground" Value="Transparent"/>
-        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
-        <Setter Property="StaticBorder" Value="Transparent"/>
-        <Setter Property="DisabledBackground" Value="Transparent"/>
-        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
-        <Setter Property="DisabledBorder" Value="Transparent"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalLabel.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalLabel.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalLabel.Static.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalLabel.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalLabel.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalLabel.Disabled.Border}"/>
+        <Setter Property="CornerRadius" Value="0"/>
     </Style>
 
     <Style x:Key="SmallLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
@@ -139,8 +140,20 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
     </Style>
 
+    <Style x:Key="NormalColoredLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="CornerRadius" Value="5"/>
+    </Style>
+
+    <Style x:Key="SmallColoredLabel" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalColoredLabel}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+        <Setter Property="MinHeight" Value="0"/>
+    </Style>
+
     <Style x:Key="NormalIconLabel" TargetType="{x:Type local:IconLabel}" BasedOn="{StaticResource NormalLabel}">
-        <Setter Property="IconColor" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
+        <Setter Property="IconColor" Value="{StaticResource Brushes.NormalLabel.Static.Foreground}"/>
         <Setter Property="IconHeight" Value="30"/>
         <Setter Property="Margin" Value="2"/>
         <Setter Property="Template">
@@ -152,8 +165,13 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <svgc:SvgIcon x:Name="icon" Grid.Column="0" Margin="0,5,0,5" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="7,0,0,0" TextElement.FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Margin="7,0,0,0" TextElement.FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -164,34 +182,6 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
         <Setter Property="IconHeight" Value="45"/>
         <Setter Property="Margin" Value="4"/>
-    </Style>
-
-    <Style x:Key="NormalColoredLabel" TargetType="{x:Type Label}">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Padding" Value="5"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="MinHeight" Value="30"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Label}">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true" CornerRadius="5">
-                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="SmallColoredLabel" TargetType="{x:Type Label}" BasedOn="{StaticResource NormalColoredLabel}">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
-        <Setter Property="MinHeight" Value="0"/>
     </Style>
 
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
