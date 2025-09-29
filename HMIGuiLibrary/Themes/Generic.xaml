@@ -493,16 +493,16 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ThemedCheckBox}">
-                    <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
+                    <Grid SnapsToDevicePixels="True">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border x:Name="checkBoxBorder" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="{TemplateBinding CornerRadius}">
-                            <Grid x:Name="markGrid">
-                                <Path x:Name="optionMark" Data="{StaticResource CheckmarkGeometryBig}" Fill="{TemplateBinding StaticGlyphChecked}" Margin="2" Opacity="0" Stretch="None"/>
-                                <Path x:Name="negoptionMark" Data="{StaticResource CrossGeometryBig}" Fill="{TemplateBinding StaticGlyphUnchecked}" Margin="2" Opacity="0" Stretch="None"/>
-                                <Rectangle x:Name="indeterminateMark" Fill="{TemplateBinding StaticGlyph}" Margin="4" Opacity="0"/>
+                        <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid>
+                                <Path x:Name="checked_mark" Data="{StaticResource CheckmarkGeometryBig}" Fill="{TemplateBinding StaticGlyphChecked}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Path x:Name="unchecked_mark" Data="{StaticResource CrossGeometryBig}" Fill="{TemplateBinding StaticGlyphUnchecked}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Rectangle x:Name="indet_mark" Fill="{TemplateBinding StaticGlyph}" Margin="4" Opacity="0"/>
                             </Grid>
                         </Border>
                         <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
@@ -513,43 +513,43 @@
                             <Setter Property="Padding" Value="4,-1,0,0"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding MouseOverForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{Binding MouseOverGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="negoptionMark" Value="{Binding MouseOverGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{Binding MouseOverGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="checked_mark" Value="{Binding MouseOverGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="unchecked_mark" Value="{Binding MouseOverGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="indet_mark" Value="{Binding MouseOverGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{Binding DisabledGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="negoptionMark" Value="{Binding DisabledGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{Binding DisabledGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="checked_mark" Value="{Binding DisabledGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="unchecked_mark" Value="{Binding DisabledGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="indet_mark" Value="{Binding DisabledGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="true">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PressedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{Binding PressedGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="negoptionMark" Value="{Binding PressedGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{Binding PressedGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="checked_mark" Value="{Binding PressedGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="unchecked_mark" Value="{Binding PressedGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="indet_mark" Value="{Binding PressedGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="true">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="1"/>
-                            <Setter Property="Opacity" TargetName="negoptionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="checked_mark" Value="1"/>
+                            <Setter Property="Opacity" TargetName="unchecked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="indet_mark" Value="0"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="false">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="negoptionMark" Value="1"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="checked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="unchecked_mark" Value="1"/>
+                            <Setter Property="Opacity" TargetName="indet_mark" Value="0"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="negoptionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="1"/>
+                            <Setter Property="Opacity" TargetName="checked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="unchecked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="indet_mark" Value="1"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
