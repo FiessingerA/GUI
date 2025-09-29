@@ -65,8 +65,8 @@
             </Grid.ColumnDefinitions>
             
             <custom:TranslatedLabel TranslationKey="[$SPEED]:" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
-            <Label x:Name="lblSpeed" Grid.Column="1" Content="{Binding Value, ElementName=sldSpeed}" Style="{StaticResource NormalLabel}"/>
-            <Label Content="%" Grid.Column="2" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel x:Name="lblSpeed" Grid.Column="1" Content="{Binding Value, ElementName=sldSpeed}" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel Content="%" Grid.Column="2" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
         </Grid>
 
         <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2">
@@ -77,12 +77,12 @@
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="auto"/>
             </Grid.ColumnDefinitions>
-            
-            <Label Content="{Binding Minimum, ElementName=sldSpeed}" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
-            <Label Content="%" Grid.Column="1" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+
+            <custom:ThemedLabel Content="{Binding Minimum, ElementName=sldSpeed}" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel Content="%" Grid.Column="1" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
             <Slider x:Name="sldSpeed" Grid.Column="2" Margin="2" LargeChange="20" Maximum="100" SmallChange="10" TickFrequency="10" Value="100" AutoToolTipPlacement="TopLeft" TickPlacement="TopLeft" IsSnapToTickEnabled="True"/>
-            <Label Content="{Binding Maximum, ElementName=sldSpeed}" Grid.Column="3" Style="{StaticResource NormalLabel}"/>
-            <Label Content="%" Grid.Column="4" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel Content="{Binding Maximum, ElementName=sldSpeed}" Grid.Column="3" Style="{StaticResource NormalLabel}"/>
+            <custom:ThemedLabel Content="%" Grid.Column="4" Margin="-8,2,2,2" Style="{StaticResource NormalLabel}"/>
         </Grid>
 
         <custom:MoveToButtonControl x:Name="btnMoveToGoal" TranslationKey="[$MOVE_TO_POSITION]" Grid.Row="3" Grid.Column="2"/>
