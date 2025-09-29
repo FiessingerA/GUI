@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class TranslatedCheckBox : CheckBox, IDisposable {
+    public class TranslatedCheckBox : ThemedCheckBox, IDisposable {
 
         public string TranslationKey {
             get { return (string)GetValue(KeyProperty); }

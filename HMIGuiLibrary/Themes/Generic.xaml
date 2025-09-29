@@ -596,32 +596,30 @@
 
     <Style x:Key="NormalIntegerUpDown" TargetType="{x:Type wpfext:IntegerUpDown}" BasedOn="{StaticResource NormalUpDown}"/>
 
-    <Style x:Key="NormalRadioButton" TargetType="{x:Type RadioButton}">
+    <Style x:Key="CheckBoxTemplateStyle" TargetType="{x:Type local:ThemedCheckBox}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
-        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Margin" Value="2"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="CornerRadius" Value="5"/>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type RadioButton}">
-                    <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
+                <ControlTemplate TargetType="{x:Type local:ThemedCheckBox}">
+                    <Grid SnapsToDevicePixels="True">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border x:Name="radioButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" CornerRadius="100" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1,2,4,2" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                            <Grid x:Name="markGrid" Margin="4">
-                                <Ellipse x:Name="optionMark" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph}" Opacity="0"/>
+                        <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid>
+                                <Path x:Name="checked_mark" Data="{StaticResource CheckmarkGeometryBig}" Fill="{TemplateBinding StaticGlyphChecked}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Path x:Name="unchecked_mark" Data="{StaticResource CrossGeometryBig}" Fill="{TemplateBinding StaticGlyphUnchecked}" Margin="2" Opacity="0" Stretch="None"/>
+                                <Rectangle x:Name="indet_mark" Fill="{TemplateBinding StaticGlyph}" Margin="4" Opacity="0"/>
                             </Grid>
                         </Border>
-                        <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasContent" Value="true">
@@ -629,171 +627,184 @@
                             <Setter Property="Padding" Value="4,-1,0,0"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="radioButtonBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="radioButtonBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding MouseOverForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="checked_mark" Value="{Binding MouseOverGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="unchecked_mark" Value="{Binding MouseOverGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="indet_mark" Value="{Binding MouseOverGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="radioButtonBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="radioButtonBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="checked_mark" Value="{Binding DisabledGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="unchecked_mark" Value="{Binding DisabledGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="indet_mark" Value="{Binding DisabledGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="true">
-                            <Setter Property="Background" TargetName="radioButtonBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="radioButtonBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PressedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="checked_mark" Value="{Binding PressedGlyphChecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="unchecked_mark" Value="{Binding PressedGlyphUnchecked, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="indet_mark" Value="{Binding PressedGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="true">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="1"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="0.56"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="NormalCheckBoxOneStateVisual" TargetType="{x:Type CheckBox}">
-        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
-        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="MinHeight" Value="30"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type CheckBox}">
-                    <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Border x:Name="checkBoxBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="5">
-                            <Grid x:Name="markGrid">
-                                <Path x:Name="optionMark" Data="{StaticResource CheckmarkGeometry}" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Selected}" Margin="2" Opacity="0" Stretch="None"/>
-                                <Rectangle x:Name="indeterminateMark" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph}" Margin="4" Opacity="0"/>
-                            </Grid>
-                        </Border>
-                        <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="HasContent" Value="true">
-                            <Setter Property="FocusVisualStyle" Value="{StaticResource OptionMarkFocusVisual}"/>
-                            <Setter Property="Padding" Value="4,-1,0,0"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph.Selected}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph.Selected}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph}"/>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="true">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph.Selected}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph}"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="true">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="1"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="0"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="1"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="NormalCheckBoxTwoStatesVisual" TargetType="{x:Type CheckBox}">
-        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
-        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="MinHeight" Value="30"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type CheckBox}">
-                    <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Border x:Name="checkBoxBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="5">
-                            <Grid x:Name="markGrid">
-                                <Path x:Name="optionMark" Data="{StaticResource CheckmarkGeometryBig}" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Selected}" Margin="2" Opacity="0" Stretch="None"/>
-                                <Path x:Name="negoptionMark" Data="{StaticResource CrossGeometryBig}" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unselected}" Margin="2" Opacity="0" Stretch="None"/>
-                                <Rectangle x:Name="indeterminateMark" Fill="{StaticResource Brushes.NormalOptionMark.Static.Glyph}" Margin="4" Opacity="0"/>
-                            </Grid>
-                        </Border>
-                        <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="HasContent" Value="true">
-                            <Setter Property="FocusVisualStyle" Value="{StaticResource OptionMarkFocusVisual}"/>
-                            <Setter Property="Padding" Value="4,-1,0,0"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph.Selected}"/>
-                            <Setter Property="Fill" TargetName="negoptionMark" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph.Unselected}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph.Selected}"/>
-                            <Setter Property="Fill" TargetName="negoptionMark" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph.Unselected}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph}"/>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="true">
-                            <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Border}"/>
-                            <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph.Selected}"/>
-                            <Setter Property="Fill" TargetName="negoptionMark" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph.Unselected}"/>
-                            <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph}"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="true">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="1"/>
-                            <Setter Property="Opacity" TargetName="negoptionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="checked_mark" Value="1"/>
+                            <Setter Property="Opacity" TargetName="unchecked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="indet_mark" Value="0"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="false">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="negoptionMark" Value="1"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="checked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="unchecked_mark" Value="1"/>
+                            <Setter Property="Opacity" TargetName="indet_mark" Value="0"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="negoptionMark" Value="0"/>
-                            <Setter Property="Opacity" TargetName="indeterminateMark" Value="1"/>
+                            <Setter Property="Opacity" TargetName="checked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="unchecked_mark" Value="0"/>
+                            <Setter Property="Opacity" TargetName="indet_mark" Value="1"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <Style x:Key="NormalCheckBoxTwoStatesVisual" TargetType="{x:Type local:ThemedCheckBox}" BasedOn="{StaticResource CheckBoxTemplateStyle}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="StaticGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Checked}"/>
+        <Setter Property="StaticGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unchecked}"/>
+        <Setter Property="StaticGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Background}"/>
+        <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Foreground}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Border}"/>
+        <Setter Property="MouseOverGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph.Checked}"/>
+        <Setter Property="MouseOverGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph.Unchecked}"/>
+        <Setter Property="MouseOverGlyph" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Background}"/>
+        <Setter Property="PressedForeground" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Foreground}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Border}"/>
+        <Setter Property="PressedGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph.Checked}"/>
+        <Setter Property="PressedGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph.Unchecked}"/>
+        <Setter Property="PressedGlyph" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Border}"/>
+        <Setter Property="DisabledGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph.Checked}"/>
+        <Setter Property="DisabledGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph.Unchecked}"/>
+        <Setter Property="DisabledGlyph" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+    </Style>
+
+    <Style x:Key="NormalCheckBoxOneStateVisual" TargetType="{x:Type local:ThemedCheckBox}" BasedOn="{StaticResource CheckBoxTemplateStyle}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="StaticGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Checked}"/>
+        <Setter Property="StaticGlyphUnchecked" Value="Transparent"/>
+        <Setter Property="StaticGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Background}"/>
+        <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Foreground}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Border}"/>
+        <Setter Property="MouseOverGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph.Checked}"/>
+        <Setter Property="MouseOverGlyphUnchecked" Value="Transparent"/>
+        <Setter Property="MouseOverGlyph" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Background}"/>
+        <Setter Property="PressedForeground" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Foreground}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Border}"/>
+        <Setter Property="PressedGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph.Checked}"/>
+        <Setter Property="PressedGlyphUnchecked" Value="Transparent"/>
+        <Setter Property="PressedGlyph" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Border}"/>
+        <Setter Property="DisabledGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph.Checked}"/>
+        <Setter Property="DisabledGlyphUnchecked" Value="Transparent"/>
+        <Setter Property="DisabledGlyph" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+    </Style>
+
+    <Style x:Key="RadioButtonTemplateStyle" TargetType="{x:Type local:ThemedRadioButton}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:ThemedRadioButton}">
+                    <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="26" MinHeight="26" CornerRadius="100" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1,2,4,2" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <Grid x:Name="markGrid" Margin="4">
+                                <Ellipse x:Name="mark" Fill="{TemplateBinding StaticGlyph}" Opacity="0"/>
+                            </Grid>
+                        </Border>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasContent" Value="true">
+                            <Setter Property="FocusVisualStyle" Value="{StaticResource OptionMarkFocusVisual}"/>
+                            <Setter Property="Padding" Value="4,-1,0,0"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding MouseOverForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="mark" Value="{Binding MouseOverGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="mark" Value="{Binding DisabledGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PressedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="mark" Value="{Binding PressedGlyph, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="true">
+                            <Setter Property="Opacity" TargetName="mark" Value="1"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter Property="Opacity" TargetName="mark" Value="0.56"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NormalRadioButton" TargetType="{x:Type local:ThemedRadioButton}" BasedOn="{StaticResource RadioButtonTemplateStyle}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="StaticGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Background}"/>
+        <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Foreground}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Border}"/>
+        <Setter Property="MouseOverGlyph" Value="{StaticResource Brushes.NormalOptionMark.MouseOver.Glyph}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Background}"/>
+        <Setter Property="PressedForeground" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Foreground}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Border}"/>
+        <Setter Property="PressedGlyph" Value="{StaticResource Brushes.NormalOptionMark.Pressed.Glyph}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Border}"/>
+        <Setter Property="DisabledGlyph" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Glyph}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
     </Style>
 
     <Style x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
