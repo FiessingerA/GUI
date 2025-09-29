@@ -190,18 +190,14 @@
     </Style>
 
     <Style x:Key="TextBoxTemplateStyle" TargetType="{x:Type local:ThemedTextBox}">
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="AllowDrop" Value="true"/>
         <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
         <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="MinHeight" Value="30"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ThemedTextBox}">
@@ -237,25 +233,19 @@
         <Setter Property="Background" Value="{StaticResource Brushes.TextBox.Static.Background}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBox.Static.Border}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.TextBox.Static.Foreground}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-        <Setter Property="AllowDrop" Value="true"/>
-        <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
-        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.TextBox.Static.Background}"/>
         <Setter Property="StaticBorder" Value="{StaticResource Brushes.TextBox.Static.Border}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.TextBox.MouseOver.Border}"/>
+        <Setter Property="FocusBorder" Value="{StaticResource Brushes.TextBox.Focus.Border}"/>
     </Style>
 
     <Style x:Key="MultilineTextBox" TargetType="{x:Type local:ThemedTextBox}" BasedOn="{StaticResource NormalTextBox}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="VerticalContentAlignment" Value="Top"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
         <Setter Property="AcceptsReturn" Value="True"/>

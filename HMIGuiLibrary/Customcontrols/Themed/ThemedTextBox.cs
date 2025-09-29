@@ -25,6 +25,11 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(FocusBorderProperty, value); }
         }
 
+        public CornerRadius CornerRadius {
+            get { return (CornerRadius)GetValue(CornerRadiusProperty); }
+            set { SetValue(CornerRadiusProperty, value); }
+        }
+
         static ThemedTextBox() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ThemedTextBox), new FrameworkPropertyMetadata(typeof(ThemedTextBox)));
         }
@@ -33,5 +38,6 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty StaticBorderProperty = DependencyProperty.Register("StaticBorder", typeof(Brush), typeof(ThemedTextBox), new PropertyMetadata());
         public static readonly DependencyProperty MouseOverBorderProperty = DependencyProperty.Register("MouseOverBorder", typeof(Brush), typeof(ThemedTextBox), new PropertyMetadata());
         public static readonly DependencyProperty FocusBorderProperty = DependencyProperty.Register("FocusBorder", typeof(Brush), typeof(ThemedTextBox), new PropertyMetadata());
+        public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register("CornerRadius", typeof(CornerRadius), typeof(ThemedTextBox), new PropertyMetadata());
     }
 }
