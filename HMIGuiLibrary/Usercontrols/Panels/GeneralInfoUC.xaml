@@ -56,7 +56,7 @@
                         </Grid.RowDefinitions>
 
                         <svgc:SvgViewbox x:Name="icon" Grid.Row="0" Source="{Binding IconPath}" Width="100" Height="50" Stretch="Uniform"/>
-                        <Label Grid.Row="1" Content="{Binding LanguagesOwnName}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                        <custom:ThemedLabel Grid.Row="1" Content="{Binding LanguagesOwnName}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
                         <custom:TranslatedLabel x:Name="translated" Grid.Row="2" TranslationKey="{Binding TranslationKey}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
                     </Grid>
                     <DataTemplate.Triggers>

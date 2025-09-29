@@ -31,12 +31,12 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Content="X (mm):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="0" Grid.Column="2" Content="Y (mm):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="0" Grid.Column="4" Content="Z (mm):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="1" Grid.Column="0" Content="RX (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="1" Grid.Column="2" Content="RY (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="1" Grid.Column="4" Content="RZ (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="0" Content="X (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="2" Content="Y (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="4" Content="Z (mm):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="1" Grid.Column="0" Content="RX (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="1" Grid.Column="2" Content="RY (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="1" Grid.Column="4" Content="RZ (deg):" Style="{StaticResource NormalLabel}"/>
 
         <custom:NumPadDoubleUpDownUC x:Name="dudX" Grid.Row="0" Grid.Column="1" TranslationKey="~X (mm)" ValueBackground="{StaticResource Brushes.X}" ValueForeground="{StaticResource Brushes.X.Foreground}" FormatString="F1"/>
         <custom:NumPadDoubleUpDownUC x:Name="dudY" Grid.Row="0" Grid.Column="3" TranslationKey="~Y (mm)" ValueBackground="{StaticResource Brushes.Y}" ValueForeground="{StaticResource Brushes.Y.Foreground}" FormatString="F1"/>
