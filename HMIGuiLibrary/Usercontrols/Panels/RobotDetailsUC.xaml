@@ -39,7 +39,7 @@
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
+        <custom:ThemedTextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
         <TabControl Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource NormalTabControl}">
 

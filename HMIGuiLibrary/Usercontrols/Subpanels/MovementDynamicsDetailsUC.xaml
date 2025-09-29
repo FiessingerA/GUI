@@ -37,7 +37,7 @@
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
+        <custom:ThemedTextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
         <Grid Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3">
             <Grid.ColumnDefinitions>
