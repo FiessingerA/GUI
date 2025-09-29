@@ -45,8 +45,8 @@
         <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
 
-        <ListBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged">
-            <ListBox.ItemTemplate>
+        <custom:ThemedListBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged">
+            <custom:ThemedListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:TranslationLanguage}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -69,12 +69,12 @@
                         </DataTrigger>
                     </DataTemplate.Triggers>
                 </DataTemplate>
-            </ListBox.ItemTemplate>
-            <ListBox.ItemsPanel>
+            </custom:ThemedListBox.ItemTemplate>
+            <custom:ThemedListBox.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel />
                 </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-        </ListBox>
+            </custom:ThemedListBox.ItemsPanel>
+        </custom:ThemedListBox>
     </Grid>
 </UserControl>

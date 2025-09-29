@@ -29,7 +29,7 @@
             <ColumnDefinition Width="10"/>
         </Grid.ColumnDefinitions>
 
-        <ListBox x:Name="lbList" Grid.Row="0" Margin="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged"/>
+        <custom:ThemedListBox x:Name="lbList" Grid.Row="0" Margin="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged"/>
 
         <StackPanel Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Orientation="Horizontal">
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
