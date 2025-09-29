@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class TranslatedRadioButton : RadioButton, IDisposable {
+    public class TranslatedRadioButton : ThemedRadioButton, IDisposable {
 
         public string TranslationKey {
             get { return (string)GetValue(KeyProperty); }
