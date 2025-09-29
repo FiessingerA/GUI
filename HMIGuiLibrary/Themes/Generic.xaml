@@ -295,38 +295,139 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="RepeatButtonStyle" TargetType="{x:Type ButtonBase}">
+    <Style x:Key="ButtonTemplateStyle" TargetType="{x:Type local:ThemedButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="1"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:ThemedButton}">
+                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDefaulted" Value="true">
+                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="true">
+                            <Setter Property="Background" TargetName="border" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NormalButton" TargetType="{x:Type local:ThemedButton}" BasedOn="{StaticResource ButtonTemplateStyle}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalButton.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalButton.MouseOver.Border}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalButton.Pressed.Background}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalButton.Pressed.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
+        <Setter Property="MinHeight" Value="30"/>
+    </Style>
+
+    <Style x:Key="ImportantButton" TargetType="{x:Type local:ThemedButton}" BasedOn="{StaticResource NormalButton}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.ImportantButton}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.ImportantButton}"/>
+        <Setter Property="MinHeight" Value="60"/>
+    </Style>
+
+    <Style TargetType="{x:Type local:IconButton}" BasedOn="{StaticResource NormalButton}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:IconButton}">
+                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}">
+                            <svgc:SvgIcon x:Name="icon" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" TextElement.FontSize="{StaticResource FontSize.Small}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="icon" Property="Fill" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="border" Property="TextElement.Foreground" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RepeatButtonStyle" TargetType="{x:Type local:ThemedRepeatButton}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalButton.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalButton.MouseOver.Border}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalButton.Pressed.Background}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalButton.Pressed.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Padding" Value="1"/>
+        <Setter Property="CornerRadius" Value="5"/>
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type ButtonBase}">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding themes:ThemeProperties.CornerRadius}">
-                        <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                <ControlTemplate TargetType="{x:Type local:ThemedRepeatButton}">
+                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Button.IsDefaulted" Value="true">
                             <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="true">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.Pressed.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Pressed.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
-                            <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -363,8 +464,8 @@
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
 
-                                <RepeatButton x:Name="PART_IncreaseButton" Style="{StaticResource RepeatButtonStyle}" themes:ThemeProperties.CornerRadius="4,4,0,0" IsTabStop="{TemplateBinding IsTabStop}" ContentTemplate="{TemplateBinding SpinnerUpContentTemplate}"/>
-                                <RepeatButton x:Name="PART_DecreaseButton" Grid.Row="1" Style="{StaticResource RepeatButtonStyle}" themes:ThemeProperties.CornerRadius="0,0,4,4" IsTabStop="{TemplateBinding IsTabStop}" ContentTemplate="{TemplateBinding SpinnerDownContentTemplate}"/>
+                                <local:ThemedRepeatButton x:Name="PART_IncreaseButton" Style="{StaticResource RepeatButtonStyle}" CornerRadius="4,4,0,0" IsTabStop="{TemplateBinding IsTabStop}" ContentTemplate="{TemplateBinding SpinnerUpContentTemplate}"/>
+                                <local:ThemedRepeatButton x:Name="PART_DecreaseButton" Grid.Row="1" Style="{StaticResource RepeatButtonStyle}" CornerRadius="0,0,4,4" IsTabStop="{TemplateBinding IsTabStop}" ContentTemplate="{TemplateBinding SpinnerDownContentTemplate}"/>
                             </Grid>
                         </Grid>
                     </Border>
@@ -675,99 +776,6 @@
                             <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
                             <Setter Property="Opacity" TargetName="negoptionMark" Value="0"/>
                             <Setter Property="Opacity" TargetName="indeterminateMark" Value="1"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="ButtonTemplateStyle" TargetType="{x:Type local:ThemedButton}">
-        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="Padding" Value="1"/>
-        <Setter Property="Margin" Value="2"/>
-        <Setter Property="MinHeight" Value="30"/>
-        <Setter Property="CornerRadius" Value="5"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type local:ThemedButton}">
-                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
-                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsDefaulted" Value="true">
-                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="Background" TargetName="border" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="true">
-                            <Setter Property="Background" TargetName="border" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="NormalButton" TargetType="{x:Type local:ThemedButton}" BasedOn="{StaticResource ButtonTemplateStyle}">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
-        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
-        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
-        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalButton.MouseOver.Background}"/>
-        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalButton.MouseOver.Border}"/>
-        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalButton.Pressed.Background}"/>
-        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalButton.Pressed.Border}"/>
-        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
-        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
-        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
-        <Setter Property="MinHeight" Value="30"/>
-    </Style>
-
-    <Style x:Key="ImportantButton" TargetType="{x:Type local:ThemedButton}" BasedOn="{StaticResource NormalButton}">
-        <Setter Property="FontSize" Value="{StaticResource FontSize.ImportantButton}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.ImportantButton}"/>
-        <Setter Property="MinHeight" Value="60"/>
-    </Style>
-
-    <Style TargetType="{x:Type local:IconButton}" BasedOn="{StaticResource NormalButton}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type local:IconButton}">
-                    <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
-                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}">
-                            <svgc:SvgIcon x:Name="icon" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" TextElement.FontSize="{StaticResource FontSize.Small}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                        </StackPanel>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="border" Property="Background" Value="{Binding PressedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{Binding PressedBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="border" Property="Background" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter TargetName="icon" Property="Fill" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter TargetName="border" Property="TextElement.Foreground" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
