@@ -38,7 +38,7 @@
         <custom:TranslatedLabel Grid.Row="3" Grid.Column="0" TranslationKey="[$FRAME]:" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
-        <TextBox x:Name="tbID" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbID" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
         <custom:TranslatedTextBox x:Name="tbFrame" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
         <custom:TranslatedLabel x:Name="lblJointCoordinatesHeader" Grid.Row="4" Grid.Column="0"  VerticalContentAlignment="Top" TranslationKey="[$COORDINATES]:" Style="{StaticResource NormalLabel}"/>

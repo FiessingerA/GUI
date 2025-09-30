@@ -45,9 +45,9 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <TextBox Grid.Column="0" x:Name="tbUsername">
+            <custom:ThemedTextBox Grid.Column="0" x:Name="tbUsername">
                 <TextBox.Style>
-                    <Style TargetType="TextBox" BasedOn="{StaticResource NormalTextBox}">
+                    <Style TargetType="{x:Type custom:ThemedTextBox}" BasedOn="{StaticResource NormalTextBox}">
                         <Setter Property="Grid.ColumnSpan" Value="1"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ShowButtonRenameUser, ElementName=root}" Value="False">
@@ -56,7 +56,7 @@
                         </Style.Triggers>
                     </Style>
                 </TextBox.Style>
-            </TextBox>
+            </custom:ThemedTextBox>
 
             <custom:TranslatedButton x:Name="btnChangeUsername" TranslationKey="[$CHANGE_USER_NAME]" Grid.Column="1" Click="btnChangeUsername_Click">
                 <custom:TranslatedButton.Style>
