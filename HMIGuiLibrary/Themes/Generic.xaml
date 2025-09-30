@@ -187,8 +187,8 @@
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalLabel.Static.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalLabel.Static.Foreground}"/>
         <Setter Property="Margin" Value="2"/>
     </Style>
 

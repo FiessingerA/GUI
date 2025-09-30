@@ -23,8 +23,6 @@
     <Color x:Key="Colors.Deactivated">#A9A9A9</Color>
     <Color x:Key="Colors.Deactivated.Foreground">Black</Color>
 
-    <Color x:Key="Colors.NormalTransparentControl.Foreground">Black</Color>
-
     <Color x:Key="Colors.NormalColoredControl.Background">White</Color>
     <Color x:Key="Colors.NormalColoredControl.Foreground">Black</Color>
     <Color x:Key="Colors.NormalColoredControl.Border">#888888</Color>
@@ -156,9 +154,7 @@
     <SolidColorBrush x:Key="Brushes.Empty.Foreground" Color="{StaticResource Colors.Empty.Foreground}" />
     <SolidColorBrush x:Key="Brushes.Deactivated" Color="{StaticResource Colors.Deactivated}" />
     <SolidColorBrush x:Key="Brushes.Deactivated.Foreground" Color="{StaticResource Colors.Deactivated.Foreground}" />
-    
-    <SolidColorBrush x:Key="Brushes.NormalTransparentControl.Foreground" Color="{StaticResource Colors.NormalTransparentControl.Foreground}" />
-    
+
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Background" Color="{StaticResource Colors.NormalColoredControl.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Foreground" Color="{StaticResource Colors.NormalColoredControl.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Border" Color="{StaticResource Colors.NormalColoredControl.Border}" />
