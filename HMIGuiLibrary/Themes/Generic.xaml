@@ -1789,34 +1789,30 @@
                                           Style="{StaticResource NormalButtonSpinner}">
                             <wpfext:WatermarkTextBox x:Name="PART_TextBox"
                                             BorderThickness="0"
-                                            Background="{StaticResource Brushes.NormalColoredControl.Background}"
+                                            Background="{StaticResource Brushes.TextBox.Static.Background}"
                                             IsEnabled="{TemplateBinding IsEnabled}"
                                             CaretBrush="{Binding CaretBrush, RelativeSource={RelativeSource TemplatedParent}}" 
                                             ContextMenu="{TemplateBinding ContextMenu}"
                                             FontFamily="{TemplateBinding FontFamily}"
                                             FontSize="{StaticResource FontSize.Normal}"
-                                            Foreground="{StaticResource Brushes.NormalColoredControl.Foreground}"
+                                            Foreground="{StaticResource Brushes.TextBox.Static.Foreground}"
                                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                             TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
                                             Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </wpfext:ButtonSpinner>
 
-                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="{StaticResource Brushes.NormalButton.Static.Border}" Background="{StaticResource Brushes.Warning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
-                            <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="{StaticResource Brushes.Warning.Foreground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="{TemplateBinding SimulatedBorder}" Background="{TemplateBinding SimulatedBackground}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
+                            <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="{TemplateBinding SimulatedForeground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                         </Border>
 
                         <Grid Grid.Row="0" Grid.Column="1" Margin="2">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold"/>
                             <TextBlock x:Name="content_secondary" Text="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}"/>
                         </Grid>
                     </Grid>
