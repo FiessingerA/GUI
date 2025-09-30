@@ -1045,6 +1045,38 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style x:Key="ComboBoxToggleButtonTemplateInverseStyle" TargetType="{x:Type local:ThemedComboBoxToggleButton}" BasedOn="{StaticResource ComboBoxToggleButtonTemplateStyle}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Background}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Border}"/>
+        <Setter Property="StaticGlyph" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Glyph}"/>
+        <Setter Property="StaticEditableBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Editable.Background}"/>
+        <Setter Property="StaticEditableBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Editable.Border}"/>
+        <Setter Property="StaticEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Editable.Button.Background}"/>
+        <Setter Property="StaticEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Editable.Button.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Border}"/>
+        <Setter Property="MouseOverGlyph" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Glyph}"/>
+        <Setter Property="MouseOverEditableBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Editable.Background}"/>
+        <Setter Property="MouseOverEditableBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Editable.Border}"/>
+        <Setter Property="MouseOverEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Editable.Button.Background}"/>
+        <Setter Property="MouseOverEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.MouseOver.Editable.Button.Border}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Background}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Border}"/>
+        <Setter Property="PressedGlyph" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Glyph}"/>
+        <Setter Property="PressedEditableBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Editable.Background}"/>
+        <Setter Property="PressedEditableBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Editable.Border}"/>
+        <Setter Property="PressedEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Editable.Button.Background}"/>
+        <Setter Property="PressedEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Pressed.Editable.Button.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Background}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Border}"/>
+        <Setter Property="DisabledGlyph" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Glyph}"/>
+        <Setter Property="DisabledEditableBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Editable.Background}"/>
+        <Setter Property="DisabledEditableBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Editable.Border}"/>
+        <Setter Property="DisabledEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Editable.Button.Background}"/>
+        <Setter Property="DisabledEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Disabled.Editable.Button.Border}"/>
+    </Style>
+    
     
     <ControlTemplate x:Key="ComboBoxEditableTemplate" TargetType="{x:Type local:ThemedComboBox}">
         <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
@@ -1111,7 +1143,7 @@
                     </ScrollViewer>
                 </Border>
             </Popup>
-            <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{StaticResource ComboBoxToggleButtonTemplateStyle}"/>
+            <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{TemplateBinding ToggelButtonStyle}"/>
             <ContentPresenter x:Name="contentPresenter" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
         </Grid>
         <ControlTemplate.Triggers>
@@ -1133,6 +1165,7 @@
     </ControlTemplate>
 
     <Style x:Key="NormalComboBox" TargetType="{x:Type local:ThemedComboBox}">
+        <Setter Property="ToggelButtonStyle" Value="{StaticResource ComboBoxToggleButtonTemplateStyle}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
         <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBox.Static.Border}"/>
@@ -1161,10 +1194,7 @@
 
     
     <Style x:Key="NormalComboBoxInverse" TargetType="{x:Type local:ThemedComboBox}" BasedOn="{StaticResource NormalComboBox}">
-        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Background}"/>
-        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Border}"/>
-        <Setter Property="Foreground" Value="white"/>
+        <Setter Property="ToggelButtonStyle" Value="{StaticResource ComboBoxToggleButtonTemplateInverseStyle}"/>
     </Style>
     
 

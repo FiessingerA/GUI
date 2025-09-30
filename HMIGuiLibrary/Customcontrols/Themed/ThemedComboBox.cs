@@ -20,6 +20,11 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(CornerRadiusProperty, value); }
         }
 
+        public Style ToggelButtonStyle {
+            get { return (Style)GetValue(ToggelButtonStyleProperty); }
+            set { SetValue(ToggelButtonStyleProperty, value); }
+        }
+
         static ThemedComboBox() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ThemedComboBox), new FrameworkPropertyMetadata(typeof(ThemedComboBox)));
         }
@@ -28,5 +33,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty StaticBorderProperty = DependencyProperty.Register("StaticBorder", typeof(Brush), typeof(ThemedComboBox), new PropertyMetadata());
 
         public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register("CornerRadius", typeof(CornerRadius), typeof(ThemedComboBox), new PropertyMetadata());
+
+        public static readonly DependencyProperty ToggelButtonStyleProperty = DependencyProperty.Register("ToggelButtonStyle", typeof(Style), typeof(ThemedComboBox), new PropertyMetadata());
     }
 }
