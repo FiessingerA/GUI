@@ -40,13 +40,13 @@
         <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
         <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource MultilineTextBox}" />
 
-        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:RecipeSchema}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <Grid Grid.Row="3" Grid.Column="3">
             <Grid.ColumnDefinitions>

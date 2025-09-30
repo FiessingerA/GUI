@@ -56,13 +56,13 @@
         <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}">
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:GridCell}">
                     <TextBlock Text="{Binding Path=CellStateText}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <TextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
 

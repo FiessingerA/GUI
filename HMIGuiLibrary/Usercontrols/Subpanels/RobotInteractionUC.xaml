@@ -34,13 +34,13 @@
         <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TranslationKey="[$ROBOT_INTERACTION]" Style="{StaticResource HeadingLabel}"/>
         <custom:TranslatedLabel Grid.Row="1" Grid.Column="0" TranslationKey="[$ROBOT]:" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cbRobotController" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbRobotController_SelectionChanged">
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbRobotController" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbRobotController_SelectionChanged">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:RobotController}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <custom:TranslatedButton x:Name="btnTakeCurrentPosition" TranslationKey="[$TEACH_CURRENT_TCP]" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnTeachCurrentTCP_Click"/>
 

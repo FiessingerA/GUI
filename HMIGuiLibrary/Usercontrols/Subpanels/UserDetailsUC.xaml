@@ -73,13 +73,13 @@
 
         <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbRole" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <ScrollViewer Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
             <ItemsControl x:Name="icGrantedPermissions">

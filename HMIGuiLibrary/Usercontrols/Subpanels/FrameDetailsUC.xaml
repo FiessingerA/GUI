@@ -44,13 +44,13 @@
 
         <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
-        <ComboBox x:Name="cbParentFrame" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbParentFrame" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Frame}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <custom:TranslatedLabel x:Name="lblJointCoordinatesHeader" Grid.Row="4" Grid.Column="0"  VerticalContentAlignment="Top" TranslationKey="[$COORDINATES]:" Style="{StaticResource NormalLabel}"/>
         <local:PoseDataUC x:Name="ucPose" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="2" />

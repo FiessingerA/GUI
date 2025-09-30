@@ -51,13 +51,13 @@
 
         <Separator Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Margin="0"  HorizontalAlignment="Stretch" />
 
-        <ComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="PreviewToolList_SelectionChanged" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="PreviewToolList_SelectionChanged" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <custom:TranslatedLabel Grid.Row="5" Grid.Column="0" TranslationKey="[$PREVIEW_TOOL]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>

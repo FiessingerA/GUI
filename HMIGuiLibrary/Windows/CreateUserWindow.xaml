@@ -56,13 +56,13 @@
         <PasswordBox x:Name="tbPassword" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
         <PasswordBox x:Name="tbPasswordConfirmed" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbRole" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox}" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <Grid Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
