@@ -1876,17 +1876,30 @@
 
     <elem:MultiplyConverter x:Key="multiplyConverter" />
 
-    <Style TargetType="{x:Type local:MoveToButtonControl}" BasedOn="{StaticResource {x:Type Button}}">
+    <Style TargetType="{x:Type local:MoveToButtonControl}" BasedOn="{StaticResource NormalButton}">
+        <Setter Property="PendingBackground" Value="{StaticResource Brushes.Pending}"/>
+        <Setter Property="PendingForeground" Value="{StaticResource Brushes.Pending.Foreground}"/>
+        <Setter Property="SucceededBackground" Value="{StaticResource Brushes.Good}"/>
+        <Setter Property="SucceededForeground" Value="{StaticResource Brushes.Good.Foreground}"/>
+        <Setter Property="AbortedBackground" Value="{StaticResource Brushes.Warning}"/>
+        <Setter Property="AbortedForeground" Value="{StaticResource Brushes.Warning.Foreground}"/>
+        <Setter Property="FailedBackground" Value="{StaticResource Brushes.Bad}"/>
+        <Setter Property="FailedForeground" Value="{StaticResource Brushes.Bad.Foreground}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="2"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:MoveToButtonControl}">
                     <Grid>
                         <DockPanel>
-                            <Border Name="border" BorderThickness="1" Padding="4,2" BorderBrush="{StaticResource Brushes.NormalButton.Static.Border}" Background="{TemplateBinding Background}" CornerRadius="5">
-                                <ContentPresenter x:Name="content_presenter" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Border Name="border" BorderThickness="1" Padding="4,2" BorderBrush="{TemplateBinding StaticBorder}" Background="{TemplateBinding StaticBackground}" CornerRadius="{TemplateBinding CornerRadius}">
+                                <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </DockPanel>
-                        <Rectangle x:Name="overlayRect" HorizontalAlignment="Left" VerticalAlignment="Stretch" Fill="{StaticResource Brushes.Pending}" Opacity="0.5" Visibility="Collapsed" IsHitTestVisible="False">
+                        <Rectangle x:Name="overlay" HorizontalAlignment="Left" VerticalAlignment="Stretch" Fill="{TemplateBinding PendingBackground}" Opacity="0.5" Visibility="Collapsed" IsHitTestVisible="False">
                             <Rectangle.Tag>
                                 <sys:Double>0.0</sys:Double>
                             </Rectangle.Tag>
@@ -1901,17 +1914,17 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.NEUTRAL}">
-                            <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
-                            <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding StaticBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding StaticForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.PREPARING}">
-                            <Setter Property="Visibility" TargetName="overlayRect" Value="Visible"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Pending.Foreground}"/>
+                            <Setter Property="Visibility" TargetName="overlay" Value="Visible"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PendingForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard x:Name="prepare_storyboard">
                                     <Storyboard>
-                                        <DoubleAnimation Duration="0:0:1" From="0.0" To="1.0" Storyboard.TargetName="overlayRect" Storyboard.TargetProperty="Tag" />
+                                        <DoubleAnimation Duration="0:0:1" From="0.0" To="1.0" Storyboard.TargetName="overlay" Storyboard.TargetProperty="Tag" />
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -1920,13 +1933,13 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.MOVING}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Pending}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Pending.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding PendingBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PendingForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard x:Name="pulse_storyboard">
                                     <Storyboard RepeatBehavior="Forever" AutoReverse="True">
-                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.5" Duration="0:0:1" />
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.2" Duration="0:0:1" />
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -1935,27 +1948,27 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.SUCCEEDED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Good}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Good.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding SucceededBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding SucceededForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.ABORTED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Warning}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Warning.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding AbortedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding AbortedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.FAILED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Bad}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Bad.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding FailedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding FailedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value="0.8"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
-                            <Setter Property="TextElement.Foreground" TargetName="content_presenter" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
