@@ -957,7 +957,7 @@
                 </Border>
             </Popup>
             <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{StaticResource ComboBoxToggleButtonTemplateStyle}"/>
-            <Border x:Name="border" Background="{TemplateBinding StaticBackground}" Margin="{TemplateBinding BorderThickness}" CornerRadius="5">
+            <Border x:Name="border" Background="{TemplateBinding StaticBackground}" Margin="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
                 <TextBox x:Name="PART_EditableTextBox" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="{TemplateBinding Padding}" Style="{StaticResource ComboBoxEditableTextBox}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
             </Border>
         </Grid>
@@ -1041,6 +1041,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2"/>
         <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="CornerRadius" Value="5"/>
         <Setter Property="Template" Value="{StaticResource ComboBoxTemplate}"/>
         <Style.Triggers>
             <Trigger Property="IsEditable" Value="true">
@@ -1852,9 +1853,9 @@
                                 <Rectangle Name="output" RadiusX="30" RadiusY="30" StrokeThickness="1.5" Margin="2" Fill="{TemplateBinding UncheckedBackground}" Stroke="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                                 <TextBlock Name="text" Text="{TemplateBinding OffText}" FontSize="{StaticResource FontSize.Normal}" Foreground="{TemplateBinding UncheckedForeground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Grid>
-                            </Border>
+                        </Border>
                         <TextBlock x:Name="content" Text="{TemplateBinding DisplayName}" Grid.Column="1" VerticalAlignment="Center" Focusable="False" IsHitTestVisible="False" Style="{StaticResource NormalTextBlock}"/>
-                        </Grid>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter Property="Fill" TargetName="output" Value="{Binding CheckedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
@@ -1974,14 +1975,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="Margin" Value="2"/>
     </Style>
 
     <Style TargetType="{x:Type local:TranslatedLabel}" BasedOn="{StaticResource {x:Type Label}}"/>
