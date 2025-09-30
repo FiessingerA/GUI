@@ -8,7 +8,7 @@
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
         TranslationKeyTitle="[$LOGIN]" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
-    <Grid Background="#082444">
+    <Grid Background="{StaticResource ResourceKe}}">
         
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>

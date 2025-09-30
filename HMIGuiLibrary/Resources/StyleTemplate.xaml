@@ -2,6 +2,12 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:System="clr-namespace:System;assembly=mscorlib">
 
+    <!--Inverse Styling:-->
+    <Color x:Key="Colors.BavarianRobotik">#082444</Color>
+    <SolidColorBrush x:Key="Brushes.BavariabRobotik.Background" Color="{StaticResource Colors.BavarianRobotik}" />
+    
+    
+    
     <Color x:Key="Colors.Bad">#FFAFAF</Color>
     <Color x:Key="Colors.Bad.Foreground">Black</Color>
     <Color x:Key="Colors.Warning">#FFE37F</Color>
