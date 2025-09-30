@@ -3,6 +3,7 @@ using HMIUtilLibrary.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Media;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
@@ -80,6 +81,62 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
+        public Brush StaticBorder {
+            get { return (Brush)GetValue(StaticBorderProperty); }
+            set { SetValue(StaticBorderProperty, value); }
+        }
+
+        public Brush MouseOverBorder {
+            get { return (Brush)GetValue(MouseOverBorderProperty); }
+            set { SetValue(MouseOverBorderProperty, value); }
+        }
+
+        public Brush UncheckedBackground {
+            get { return (Brush)GetValue(UncheckedBackgroundProperty); }
+            set { SetValue(UncheckedBackgroundProperty, value); }
+        }
+
+        public Brush UncheckedForeground {
+            get { return (Brush)GetValue(UncheckedForegroundProperty); }
+            set { SetValue(UncheckedForegroundProperty, value); }
+        }
+
+        public Brush CheckedBackground {
+            get { return (Brush)GetValue(CheckedBackgroundProperty); }
+            set { SetValue(CheckedBackgroundProperty, value); }
+        }
+
+        public Brush CheckedForeground {
+            get { return (Brush)GetValue(CheckedForegroundProperty); }
+            set { SetValue(CheckedForegroundProperty, value); }
+        }
+
+        public Brush NullBackground {
+            get { return (Brush)GetValue(NullBackgroundProperty); }
+            set { SetValue(NullBackgroundProperty, value); }
+        }
+
+        public Brush NullForeground {
+            get { return (Brush)GetValue(NullForegroundProperty); }
+            set { SetValue(NullForegroundProperty, value); }
+        }
+
+        public Brush SimulatedBackground {
+            get { return (Brush)GetValue(SimulatedBackgroundProperty); }
+            set { SetValue(SimulatedBackgroundProperty, value); }
+        }
+
+        public Brush SimulatedForeground {
+            get { return (Brush)GetValue(SimulatedForegroundProperty); }
+            set { SetValue(SimulatedForegroundProperty, value); }
+        }
+
+        public Brush SimulatedBorder {
+            get { return (Brush)GetValue(SimulatedBorderProperty); }
+            set { SetValue(SimulatedBorderProperty, value); }
+        }
+
+
         public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata(""));
@@ -93,6 +150,22 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty KeyOnProperty = DependencyProperty.Register("TranslationKeyOn", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("[$ON]", TranslationKeyOnChanged));
         public static readonly DependencyProperty KeyOffProperty = DependencyProperty.Register("TranslationKeyOff", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("[$OFF]", TranslationKeyOffChanged));
         public static readonly DependencyProperty KeySimulatedProperty = DependencyProperty.Register("TranslationKeySimulated", typeof(string), typeof(DigitalIOCustomControl), new PropertyMetadata("[$SIMULATED]", TranslationKeySimulatedChanged));
+
+        public static readonly DependencyProperty StaticBorderProperty = DependencyProperty.Register("StaticBorder", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty MouseOverBorderProperty = DependencyProperty.Register("MouseOverBorder", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty UncheckedBackgroundProperty = DependencyProperty.Register("UncheckedBackground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty UncheckedForegroundProperty = DependencyProperty.Register("UncheckedForeground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty CheckedBackgroundProperty = DependencyProperty.Register("CheckedBackground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty CheckedForegroundProperty = DependencyProperty.Register("CheckedForeground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty NullBackgroundProperty = DependencyProperty.Register("NullBackground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty NullForegroundProperty = DependencyProperty.Register("NullForeground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty SimulatedBackgroundProperty = DependencyProperty.Register("SimulatedBackground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty SimulatedForegroundProperty = DependencyProperty.Register("SimulatedForeground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty SimulatedBorderProperty = DependencyProperty.Register("SimulatedBorder", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
 
         protected static void TranslationKeyDisplayNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is DigitalIOCustomControl t) t.SetValue(DisplayNameProperty, t.GetTranslationDisplayName());

@@ -121,7 +121,8 @@
     <Color x:Key="Colors.NormalDigitalIO.Checked.Foreground">Black</Color>
     <Color x:Key="Colors.NormalDigitalIO.Null.Background">#8E8E8E</Color>
     <Color x:Key="Colors.NormalDigitalIO.Null.Foreground">Black</Color>
-    <Color x:Key="Colors.NormalDigitalIO.Border.Normal">#FF888888</Color>
+    <Color x:Key="Colors.NormalDigitalIO.Static.Border">Transparent</Color>
+    <Color x:Key="Colors.NormalDigitalIO.MouseOver.Border">#FF888888</Color>
 
     <Color x:Key="Colors.NormalTabItem.Static.Background">#F0F0F0</Color>
     <Color x:Key="Colors.NormalTabItem.Static.Border">#ACACAC</Color>
@@ -247,13 +248,16 @@
     <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Glyph.Unchecked" Color="{StaticResource Colors.NormalOptionMark.Disabled.Glyph.Unchecked}" />
     <SolidColorBrush x:Key="Brushes.NormalOptionMark.Disabled.Glyph" Color="{StaticResource Colors.NormalOptionMark.Disabled.Glyph}" />
 
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Static.Border" Color="{StaticResource Colors.NormalDigitalIO.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.MouseOver.Border" Color="{StaticResource Colors.NormalDigitalIO.MouseOver.Border}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Background" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Unchecked.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Unchecked.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Checked.Background" Color="{StaticResource Colors.NormalDigitalIO.Checked.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Checked.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Checked.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Null.Background" Color="{StaticResource Colors.NormalDigitalIO.Null.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Null.Foreground" Color="{StaticResource Colors.NormalDigitalIO.Null.Foreground}" />
-    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Border.Normal" Color="{StaticResource Colors.NormalDigitalIO.Border.Normal}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Simulated.Background" Color="{StaticResource Colors.Warning}" />
+    <SolidColorBrush x:Key="Brushes.NormalDigitalIO.Simulated.Foreground" Color="{StaticResource Colors.Warning.Foreground}" />
 
     <SolidColorBrush x:Key="Brushes.NormalTabItem.Static.Background" Color="{StaticResource Colors.NormalTabItem.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalTabItem.Static.Border" Color="{StaticResource Colors.NormalTabItem.Static.Border}" />

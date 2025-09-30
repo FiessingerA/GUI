@@ -1678,88 +1678,75 @@
     </Style>
 
     <Style TargetType="{x:Type local:DigitalIOCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalDigitalIO.Static.Border}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalDigitalIO.MouseOver.Border}"/>
+        <Setter Property="UncheckedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
+        <Setter Property="UncheckedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}"/>
+        <Setter Property="CheckedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
+        <Setter Property="CheckedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
+        <Setter Property="NullBackground" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
+        <Setter Property="NullForeground" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
+        <Setter Property="SimulatedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Background}"/>
+        <Setter Property="SimulatedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Foreground}"/>
+        <Setter Property="SimulatedBorder" Value="Transparent"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:DigitalIOCustomControl}">
-                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
+                    <Grid SnapsToDevicePixels="True">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Grid x:Name="markGrid" >
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Name="enabled" RadiusX="30" RadiusY="10" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
-                                <Rectangle.Style>
-                                    <Style TargetType="{x:Type Rectangle}">
-                                        <Setter Property="Fill" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
-                                        <Setter Property="Stroke" Value="Transparent"/>
-                                    </Style>
-                                </Rectangle.Style>
-                            </Rectangle>
-                            <Ellipse Name="disabled" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
-                                <Ellipse.Style>
-                                    <Style TargetType="{x:Type Ellipse}">
-                                        <Setter Property="Fill" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
-                                        <Setter Property="Stroke" Value="Transparent"/>
-                                    </Style>
-                                </Ellipse.Style>
-                            </Ellipse>
-                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding OffText}" FontSize="14" Name="textoff" Foreground="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40"/>
+                                <RowDefinition Height="20"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Grid.RowSpan="2" MinHeight="60" MinWidth="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Grid>
+                                    <Rectangle Name="output" RadiusX="30" RadiusY="10" StrokeThickness="1.5" Margin="2" Fill="{TemplateBinding UncheckedBackground}" Stroke="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Hidden"/>
+                                    <Ellipse Name="input" StrokeThickness="1.5" Margin="2" Fill="{TemplateBinding UncheckedBackground}" Stroke="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Visible"/>
+                                    <TextBlock Name="text" Text="{TemplateBinding OffText}" FontSize="{StaticResource FontSize.Normal}" Foreground="{TemplateBinding UncheckedForeground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
                             </Border>
-                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding OnText}" FontSize="14" Name="texton" Foreground="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
-                            </Border>
-                            <Border Name="sim_border" BorderBrush="{StaticResource Brushes.NormalButton.Static.Border}" Background="{StaticResource Brushes.Warning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
-                                <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="{StaticResource Brushes.Warning.Foreground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                            
+                            <Border Name="sim_border" Grid.Row="1" BorderBrush="{TemplateBinding SimulatedBorder}" Background="{TemplateBinding SimulatedBackground}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden" CornerRadius="4">
+                                <TextBlock Name="sim" Text="{TemplateBinding SimulatedText}" Foreground="{TemplateBinding SimulatedForeground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
                         <Grid Grid.Row="0" Grid.Column="1" Margin="5">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold" FontSize="14"/>
-                            <TextBlock x:Name="content_secondary" Text="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}"/>
+                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" VerticalAlignment="Center" Focusable="False" IsHitTestVisible="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold"/>
+                            <TextBlock x:Name="content_secondary" Text="{TemplateBinding DisplayName}" Grid.Row="1" VerticalAlignment="Center" Focusable="False" IsHitTestVisible="False" Style="{StaticResource NormalTextBlock}"/>
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsOutput" Value="False">
-                            <Setter Property="Visibility" TargetName="disabled" Value="Visible"/>
-                            <Setter Property="Visibility" TargetName="enabled" Value="Hidden"/>
-                        </Trigger>
                         <Trigger Property="IsOutput" Value="True">
-                            <Setter Property="Visibility" TargetName="disabled" Value="Hidden"/>
-                            <Setter Property="Visibility" TargetName="enabled" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="input" Value="Hidden"/>
+                            <Setter Property="Visibility" TargetName="output" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Fill" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
-                            <Setter Property="Fill" TargetName="enabled" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
-                            <Setter Property="Foreground" TargetName="texton" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
-                            <Setter Property="Foreground" TargetName="textoff" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
-                            <Setter Property="Visibility" TargetName="texton" Value="Visible"/>
-                            <Setter Property="Visibility" TargetName="textoff" Value="Hidden"/>
+                            <Setter Property="Fill" TargetName="input" Value="{Binding CheckedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="output" Value="{Binding CheckedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="text" Value="{Binding CheckedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Text" TargetName="text" Value="{Binding OnText, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Fill" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
-                            <Setter Property="Fill" TargetName="enabled" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
-                            <Setter Property="Foreground" TargetName="texton" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
-                            <Setter Property="Foreground" TargetName="textoff" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
+                            <Setter Property="Fill" TargetName="input" Value="{Binding NullBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="output" Value="{Binding NullBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="text" Value="{Binding NullForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsSimulated" Value="True">
                             <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
                             <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Stroke" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Border.Normal}"/>
-                            <Setter Property="Stroke" TargetName="enabled" Value="{StaticResource Brushes.NormalDigitalIO.Border.Normal}"/>
+                            <Setter Property="Stroke" TargetName="input" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Stroke" TargetName="output" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="ApplicationName" Value="">
                             <Setter Property="Visibility" TargetName="content_primary" Value="Collapsed"/>
