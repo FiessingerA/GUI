@@ -184,6 +184,36 @@
         <Setter Property="Margin" Value="4"/>
     </Style>
 
+    
+    <Style x:Key="NormalLabelInverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalLabelInverse.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalLabelInverse.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalLabelInverse.Static.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalLabelInverse.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalLabelInverse.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalLabelInverse.Disabled.Border}"/>
+    </Style>
+
+    <Style x:Key="SmallLabelInverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabelInverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+        <Setter Property="MinHeight" Value="0"/>
+    </Style>
+
+    <Style x:Key="HeadingLabelInverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabelInverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Heading}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Heading}"/>
+    </Style>
+
+    <Style x:Key="MajorHeadingLabelInverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabelInverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.MajorHeading}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
+    </Style>
+
+
+
+
+
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
@@ -266,6 +296,18 @@
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
     </Style>
 
+
+    <Style x:Key="NormalTextBoxInverse" TargetType="{x:Type local:ThemedTextBox}" BasedOn="{StaticResource NormalTextBox}">
+        <Setter Property="Background" Value="{StaticResource Brushes.TextBoxInverse.Static.Background}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBoxInverse.Static.Border}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.TextBoxInverse.Static.Foreground}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.TextBoxInverse.Static.Background}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.TextBoxInverse.Static.Border}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.TextBoxInverse.MouseOver.Border}"/>
+        <Setter Property="FocusBorder" Value="{StaticResource Brushes.TextBoxInverse.Focus.Border}"/>
+    </Style>
+
+
     <Style x:Key="NormalPasswordBox" TargetType="{x:Type PasswordBox}">
         <Setter Property="PasswordChar" Value="●"/>
         <Setter Property="Background" Value="{StaticResource Brushes.TextBox.Static.Background}"/>
@@ -314,6 +356,58 @@
             </MultiTrigger>
         </Style.Triggers>
     </Style>
+    
+    <Style x:Key="NormalPasswordBoxInverse" TargetType="{x:Type PasswordBox}" BasedOn="{StaticResource NormalPasswordBox}">
+        <Setter Property="PasswordChar" Value="●"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.TextBoxInverse.Static.Background}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBoxInverse.Static.Border}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.TextBoxInverse.Static.Foreground}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="AllowDrop" Value="true"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type PasswordBox}">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="5">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.TextBox.MouseOver.Border}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="true">
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.TextBox.Focus.Border}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                    <Condition Property="IsSelectionActive" Value="false"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+
+
 
     <Style x:Key="ButtonTemplateStyle" TargetType="{x:Type local:ThemedButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
@@ -376,6 +470,20 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.ImportantButton}"/>
         <Setter Property="MinHeight" Value="60"/>
     </Style>
+
+    <Style x:Key="NormalButtonInverse" TargetType="{x:Type local:ThemedButton}" BasedOn="{StaticResource NormalButton}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalButtonInverse.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButtonInverse.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalButtonInverse.Static.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalButtonInverse.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalButtonInverse.MouseOver.Border}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalButtonInverse.Pressed.Background}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalButtonInverse.Pressed.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalButtonInverse.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButtonInverse.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalButtonInverse.Disabled.Border}"/>
+    </Style>
+
 
     <Style TargetType="{x:Type local:IconButton}" BasedOn="{StaticResource NormalButton}">
         <Setter Property="Template">
@@ -1050,6 +1158,16 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    
+    <Style x:Key="NormalComboBoxInverse" TargetType="{x:Type local:ThemedComboBox}" BasedOn="{StaticResource NormalComboBox}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Background}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Border}"/>
+        <Setter Property="Foreground" Value="white"/>
+    </Style>
+    
+
 
     <Style x:Key="ListBoxTemplateStyle" TargetType="{x:Type local:ThemedListBox}">
         <Setter Property="BorderThickness" Value="1"/>
