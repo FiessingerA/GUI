@@ -42,12 +42,12 @@
                 <DataGridTemplateColumn MinWidth="100">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <custom:TranslatedTextBlock TranslationKey="[$SEVERITY]" Style="{StaticResource NormalTextBlock}" />
+                            <custom:TranslatedLabel TranslationKey="[$SEVERITY]" Style="{StaticResource NormalLabel}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <custom:TranslatedTextBlock TranslationKey="{Binding SeverityText.Key}" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalTextBlock}" />
+                            <custom:TranslatedLabel TranslationKey="{Binding SeverityText.Key}" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalLabel}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -55,12 +55,12 @@
                 <DataGridTemplateColumn MinWidth="150">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <custom:TranslatedTextBlock TranslationKey="[$DISPLAY_NAME]" Style="{StaticResource NormalTextBlock}"/>
+                            <custom:TranslatedLabel TranslationKey="[$DISPLAY_NAME]" Style="{StaticResource NormalLabel}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <custom:TranslatedTextBlock TranslationKey="{Binding DisplayName.Key}" Margin="2,0,5,0" Style="{StaticResource NormalTextBlock}" />
+                            <custom:TranslatedLabel TranslationKey="{Binding DisplayName.Key}" Margin="2,0,5,0" Style="{StaticResource NormalLabel}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -68,12 +68,12 @@
                 <DataGridTemplateColumn Width="*">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <custom:TranslatedTextBlock TranslationKey="[$DESCRIPTION]" Style="{StaticResource NormalTextBlock}" />
+                            <custom:TranslatedLabel TranslationKey="[$DESCRIPTION]" Style="{StaticResource NormalLabel}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <custom:TranslatedTextBlock TranslationKey="{Binding Description.Key}" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalTextBlock}" />
+                            <custom:TranslatedLabel TranslationKey="{Binding Description.Key}" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalLabel}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
