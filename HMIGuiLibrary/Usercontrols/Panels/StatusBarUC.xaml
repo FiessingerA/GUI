@@ -31,7 +31,7 @@
         <custom:TranslatedLabel TranslationKey="[$NOTIFICATION_LEVEL]:" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$RUNNING_TASK]:" Grid.Column="3" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$CURRENT_USER]:" Grid.Column="5" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" Grid.Column="2" Style="{StaticResource NormalLabel}" />
+        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" Grid.Column="2" Style="{StaticResource NormalColoredLabel}" />
         <custom:TranslatedLabel x:Name="lblRunningTask" Grid.Column="4" Style="{StaticResource NormalLabel}" />
 
         <custom:ThemedLabel x:Name="lblCurrentUser" Grid.Column="6" Style="{StaticResource NormalLabel}" />
