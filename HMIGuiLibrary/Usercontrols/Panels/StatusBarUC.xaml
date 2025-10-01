@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Usercontrols.Panels"
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="1200">
 
@@ -15,8 +16,8 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    
-    <Grid>
+
+    <Grid Background="{StaticResource Brushes.BavariabRobotik.Background}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
@@ -28,14 +29,18 @@
             <ColumnDefinition Width="80"/>
         </Grid.ColumnDefinitions>
 
-        <custom:TranslatedLabel TranslationKey="[$NOTIFICATION_LEVEL]:" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel TranslationKey="[$RUNNING_TASK]:" Grid.Column="3" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel TranslationKey="[$CURRENT_USER]:" Grid.Column="5" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" Grid.Column="2" Style="{StaticResource NormalLabel}" />
-        <custom:TranslatedLabel x:Name="lblRunningTask" Grid.Column="4" Style="{StaticResource NormalLabel}" />
+        <Image x:Name="imgBavarianRobotikLogo" Grid.Row="0" Grid.Column="0" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Center" Height="30" Stretch="Uniform" Source="{svgc:SvgImage Source=/Resources/Core/Icons/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="45,0,0,0" Style="{StaticResource MajorHeadingLabelInverse}" Content="Bavarian Robotik"/>
 
-        <custom:ThemedLabel x:Name="lblCurrentUser" Grid.Column="6" Style="{StaticResource NormalLabel}" />
+        <custom:TranslatedLabel TranslationKey="[$NOTIFICATION_LEVEL]:" Grid.Column="1" Style="{StaticResource NormalLabelInverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$RUNNING_TASK]:" Grid.Column="3" Style="{StaticResource NormalLabelInverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$CURRENT_USER]:" Grid.Column="5" Style="{StaticResource NormalLabelInverse}"/>
+        <custom:TranslatedLabel x:Name="lblNotificationLevel" TranslationKey="[$NO_NOTIFICATIONS]" Grid.Column="2" Style="{StaticResource NormalLabelInverse}" />
+        <custom:TranslatedLabel x:Name="lblRunningTask" Grid.Column="4" Style="{StaticResource NormalLabelInverse}" />
 
-        <custom:TranslatedButton TranslationKey="[$LOGOUT]" Grid.Column="7" Style="{StaticResource NormalButton}" Click="btnLogout_Click" />
+        <custom:ThemedLabel x:Name="lblCurrentUser" Grid.Column="6" Style="{StaticResource NormalLabelInverse}" />
+
+        <custom:TranslatedButton TranslationKey="[$LOGOUT]" Grid.Column="7" Style="{StaticResource NormalButtonInverse}" Click="btnLogout_Click" />
+        
     </Grid>
 </UserControl>
