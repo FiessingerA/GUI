@@ -51,7 +51,7 @@
                 <custom:TranslatedTextBlock x:Name="tbMin" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlockInverse}"/>
                 <custom:TranslatedTextBlock x:Name="tbMax" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlockInverse}"/>
 
-                <custom:ThemedTextBox x:Name="tbValue" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalTextBoxIn}" TextChanged="tbValue_TextChanged"/>
+                <custom:ThemedTextBox x:Name="tbValue" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalTextBoxInverse}" TextChanged="tbValue_TextChanged"/>
             </Grid>
 
             <custom:ThemedButton x:Name="btnOne"   Grid.Row="1" Grid.Column="0" Content="1" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>

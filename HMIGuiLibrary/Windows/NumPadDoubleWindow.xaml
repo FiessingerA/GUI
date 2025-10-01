@@ -19,7 +19,7 @@
     </Window.Resources>
 
     <Border BorderBrush="Black" BorderThickness="1" Background="White">
-        <Grid Background="White" >
+        <Grid Background="{StaticResource Brushes.BavariabRobotik.Background}" >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -47,29 +47,29 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <custom:TranslatedTextBlock x:Name="tbDisplayName" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center" Style="{StaticResource NormalTextBlock}"/>
-                <custom:TranslatedTextBlock x:Name="tbMin" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlock}"/>
-                <custom:TranslatedTextBlock x:Name="tbMax" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlock}"/>
+                <custom:TranslatedTextBlock x:Name="tbDisplayName" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center" Style="{StaticResource NormalTextBlockInverse}"/>
+                <custom:TranslatedTextBlock x:Name="tbMin" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlockInverse}"/>
+                <custom:TranslatedTextBlock x:Name="tbMax" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,2,0" Style="{StaticResource SmallTextBlockInverse}"/>
 
-                <TextBox x:Name="tbValue" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalTextBox}" TextChanged="tbValue_TextChanged"/>
+                <custom:ThemedTextBox x:Name="tbValue" Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalTextBoxInverse}" TextChanged="tbValue_TextChanged"/>
             </Grid>
 
-            <custom:ThemedButton x:Name="btnOne"   Grid.Row="1" Grid.Column="0" Content="1" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnTwo"   Grid.Row="1" Grid.Column="1" Content="2" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnTree"  Grid.Row="1" Grid.Column="2" Content="3" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnFour"  Grid.Row="2" Grid.Column="0" Content="4" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnFive"  Grid.Row="2" Grid.Column="1" Content="5" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnSix"   Grid.Row="2" Grid.Column="2" Content="6" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnSeven" Grid.Row="3" Grid.Column="0" Content="7" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnEigth" Grid.Row="3" Grid.Column="1" Content="8" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnNine"  Grid.Row="3" Grid.Column="2" Content="9" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnZero"  Grid.Row="4" Grid.Column="1" Content="0" Style="{StaticResource NormalButton}" Click="btnNumber_Click"/>
-            <custom:ThemedButton x:Name="btnComma" Grid.Row="4" Grid.Column="0" Content="," Style="{StaticResource NormalButton}" Click="btnComma_Click"/>
+            <custom:ThemedButton x:Name="btnOne"   Grid.Row="1" Grid.Column="0" Content="1" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnTwo"   Grid.Row="1" Grid.Column="1" Content="2" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnTree"  Grid.Row="1" Grid.Column="2" Content="3" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnFour"  Grid.Row="2" Grid.Column="0" Content="4" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnFive"  Grid.Row="2" Grid.Column="1" Content="5" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnSix"   Grid.Row="2" Grid.Column="2" Content="6" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnSeven" Grid.Row="3" Grid.Column="0" Content="7" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnEigth" Grid.Row="3" Grid.Column="1" Content="8" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnNine"  Grid.Row="3" Grid.Column="2" Content="9" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnZero"  Grid.Row="4" Grid.Column="1" Content="0" Style="{StaticResource NormalButtonInverse}" Click="btnNumber_Click"/>
+            <custom:ThemedButton x:Name="btnComma" Grid.Row="4" Grid.Column="0" Content="," Style="{StaticResource NormalButtonInverse}" Click="btnComma_Click"/>
 
-            <custom:ThemedButton x:Name="btnPlusMinus" Grid.Row="1" Grid.Column="3" Content="+/-" Style="{StaticResource NormalButton}" Click="btnPlusMinus_Click"/>
-            <custom:ThemedButton x:Name="btnDeleteDigit" Grid.Row="4" Grid.Column="2" Content="⌫" Style="{StaticResource NormalButton}" Click="btnDeleteDigit_Click"/>
-            <custom:ThemedButton x:Name="btnApply" Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Content="✔" Style="{StaticResource NormalButton}" Click="btnApply_Click"/>
-            <custom:ThemedButton x:Name="btnCancel" Grid.Row="2" Grid.Column="3" Grid.RowSpan="1" Content="✖" Style="{StaticResource NormalButton}" Click="btnCancel_Click"/>
+            <custom:ThemedButton x:Name="btnPlusMinus" Grid.Row="1" Grid.Column="3" Content="+/-" Style="{StaticResource NormalButtonInverse}" Click="btnPlusMinus_Click"/>
+            <custom:ThemedButton x:Name="btnDeleteDigit" Grid.Row="4" Grid.Column="2" Content="⌫" Style="{StaticResource NormalButtonInverse}" Click="btnDeleteDigit_Click"/>
+            <custom:ThemedButton x:Name="btnApply" Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Content="✔" Style="{StaticResource NormalButtonInverse}" Click="btnApply_Click"/>
+            <custom:ThemedButton x:Name="btnCancel" Grid.Row="2" Grid.Column="3" Grid.RowSpan="1" Content="✖" Style="{StaticResource NormalButtonInverse}" Click="btnCancel_Click"/>
 
         </Grid>
     </Border>
