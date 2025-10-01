@@ -58,7 +58,7 @@
 
         <custom:ThemedTextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBoxInverse}"/>
 
-        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
+        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]"  Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisualInverse}" />
 
         <Grid Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>

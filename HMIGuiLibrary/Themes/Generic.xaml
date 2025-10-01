@@ -843,6 +843,13 @@
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
     </Style>
+    
+    <Style x:Key="NormalCheckBoxOneStateVisualInverse" TargetType="{x:Type local:ThemedCheckBox}" BasedOn="{StaticResource NormalCheckBoxOneStateVisual}">
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMarkInverse.Static.Foreground}"/>
+        <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMarkInverse.MouseOver.Foreground}"/>
+    </Style>
+
+
 
     <Style x:Key="RadioButtonTemplateStyle" TargetType="{x:Type local:ThemedRadioButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
@@ -922,6 +929,8 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
     </Style>
 
+    
+    
     <Style x:Key="ComboBoxToggleButtonTemplateStyle" TargetType="{x:Type local:ThemedComboBoxToggleButton}">
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
         <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBox.Static.Border}"/>
@@ -1125,6 +1134,10 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    
+
+
+
     <ControlTemplate x:Key="ComboBoxTemplate" TargetType="{x:Type local:ThemedComboBox}">
         <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
             <Grid.ColumnDefinitions>
@@ -1132,7 +1145,46 @@
                 <ColumnDefinition MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Width="0"/>
             </Grid.ColumnDefinitions>
             <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="1" Placement="Bottom" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
-                <Border x:Name="dropDownBorder" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                <Border x:Name="dropDownBorder" Background="{TemplateBinding DropdownStaticBackgroundColor}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                    <ScrollViewer x:Name="DropDownScrollViewer">
+                        <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                            <Canvas x:Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
+                                <Rectangle x:Name="opaqueRect" Fill="{Binding Background, ElementName=dropDownBorder}" Height="{Binding ActualHeight, ElementName=dropDownBorder}" Width="{Binding ActualWidth, ElementName=dropDownBorder}"/>
+                            </Canvas>
+                            <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </Grid>
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+            <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{TemplateBinding ToggelButtonStyle}"/>
+            <ContentPresenter x:Name="contentPresenter" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="HasItems" Value="false">
+                <Setter Property="Height" TargetName="dropDownBorder" Value="95"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsGrouping" Value="true"/>
+                    <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="ScrollViewer.CanContentScroll" Value="false"/>
+            </MultiTrigger>
+            <Trigger Property="ScrollViewer.CanContentScroll" SourceName="DropDownScrollViewer" Value="false">
+                <Setter Property="Canvas.Top" TargetName="opaqueRect" Value="{Binding VerticalOffset, ElementName=DropDownScrollViewer}"/>
+                <Setter Property="Canvas.Left" TargetName="opaqueRect" Value="{Binding HorizontalOffset, ElementName=DropDownScrollViewer}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="ComboBoxTemplateInverse" TargetType="{x:Type local:ThemedComboBox}">
+        <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Width="0"/>
+            </Grid.ColumnDefinitions>
+            <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="1" Placement="Bottom" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+                <Border x:Name="dropDownBorder" Background="{StaticResource Brushes.NormalComboBoxInverse.Static.Background}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                     <ScrollViewer x:Name="DropDownScrollViewer">
                         <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
                             <Canvas x:Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
@@ -1182,6 +1234,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2"/>
         <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="DropdownStaticBackgroundColor" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
         <Setter Property="Template" Value="{StaticResource ComboBoxTemplate}"/>
         <Style.Triggers>
             <Trigger Property="IsEditable" Value="true">
@@ -1195,6 +1248,11 @@
     
     <Style x:Key="NormalComboBoxInverse" TargetType="{x:Type local:ThemedComboBox}" BasedOn="{StaticResource NormalComboBox}">
         <Setter Property="ToggelButtonStyle" Value="{StaticResource ComboBoxToggleButtonTemplateInverseStyle}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Background}"/>
+        <Setter Property="Template" Value="{StaticResource ComboBoxTemplateInverse}"/>
+        <Setter Property="ComboBoxTemplate" Value="{StaticResource ComboBoxTemplateInverse}"/>
+        <Setter Property="DropdownStaticBackgroundColor" Value="green"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalComboBoxInverse.Static.Foreground}"/>
     </Style>
     
 

@@ -68,6 +68,7 @@
     
     <Color x:Key="Colors.NormalComboBoxInverse.Static.Background">#234B70</Color>
     <Color x:Key="Colors.NormalComboBoxInverse.Static.Border">#4A6A8C</Color>
+    <Color x:Key="Colors.NormalComboBoxInverse.Static.Foreground">#FFFFFF</Color>
     <Color x:Key="Colors.NormalComboBoxInverse.Static.Glyph">#FFFFFF</Color>
     <Color x:Key="Colors.NormalComboBoxInverse.Static.Editable.Background">#234B70</Color>
     <Color x:Key="Colors.NormalComboBoxInverse.Static.Editable.Border">#4A6A8C</Color>
@@ -97,6 +98,7 @@
 
     <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Static.Background" Color="{StaticResource Colors.NormalComboBoxInverse.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Static.Border" Color="{StaticResource Colors.NormalComboBoxInverse.Static.Border}" />
+    <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Static.Foreground" Color="{StaticResource Colors.NormalComboBoxInverse.Static.Foreground}" />
     <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Static.Glyph" Color="{StaticResource Colors.NormalComboBoxInverse.Static.Glyph}" />
     <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Static.Editable.Background" Color="{StaticResource Colors.NormalComboBoxInverse.Static.Editable.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Static.Editable.Border" Color="{StaticResource Colors.NormalComboBoxInverse.Static.Editable.Border}" />
@@ -125,8 +127,13 @@
     <SolidColorBrush x:Key="Brushes.NormalComboBoxInverse.Disabled.Editable.Button.Border" Color="{StaticResource Colors.NormalComboBoxInverse.Disabled.Editable.Button.Border}" />
 
 
+    <Color x:Key="Colors.NormalOptionMarkInverse.Static.Foreground">#FFFFFF</Color>
+    <Color x:Key="Colors.NormalOptionMarkInverse.MouseOver.Foreground">#FFFFFF</Color>
 
+    <SolidColorBrush x:Key="Brushes.NormalOptionMarkInverse.Static.Foreground" Color="{StaticResource Colors.NormalOptionMarkInverse.Static.Foreground}" />
+    <SolidColorBrush x:Key="Brushes.NormalOptionMarkInverse.MouseOver.Foreground" Color="{StaticResource Colors.NormalOptionMarkInverse.Static.Foreground}" />
 
+    
     <!--Normal Styling:-->
     <Color x:Key="Colors.Bad">#FFAFAF</Color>
     <Color x:Key="Colors.Bad.Foreground">Black</Color>

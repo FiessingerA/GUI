@@ -25,6 +25,20 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(ToggelButtonStyleProperty, value); }
         }
 
+        public ControlTemplate ComboBoxTemplate {
+            get { return (ControlTemplate)GetValue(ComboBoxTemplateProperty); }
+            set { SetValue(ComboBoxTemplateProperty, value); }
+        }
+
+        public Brush DropdownStaticBackgroundColor {
+            get { return (Brush)GetValue(DropdownStaticBackgroundColorProperty); }
+            set { SetValue(DropdownStaticBackgroundColorProperty, value); }
+        }
+        
+
+
+
+
         static ThemedComboBox() {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ThemedComboBox), new FrameworkPropertyMetadata(typeof(ThemedComboBox)));
         }
@@ -35,5 +49,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register("CornerRadius", typeof(CornerRadius), typeof(ThemedComboBox), new PropertyMetadata());
 
         public static readonly DependencyProperty ToggelButtonStyleProperty = DependencyProperty.Register("ToggelButtonStyle", typeof(Style), typeof(ThemedComboBox), new PropertyMetadata());
+        public static readonly DependencyProperty ComboBoxTemplateProperty = DependencyProperty.Register("ComboBoxTemplate", typeof(ControlTemplate), typeof(ThemedComboBox), new PropertyMetadata());
+        public static readonly DependencyProperty DropdownStaticBackgroundColorProperty = DependencyProperty.Register("DropdownStaticBackgroundColor", typeof(Brush), typeof(ThemedComboBox), new PropertyMetadata());
     }
 }
