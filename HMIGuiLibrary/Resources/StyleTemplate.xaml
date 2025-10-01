@@ -3,10 +3,8 @@
                     xmlns:System="clr-namespace:System;assembly=mscorlib">
 
     <!--Inverse Styling:-->
-    
     <Color x:Key="Colors.BavarianRobotik">#082444</Color>
     <SolidColorBrush x:Key="Brushes.BavariabRobotik.Background" Color="{StaticResource Colors.BavarianRobotik}" />
-    
     
     <Color x:Key="Colors.NormalLabelInverse.Static.Background">Transparent</Color>
     <Color x:Key="Colors.NormalLabelInverse.Static.Foreground">white</Color>

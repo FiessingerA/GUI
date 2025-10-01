@@ -184,7 +184,6 @@
         <Setter Property="Margin" Value="4"/>
     </Style>
 
-    
     <Style x:Key="NormalLabelInverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalLabelInverse.Static.Background}"/>
         <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalLabelInverse.Static.Foreground}"/>
@@ -235,10 +234,6 @@
     <Style x:Key="SmallTextBlockInverse" TargetType="TextBlock" BasedOn="{StaticResource SmallTextBlock}">
         <Setter Property="Foreground" Value="white"/>
     </Style>
-
-
-
-
 
     <Style x:Key="TextBoxTemplateStyle" TargetType="{x:Type local:ThemedTextBox}">
         <Setter Property="Margin" Value="2"/>
@@ -304,7 +299,6 @@
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
     </Style>
 
-
     <Style x:Key="NormalTextBoxInverse" TargetType="{x:Type local:ThemedTextBox}" BasedOn="{StaticResource NormalTextBox}">
         <Setter Property="Background" Value="{StaticResource Brushes.TextBoxInverse.Static.Background}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBoxInverse.Static.Border}"/>
@@ -314,7 +308,6 @@
         <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.TextBoxInverse.MouseOver.Border}"/>
         <Setter Property="FocusBorder" Value="{StaticResource Brushes.TextBoxInverse.Focus.Border}"/>
     </Style>
-
 
     <Style x:Key="NormalPasswordBox" TargetType="{x:Type PasswordBox}">
         <Setter Property="PasswordChar" Value="●"/>
@@ -414,9 +407,6 @@
         </Style.Triggers>
     </Style>
 
-
-
-
     <Style x:Key="ButtonTemplateStyle" TargetType="{x:Type local:ThemedButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -491,7 +481,6 @@
         <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButtonInverse.Disabled.Foreground}"/>
         <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalButtonInverse.Disabled.Border}"/>
     </Style>
-
 
     <Style TargetType="{x:Type local:IconButton}" BasedOn="{StaticResource NormalButton}">
         <Setter Property="Template">
@@ -857,8 +846,6 @@
         <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMarkInverse.MouseOver.Foreground}"/>
     </Style>
 
-
-
     <Style x:Key="RadioButtonTemplateStyle" TargetType="{x:Type local:ThemedRadioButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -937,8 +924,6 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
     </Style>
 
-    
-    
     <Style x:Key="ComboBoxToggleButtonTemplateStyle" TargetType="{x:Type local:ThemedComboBoxToggleButton}">
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
         <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBox.Static.Border}"/>
