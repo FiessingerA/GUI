@@ -29,9 +29,16 @@
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_ROLES]" IconSource="/Resources/Core/Icons/TabIconRoles.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Brushes.NormalListBox.Static.Background}" BorderBrush="{StaticResource Brushes.NormalListBox.Static.Border}" BorderThickness="1" SnapsToDevicePixels="True" CornerRadius="5">
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <Grid x:Name="gGrid" Margin="2"/>
-            </ScrollViewer>
+            <Grid Grid.IsSharedSizeScope="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid x:Name="HeaderGrid" Grid.Row="0" Margin="2 2 2 0" />
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Grid.Row="1">
+                    <Grid x:Name="gGrid"  Margin="2 2 2 0"/>
+                </ScrollViewer>
+            </Grid>
         </Border>
     </Grid>
 
