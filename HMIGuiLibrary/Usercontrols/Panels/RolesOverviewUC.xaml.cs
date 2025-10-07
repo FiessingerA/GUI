@@ -7,6 +7,7 @@ using HMIUtilLibrary.Datatypes.Enums;
 using System.Data;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using Grid = System.Windows.Controls.Grid;
 
@@ -38,71 +39,49 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public void SetRoles() {
             if (CellSetup.LicenceCheckLazy(false)) {
 
-
-
-
-                //Header Grid
-                //Delete Grid Cells
                 DeleteGrid(HeaderGrid);
-
-                //Create Colums
-                CreateColumns(HeaderGrid);
-
-                // create the rows with permission headers
-                int rows_header = 1;
-                HeaderGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
-                foreach (EPermission permission in PermissionExtensions.AllPermissions()) {
-                    HeaderGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
-                    rows_header++;
-                }
-
-                // fill the permission header cell
-                AddLabel(HeaderGrid, "[$PERMISSIONS]", 0, 0, BrushHeading1, HorizontalAlignment.Left);
-
-                //Fill Header with Rolls:
-                for (int role_index = 0; role_index < CellSetup.Roles.Count; role_index++) {
-                    int column = role_index + 1;
-                    Role role = CellSetup.Roles[role_index];
-                    // fill the role header
-                    AddLabel(HeaderGrid, role.DisplayName.Key, 0, column, BrushHeading1, HorizontalAlignment.Center);
-                }
-
-
-                //Data Grid
-                // destroy all old elements properly
                 DeleteGrid(gGrid);
 
-                //Create Colums
-                CreateColumns(HeaderGrid);
+                //Create Shared Size Groupe
+                HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Col0" });
+                gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Col0" });
 
-                // create the rows with permission headers
-                int rows = 1;
-                gGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
-                foreach (EPermission permission in PermissionExtensions.AllPermissions()) {
-                    gGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
-                    rows++;
+                //Create Rolls Column (Shared Size Groupe)
+                for (int i = 0; i < CellSetup.Roles.Count; i++) {
+                    string groupName = "Col" + (i + 1);
+                    HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100, SharedSizeGroup = groupName });
+                    gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100, SharedSizeGroup = groupName });
                 }
 
-                // fill the permission header cell
-                AddLabel(gGrid, "[$PERMISSIONS]", 0, 0, BrushHeading1, HorizontalAlignment.Left);
+                //fill empty Column at the end
+                HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-                // fill the permission headers
-                for (int permission_index = 0; permission_index < PermissionExtensions.AllPermissions().Count; permission_index++) {
-                    int row = permission_index + 1;
-                    AddLabel(gGrid, PermissionExtensions.AllPermissions()[permission_index].GetTranslationKey(), row, 0, BrushHeading2, HorizontalAlignment.Left);
+                //HeaderGrid Row for Role Headers
+                HeaderGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+                //Content Grid Rows for Permissions
+                gGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); // Platzhalter Header
+                foreach (var permission in PermissionExtensions.AllPermissions()) {
+                    gGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 }
 
-                // fill the role data
+                // fill the Role headers
+                AddLabel(HeaderGrid, "[$PERMISSIONS]", 0, 0, BrushHeading1, HorizontalAlignment.Left);
                 for (int role_index = 0; role_index < CellSetup.Roles.Count; role_index++) {
-                    int column = role_index + 1;
-                    Role role = CellSetup.Roles[role_index];
-                    // fill the role header
-                    AddLabel(gGrid,role.DisplayName.Key, 0, column, BrushHeading1, HorizontalAlignment.Center);
+                    AddLabel(HeaderGrid, CellSetup.Roles[role_index].DisplayName.Key, 0, role_index + 1, BrushHeading1, HorizontalAlignment.Center);
+                }
+                
+                // fill the permission headers
+                for (int i = 0; i < PermissionExtensions.AllPermissions().Count; i++) {
+                    AddLabel(gGrid, PermissionExtensions.AllPermissions()[i].GetTranslationKey(), i + 1, 0, BrushHeading2, HorizontalAlignment.Left);
+                }
 
-                    // fill the role permissions
+                //fill the role and permission data
+                for (int role_index = 0; role_index < CellSetup.Roles.Count; role_index++) {
+                    Role role = CellSetup.Roles[role_index];
                     for (int permission_index = 0; permission_index < PermissionExtensions.AllPermissions().Count; permission_index++) {
-                        int row = permission_index + 1;
-                        AddCheckBox(gGrid,role, PermissionExtensions.AllPermissions()[permission_index], row, column);
+                        AddCheckBox(gGrid, role, PermissionExtensions.AllPermissions()[permission_index], permission_index + 1, role_index + 1);
                     }
                 }
             }
@@ -114,23 +93,15 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     lbl.Dispose();
                 }
             }
+            //test
+            foreach (UIElement child in grid_to_delet.Children) {
+                if (child is CheckBox cb) { cb.Checked -= Permission_Changed; cb.Unchecked -= Permission_Changed; }
+                if (child is IDisposable disposable) { disposable.Dispose(); }
+            }//test
             grid_to_delet.ColumnDefinitions.Clear();
             grid_to_delet.RowDefinitions.Clear();
             grid_to_delet.Children.Clear();
-
         }
-
-        private void CreateColumns(Grid grid_column_creation) {
-            int number_of_columns = 1;
-            grid_column_creation.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto) });
-            foreach (Role role in CellSetup.Roles) {
-                grid_column_creation.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto), MinWidth = 100 });
-                number_of_columns++;
-            }
-            grid_column_creation.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) });
-        }
-
-
 
         private void AddLabel(Grid grid,string translation_key, int row, int column, Brush background, HorizontalAlignment horizontal_alignment) {
             System.Windows.Shapes.Rectangle rect = new System.Windows.Shapes.Rectangle();
@@ -192,5 +163,33 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
             }
         }
+
+        private void Save_Click(object sender, RoutedEventArgs e) {
+            // Alle UI-Elemente im Grid durchgehen
+            foreach (UIElement child in gGrid.Children) {
+                // Nur CheckBoxen verarbeiten
+                if (child is CheckBox checkbox && checkbox.Tag is string s) {
+                    string[] parts = s.Split(' ');
+                    if (parts.Length == 2) {
+                        Role role = CellSetup.GetRole(parts[0]);
+                        EPermission permission;
+                        if (Enum.TryParse(parts[1], out permission)) {
+                            // Permission entsprechend dem aktuellen CheckBox-Zustand setzen
+                            role.SetPermission(permission, checkbox.IsChecked == true);
+                        }
+                    }
+                }
+            }
+
+            // Änderungen speichern
+            CellSetup.SaveAccessData();
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e) {
+            SetRoles();
+
+
+        }
+
     }
 }
