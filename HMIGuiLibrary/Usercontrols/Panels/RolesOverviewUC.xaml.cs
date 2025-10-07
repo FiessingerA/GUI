@@ -28,7 +28,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             InitializeComponent();
             Load();
         }
-
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
@@ -43,14 +42,13 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 DeleteGrid(gGrid);
 
                 //Create Shared Size Groupe
-                HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Col0" });
-                gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Col0" });
+                HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-                //Create Rolls Column (Shared Size Groupe)
                 for (int i = 0; i < CellSetup.Roles.Count; i++) {
-                    string groupName = "Col" + (i + 1);
-                    HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100, SharedSizeGroup = groupName });
-                    gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100, SharedSizeGroup = groupName });
+                    // Spalte ohne SharedSizeGroup anlegen
+                    HeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100 });
+                    gGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100 });
                 }
 
                 //fill empty Column at the end
@@ -84,20 +82,43 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                         AddCheckBox(gGrid, role, PermissionExtensions.AllPermissions()[permission_index], permission_index + 1, role_index + 1);
                     }
                 }
+
+                Dispatcher.InvokeAsync(delegate
+                {
+                    int totalColumns = 1 + CellSetup.Roles.Count; // 1 für Permissions + Rollen
+                    for (int col = 0; col < totalColumns; col++) {
+                        double maxWidth = 0;
+
+                        // HeaderGrid prüfen
+                        foreach (UIElement child in HeaderGrid.Children) {
+                            if (Grid.GetColumn(child) == col && child is FrameworkElement fe) {
+                                fe.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                                maxWidth = Math.Max(maxWidth, fe.DesiredSize.Width);
+                            }
+                        }
+
+                        // gGrid prüfen
+                        foreach (UIElement child in gGrid.Children) {
+                            if (Grid.GetColumn(child) == col && child is FrameworkElement fe) {
+                                fe.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                                maxWidth = Math.Max(maxWidth, fe.DesiredSize.Width);
+                            }
+                        }
+
+                        // Spaltenbreite setzen
+                        HeaderGrid.ColumnDefinitions[col].Width = new GridLength(maxWidth);
+                        gGrid.ColumnDefinitions[col].Width = new GridLength(maxWidth);
+                    }
+                }, System.Windows.Threading.DispatcherPriority.Loaded);
             }
         }
 
         private void DeleteGrid(Grid grid_to_delet) {
-            foreach (object? gc in grid_to_delet.Children) {
-                if (gc != null && gc is TranslatedLabel lbl) {
-                    lbl.Dispose();
+            foreach (UIElement child in grid_to_delet.Children) {
+                if (child is IDisposable disposable) {
+                    disposable.Dispose();
                 }
             }
-            //test
-            foreach (UIElement child in grid_to_delet.Children) {
-                if (child is CheckBox cb) { cb.Checked -= Permission_Changed; cb.Unchecked -= Permission_Changed; }
-                if (child is IDisposable disposable) { disposable.Dispose(); }
-            }//test
             grid_to_delet.ColumnDefinitions.Clear();
             grid_to_delet.RowDefinitions.Clear();
             grid_to_delet.Children.Clear();
@@ -129,8 +150,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             checkbox.Margin = new Thickness(2);
             checkbox.HorizontalAlignment = HorizontalAlignment.Center;
             checkbox.VerticalContentAlignment = VerticalAlignment.Center;
-            checkbox.Checked += Permission_Changed;
-            checkbox.Unchecked += Permission_Changed;
+            //checkbox.Checked += Permission_Changed;
+            //checkbox.Unchecked += Permission_Changed;
             AddToGrid(grid, checkbox, row, column);
         }
 
@@ -140,6 +161,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             Grid.SetColumn(element, column);
         }
 
+        /*
         private void Permission_Changed(object sender, RoutedEventArgs e) {
             if (sender is CheckBox checkbox) {
                 if (checkbox.Tag is string s) {
@@ -153,7 +175,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     }
                 }
             }
-        }
+        }*/
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             bool modify_roles_sllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyRoles);
@@ -180,16 +202,12 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     }
                 }
             }
-
             // Änderungen speichern
             CellSetup.SaveAccessData();
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) {
-            SetRoles();
-
-
+            Load();
         }
-
     }
 }
