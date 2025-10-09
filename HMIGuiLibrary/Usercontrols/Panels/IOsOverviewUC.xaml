@@ -57,7 +57,36 @@
             </custom:ThemedListBox.ItemsPanel>
         </custom:ThemedListBox>
 
-        <custom:ThemedComboBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IOGroups_SelectionChanged" />
+        <!--<custom:ThemedComboBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IOGroups_SelectionChanged" />-->
+        
+
+        <custom:ThemedListBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalListBox}" SelectionChanged="IOGroups_SelectionChanged">
+            <custom:ThemedListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:DigitalIO}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <svgc:SvgViewbox x:Name="icon" Grid.Row="0" Source="{x:Null}" Width="100" Height="50" Stretch="Uniform"/>
+                        <custom:ThemedLabel Grid.Row="1" Content="{Binding}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding SignalDirection}" Value="Input">
+                            <Setter Property="Source" TargetName="icon" Value="/Resources/Core/Icons/InputIcon.svg"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding SignalDirection}" Value="Output">
+                            <Setter Property="Source" TargetName="icon" Value="/Resources/Core/Icons/OutputIcon.svg"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </custom:ThemedListBox.ItemTemplate>
+            <custom:ThemedListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </custom:ThemedListBox.ItemsPanel>
+        </custom:ThemedListBox>
 
         <custom:TranslatedLabel TranslationKey="[$IO_DEVICE]:" Grid.Column="0" Grid.Row="1" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$IO_GROUP]:" Grid.Column="0" Grid.Row="2" Style="{StaticResource NormalLabel}"/>
