@@ -603,6 +603,11 @@
 
     <Style x:Key="NormalIntegerUpDown" TargetType="{x:Type wpfext:IntegerUpDown}" BasedOn="{StaticResource NormalUpDown}"/>
 
+    <Style x:Key="NormalAnalogUpDown" TargetType="{x:Type wpfext:DoubleUpDown}" BasedOn="{StaticResource NormalUpDown}">
+
+
+    </Style> 
+    
     <Style x:Key="CheckBoxTemplateStyle" TargetType="{x:Type local:ThemedCheckBox}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
