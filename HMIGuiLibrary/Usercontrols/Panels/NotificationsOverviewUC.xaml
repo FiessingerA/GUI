@@ -31,13 +31,21 @@
 
         <DataGrid x:Name="dgList" Grid.Row="1" Grid.Column="0" Margin="2" AutoGenerateColumns="False" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="Gray" >
             <DataGrid.Columns>
-                <DataGridTemplateColumn Header="" MinWidth="100">
+
+
+                <DataGridTemplateColumn MinWidth="100">
+                    <DataGridTemplateColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <custom:TranslatedLabel TranslationKey="[$SEVERITY]" Style="{StaticResource NormalLabel}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <custom:TranslatedButton TranslationKey="[$ACKNOWLEDGE]" IsEnabled="{Binding ElementName=usercontrol, Path=AcknowledgeAllowed}" Style="{StaticResource NormalButton}" Click="btnAcknowledge_Click"/>
+                            <custom:IconLabel TranslationKey="{Binding SeverityText.Key}" IconSource="/Resources/Core/Icons/NotificationInformation.svg" IconColor="Blue" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalIconLabel}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+
 
                 <DataGridTemplateColumn MinWidth="100">
                     <DataGridTemplateColumn.HeaderTemplate>
@@ -73,10 +81,19 @@
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <custom:TranslatedLabel TranslationKey="{Binding Description.Key}" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalLabel}" />
+                            <custom:TranslatedTextBlock TranslationKey="{Binding Description.Key}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Left" MinWidth="100" Margin="2,0,5,0" Style="{StaticResource NormalTextBlock}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="" MinWidth="100" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <custom:TranslatedButton TranslationKey="[$ACKNOWLEDGE]" IsEnabled="{Binding ElementName=usercontrol, Path=AcknowledgeAllowed}" Style="{StaticResource NormalButton}" Click="btnAcknowledge_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
