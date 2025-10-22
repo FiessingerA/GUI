@@ -212,8 +212,8 @@
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTransparentControl.Foreground}"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.NormalLabel.Static.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalLabel.Static.Foreground}"/>
         <Setter Property="Margin" Value="2"/>
     </Style>
 
@@ -1099,7 +1099,7 @@
                 </Border>
             </Popup>
             <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{StaticResource ComboBoxToggleButtonTemplateStyle}"/>
-            <Border x:Name="border" Background="{TemplateBinding StaticBackground}" Margin="{TemplateBinding BorderThickness}" CornerRadius="5">
+            <Border x:Name="border" Background="{TemplateBinding StaticBackground}" Margin="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
                 <TextBox x:Name="PART_EditableTextBox" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="{TemplateBinding Padding}" Style="{StaticResource ComboBoxEditableTextBox}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
             </Border>
         </Grid>
@@ -1185,6 +1185,7 @@
         <Setter Property="Margin" Value="2"/>
         <Setter Property="MinHeight" Value="30"/>
         <Setter Property="DropdownStaticBackgroundColor" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
+        <Setter Property="CornerRadius" Value="5"/>
         <Setter Property="Template" Value="{StaticResource ComboBoxTemplate}"/>
         <Style.Triggers>
             <Trigger Property="IsEditable" Value="true">
@@ -1331,25 +1332,34 @@
         </Setter>
     </Style>
 
-    <Style x:Key="NormalTabItem" TargetType="{x:Type TabItem}">
+    <Style x:Key="TabItemTemplateStyle" TargetType="{x:Type local:ThemedTabItem}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTabItem.Static.Foreground}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalTabItem.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalTabItem.Static.Border}"/>
         <Setter Property="Margin" Value="0"/>
         <Setter Property="Padding" Value="6,2,6,2"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="MinHeight" Value="30"/>
         <Setter Property="MinWidth" Value="100"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalTabItem.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalTabItem.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalTabItem.Static.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+        <Setter Property="SelectedBackground" Value="{StaticResource Brushes.NormalTabItem.Selected.Background}"/>
+        <Setter Property="SelectedBorder" Value="{StaticResource Brushes.NormalTabItem.Selected.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalTabItem.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+        <Setter Property="CornerRadiusLeft" Value="10,0,0,10"/>
+        <Setter Property="CornerRadiusBottom" Value="0,0,10,10"/>
+        <Setter Property="CornerRadiusRight" Value="0,10,10,0"/>
+        <Setter Property="CornerRadiusTop" Value="10,10,0,0"/>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type TabItem}">
+                <ControlTemplate TargetType="{x:Type local:ThemedTabItem}">
                     <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
-                        <Border x:Name="mainBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Margin="0">
-                            <Border x:Name="innerBorder" Background="{StaticResource Brushes.NormalTabItem.Selected.Background}" BorderBrush="{StaticResource Brushes.NormalTabItem.Selected.Border}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
+                        <Border x:Name="mainBorder" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="1,1,1,0" Margin="0">
+                            <Border x:Name="innerBorder" Background="{TemplateBinding SelectedBackground}" BorderBrush="{TemplateBinding SelectedBorder}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
                         </Border>
                         <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
                     </Grid>
@@ -1359,48 +1369,48 @@
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Left"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Bottom"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Right"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Top"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1408,12 +1418,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Left"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1421,12 +1431,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Bottom"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1434,12 +1444,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Right"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1447,12 +1457,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Top"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1461,8 +1471,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1474,8 +1484,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1484,8 +1494,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1497,8 +1507,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1507,8 +1517,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1520,8 +1530,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1530,8 +1540,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1543,8 +1553,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -1552,25 +1562,27 @@
         </Setter>
     </Style>
 
-    <Style x:Key="NormalPanelTabItem" TargetType="{x:Type TabItem}" BasedOn="{StaticResource NormalTabItem}">
+    <Style x:Key="NormalTabItem" TargetType="{x:Type local:ThemedTabItem}" BasedOn="{StaticResource TabItemTemplateStyle}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+    </Style>
+
+    <Style x:Key="NormalPanelTabItem" TargetType="{x:Type local:ThemedTabItem}" BasedOn="{StaticResource TabItemTemplateStyle}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
         <Setter Property="MinHeight" Value="40"/>
         <Setter Property="MinWidth" Value="150"/>
     </Style>
 
-    <Style x:Key="MajorPanelTabItem" TargetType="{x:Type TabItem}" BasedOn="{StaticResource NormalTabItem}">
+    <Style x:Key="MajorPanelTabItem" TargetType="{x:Type local:ThemedTabItem}" BasedOn="{StaticResource TabItemTemplateStyle}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Header}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Header}"/>
         <Setter Property="MinHeight" Value="40"/>
         <Setter Property="MinWidth" Value="200"/>
     </Style>
 
-    <Style x:Key="NormalIconTabItem" TargetType="{x:Type local:IconTabItem}">
+    <Style x:Key="NormalIconTabItem" TargetType="{x:Type local:IconTabItem}" BasedOn="{StaticResource TabItemTemplateStyle}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalTabItem.Static.Foreground}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalTabItem.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalTabItem.Static.Border}"/>
         <Setter Property="Margin" Value="0"/>
         <Setter Property="Padding" Value="6,2,6,2"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -1586,8 +1598,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:IconTabItem}">
                     <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
-                        <Border x:Name="mainBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,0" Margin="0">
-                            <Border x:Name="innerBorder" Background="{StaticResource Brushes.NormalTabItem.Selected.Background}" BorderBrush="{StaticResource Brushes.NormalTabItem.Selected.Border}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
+                        <Border x:Name="mainBorder" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="1,1,1,0" Margin="0">
+                            <Border x:Name="innerBorder" Background="{TemplateBinding SelectedBackground}" BorderBrush="{TemplateBinding SelectedBorder}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
                         </Border>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -1606,48 +1618,48 @@
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Left"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Bottom"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Right"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Top"/>
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.MouseOver.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding MouseOverBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1655,12 +1667,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Left"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1668,12 +1680,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Bottom"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1681,12 +1693,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Right"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1694,12 +1706,12 @@
                                 <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType={x:Type TabControl}}}" Value="Top"/>
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Opacity" TargetName="contentPresenter" Value="0.56"/>
-                            <Setter Property="Background" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{StaticResource Brushes.NormalTabItem.Disabled.Border}"/>
+                            <Setter Property="Background" TargetName="mainBorder" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="mainBorder" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1708,8 +1720,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1721,8 +1733,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,0,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,0,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,0,0,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,0,0,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusLeft, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1731,8 +1743,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1744,8 +1756,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,0,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,0,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,0,10,10"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,0,10,10"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusBottom, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1754,8 +1766,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1767,8 +1779,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="0,1,1,1"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,1,1,1"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="0,10,10,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="0,10,10,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusRight, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1777,8 +1789,8 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -1790,8 +1802,8 @@
                             <Setter Property="Opacity" TargetName="innerBorder" Value="1"/>
                             <Setter Property="BorderThickness" TargetName="innerBorder" Value="1,1,1,0"/>
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="1,1,1,0"/>
-                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="10,10,0,0"/>
-                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="10,10,0,0"/>
+                            <Setter Property="CornerRadius" TargetName="innerBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="CornerRadius" TargetName="mainBorder" Value="{Binding CornerRadiusTop, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </MultiDataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -1818,88 +1830,75 @@
     </Style>
 
     <Style TargetType="{x:Type local:DigitalIOCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalDigitalIO.Static.Border}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalDigitalIO.MouseOver.Border}"/>
+        <Setter Property="UncheckedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
+        <Setter Property="UncheckedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}"/>
+        <Setter Property="CheckedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
+        <Setter Property="CheckedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
+        <Setter Property="NullBackground" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
+        <Setter Property="NullForeground" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
+        <Setter Property="SimulatedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Background}"/>
+        <Setter Property="SimulatedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Foreground}"/>
+        <Setter Property="SimulatedBorder" Value="Transparent"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:DigitalIOCustomControl}">
-                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
+                    <Grid SnapsToDevicePixels="True">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Grid x:Name="markGrid" >
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Name="enabled" RadiusX="30" RadiusY="10" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
-                                <Rectangle.Style>
-                                    <Style TargetType="{x:Type Rectangle}">
-                                        <Setter Property="Fill" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
-                                        <Setter Property="Stroke" Value="Transparent"/>
-                                    </Style>
-                                </Rectangle.Style>
-                            </Rectangle>
-                            <Ellipse Name="disabled" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
-                                <Ellipse.Style>
-                                    <Style TargetType="{x:Type Ellipse}">
-                                        <Setter Property="Fill" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
-                                        <Setter Property="Stroke" Value="Transparent"/>
-                                    </Style>
-                                </Ellipse.Style>
-                            </Ellipse>
-                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding OffText}" FontSize="14" Name="textoff" Foreground="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40"/>
+                                <RowDefinition Height="20"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Grid.RowSpan="2" MinHeight="60" MinWidth="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Grid>
+                                    <Rectangle Name="output" RadiusX="30" RadiusY="10" StrokeThickness="1.5" Margin="2" Fill="{TemplateBinding UncheckedBackground}" Stroke="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Hidden"/>
+                                    <Ellipse Name="input" StrokeThickness="1.5" Margin="2" Fill="{TemplateBinding UncheckedBackground}" Stroke="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}" Visibility="Visible"/>
+                                    <TextBlock Name="text" Text="{TemplateBinding OffText}" FontSize="{StaticResource FontSize.Normal}" Foreground="{TemplateBinding UncheckedForeground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
                             </Border>
-                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding OnText}" FontSize="14" Name="texton" Foreground="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
-                            </Border>
-                            <Border Name="sim_border" BorderBrush="{StaticResource Brushes.NormalButton.Static.Border}" Background="{StaticResource Brushes.Warning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
-                                <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="{StaticResource Brushes.Warning.Foreground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                            
+                            <Border Name="sim_border" Grid.Row="1" BorderBrush="{TemplateBinding SimulatedBorder}" Background="{TemplateBinding SimulatedBackground}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden" CornerRadius="4">
+                                <TextBlock Name="sim" Text="{TemplateBinding SimulatedText}" Foreground="{TemplateBinding SimulatedForeground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                             </Border>
                         </Grid>
                         <Grid Grid.Row="0" Grid.Column="1" Margin="5">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold" FontSize="14"/>
-                            <TextBlock x:Name="content_secondary" Text="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}"/>
+                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" VerticalAlignment="Center" Focusable="False" IsHitTestVisible="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold"/>
+                            <TextBlock x:Name="content_secondary" Text="{TemplateBinding DisplayName}" Grid.Row="1" VerticalAlignment="Center" Focusable="False" IsHitTestVisible="False" Style="{StaticResource NormalTextBlock}"/>
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsOutput" Value="False">
-                            <Setter Property="Visibility" TargetName="disabled" Value="Visible"/>
-                            <Setter Property="Visibility" TargetName="enabled" Value="Hidden"/>
-                        </Trigger>
                         <Trigger Property="IsOutput" Value="True">
-                            <Setter Property="Visibility" TargetName="disabled" Value="Hidden"/>
-                            <Setter Property="Visibility" TargetName="enabled" Value="Visible"/>
+                            <Setter Property="Visibility" TargetName="input" Value="Hidden"/>
+                            <Setter Property="Visibility" TargetName="output" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Fill" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
-                            <Setter Property="Fill" TargetName="enabled" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
-                            <Setter Property="Foreground" TargetName="texton" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
-                            <Setter Property="Foreground" TargetName="textoff" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
-                            <Setter Property="Visibility" TargetName="texton" Value="Visible"/>
-                            <Setter Property="Visibility" TargetName="textoff" Value="Hidden"/>
+                            <Setter Property="Fill" TargetName="input" Value="{Binding CheckedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="output" Value="{Binding CheckedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="text" Value="{Binding CheckedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Text" TargetName="text" Value="{Binding OnText, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Fill" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
-                            <Setter Property="Fill" TargetName="enabled" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
-                            <Setter Property="Foreground" TargetName="texton" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
-                            <Setter Property="Foreground" TargetName="textoff" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
+                            <Setter Property="Fill" TargetName="input" Value="{Binding NullBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Fill" TargetName="output" Value="{Binding NullBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="text" Value="{Binding NullForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsSimulated" Value="True">
                             <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
                             <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Stroke" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Border.Normal}"/>
-                            <Setter Property="Stroke" TargetName="enabled" Value="{StaticResource Brushes.NormalDigitalIO.Border.Normal}"/>
+                            <Setter Property="Stroke" TargetName="input" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Stroke" TargetName="output" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="ApplicationName" Value="">
                             <Setter Property="Visibility" TargetName="content_primary" Value="Collapsed"/>
@@ -1942,34 +1941,30 @@
                                           Style="{StaticResource NormalButtonSpinner}">
                             <wpfext:WatermarkTextBox x:Name="PART_TextBox"
                                             BorderThickness="0"
-                                            Background="{StaticResource Brushes.NormalColoredControl.Background}"
+                                            Background="{StaticResource Brushes.TextBox.Static.Background}"
                                             IsEnabled="{TemplateBinding IsEnabled}"
                                             CaretBrush="{Binding CaretBrush, RelativeSource={RelativeSource TemplatedParent}}" 
                                             ContextMenu="{TemplateBinding ContextMenu}"
                                             FontFamily="{TemplateBinding FontFamily}"
                                             FontSize="{StaticResource FontSize.Normal}"
-                                            Foreground="{StaticResource Brushes.NormalColoredControl.Foreground}"
+                                            Foreground="{StaticResource Brushes.TextBox.Static.Foreground}"
                                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                             TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
                                             Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </wpfext:ButtonSpinner>
 
-                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="{StaticResource Brushes.NormalButton.Static.Border}" Background="{StaticResource Brushes.Warning}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
-                            <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="{StaticResource Brushes.Warning.Foreground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                        <Border Grid.Row="1" Grid.Column="0" Name="sim_border" BorderBrush="{TemplateBinding SimulatedBorder}" Background="{TemplateBinding SimulatedBackground}" BorderThickness="0.8" Height="auto" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Visibility="Hidden">
+                            <TextBlock Text="{TemplateBinding SimulatedText}" Name="sim" Foreground="{TemplateBinding SimulatedForeground}" FontSize="{StaticResource FontSize.Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
                         </Border>
 
                         <Grid Grid.Row="0" Grid.Column="1" Margin="2">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock x:Name="content_primary" Text="{TemplateBinding ApplicationName}" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}" FontWeight="Bold"/>
                             <TextBlock x:Name="content_secondary" Text="{TemplateBinding DisplayName}" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Focusable="False" Style="{StaticResource NormalTextBlock}"/>
                         </Grid>
                     </Grid>
@@ -1988,52 +1983,42 @@
     </Style>
 
     <Style TargetType="{x:Type local:TwoStateCustomControl}" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalDigitalIO.Static.Border}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalDigitalIO.MouseOver.Border}"/>
+        <Setter Property="UncheckedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
+        <Setter Property="UncheckedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}"/>
+        <Setter Property="CheckedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
+        <Setter Property="CheckedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
+        <Setter Property="NullBackground" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
+        <Setter Property="NullForeground" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:TwoStateCustomControl}">
-                    <Grid Background="Transparent" SnapsToDevicePixels="True" Height="60">
+                    <Grid SnapsToDevicePixels="True">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Grid x:Name="markGrid" >
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Name="disabled" RadiusX="30" RadiusY="30" StrokeThickness="1.5" Margin="2" IsHitTestVisible="False">
-                                <Rectangle.Style>
-                                    <Style TargetType="{x:Type Rectangle}">
-                                        <Setter Property="Fill" Value="{StaticResource Brushes.NormalDigitalIO.Unchecked.Background}"/>
-                                        <Setter Property="Stroke" Value="Transparent"/>
-                                    </Style>
-                                </Rectangle.Style>
-                            </Rectangle>
-                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding OffText}" FontSize="14" Name="textoff" Foreground="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
-                            </Border>
-                            <Border BorderBrush="{x:Null}" Height="auto" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding OnText}" FontSize="14" Name="texton" Foreground="{StaticResource Brushes.NormalDigitalIO.Unchecked.Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
-                            </Border>
-                        </Grid>
-                        <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="2">
-                            <TextBlock x:Name="content" Text="{TemplateBinding DisplayName}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" Style="{StaticResource NormalTextBlock}"/>
-                        </StackPanel>
+                        <Border MinWidth="100" MinHeight="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Grid>
+                                <Rectangle Name="output" RadiusX="30" RadiusY="30" StrokeThickness="1.5" Margin="2" Fill="{TemplateBinding UncheckedBackground}" Stroke="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <TextBlock Name="text" Text="{TemplateBinding OffText}" FontSize="{StaticResource FontSize.Normal}" Foreground="{TemplateBinding UncheckedForeground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="content" Text="{TemplateBinding DisplayName}" Grid.Column="1" VerticalAlignment="Center" Focusable="False" IsHitTestVisible="False" Style="{StaticResource NormalTextBlock}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Fill" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Background}"/>
-                            <Setter Property="Foreground" TargetName="texton" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
-                            <Setter Property="Foreground" TargetName="textoff" Value="{StaticResource Brushes.NormalDigitalIO.Checked.Foreground}"/>
-                            <Setter Property="Visibility" TargetName="texton" Value="Visible"/>
-                            <Setter Property="Visibility" TargetName="textoff" Value="Hidden"/>
+                            <Setter Property="Fill" TargetName="output" Value="{Binding CheckedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="text" Value="{Binding CheckedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Text" TargetName="text" Value="{Binding OnText, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter Property="Fill" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Null.Background}"/>
-                            <Setter Property="Foreground" TargetName="texton" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
-                            <Setter Property="Foreground" TargetName="textoff" Value="{StaticResource Brushes.NormalDigitalIO.Null.Foreground}"/>
+                            <Setter Property="Fill" TargetName="output" Value="{Binding NullBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="text" Value="{Binding NullForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Stroke" TargetName="disabled" Value="{StaticResource Brushes.NormalDigitalIO.Border.Normal}"/>
+                            <Setter Property="Stroke" TargetName="output" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -2043,17 +2028,30 @@
 
     <elem:MultiplyConverter x:Key="multiplyConverter" />
 
-    <Style TargetType="{x:Type local:MoveToButtonControl}" BasedOn="{StaticResource {x:Type Button}}">
+    <Style TargetType="{x:Type local:MoveToButtonControl}" BasedOn="{StaticResource NormalButton}">
+        <Setter Property="PendingBackground" Value="{StaticResource Brushes.Pending}"/>
+        <Setter Property="PendingForeground" Value="{StaticResource Brushes.Pending.Foreground}"/>
+        <Setter Property="SucceededBackground" Value="{StaticResource Brushes.Good}"/>
+        <Setter Property="SucceededForeground" Value="{StaticResource Brushes.Good.Foreground}"/>
+        <Setter Property="AbortedBackground" Value="{StaticResource Brushes.Warning}"/>
+        <Setter Property="AbortedForeground" Value="{StaticResource Brushes.Warning.Foreground}"/>
+        <Setter Property="FailedBackground" Value="{StaticResource Brushes.Bad}"/>
+        <Setter Property="FailedForeground" Value="{StaticResource Brushes.Bad.Foreground}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="2"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:MoveToButtonControl}">
                     <Grid>
                         <DockPanel>
-                            <Border Name="border" BorderThickness="1" Padding="4,2" BorderBrush="{StaticResource Brushes.NormalButton.Static.Border}" Background="{TemplateBinding Background}" CornerRadius="5">
-                                <ContentPresenter x:Name="content_presenter" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Border Name="border" BorderThickness="1" Padding="4,2" BorderBrush="{TemplateBinding StaticBorder}" Background="{TemplateBinding StaticBackground}" CornerRadius="{TemplateBinding CornerRadius}">
+                                <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </DockPanel>
-                        <Rectangle x:Name="overlayRect" HorizontalAlignment="Left" VerticalAlignment="Stretch" Fill="{StaticResource Brushes.Pending}" Opacity="0.5" Visibility="Collapsed" IsHitTestVisible="False">
+                        <Rectangle x:Name="overlay" HorizontalAlignment="Left" VerticalAlignment="Stretch" Fill="{TemplateBinding PendingBackground}" Opacity="0.5" Visibility="Collapsed" IsHitTestVisible="False">
                             <Rectangle.Tag>
                                 <sys:Double>0.0</sys:Double>
                             </Rectangle.Tag>
@@ -2068,17 +2066,17 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.NEUTRAL}">
-                            <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
-                            <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding StaticBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding StaticForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.PREPARING}">
-                            <Setter Property="Visibility" TargetName="overlayRect" Value="Visible"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Pending.Foreground}"/>
+                            <Setter Property="Visibility" TargetName="overlay" Value="Visible"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PendingForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard x:Name="prepare_storyboard">
                                     <Storyboard>
-                                        <DoubleAnimation Duration="0:0:1" From="0.0" To="1.0" Storyboard.TargetName="overlayRect" Storyboard.TargetProperty="Tag" />
+                                        <DoubleAnimation Duration="0:0:1" From="0.0" To="1.0" Storyboard.TargetName="overlay" Storyboard.TargetProperty="Tag" />
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -2087,13 +2085,13 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.MOVING}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Pending}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Pending.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding PendingBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding PendingForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard x:Name="pulse_storyboard">
                                     <Storyboard RepeatBehavior="Forever" AutoReverse="True">
-                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.5" Duration="0:0:1" />
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.2" Duration="0:0:1" />
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -2102,40 +2100,32 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.SUCCEEDED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Good}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Good.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding SucceededBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding SucceededForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.ABORTED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Warning}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Warning.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding AbortedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding AbortedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="State" Value="{x:Static local:EMoveToButtonState.FAILED}">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Bad}"/>
-                            <Setter Property="Foreground" Value="{StaticResource Brushes.Bad.Foreground}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding FailedBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding StaticBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding FailedForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value="0.8"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Background}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.NormalButton.Disabled.Border}"/>
-                            <Setter Property="TextElement.Foreground" TargetName="content_presenter" Value="{StaticResource Brushes.NormalButton.Disabled.Foreground}"/>
+                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
-        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
-        <Setter Property="Background" Value="{StaticResource Brushes.NormalButton.Static.Background}"/>
-        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalButton.Static.Foreground}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Brushes.NormalButton.Static.Border}"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="Margin" Value="2"/>
     </Style>
 
     <Style TargetType="{x:Type local:TranslatedLabel}" BasedOn="{StaticResource {x:Type Label}}"/>
