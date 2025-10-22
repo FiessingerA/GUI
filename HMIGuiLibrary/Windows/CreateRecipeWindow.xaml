@@ -15,17 +15,9 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </custom:TranslatedWindow.Resources>
-    
-    <Grid>
-        <Grid.Background>
-            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                <GradientStop Color="Black" Offset="0"/>
-                <GradientStop Color="White" Offset="1"/>
-                <GradientStop Color="#FFCFCFCF" Offset="0"/>
-                <GradientStop Color="#e6e0e0e0" Offset="0.5"/>
-            </LinearGradientBrush>
-        </Grid.Background>
-        
+
+    <Grid Background="{StaticResource Brushes.DialogWindowsBackground}">
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
