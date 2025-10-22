@@ -17,7 +17,7 @@
         </ResourceDictionary>
     </custom:TranslatedWindow.Resources>
 
-    <Grid Background="{StaticResource Brushes.BavariabRobotik.Background}">
+    <Grid Background="{StaticResource Brushes.BavarianRobotik.Background}">
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -39,16 +39,16 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel TranslationKey="[$GRID]:" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel TranslationKey="[$LAYER]:" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_ID]:" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_STATE]:" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_CONTENT]:" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel x:Name="lblGridName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalLabelInverse}"/>
-        <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabelInverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID]:" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$LAYER]:" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_ID]:" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_STATE]:" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$GRID_CELL_CONTENT]:" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel x:Name="lblGridName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel x:Name="lblGridLayer" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel x:Name="lblCellId" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalLabel.Inverse}"/>
 
-        <custom:ThemedComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBoxInverse}">
+        <custom:ThemedComboBox x:Name="cmbNewCellState" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalComboBox.Inverse}">
             <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:GridCell}">
                     <TextBlock Text="{Binding Path=CellStateText}"/>
@@ -56,9 +56,9 @@
             </custom:ThemedComboBox.Resources>
         </custom:ThemedComboBox>
 
-        <custom:ThemedTextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBoxInverse}"/>
+        <custom:ThemedTextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox.Inverse}"/>
 
-        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]"  Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisualInverse}" />
+        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]"  Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisual.Inverse}" />
 
         <Grid Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
@@ -68,8 +68,8 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="8" Grid.Column="1" IsDefault="True" Style="{StaticResource NormalButtonInverse}" Click="btnApply_Click"/>
-            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="8" Grid.Column="2" Style="{StaticResource NormalButtonInverse}" Click="btnCancel_Click"/>
+            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Row="8" Grid.Column="1" IsDefault="True" Style="{StaticResource NormalButton.Inverse}" Click="btnApply_Click"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Row="8" Grid.Column="2" Style="{StaticResource NormalButton.Inverse}" Click="btnCancel_Click"/>
         </Grid>
     </Grid>
 </custom:TranslatedWindow>

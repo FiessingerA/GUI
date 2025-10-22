@@ -49,6 +49,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 lblNotificationLevel.TranslationKey = level != null ? ((ENotificationSeverity)level).GetTranslationKey() : "[$NO_NOTIFICATIONS]";
                 lblNotificationLevel.FontWeight = (level >= ENotificationSeverity.Alert ? FontWeights.Bold : FontWeights.Normal);
                 lblNotificationLevel.StaticBackground = (level >= ENotificationSeverity.Critical ? StylingHelper.GetBrush("Brushes.Bad") : (level >= ENotificationSeverity.Alert ? StylingHelper.GetBrush("Brushes.Warning") : Brushes.Transparent));
+                lblNotificationLevel.StaticForeground = (level >= ENotificationSeverity.Critical ? StylingHelper.GetBrush("Brushes.Bad.Foreground") : (level >= ENotificationSeverity.Alert ? StylingHelper.GetBrush("Brushes.Warning.Foreground") : Brushes.White));
             }), DispatcherPriority.Normal);
         }
 

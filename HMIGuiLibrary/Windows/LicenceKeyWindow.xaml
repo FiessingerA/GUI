@@ -16,7 +16,7 @@
         </ResourceDictionary>
     </custom:TranslatedWindow.Resources>
 
-    <Grid Background="{StaticResource Brushes.BavariabRobotik.Background}">
+    <Grid Background="{StaticResource Brushes.BavarianRobotik.Background}">
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -34,11 +34,11 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:TranslatedLabel TranslationKey="[$ENTER_LICENCE_KEY]:" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalLabelInverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$ENTER_LICENCE_KEY]:" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalLabel.Inverse}"/>
 
-        <custom:ThemedTextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBoxInverse}"/>
+        <custom:ThemedTextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox.Inverse}"/>
 
-        <custom:TranslatedButton TranslationKey="[$PASTE]" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalButtonInverse}" Click="btnPaste_Click"/>
+        <custom:TranslatedButton TranslationKey="[$PASTE]" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalButton.Inverse}" Click="btnPaste_Click"/>
 
         <Grid Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
@@ -48,8 +48,8 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Column="1" Style="{StaticResource NormalButtonInverse}" Click="btnApply_Click" IsDefault="True"/>
-            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Column="2" Style="{StaticResource NormalButtonInverse}" Click="btnCancel_Click"/>
+            <custom:TranslatedButton TranslationKey="[$APPLY]" Grid.Column="1" Style="{StaticResource NormalButton.Inverse}" Click="btnApply_Click" IsDefault="True"/>
+            <custom:TranslatedButton TranslationKey="[$CANCEL]" Grid.Column="2" Style="{StaticResource NormalButton.Inverse}" Click="btnCancel_Click"/>
         </Grid>
     </Grid>
 </custom:TranslatedWindow>
