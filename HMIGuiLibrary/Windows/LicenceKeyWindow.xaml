@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:HMIGuiLibrary.Windows"
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
-        TranslationKeyTitle="[$LICENCE_KEY]" Height="150" Width="640" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        TranslationKeyTitle="[$LICENCE_KEY]" Height="250" Width="640" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
 
     <custom:TranslatedWindow.Resources>
         <ResourceDictionary>
@@ -35,7 +35,7 @@
 
         <custom:TranslatedLabel TranslationKey="[$ENTER_LICENCE_KEY]:" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
+        <custom:ThemedTextBox x:Name="tbLicenceKey" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}"/>
 
         <custom:TranslatedButton TranslationKey="[$PASTE]" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnPaste_Click"/>
 

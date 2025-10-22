@@ -35,7 +35,7 @@
 
         <custom:TranslatedLabel x:Name="lblText" Grid.Row="1" Grid.Column="1" TranslationKey="" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbInput" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbInput" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
         <Grid Grid.Row="4" Grid.Column="1">
             <Grid.ColumnDefinitions>

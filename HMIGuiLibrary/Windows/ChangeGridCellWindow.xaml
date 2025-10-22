@@ -7,7 +7,7 @@
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
         mc:Ignorable="d"
-        TranslationKeyTitle="[$CHANGE_GRID_CELL_HEADER]" Height="310" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        TranslationKeyTitle="[$CHANGE_GRID_CELL_HEADER]" Height="350" Width="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
 
     <custom:TranslatedWindow.Resources>
         <ResourceDictionary>
@@ -55,7 +55,7 @@
             </custom:ThemedComboBox.Resources>
         </custom:ThemedComboBox>
 
-        <TextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
+        <custom:ThemedTextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
 
         <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
 

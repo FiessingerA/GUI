@@ -43,7 +43,7 @@
         <custom:TranslatedLabel Grid.Row="4" Grid.Column="1" TranslationKey="[$ROLE]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="lblMessage" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" TranslationKey="" HorizontalAlignment="Center" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbUsername" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
 
         <PasswordBox x:Name="tbPassword" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
         <PasswordBox x:Name="tbPasswordConfirmed" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalPasswordBox}" />
