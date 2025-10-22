@@ -272,3 +272,8 @@
 "CHANGE_USER_NAME";"Change user name";"Benutzernamen ändern"
 "GRID_COORDINATES_HINT";"Order of coordinates: Layer, X, Y";"Reihenfolge der Koordinaten: Ebene, X, Y"
 "ENTER_NEW_USERNAME";"Please enter the new username:";"Bitte geben Sie den neuen Benutzernamen ein:"
+"CELL_RUN_CONDITION";"Cell Run Condition";"Ablaufbedingung der Zelle"
+"CELL_RUN_CONDITION_HOLD";"Run condition changed to hold";"Ablaufbedingung hat auf Halt gewechselt"
+"RUN_COND_DISCONNECTED";"Disconnected from the device.";"Keine Verbindung zum Gerät."
+"RUN_COND_NOT_AUTO_MODE";"Robot is not in auto mode.";"Roboter ist nicht im Automatik-Modus."
+"RUN_COND_MOTION_NOT_POSSIBLE";"Robot motion is not possible.";"Roboterbewegung ist nicht möglich."
