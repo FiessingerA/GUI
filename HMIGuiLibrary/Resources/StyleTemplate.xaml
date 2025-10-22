@@ -2,9 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:System="clr-namespace:System;assembly=mscorlib">
 
-
-    <Color x:Key="Colors.DialogWindowsBackground">lightgray</Color>
-
     <Color x:Key="Colors.Bad">#FFAFAF</Color>
     <Color x:Key="Colors.Bad.Foreground">Black</Color>
     <Color x:Key="Colors.Warning">#FFE37F</Color>
@@ -25,6 +22,8 @@
     <Color x:Key="Colors.Empty.Foreground">Black</Color>
     <Color x:Key="Colors.Deactivated">#A9A9A9</Color>
     <Color x:Key="Colors.Deactivated.Foreground">Black</Color>
+
+    <Color x:Key="Colors.DialogWindowsBackground">Lightgray</Color>
 
     <Color x:Key="Colors.NormalColoredControl.Background">White</Color>
     <Color x:Key="Colors.NormalColoredControl.Foreground">Black</Color>
@@ -138,9 +137,6 @@
     <Color x:Key="Colors.NormalTabItem.Disabled.Border">#D9D9D9</Color>
     <Color x:Key="Colors.NormalTabItem.Disabled.Foreground">#838383</Color>
 
-
-    <SolidColorBrush x:Key="Brushes.DialogWindowsBackground" Color="{StaticResource Colors.DialogWindowsBackground}" />
-
     <SolidColorBrush x:Key="Brushes.Bad" Color="{StaticResource Colors.Bad}" />
     <SolidColorBrush x:Key="Brushes.Bad.Foreground" Color="{StaticResource Colors.Bad.Foreground}" />
     <SolidColorBrush x:Key="Brushes.Warning" Color="{StaticResource Colors.Warning}" />
@@ -161,6 +157,8 @@
     <SolidColorBrush x:Key="Brushes.Empty.Foreground" Color="{StaticResource Colors.Empty.Foreground}" />
     <SolidColorBrush x:Key="Brushes.Deactivated" Color="{StaticResource Colors.Deactivated}" />
     <SolidColorBrush x:Key="Brushes.Deactivated.Foreground" Color="{StaticResource Colors.Deactivated.Foreground}" />
+
+    <SolidColorBrush x:Key="Brushes.DialogWindowsBackground" Color="{StaticResource Colors.DialogWindowsBackground}" />
 
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Background" Color="{StaticResource Colors.NormalColoredControl.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Foreground" Color="{StaticResource Colors.NormalColoredControl.Foreground}" />
