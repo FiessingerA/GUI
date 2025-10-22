@@ -45,8 +45,8 @@
         <custom:TranslatedLabel x:Name="tbCommitGuiLibrary" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="tbCommitApplication" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel}"/>
 
-        <ListBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged">
-            <ListBox.ItemTemplate>
+        <custom:ThemedListBox x:Name="cbLanguages" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged">
+            <custom:ThemedListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:TranslationLanguage}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -56,7 +56,7 @@
                         </Grid.RowDefinitions>
 
                         <svgc:SvgViewbox x:Name="icon" Grid.Row="0" Source="{Binding IconPath}" Width="100" Height="50" Stretch="Uniform"/>
-                        <Label Grid.Row="1" Content="{Binding LanguagesOwnName}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                        <custom:ThemedLabel Grid.Row="1" Content="{Binding LanguagesOwnName}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
                         <custom:TranslatedLabel x:Name="translated" Grid.Row="2" TranslationKey="{Binding TranslationKey}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
                     </Grid>
                     <DataTemplate.Triggers>
@@ -69,12 +69,12 @@
                         </DataTrigger>
                     </DataTemplate.Triggers>
                 </DataTemplate>
-            </ListBox.ItemTemplate>
-            <ListBox.ItemsPanel>
+            </custom:ThemedListBox.ItemTemplate>
+            <custom:ThemedListBox.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel />
                 </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-        </ListBox>
+            </custom:ThemedListBox.ItemsPanel>
+        </custom:ThemedListBox>
     </Grid>
 </UserControl>

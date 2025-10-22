@@ -2,6 +2,7 @@
 using HMIUtilLibrary.IO;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Media;
 using Xceed.Wpf.Toolkit;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
@@ -61,6 +62,21 @@ namespace HMIGuiLibrary.Customcontrols {
             }
         }
 
+        public Brush SimulatedBackground {
+            get { return (Brush)GetValue(SimulatedBackgroundProperty); }
+            set { SetValue(SimulatedBackgroundProperty, value); }
+        }
+
+        public Brush SimulatedForeground {
+            get { return (Brush)GetValue(SimulatedForegroundProperty); }
+            set { SetValue(SimulatedForegroundProperty, value); }
+        }
+
+        public Brush SimulatedBorder {
+            get { return (Brush)GetValue(SimulatedBorderProperty); }
+            set { SetValue(SimulatedBorderProperty, value); }
+        }
+
         public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Simulated"));
@@ -70,6 +86,10 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty KeyDisplayNameProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyDisplayNameChanged));
         public static readonly DependencyProperty KeyApplicationNameProperty = DependencyProperty.Register("TranslationKeyApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyApplicationNameChanged));
         public static readonly DependencyProperty KeySimulatedProperty = DependencyProperty.Register("TranslationKeySimulated", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("[$SIMULATED]", TranslationKeySimulatedChanged));
+
+        public static readonly DependencyProperty SimulatedBackgroundProperty = DependencyProperty.Register("SimulatedBackground", typeof(Brush), typeof(AnalogIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty SimulatedForegroundProperty = DependencyProperty.Register("SimulatedForeground", typeof(Brush), typeof(AnalogIOCustomControl), new PropertyMetadata());
+        public static readonly DependencyProperty SimulatedBorderProperty = DependencyProperty.Register("SimulatedBorder", typeof(Brush), typeof(AnalogIOCustomControl), new PropertyMetadata());
 
         protected static void TranslationKeyDisplayNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is AnalogIOCustomControl t) t.SetValue(DisplayNameProperty, t.GetTranslationDisplayName());

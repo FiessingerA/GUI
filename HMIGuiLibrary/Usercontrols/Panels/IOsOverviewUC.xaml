@@ -36,14 +36,14 @@
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_DIGITAL_IOS]" IconSource="/Resources/Core/Icons/TabIconDigitalIOs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <ComboBox x:Name="cbIODevice" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IODevices_SelectionChanged" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbIODevice" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IODevices_SelectionChanged" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:IOManager}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
-        <ComboBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IOGroups_SelectionChanged" />
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
+        <custom:ThemedComboBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IOGroups_SelectionChanged" />
 
         <custom:TranslatedLabel TranslationKey="[$IO_DEVICE]:" Grid.Column="0" Grid.Row="1" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$IO_GROUP]:" Grid.Column="0" Grid.Row="2" Style="{StaticResource NormalLabel}"/>

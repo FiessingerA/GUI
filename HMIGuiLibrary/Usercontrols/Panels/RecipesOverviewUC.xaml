@@ -32,13 +32,13 @@
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_RECIPES]" IconSource="/Resources/Core/Icons/TabIconRecipes.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <ComboBox x:Name="cbListRecipeSchemas" Grid.Row="1" Grid.Column="0" Margin="2,2,12,2" Style="{StaticResource NormalComboBox}" SelectionChanged="ListRecipeSchemas_SelectionChanged">
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbListRecipeSchemas" Grid.Row="1" Grid.Column="0" Margin="2,2,12,2" Style="{StaticResource NormalComboBox}" SelectionChanged="ListRecipeSchemas_SelectionChanged">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:RecipeSchema}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <subpanels:ListUC x:Name="ucListRecipes" Grid.Row="2" Grid.Column="0"/>
 

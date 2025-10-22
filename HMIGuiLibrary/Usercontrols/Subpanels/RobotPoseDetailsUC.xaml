@@ -36,13 +36,13 @@
         <custom:TranslatedLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$CURRENT_TCP_IN_REF_FRAME]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="lblConfigHeader" Grid.Row="2" Grid.Column="0" TranslationKey="[$CURRENT_CONFIG]:" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalComboBox}">
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbReferenceFrame" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalComboBox}">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Frame}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <custom:IconButton Click="btnCopyPose_Click" TranslationKey="[$COPY]" Grid.Row="1" Grid.Column="3" Height="60" Width="60" Margin="2" IconSource="/Resources/Core/Icons/ButtonIconCopy.svg" IconHeight="30" />
 

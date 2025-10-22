@@ -45,9 +45,9 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <TextBox Grid.Column="0" x:Name="tbUsername">
+            <custom:ThemedTextBox Grid.Column="0" x:Name="tbUsername">
                 <TextBox.Style>
-                    <Style TargetType="TextBox" BasedOn="{StaticResource NormalTextBox}">
+                    <Style TargetType="{x:Type custom:ThemedTextBox}" BasedOn="{StaticResource NormalTextBox}">
                         <Setter Property="Grid.ColumnSpan" Value="1"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ShowButtonRenameUser, ElementName=root}" Value="False">
@@ -56,7 +56,7 @@
                         </Style.Triggers>
                     </Style>
                 </TextBox.Style>
-            </TextBox>
+            </custom:ThemedTextBox>
 
             <custom:TranslatedButton x:Name="btnChangeUsername" TranslationKey="[$CHANGE_USER_NAME]" Grid.Column="1" Click="btnChangeUsername_Click">
                 <custom:TranslatedButton.Style>
@@ -73,13 +73,13 @@
 
         <custom:TranslatedButton x:Name="btnChangePassword" TranslationKey="[$CHANGE_PASSWORD]" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalButton}" Click="btnChangePassword_Click" />
 
-        <ComboBox x:Name="cbRole" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbRole" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cbRole_SelectionChanged" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Role}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <ScrollViewer Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
             <ItemsControl x:Name="icGrantedPermissions">

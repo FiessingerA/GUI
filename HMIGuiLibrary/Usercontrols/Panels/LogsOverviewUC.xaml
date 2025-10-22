@@ -36,7 +36,7 @@
 
         <custom:NumPadIntegerUpDownUC x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="1" TranslationKey="[$KEEP_LINES]" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
 
-        <ListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource SmallListBox}"/>
+        <custom:ThemedListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource SmallListBox}"/>
 
         <custom:TranslatedButton TranslationKey="[$EXPORT_LOGS]" Grid.Row="1" Grid.Column="3" Style="{StaticResource NormalButton}" Click="btnExportLogs_Click"/>
     </Grid>

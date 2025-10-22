@@ -90,7 +90,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             lbList.IsEnabled = CellSetup.CurrentTask == null;
-            btnPlay.IsEnabled = PlayAllowed && CellSetup.CellRunCondition && lbList.SelectedItem != null && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
+            btnPlay.IsEnabled = PlayAllowed && CellSetup.CellRunCondition.Evaluate() && lbList.SelectedItem != null && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
             btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
         }
 

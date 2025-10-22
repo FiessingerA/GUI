@@ -44,26 +44,26 @@
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="0" TranslationKey="[$FRAME]:" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedTextBox x:Name="tbCurrentToolDisplayName" Grid.Row="0" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
-        <TextBox x:Name="tbCurrentToolID" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbCurrentToolID" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
         <custom:TranslatedTextBox x:Name="tbCurrentToolFrame" Grid.Row="2" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
 
         <subpanels:PoseDataUC x:Name="ucCurrentToolPose" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Margin="2" ShowUpDownControls="False"/>
 
         <Separator Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Margin="0"  HorizontalAlignment="Stretch" />
 
-        <ComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="PreviewToolList_SelectionChanged" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbPreviewToolList" Grid.Row="5" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="PreviewToolList_SelectionChanged" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Tool}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <custom:TranslatedLabel Grid.Row="5" Grid.Column="0" TranslationKey="[$PREVIEW_TOOL]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="6" Grid.Column="0" TranslationKey="[$ID]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="7" Grid.Column="0" TranslationKey="[$FRAME]:" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbPreviewToolID" Grid.Row="6" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbPreviewToolID" Grid.Row="6" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
         <custom:TranslatedTextBox x:Name="tbPreviewToolFrame" Grid.Row="7" Grid.Column="1" IsReadOnly="True" Style="{StaticResource NormalTextBox}" />
 
         <subpanels:PoseDataUC x:Name="ucPreviewToolPose" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="4" Margin="2" ShowUpDownControls="False"/>

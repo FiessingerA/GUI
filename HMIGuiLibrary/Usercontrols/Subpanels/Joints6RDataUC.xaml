@@ -31,12 +31,12 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Content="J1 (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="0" Grid.Column="2" Content="J2 (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="0" Grid.Column="4" Content="J3 (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="1" Grid.Column="0" Content="J4 (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="1" Grid.Column="2" Content="J5 (deg):" Style="{StaticResource NormalLabel}"/>
-        <Label Grid.Row="1" Grid.Column="4" Content="J6 (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="0" Content="J1 (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="2" Content="J2 (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="4" Content="J3 (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="1" Grid.Column="0" Content="J4 (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="1" Grid.Column="2" Content="J5 (deg):" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel Grid.Row="1" Grid.Column="4" Content="J6 (deg):" Style="{StaticResource NormalLabel}"/>
 
         <custom:NumPadDoubleUpDownUC x:Name="dudJ1" Grid.Row="0" Grid.Column="1" TranslationKey="~J1 (deg)" FormatString="F1"/>
         <custom:NumPadDoubleUpDownUC x:Name="dudJ2" Grid.Row="0" Grid.Column="3" TranslationKey="~J2 (deg)" FormatString="F1"/>

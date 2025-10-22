@@ -5,6 +5,7 @@ using HMIUtilLibrary.Robots;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace HMIGuiLibrary.Customcontrols {
@@ -25,12 +26,64 @@ namespace HMIGuiLibrary.Customcontrols {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(MoveToButtonControl), new FrameworkPropertyMetadata(typeof(MoveToButtonControl)));
         }
 
-        public static readonly DependencyProperty StateProperty = DependencyProperty.Register("State", typeof(EMoveToButtonState), typeof(MoveToButtonControl), new PropertyMetadata(EMoveToButtonState.NEUTRAL));
-
         public EMoveToButtonState State {
             get { return (EMoveToButtonState)GetValue(StateProperty); }
             set { SetValue(StateProperty, value); }
         }
+
+        public Brush PendingBackground {
+            get { return (Brush)GetValue(PendingBackgroundProperty); }
+            set { SetValue(PendingBackgroundProperty, value); }
+        }
+
+        public Brush PendingForeground {
+            get { return (Brush)GetValue(PendingForegroundProperty); }
+            set { SetValue(PendingForegroundProperty, value); }
+        }
+
+        public Brush SucceededBackground {
+            get { return (Brush)GetValue(SucceededBackgroundProperty); }
+            set { SetValue(SucceededBackgroundProperty, value); }
+        }
+
+        public Brush SucceededForeground {
+            get { return (Brush)GetValue(SucceededForegroundProperty); }
+            set { SetValue(SucceededForegroundProperty, value); }
+        }
+
+        public Brush AbortedBackground {
+            get { return (Brush)GetValue(AbortedBackgroundProperty); }
+            set { SetValue(AbortedBackgroundProperty, value); }
+        }
+
+        public Brush AbortedForeground {
+            get { return (Brush)GetValue(AbortedForegroundProperty); }
+            set { SetValue(AbortedForegroundProperty, value); }
+        }
+
+        public Brush FailedBackground {
+            get { return (Brush)GetValue(FailedBackgroundProperty); }
+            set { SetValue(FailedBackgroundProperty, value); }
+        }
+
+        public Brush FailedForeground {
+            get { return (Brush)GetValue(FailedForegroundProperty); }
+            set { SetValue(FailedForegroundProperty, value); }
+        }
+
+        public static readonly DependencyProperty StateProperty = DependencyProperty.Register("State", typeof(EMoveToButtonState), typeof(MoveToButtonControl), new PropertyMetadata(EMoveToButtonState.NEUTRAL));
+
+        public static readonly DependencyProperty PendingBackgroundProperty = DependencyProperty.Register("PendingBackground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+        public static readonly DependencyProperty PendingForegroundProperty = DependencyProperty.Register("PendingForeground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty SucceededBackgroundProperty = DependencyProperty.Register("SucceededBackground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+        public static readonly DependencyProperty SucceededForegroundProperty = DependencyProperty.Register("SucceededForeground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty AbortedBackgroundProperty = DependencyProperty.Register("AbortedBackground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+        public static readonly DependencyProperty AbortedForegroundProperty = DependencyProperty.Register("AbortedForeground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty FailedBackgroundProperty = DependencyProperty.Register("FailedBackground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
+        public static readonly DependencyProperty FailedForegroundProperty = DependencyProperty.Register("FailedForeground", typeof(Brush), typeof(MoveToButtonControl), new PropertyMetadata());
 
         private GetMoveToPositionGoal? callback_get_move_to_position_goal = null;
         public GetMoveToPositionGoal? CallbackGetMoveToPositionGoal {
@@ -153,7 +206,7 @@ namespace HMIGuiLibrary.Customcontrols {
 
         public void SetMoveToButtonEnabled() {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RunCondition && MovingAllowed;
+                IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RobotRunCondition.Evaluate() && MovingAllowed;
             }), DispatcherPriority.Normal);
         }
     }
