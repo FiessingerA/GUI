@@ -42,32 +42,36 @@
             <custom:ThemedListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:IOManager}">
                     <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto"/>
-                            <RowDefinition Height="auto"/>
-                        </Grid.RowDefinitions>
-                        <svgc:SvgViewbox x:Name="icon" Grid.Row="0" Source="/Resources/Core/Icons/TabIconRobot.svg" Width="100" Height="50" Stretch="Uniform"/>
-                        <custom:ThemedLabel Grid.Row="1" Content="{Binding Path=DisplayName}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <svgc:SvgViewbox x:Name="icon" Grid.Column="1" Source="/Resources/Core/Icons/TabIconRobot.svg" Height="20" Stretch="Uniform"/>
+                        <custom:ThemedLabel Grid.Column="2" Content="{Binding Path=DisplayName}" Margin="0" Style="{StaticResource NormalLabel}"/>
                     </Grid>
                 </DataTemplate>
             </custom:ThemedListBox.ItemTemplate>
             <custom:ThemedListBox.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <WrapPanel />
+                    <custom:StretchingWrapPanel />
                 </ItemsPanelTemplate>
             </custom:ThemedListBox.ItemsPanel>
         </custom:ThemedListBox>
 
         <custom:ThemedListBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalListBox}" SelectionChanged="IOGroups_SelectionChanged">
             <custom:ThemedListBox.ItemTemplate>
-                <DataTemplate DataType="{x:Type hmi_util_datatypes:DigitalIO}">
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:IOGroup}">
                     <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto"/>
-                            <RowDefinition Height="auto"/>
-                        </Grid.RowDefinitions>
-                        <svgc:SvgViewbox x:Name="icon" Grid.Row="0" Source="{x:Null}" Width="100" Height="50" Stretch="Uniform"/>
-                        <custom:ThemedLabel Grid.Row="1" Content="{Binding}" HorizontalAlignment="Center" Margin="0" Style="{StaticResource SmallLabel}"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <svgc:SvgViewbox x:Name="icon" Grid.Column="1" Source="{x:Null}" Height="20" Stretch="Uniform"/>
+                        <custom:ThemedLabel Grid.Column="2" Content="{Binding}" Margin="0" Style="{StaticResource NormalLabel}"/>
                     </Grid>
                     <DataTemplate.Triggers>
                         <DataTrigger Binding="{Binding SignalDirection}" Value="Input">
@@ -81,7 +85,7 @@
             </custom:ThemedListBox.ItemTemplate>
             <custom:ThemedListBox.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <WrapPanel />
+                    <custom:StretchingWrapPanel />
                 </ItemsPanelTemplate>
             </custom:ThemedListBox.ItemsPanel>
         </custom:ThemedListBox>
