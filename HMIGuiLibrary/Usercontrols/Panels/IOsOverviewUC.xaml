@@ -8,6 +8,7 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:elements="clr-namespace:HMIGuiLibrary.Elements"
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.IO;assembly=HMIUtilLibrary"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Margin="5">
 
@@ -36,14 +37,57 @@
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_DIGITAL_IOS]" IconSource="/Resources/Core/Icons/TabIconDigitalIOs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:ThemedComboBox x:Name="cbIODevice" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IODevices_SelectionChanged" >
-            <custom:ThemedComboBox.Resources>
+        <custom:ThemedListBox x:Name="cbIODevice" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalListBox}" SelectionChanged="IODevices_SelectionChanged">
+            <custom:ThemedListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:IOManager}">
-                    <TextBlock Text="{Binding Path=DisplayName}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <svgc:SvgViewbox x:Name="icon" Grid.Column="1" Source="/Resources/Core/Icons/TabIconRobot.svg" Height="20" Stretch="Uniform"/>
+                        <custom:ThemedLabel Grid.Column="2" Content="{Binding Path=DisplayName}" Margin="0" Style="{StaticResource NormalLabel}"/>
+                    </Grid>
                 </DataTemplate>
-            </custom:ThemedComboBox.Resources>
-        </custom:ThemedComboBox>
-        <custom:ThemedComboBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="IOGroups_SelectionChanged" />
+            </custom:ThemedListBox.ItemTemplate>
+            <custom:ThemedListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <custom:StretchingWrapPanel />
+                </ItemsPanelTemplate>
+            </custom:ThemedListBox.ItemsPanel>
+        </custom:ThemedListBox>
+
+        <custom:ThemedListBox x:Name="cbIOGroup" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="1" Style="{StaticResource NormalListBox}" SelectionChanged="IOGroups_SelectionChanged">
+            <custom:ThemedListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type hmi_util_datatypes:IOGroup}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <svgc:SvgViewbox x:Name="icon" Grid.Column="1" Source="{x:Null}" Height="20" Stretch="Uniform"/>
+                        <custom:ThemedLabel Grid.Column="2" Content="{Binding}" Margin="0" Style="{StaticResource NormalLabel}"/>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding SignalDirection}" Value="Input">
+                            <Setter Property="Source" TargetName="icon" Value="/Resources/Core/Icons/InputIcon.svg"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding SignalDirection}" Value="Output">
+                            <Setter Property="Source" TargetName="icon" Value="/Resources/Core/Icons/OutputIcon.svg"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </custom:ThemedListBox.ItemTemplate>
+            <custom:ThemedListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <custom:StretchingWrapPanel />
+                </ItemsPanelTemplate>
+            </custom:ThemedListBox.ItemsPanel>
+        </custom:ThemedListBox>
 
         <custom:TranslatedLabel TranslationKey="[$IO_DEVICE]:" Grid.Column="0" Grid.Row="1" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$IO_GROUP]:" Grid.Column="0" Grid.Row="2" Style="{StaticResource NormalLabel}"/>
