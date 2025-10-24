@@ -30,7 +30,20 @@ namespace HMIGuiLibrary.Customcontrols {
 
         public string ApplicationName {
             get { return (string)GetValue(ApplicationNameProperty); }
-            set { SetValue(ApplicationNameProperty, value); }
+            set {
+                SetValue(ApplicationNameProperty, value);
+                SetValue(HasApplicationNameProperty, !string.IsNullOrEmpty(value));
+            }
+        }
+
+        public bool HasApplicationName {
+            get { return (bool)GetValue(HasApplicationNameProperty); }
+            set { SetValue(HasApplicationNameProperty, value); }
+        }
+
+        public string FullName {
+            get { return (string)GetValue(FullNameProperty); }
+            set { SetValue(FullNameProperty, value); }
         }
 
         public string SimulatedText {
@@ -39,25 +52,34 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         public string TranslationKeyDisplayName {
-            get { return (string)GetValue(KeyDisplayNameProperty); }
+            get { return (string)GetValue(TranslationKeyDisplayNameProperty); }
             set {
-                SetValue(KeyDisplayNameProperty, value);
+                SetValue(TranslationKeyDisplayNameProperty, value);
                 SetValue(DisplayNameProperty, GetTranslationDisplayName());
+                SetValue(TranslationKeyFullNameProperty, GetTranslationFullName());
             }
         }
 
         public string TranslationKeyApplicationName {
-            get { return (string)GetValue(KeyApplicationNameProperty); }
+            get { return (string)GetValue(TranslationKeyApplicationNameProperty); }
             set {
-                SetValue(KeyApplicationNameProperty, value);
+                SetValue(TranslationKeyApplicationNameProperty, value);
                 SetValue(ApplicationNameProperty, GetTranslationApplicationName());
+                SetValue(TranslationKeyFullNameProperty, GetTranslationFullName());
+            }
+        }
+
+        public string TranslationKeyFullName {
+            get { return (string)GetValue(TranslationKeyFullNameProperty); }
+            set {
+                SetValue(TranslationKeyFullNameProperty, value);
             }
         }
 
         public string TranslationKeySimulated {
-            get { return (string)GetValue(KeySimulatedProperty); }
+            get { return (string)GetValue(TranslationKeySimulatedProperty); }
             set {
-                SetValue(KeySimulatedProperty, value);
+                SetValue(TranslationKeySimulatedProperty, value);
                 SetValue(SimulatedTextProperty, GetTranslationSimulated());
             }
         }
@@ -81,11 +103,14 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty SimulatedTextProperty = DependencyProperty.Register("SimulatedText", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("Simulated"));
         public static readonly DependencyProperty DisplayNameProperty = DependencyProperty.Register("DisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
-        public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
+        public static readonly DependencyProperty ApplicationNameProperty = DependencyProperty.Register("ApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", ApplicationNameChanged));
+        public static readonly DependencyProperty HasApplicationNameProperty = DependencyProperty.Register("HasApplicationName", typeof(bool), typeof(AnalogIOCustomControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty FullNameProperty = DependencyProperty.Register("FullName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata(""));
 
-        public static readonly DependencyProperty KeyDisplayNameProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyDisplayNameChanged));
-        public static readonly DependencyProperty KeyApplicationNameProperty = DependencyProperty.Register("TranslationKeyApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyApplicationNameChanged));
-        public static readonly DependencyProperty KeySimulatedProperty = DependencyProperty.Register("TranslationKeySimulated", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("[$SIMULATED]", TranslationKeySimulatedChanged));
+        public static readonly DependencyProperty TranslationKeyDisplayNameProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyDisplayNameChanged));
+        public static readonly DependencyProperty TranslationKeyApplicationNameProperty = DependencyProperty.Register("TranslationKeyApplicationName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyApplicationNameChanged));
+        public static readonly DependencyProperty TranslationKeyFullNameProperty = DependencyProperty.Register("TranslationKeyFullName", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("", TranslationKeyFullNameChanged));
+        public static readonly DependencyProperty TranslationKeySimulatedProperty = DependencyProperty.Register("TranslationKeySimulated", typeof(string), typeof(AnalogIOCustomControl), new PropertyMetadata("[$SIMULATED]", TranslationKeySimulatedChanged));
 
         public static readonly DependencyProperty SimulatedBackgroundProperty = DependencyProperty.Register("SimulatedBackground", typeof(Brush), typeof(AnalogIOCustomControl), new PropertyMetadata());
         public static readonly DependencyProperty SimulatedForegroundProperty = DependencyProperty.Register("SimulatedForeground", typeof(Brush), typeof(AnalogIOCustomControl), new PropertyMetadata());
@@ -99,8 +124,15 @@ namespace HMIGuiLibrary.Customcontrols {
             if (obj is AnalogIOCustomControl t) t.SetValue(ApplicationNameProperty, t.GetTranslationApplicationName());
         }
 
+        protected static void TranslationKeyFullNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
+            if (obj is AnalogIOCustomControl t) t.SetValue(ApplicationNameProperty, t.GetTranslationFullName());
+        }
+
         protected static void TranslationKeySimulatedChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is AnalogIOCustomControl t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
+        }
+        protected static void ApplicationNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
+            if (obj is AnalogIOCustomControl t) t.SetValue(HasApplicationNameProperty, !string.IsNullOrEmpty(t.ApplicationName));
         }
 
         public AnalogIOCustomControl() : base() {
@@ -139,6 +171,14 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private string GetTranslationApplicationName() {
             return Translate.Instance.Apply(TranslationKeyApplicationName);
+        }
+
+        private string GetTranslationFullName() {
+            if (string.IsNullOrEmpty(TranslationKeyApplicationName)) {
+                return Translate.Instance.Apply(TranslationKeyDisplayName);
+            } else {
+                return Translate.Instance.Apply(TranslationKeyDisplayName) + ": " + Translate.Instance.Apply(TranslationKeyApplicationName);
+            }            
         }
 
         private string GetTranslationSimulated() {

@@ -102,9 +102,14 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid>
-                              <custom:NumPadAnalogIOsUpDownUC x:Name="Test" Value="{Binding AnalogValueTrigger}" TranslationKeyDisplayNameLabel="{Binding DisplayName,Converter={StaticResource UntranslatedConverter}}" TranslationKeyApplicationName="{Binding ApplicationName.Key}" IsInput="{Binding IsInput}" Visibility="{Binding Simulated}"/>
-                        </Grid>
+                        <custom:AnalogIOCustomControl 
+                            TranslationKeyDisplayName="{Binding DisplayName, Converter={StaticResource UntranslatedConverter}}" 
+                            TranslationKeyApplicationName="{Binding ApplicationName.Key}" 
+                            Value="{Binding AnalogValueTrigger}" 
+                            IsEnabled="{Binding IsSwitchable}" 
+                            IsSimulated="{Binding Simulated}" 
+                            IsOutput="{Binding IsOutput}"
+                            FormatString="F1"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
