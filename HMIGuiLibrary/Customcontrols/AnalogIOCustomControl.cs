@@ -131,6 +131,7 @@ namespace HMIGuiLibrary.Customcontrols {
         protected static void TranslationKeySimulatedChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is AnalogIOCustomControl t) t.SetValue(SimulatedTextProperty, t.GetTranslationSimulated());
         }
+
         protected static void ApplicationNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is AnalogIOCustomControl t) t.SetValue(HasApplicationNameProperty, !string.IsNullOrEmpty(t.ApplicationName));
         }
@@ -178,7 +179,7 @@ namespace HMIGuiLibrary.Customcontrols {
                 return Translate.Instance.Apply(TranslationKeyDisplayName);
             } else {
                 return Translate.Instance.Apply(TranslationKeyDisplayName) + ": " + Translate.Instance.Apply(TranslationKeyApplicationName);
-            }            
+            }
         }
 
         private string GetTranslationSimulated() {

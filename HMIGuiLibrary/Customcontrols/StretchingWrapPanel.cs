@@ -98,7 +98,7 @@ namespace HMIGuiLibrary.Customcontrols {
                     if (element is ListBoxItem lbi) lbi.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                     stretch_children.Add(child);
                 }
-            }            
+            }
 
             double space_available_for_stretch_children = bounds_width - row_size.Width;
             double space_available_per_stretch_child = 0D;
