@@ -1,4 +1,5 @@
-﻿using HMIGuiLibrary.Elements;
+﻿using HMIGuiLibrary.Customcontrols;
+using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
@@ -18,16 +19,17 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
-            window_watcher.LinkListToCollection(dgList, CellSetup.Notifications, true);
+            window_watcher.LinkListToCollection(lbList, CellSetup.Notifications, true);
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
             AcknowledgeAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.AcknowledgeNotifications);
         }
 
-        private void btnAcknowledge_Click(object? sender, RoutedEventArgs e) {
-            if (sender is Button button) {
-                if (button.DataContext is Notification notification) {
+        private void btnAcknowledge_Click(object sender, RoutedEventArgs e) {
+            if (sender is NotificationCustomControl notification_control) {
+                Notification? notification = CellSetup.GetNotification(notification_control.NotificationId);
+                if (notification != null){
                     CellSetup.AcknowledgeNotification(notification);
                 }
             }
