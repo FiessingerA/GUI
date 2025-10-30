@@ -2045,7 +2045,7 @@
                             <Setter Property="Foreground" TargetName="description" Value="{StaticResource Brushes.Bad.Foreground}"/>
                         </Trigger>
                         <Trigger Property="Severity" Value="{x:Static hmi_util_datatypes:ENotificationSeverity.Alert}">
-                            <Setter Property="IconSource" TargetName="icon_severity" Value="/Resources/Core/Icons/NotificationCritical.svg"/>
+                            <Setter Property="IconSource" TargetName="icon_severity" Value="/Resources/Core/Icons/NotificationAlert.svg"/>
                             <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Warning}"/>
                             <Setter Property="Foreground" TargetName="icon_severity" Value="{StaticResource Brushes.Warning.Foreground}"/>
                             <Setter Property="IconColor" TargetName="icon_severity" Value="{StaticResource Brushes.Warning.Foreground}"/>
@@ -2053,7 +2053,7 @@
                             <Setter Property="Foreground" TargetName="description" Value="{StaticResource Brushes.Warning.Foreground}"/>
                         </Trigger>
                         <Trigger Property="Severity" Value="{x:Static hmi_util_datatypes:ENotificationSeverity.Information}">
-                            <Setter Property="IconSource" TargetName="icon_severity" Value="/Resources/Core/Icons/NotificationInformation1.svg"/>
+                            <Setter Property="IconSource" TargetName="icon_severity" Value="/Resources/Core/Icons/NotificationInformation.svg"/>
                             <Setter Property="Background" TargetName="border" Value="{StaticResource Brushes.Pending}"/>
                             <Setter Property="Foreground" TargetName="icon_severity" Value="{StaticResource Brushes.Pending.Foreground}"/>
                             <Setter Property="IconColor" TargetName="icon_severity" Value="{StaticResource Brushes.Pending.Foreground}"/>
