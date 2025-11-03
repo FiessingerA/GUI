@@ -49,8 +49,8 @@
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
-
+        <custom:ThemedTextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+        
         <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
 
         <Grid Grid.Row="3" Grid.Column="1">
@@ -63,13 +63,13 @@
             <custom:TranslatedRadioButton x:Name="rbJoints" Grid.Column="1" TranslationKey="[$JOINTS]" GroupName="GoalType" Style="{StaticResource NormalRadioButton}" Checked="GoalTypeChanged" Unchecked="GoalTypeChanged"/>
         </Grid>
 
-        <ComboBox x:Name="cbParentFrame" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalComboBox}" >
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbParentFrame" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalComboBox}" >
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:Frame}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <local:PoseDataUC x:Name="ucPose" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Visibility="Visible"/>
         <local:Joints6RDataUC x:Name="ucJoints" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Margin="2" Visibility="Hidden"/>

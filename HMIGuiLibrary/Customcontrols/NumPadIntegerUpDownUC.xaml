@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:HMIGuiLibrary.Customcontrols"
+             xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:wpfext="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
              mc:Ignorable="d" 
              d:DesignHeight="30" d:DesignWidth="150">
@@ -28,6 +29,6 @@
 
         <wpfext:IntegerUpDown x:Name="UpDown" Grid.Column="0" Grid.Row="0" Margin="0" Style="{StaticResource NormalIntegerUpDown}" ValueChanged="UpDown_ValueChanged"/>
 
-        <Button x:Name="NumpadButton" Content="..." Grid.Column="1" Grid.Row="0" Margin="2,0,0,0" MinWidth="30" Style="{StaticResource NormalButton}" Click="NumpadBtton_Click"/>
+        <custom:ThemedButton x:Name="NumpadButton" Content="..." Grid.Column="1" Grid.Row="0" Margin="2,0,0,0" MinWidth="30" Style="{StaticResource NormalButton}" Click="NumpadBtton_Click"/>
     </Grid>
 </UserControl>

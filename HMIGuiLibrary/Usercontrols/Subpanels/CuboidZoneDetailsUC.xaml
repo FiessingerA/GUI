@@ -39,7 +39,7 @@
         <custom:TranslatedCheckBox x:Name="chkVisible" TranslationKey="[$VISIBLE_IN_SCENE]" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
 
         <custom:TranslatedTextBox x:Name="tbDisplayName" Grid.Row="1" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
-        <TextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbId" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
         <custom:TranslatedTextBox x:Name="tbCuboidZoneFrame" Grid.Row="3" Grid.Column="1" Style="{StaticResource NormalTextBox}" />
 
         <local:CuboidZoneDimensionsUC x:Name="ucCuboidZoneAxis" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Margin="2" Visibility="Visible"/>

@@ -15,17 +15,9 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </custom:TranslatedWindow.Resources>
-    
-    <Grid>
-        <Grid.Background>
-            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                <GradientStop Color="Black" Offset="0"/>
-                <GradientStop Color="White" Offset="1"/>
-                <GradientStop Color="#FFCFCFCF" Offset="0"/>
-                <GradientStop Color="#e6e0e0e0" Offset="0.5"/>
-            </LinearGradientBrush>
-        </Grid.Background>
-        
+
+    <Grid Background="{StaticResource Brushes.DialogWindowsBackground}">
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
@@ -48,10 +40,10 @@
         <custom:TranslatedLabel Grid.Row="2" Grid.Column="1" TranslationKey="[$SCHEMA]:" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel Grid.Row="3" Grid.Column="1" TranslationKey="[$PARAMETERS]:" Style="{StaticResource NormalLabel}"/>
 
-        <TextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
-        <TextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource MultilineTextBox}" />
+        <custom:ThemedTextBox x:Name="tbName" Grid.Row="1" Grid.Column="2" Style="{StaticResource NormalTextBox}" />
+        <custom:ThemedTextBox x:Name="tbParameters" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource MultilineTextBox}" />
 
-        <ComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" />
+        <custom:ThemedComboBox x:Name="cbSchema" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalComboBox}" SelectionChanged="cbSchema_SelectionChanged" />
 
         <custom:TranslatedButton TranslationKey="[$RESET]" Grid.Row="3" Grid.Column="2" Style="{StaticResource NormalButton}" Click="btnParametersReset_Click" />
 

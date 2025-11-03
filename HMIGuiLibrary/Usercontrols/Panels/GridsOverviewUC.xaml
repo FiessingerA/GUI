@@ -34,13 +34,13 @@
 
         <custom:TranslatedLabel TranslationKey="[$GRID]" Grid.Row="0" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
 
-        <ComboBox x:Name="cmbGrids" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbGrid_SelectionChanged">
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cmbGrids" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}" SelectionChanged="cmbGrid_SelectionChanged">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_dtypes:Grid}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <local:GridDetailsUC x:Name="ucGrid" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="4"/>
     </Grid>

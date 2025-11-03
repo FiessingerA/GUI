@@ -1,10 +1,9 @@
 ﻿using HMIUtilLibrary.Application;
 using System.Windows;
-using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
-    public class TranslatedTextBox : TextBox, IDisposable {
+    public class TranslatedTextBox : ThemedTextBox, IDisposable {
 
         public string TranslationKey {
             get { return (string)GetValue(KeyProperty); }

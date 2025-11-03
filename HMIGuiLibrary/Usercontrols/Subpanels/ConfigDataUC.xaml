@@ -31,27 +31,27 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="cbShoulder" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}">
-            <ComboBox.Resources>
+        <custom:ThemedComboBox x:Name="cbShoulder" Grid.Row="0" Grid.Column="1" Style="{StaticResource NormalComboBox}">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
                     <TextBlock Text="{Binding Path=ConfigStateText}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
-        <ComboBox x:Name="cbEllbow" Grid.Row="0" Grid.Column="3" Style="{StaticResource NormalComboBox}">
-            <ComboBox.Resources>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
+        <custom:ThemedComboBox x:Name="cbEllbow" Grid.Row="0" Grid.Column="3" Style="{StaticResource NormalComboBox}">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
                     <TextBlock Text="{Binding Path=ConfigStateText}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
-        <ComboBox x:Name="cbWrist" Grid.Row="0" Grid.Column="5" Style="{StaticResource NormalComboBox}">
-            <ComboBox.Resources>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
+        <custom:ThemedComboBox x:Name="cbWrist" Grid.Row="0" Grid.Column="5" Style="{StaticResource NormalComboBox}">
+            <custom:ThemedComboBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:JointConfigState}">
                     <TextBlock Text="{Binding Path=ConfigStateText}"/>
                 </DataTemplate>
-            </ComboBox.Resources>
-        </ComboBox>
+            </custom:ThemedComboBox.Resources>
+        </custom:ThemedComboBox>
 
         <custom:TranslatedLabel TranslationKey="[$CONFIG_TYPE_SHOULDER]:" Grid.Row="0" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel TranslationKey="[$CONFIG_TYPE_ELLBOW]:" Grid.Row="0" Grid.Column="2" Style="{StaticResource NormalLabel}"/>

@@ -41,19 +41,19 @@
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_TASKS]" IconSource="/Resources/Core/Icons/TabIconTasks.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <ListBox x:Name="lbList" Grid.Row="1" Grid.Column="0" Grid.RowSpan="8" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
-            <ListBox.Resources>
+        <custom:ThemedListBox x:Name="lbList" Grid.Row="1" Grid.Column="0" Grid.RowSpan="8" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
+            <custom:ThemedListBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:CellTask}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
                 </DataTemplate>
-            </ListBox.Resources>
-        </ListBox>
+            </custom:ThemedListBox.Resources>
+        </custom:ThemedListBox>
 
         <custom:TranslatedLabel TranslationKey="[$CURRENTLY_EXECUTED_TASK]:" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
         <custom:TranslatedLabel x:Name="lblCurrentlyExecuted" TranslationKey="[$NO_TASK_RUNNING]" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
 
-        <Label x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
-        <Label x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel x:Name="lblRunningTime" Content="0h 0m 0.0s" Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="2" Style="{StaticResource ImportantButton}" Click="btnPlay_Click" />
         <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="7" Grid.Column="4" Style="{StaticResource ImportantButton}" Click="btnStop_Click" />

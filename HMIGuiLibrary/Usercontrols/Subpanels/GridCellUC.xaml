@@ -26,13 +26,13 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblGridCellId" Grid.Row="1" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
-        <Label x:Name="lblGridCellContent" Grid.Row="3" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel x:Name="lblGridCellId" Grid.Row="1" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
+        <custom:ThemedLabel x:Name="lblGridCellContent" Grid.Row="3" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
 
         <custom:TranslatedLabel x:Name="lblGridCellState" Grid.Row="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel}"/>
 
         <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2" Grid.RowSpan="5">
-            <Button x:Name="btnChange" Content="..." MinWidth="30" MinHeight="30" Style="{StaticResource NormalButton}" Click="btnChange_Click"/>
+            <custom:ThemedButton x:Name="btnChange" Content="..." MinWidth="30" MinHeight="30" Style="{StaticResource NormalButton}" Click="btnChange_Click"/>
         </StackPanel>
     </Grid>
 </UserControl>
