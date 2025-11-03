@@ -6,27 +6,16 @@ using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using Grid = System.Windows.Controls.Grid;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
 
     public partial class RolesOverviewUC : UserControl {
-        static Brush BrushLine;
-        static Brush BrushHeading1;
-        static Brush BrushHeading2;
-
-        static RolesOverviewUC() {
-            BrushLine = new SolidColorBrush(Colors.Black);
-            BrushHeading1 = new SolidColorBrush(Colors.DarkGray);
-            BrushHeading2 = new SolidColorBrush(Colors.LightGray);
-        }
 
         public RolesOverviewUC() {
             InitializeComponent();
             Load();
         }
-
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
@@ -37,121 +26,139 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public void SetRoles() {
             if (CellSetup.LicenceCheckLazy(false)) {
 
-                // destroy all old elements properly
-                foreach (object? gc in gGrid.Children) {
-                    if (gc != null && gc is TranslatedLabel lbl) {
-                        lbl.Dispose();
-                    }
+                DeleteGrid(gHeaderGrid);
+                DeleteGrid(gEntryGrid);
+
+                // create columns for permission names with SharedSizeGroup A
+                gHeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "A" });
+                gEntryGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "A" });
+
+                // create columns for role permissions with SharedSizeGroup B
+                for (int i = 0; i < CellSetup.Roles.Count; i++) {
+                    gHeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100, SharedSizeGroup = "B" });
+                    gEntryGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 100, SharedSizeGroup = "B" });
                 }
 
-                gGrid.ColumnDefinitions.Clear();
-                gGrid.RowDefinitions.Clear();
-                gGrid.Children.Clear();
+                // create row for headers (permission name header and role names)
+                gHeaderGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-                // create the table
-                // create the header column
-                int columns = 1;
-                gGrid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto) });
-
-                // create the columns with role headers
-                foreach (Role role in CellSetup.Roles) {
-                    gGrid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Auto), MinWidth = 100 });
-                    columns++;
-                }
-                gGrid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) });
-
-                // create the rows with permission headers
-                int rows = 1;
-                gGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
+                // create rows for permissions
                 foreach (EPermission permission in PermissionExtensions.AllPermissions()) {
-                    gGrid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Auto) });
-                    rows++;
+                    gEntryGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 }
 
-                // fill the permission header cell
-                AddLabel("[$PERMISSIONS]", 0, 0, BrushHeading1, HorizontalAlignment.Left);
+                // fill the role headers
+                AddLabel(gHeaderGrid, "[$PERMISSIONS]", 0, 0, HorizontalAlignment.Left);
+                for (int j = 0; j < CellSetup.Roles.Count; j++) {
+                    AddLabel(gHeaderGrid, CellSetup.Roles[j].DisplayName.Key, 0, j + 1, HorizontalAlignment.Center);
+                }
 
                 // fill the permission headers
-                for (int permission_index = 0; permission_index < PermissionExtensions.AllPermissions().Count; permission_index++) {
-                    int row = permission_index + 1;
-                    AddLabel(PermissionExtensions.AllPermissions()[permission_index].GetTranslationKey(), row, 0, BrushHeading2, HorizontalAlignment.Left);
+                for (int i = 0; i < PermissionExtensions.AllPermissions().Count; i++) {
+                    AddLabel(gEntryGrid, PermissionExtensions.AllPermissions()[i].GetTranslationKey(), i, 0, HorizontalAlignment.Left);
                 }
 
-                // fill the role data
-                for (int role_index = 0; role_index < CellSetup.Roles.Count; role_index++) {
-                    int column = role_index + 1;
-                    Role role = CellSetup.Roles[role_index];
-                    // fill the role header
-                    AddLabel(role.DisplayName.Key, 0, column, BrushHeading1, HorizontalAlignment.Center);
-
-                    // fill the role permissions
-                    for (int permission_index = 0; permission_index < PermissionExtensions.AllPermissions().Count; permission_index++) {
-                        int row = permission_index + 1;
-                        AddCheckBox(role, PermissionExtensions.AllPermissions()[permission_index], row, column);
+                // fill the role and permission data
+                for (int j = 0; j < CellSetup.Roles.Count; j++) {
+                    Role role = CellSetup.Roles[j];
+                    for (int i = 0; i < PermissionExtensions.AllPermissions().Count; i++) {
+                        AddCheckBox(gEntryGrid, role, PermissionExtensions.AllPermissions()[i], i, j + 1);
                     }
                 }
             }
         }
 
-        private void AddLabel(string translation_key, int row, int column, Brush background, HorizontalAlignment horizontal_alignment) {
-            System.Windows.Shapes.Rectangle rect = new System.Windows.Shapes.Rectangle();
-            rect.Stroke = BrushLine;
-            rect.Fill = background;
-            AddToGrid(gGrid, rect, row, column);
+        private void DeleteGrid(Grid grid) {
+            foreach (UIElement child in grid.Children) {
+                if (child is IDisposable disposable) {
+                    disposable.Dispose();
+                }
+            }
+            grid.ColumnDefinitions.Clear();
+            grid.RowDefinitions.Clear();
+            grid.Children.Clear();
+        }
 
+        private void AddLabel(Grid grid, string translation_key, int row, int column, HorizontalAlignment horizontal_alignment) {
             TranslatedLabel label = new TranslatedLabel();
             label.Style = StylingHelper.GetStyle("NormalLabel");
             label.TranslationKey = translation_key;
-            label.Margin = new Thickness(2);
-            label.HorizontalContentAlignment = horizontal_alignment!;
-            AddToGrid(gGrid, label, row, column);
+            label.HorizontalContentAlignment = horizontal_alignment;
+
+            AddToGrid(grid, label, row, column);
         }
 
-        private void AddCheckBox(Role role, EPermission permission, int row, int column) {
-            System.Windows.Shapes.Rectangle rect = new System.Windows.Shapes.Rectangle();
-            rect.Stroke = BrushLine;
-            AddToGrid(gGrid, rect, row, column);
-
-            ThemedCheckBox checkbox = new ThemedCheckBox();
-            checkbox.Style = StylingHelper.GetStyle("NormalCheckBoxTwoStatesVisual");
-            checkbox.IsChecked = role.CheckGranted(permission);
-            checkbox.Tag = role.Id + " " + permission.ToString();
-            checkbox.Margin = new Thickness(2);
-            checkbox.HorizontalAlignment = HorizontalAlignment.Center;
-            checkbox.VerticalContentAlignment = VerticalAlignment.Center;
-            checkbox.Checked += Permission_Changed;
-            checkbox.Unchecked += Permission_Changed;
-            AddToGrid(gGrid, checkbox, row, column);
+        private void AddCheckBox(Grid grid, Role role, EPermission permission, int row, int column) {
+            PermissionCustomControl pcc = new PermissionCustomControl();
+            pcc.OriginalValue = role.CheckGranted(permission);
+            pcc.IsChecked = role.CheckGranted(permission);
+            pcc.RoleId = role.Id;
+            pcc.Permission = permission;
+            pcc.Checked += Permission_Changed;
+            pcc.Unchecked += Permission_Changed;
+            AddToGrid(grid, pcc, row, column);
         }
 
         private void AddToGrid(Grid grid, UIElement element, int row, int column) {
-            gGrid.Children.Add(element);
+            grid.Children.Add(element);
             Grid.SetRow(element, row);
             Grid.SetColumn(element, column);
         }
 
         private void Permission_Changed(object sender, RoutedEventArgs e) {
-            if (sender is CheckBox checkbox) {
-                if (checkbox.Tag is string s) {
-                    string[] parts = s.Split(' ');
-                    if (parts.Length == 2) {
-                        Role role = CellSetup.GetRole(parts[0]);
-                        if (Enum.TryParse(parts[1], out EPermission permission)) {
-                            role.SetPermission(permission, checkbox.IsChecked == true);
-                            CellSetup.SaveAccessData();
-                        }
-                    }
+            bool unsaved = false;
+            // Iterate through all UI elements in the grid
+            foreach (UIElement child in gEntryGrid.Children) {
+                // Just process permission controls, which are in unsaved state
+                if (child is PermissionCustomControl pcc && pcc.IsChecked != pcc.OriginalValue) {
+                    unsaved = true;
+                    break;
                 }
             }
+
+            btnSave.IsEnabled = unsaved;
+            btnCancel.IsEnabled = unsaved;
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            bool modify_roles_sllowed = CellSetup.CheckGranted(e.NewRole, EPermission.ModifyRoles);
-            foreach (object? gc in gGrid.Children) {
-                if (gc is CheckBox chk) {
-                    chk.IsEnabled = modify_roles_sllowed;
+            Reset();
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e) {
+            // Iterate through all UI elements in the grid
+            foreach (UIElement child in gEntryGrid.Children) {
+                // Just process permission controls, which are in unsaved state
+                if (child is PermissionCustomControl pcc && pcc.UnsavedState) {
+                    // Update the permission state
+                    Role role = CellSetup.GetRole(pcc.RoleId);
+                    role.SetPermission(pcc.Permission, pcc.IsChecked == true);
                 }
             }
+
+            CellSetup.SaveAccessData();
+            Reset();
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e) {
+            Reset();
+        }
+
+        private void Reset() {
+            bool modify_roles_sllowed = CellSetup.CheckGranted(CellSetup.CurrentUserRole, EPermission.ModifyRoles);
+
+            // Iterate through all UI elements in the grid
+            foreach (UIElement child in gEntryGrid.Children) {
+                // Just process permission controls, which are in unsaved state
+                if (child is PermissionCustomControl pcc) {
+                    Role role = CellSetup.GetRole(pcc.RoleId);
+                    pcc.IsEnabled = modify_roles_sllowed;
+                    pcc.OriginalValue = role.CheckGranted(pcc.Permission);
+                    pcc.IsChecked = pcc.OriginalValue;
+                }
+            }
+
+            btnSave.IsEnabled = false;
+            btnCancel.IsEnabled = false;
         }
     }
 }
