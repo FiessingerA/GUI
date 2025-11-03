@@ -25,13 +25,13 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(ToggelButtonStyleProperty, value); }
         }
 
-       
+
 
         public Brush DropdownStaticBackgroundColor {
             get { return (Brush)GetValue(DropdownStaticBackgroundColorProperty); }
             set { SetValue(DropdownStaticBackgroundColorProperty, value); }
         }
-        
+
 
 
 
