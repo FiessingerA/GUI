@@ -18,7 +18,7 @@
     </custom:TranslatedWindow.Resources>
 
     <Grid Background="{StaticResource Brushes.WindowsBackground}">
-        
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
