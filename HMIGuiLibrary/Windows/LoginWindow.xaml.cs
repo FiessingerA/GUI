@@ -1,17 +1,20 @@
 ﻿using HMIGuiLibrary.Customcontrols;
 using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Exceptions;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
+using Grid = System.Windows.Controls.Grid;
 
 namespace HMIGuiLibrary.Windows {
     public partial class LoginWindow : TranslatedWindow {
 
         private bool is_close_button_not_clicked = false;
+        private DateTime? accept_next = null;
 
         public LoginWindow() {
             InitializeComponent();
@@ -38,19 +41,22 @@ namespace HMIGuiLibrary.Windows {
 
         private void btnLogin_Click(object sender, RoutedEventArgs e) {
 
-            image_animation();
+            // if failed previously, await retry time
+            if (accept_next != null && accept_next > DateTime.Now) return;
 
-            /*
             try {
-                CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
+                User user = CellSetup.CheckUserLogin(tbUsername.Text, tbPassword.Password);
                 is_close_button_not_clicked = true;
-                Close();
+
+                this.Dispatcher.Invoke(new Action(() => {
+                    ImageAnimation(user);
+                }), DispatcherPriority.Normal);
             } catch (InvalidCredentials) {
+                accept_next = DateTime.Now.Add(new TimeSpan(0, 0, 1)); // allow retry in one second
                 lblMessage.TranslationKey = "[$INVALID_USERNAME_OR_PASSWORD]";
                 tbPassword.Password = "";
                 tbPassword.Focus();
-                Thread.Sleep(1000);
-            }*/
+            }
         }
 
         private void Username_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) {
@@ -65,7 +71,7 @@ namespace HMIGuiLibrary.Windows {
             if (!is_close_button_not_clicked) Application.Current.Shutdown();
         }
 
-        private void image_animation() {
+        private void ImageAnimation(User user) {
             Grid grid = (Grid)imgBavarianRobotikLogo.Parent;
             double bavarian_robotik_logo_image_width = imgBavarianRobotikLogo.ActualWidth;
             double bavarian_robotik_titel_label_width = lblBavarianRobotikTitel.ActualWidth;
@@ -89,16 +95,8 @@ namespace HMIGuiLibrary.Windows {
             };
 
             text_animation.Completed += (s, e) => {
-                try {
-                    CellSetup.LoginUser(tbUsername.Text, tbPassword.Password);
-                    is_close_button_not_clicked = true;
-                    Close();
-                } catch (InvalidCredentials) {
-                    lblMessage.TranslationKey = "[$INVALID_USERNAME_OR_PASSWORD]";
-                    tbPassword.Password = "";
-                    tbPassword.Focus();
-                    Thread.Sleep(1000);
-                }
+                CellSetup.LoginValidatedUser(user);
+                Close();
             };
             transimgBavarianRobotikLogo.BeginAnimation(TranslateTransform.XProperty, image_animation);
             translblBavarianRobotikTitel.BeginAnimation(TranslateTransform.XProperty, text_animation);
