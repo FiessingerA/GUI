@@ -185,6 +185,37 @@
         <Setter Property="Margin" Value="4"/>
     </Style>
 
+    <Style x:Key="NormalLabel.Inverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalLabel.Inverse.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalLabel.Inverse.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalLabel.Inverse.Static.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalLabel.Inverse.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalLabel.Inverse.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalLabel.Inverse.Disabled.Border}"/>
+    </Style>
+
+    <Style x:Key="SmallLabel.Inverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel.Inverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Small}"/>
+        <Setter Property="MinHeight" Value="0"/>
+    </Style>
+
+    <Style x:Key="HeadingLabel.Inverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel.Inverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Heading}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Heading}"/>
+    </Style>
+
+    <Style x:Key="MajorHeadingLabel.Inverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel.Inverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.MajorHeading}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.MajorHeading}"/>
+    </Style>
+
+    <Style x:Key="NormalColoredLabel.Inverse" TargetType="{x:Type local:ThemedLabel}" BasedOn="{StaticResource NormalLabel.Inverse}">
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="CornerRadius" Value="5"/>
+    </Style>
+
     <Style x:Key="NormalTextBlock" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
@@ -201,6 +232,14 @@
     <Style x:Key="HeaderTextBlock" TargetType="TextBlock" BasedOn="{StaticResource NormalTextBlock}">
         <Setter Property="FontSize" Value="{StaticResource FontSize.Header}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Header}"/>
+    </Style>
+
+    <Style x:Key="NormalTextBlock.Inverse" TargetType="TextBlock" BasedOn="{StaticResource NormalTextBlock}">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="SmallTextBlock.Inverse" TargetType="TextBlock" BasedOn="{StaticResource SmallTextBlock}">
+        <Setter Property="Foreground" Value="White"/>
     </Style>
 
     <Style x:Key="TextBoxTemplateStyle" TargetType="{x:Type local:ThemedTextBox}">
@@ -267,11 +306,70 @@
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
     </Style>
 
+    <Style x:Key="NormalTextBox.Inverse" TargetType="{x:Type local:ThemedTextBox}" BasedOn="{StaticResource NormalTextBox}">
+        <Setter Property="Background" Value="{StaticResource Brushes.TextBox.Inverse.Static.Background}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBox.Inverse.Static.Border}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.TextBox.Inverse.Static.Foreground}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.TextBox.Inverse.Static.Background}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.TextBox.Inverse.Static.Border}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.TextBox.Inverse.MouseOver.Border}"/>
+        <Setter Property="FocusBorder" Value="{StaticResource Brushes.TextBox.Inverse.Focus.Border}"/>
+    </Style>
+
     <Style x:Key="NormalPasswordBox" TargetType="{x:Type PasswordBox}">
         <Setter Property="PasswordChar" Value="●"/>
         <Setter Property="Background" Value="{StaticResource Brushes.TextBox.Static.Background}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBox.Static.Border}"/>
         <Setter Property="Foreground" Value="{StaticResource Brushes.TextBox.Static.Foreground}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="AllowDrop" Value="true"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type PasswordBox}">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="5">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.TextBox.MouseOver.Border}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="true">
+                            <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Brushes.TextBox.Focus.Border}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                    <Condition Property="IsSelectionActive" Value="false"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+    
+    <Style x:Key="NormalPasswordBox.Inverse" TargetType="{x:Type PasswordBox}" BasedOn="{StaticResource NormalPasswordBox}">
+        <Setter Property="PasswordChar" Value="●"/>
+        <Setter Property="Background" Value="{StaticResource Brushes.TextBox.Inverse.Static.Background}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Brushes.TextBox.Inverse.Static.Border}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.TextBox.Inverse.Static.Foreground}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -376,6 +474,19 @@
         <Setter Property="FontSize" Value="{StaticResource FontSize.ImportantButton}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.ImportantButton}"/>
         <Setter Property="MinHeight" Value="60"/>
+    </Style>
+
+    <Style x:Key="NormalButton.Inverse" TargetType="{x:Type local:ThemedButton}" BasedOn="{StaticResource NormalButton}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalButton.Inverse.Static.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalButton.Inverse.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalButton.Inverse.Static.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalButton.Inverse.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalButton.Inverse.MouseOver.Border}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalButton.Inverse.Pressed.Background}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalButton.Inverse.Pressed.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalButton.Inverse.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalButton.Inverse.Disabled.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalButton.Inverse.Disabled.Border}"/>
     </Style>
 
     <Style TargetType="{x:Type local:IconButton}" BasedOn="{StaticResource NormalButton}">
@@ -736,6 +847,11 @@
         <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
     </Style>
+    
+    <Style x:Key="NormalCheckBoxOneStateVisual.Inverse" TargetType="{x:Type local:ThemedCheckBox}" BasedOn="{StaticResource NormalCheckBoxOneStateVisual}">
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMarkInverse.Static.Foreground}"/>
+        <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMarkInverse.MouseOver.Foreground}"/>
+    </Style>
 
     <Style x:Key="RadioButtonTemplateStyle" TargetType="{x:Type local:ThemedRadioButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
@@ -938,6 +1054,37 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style x:Key="ComboBoxToggleButtonTemplateStyle.Inverse" TargetType="{x:Type local:ThemedComboBoxToggleButton}" BasedOn="{StaticResource ComboBoxToggleButtonTemplateStyle}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Background}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Border}"/>
+        <Setter Property="StaticGlyph" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Glyph}"/>
+        <Setter Property="StaticEditableBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Editable.Background}"/>
+        <Setter Property="StaticEditableBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Editable.Border}"/>
+        <Setter Property="StaticEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Editable.Button.Background}"/>
+        <Setter Property="StaticEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Editable.Button.Border}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Background}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Border}"/>
+        <Setter Property="MouseOverGlyph" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Glyph}"/>
+        <Setter Property="MouseOverEditableBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Editable.Background}"/>
+        <Setter Property="MouseOverEditableBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Editable.Border}"/>
+        <Setter Property="MouseOverEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Editable.Button.Background}"/>
+        <Setter Property="MouseOverEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.MouseOver.Editable.Button.Border}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Background}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Border}"/>
+        <Setter Property="PressedGlyph" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Glyph}"/>
+        <Setter Property="PressedEditableBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Editable.Background}"/>
+        <Setter Property="PressedEditableBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Editable.Border}"/>
+        <Setter Property="PressedEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Editable.Button.Background}"/>
+        <Setter Property="PressedEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Pressed.Editable.Button.Border}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Background}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Border}"/>
+        <Setter Property="DisabledGlyph" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Glyph}"/>
+        <Setter Property="DisabledEditableBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Editable.Background}"/>
+        <Setter Property="DisabledEditableBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Editable.Border}"/>
+        <Setter Property="DisabledEditableButtonBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Editable.Button.Background}"/>
+        <Setter Property="DisabledEditableButtonBorder" Value="{StaticResource Brushes.NormalComboBox.Inverse.Disabled.Editable.Button.Border}"/>
+    </Style>    
     
     <ControlTemplate x:Key="ComboBoxEditableTemplate" TargetType="{x:Type local:ThemedComboBox}">
         <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
@@ -993,7 +1140,7 @@
                 <ColumnDefinition MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Width="0"/>
             </Grid.ColumnDefinitions>
             <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="1" Placement="Bottom" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
-                <Border x:Name="dropDownBorder" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                <Border x:Name="dropDownBorder" Background="{TemplateBinding DropdownStaticBackgroundColor}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                     <ScrollViewer x:Name="DropDownScrollViewer">
                         <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
                             <Canvas x:Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
@@ -1004,7 +1151,7 @@
                     </ScrollViewer>
                 </Border>
             </Popup>
-            <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{StaticResource ComboBoxToggleButtonTemplateStyle}"/>
+            <local:ThemedComboBoxToggleButton x:Name="toggleButton" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{TemplateBinding ToggelButtonStyle}"/>
             <ContentPresenter x:Name="contentPresenter" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
         </Grid>
         <ControlTemplate.Triggers>
@@ -1026,6 +1173,7 @@
     </ControlTemplate>
 
     <Style x:Key="NormalComboBox" TargetType="{x:Type local:ThemedComboBox}">
+        <Setter Property="ToggelButtonStyle" Value="{StaticResource ComboBoxToggleButtonTemplateStyle}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
         <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalComboBox.Static.Border}"/>
@@ -1042,6 +1190,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2"/>
         <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="DropdownStaticBackgroundColor" Value="{StaticResource Brushes.NormalComboBox.Static.Background}"/>
         <Setter Property="CornerRadius" Value="5"/>
         <Setter Property="Template" Value="{StaticResource ComboBoxTemplate}"/>
         <Style.Triggers>
@@ -1053,6 +1202,13 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="NormalComboBox.Inverse" TargetType="{x:Type local:ThemedComboBox}" BasedOn="{StaticResource NormalComboBox}">
+        <Setter Property="ToggelButtonStyle" Value="{StaticResource ComboBoxToggleButtonTemplateStyle.Inverse}"/>
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Background}"/>
+        <Setter Property="DropdownStaticBackgroundColor" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Background}"/>
+        <Setter Property="Foreground" Value="{StaticResource Brushes.NormalComboBox.Inverse.Static.Foreground}"/>
+    </Style>
+    
     <Style x:Key="ListBoxTemplateStyle" TargetType="{x:Type local:ThemedListBox}">
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>

@@ -17,7 +17,8 @@
         </ResourceDictionary>
     </custom:TranslatedWindow.Resources>
 
-    <Grid Background="{StaticResource Brushes.DialogWindowsBackground}">
+    <Grid Background="{StaticResource Brushes.WindowsBackground}">
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
@@ -57,7 +58,7 @@
 
         <custom:ThemedTextBox x:Name="tbNewCellContent" Grid.Row="5" Grid.Column="2" Style="{StaticResource NormalTextBox}"/>
 
-        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisual}"/>
+        <custom:TranslatedCheckBox x:Name="chkClearContent" TranslationKey="[$GRID_CELL_CLEAR]"  Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalCheckBoxOneStateVisual}" />
 
         <Grid Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>

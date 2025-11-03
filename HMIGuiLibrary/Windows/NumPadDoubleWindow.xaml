@@ -18,8 +18,8 @@
         </ResourceDictionary>
     </Window.Resources>
 
-    <Border BorderBrush="Black" BorderThickness="1" Background="White">
-        <Grid Background="White" >
+    <Border BorderBrush="Black" BorderThickness="1">
+        <Grid Background="{StaticResource Brushes.WindowsBackground}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>

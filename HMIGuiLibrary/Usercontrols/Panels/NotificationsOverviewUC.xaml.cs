@@ -29,7 +29,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void btnAcknowledge_Click(object sender, RoutedEventArgs e) {
             if (sender is NotificationCustomControl notification_control) {
                 Notification? notification = CellSetup.GetNotification(notification_control.NotificationId);
-                if (notification != null){
+                if (notification != null) {
                     CellSetup.AcknowledgeNotification(notification);
                 }
             }

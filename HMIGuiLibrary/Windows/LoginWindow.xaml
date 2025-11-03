@@ -8,7 +8,16 @@
         xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
         mc:Ignorable="d"
         TranslationKeyTitle="[$LOGIN]" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
-    <Grid Background="#082444">
+
+    <custom:TranslatedWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </custom:TranslatedWindow.Resources>
+
+    <Grid Background="{StaticResource Brushes.BavarianRobotik.Background}">
         
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -20,21 +29,21 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="40"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="15"/>
-            <RowDefinition Height="40"/>
-            <RowDefinition Height="15"/>
-            <RowDefinition Height="50"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="auto" MinHeight="45"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblBavarianRobotikTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold"  Foreground="White" Content="Bavarian Robotik">
+        <Label x:Name="lblBavarianRobotikTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="White" Content="Bavarian Robotik">
             <Label.RenderTransform>
                 <TranslateTransform x:Name="translblBavarianRobotikTitel"/>
             </Label.RenderTransform>
         </Label>
 
-        <Rectangle x:Name="recLabelCover" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1" Margin="-400 0 -0 0" Width="360" Fill="#082444">
+        <Rectangle x:Name="recLabelCover" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1" Margin="-400 0 -0 0" Width="360" Fill="{StaticResource Brushes.BavarianRobotik.Background}">
             <Rectangle.RenderTransform>
                 <TranslateTransform x:Name="transrecLabelCover"/>
             </Rectangle.RenderTransform>
@@ -49,14 +58,14 @@
                 <TranslateTransform x:Name="transimgBavarianRobotikLogo" />
             </Image.RenderTransform>
         </Image>
-        
-        <custom:TranslatedLabel TranslationKey="[$USERNAME]:" Grid.Row="2" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>
-        <custom:TranslatedLabel TranslationKey="[$PASSWORD]:" Grid.Row="4" Grid.Column="1" Margin="2" FontSize="15" Foreground="White"/>
-        <custom:TranslatedLabel x:Name="lblMessage" TranslationKey="" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" HorizontalAlignment="Center"/>
 
-        <TextBox x:Name="tbUsername" Grid.Row="2" Grid.Column="2" Margin="2" FontSize="15" TextAlignment="left" VerticalContentAlignment="Center" Background="#E0E0E0" GotKeyboardFocus="Username_GotKeyboardFocus"/>
-        <PasswordBox x:Name="tbPassword" Grid.Row="4" Grid.Column="2" Margin="2" FontSize="15" HorizontalContentAlignment="left" VerticalContentAlignment="Center" Background="#E0E0E0" GotKeyboardFocus="Password_GotKeyboardFocus"/>
+        <custom:TranslatedLabel TranslationKey="[$USERNAME]:" Grid.Row="2" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel TranslationKey="[$PASSWORD]:" Grid.Row="4" Grid.Column="1" Style="{StaticResource NormalLabel.Inverse}"/>
+        <custom:TranslatedLabel x:Name="lblMessage" TranslationKey="" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" HorizontalContentAlignment="Center" Style="{StaticResource NormalLabel.Inverse}"/>
 
-        <custom:TranslatedButton x:Name="btnLogin" TranslationKey="[$LOGIN]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="2" Background="#E0E0E0" Foreground="#082444" FontWeight ="Bold" FontSize="15" Click="btnLogin_Click" IsDefault="True"/>
+        <custom:ThemedTextBox x:Name="tbUsername" Grid.Row="2" Grid.Column="2" Style="{StaticResource NormalTextBox.Inverse}" GotKeyboardFocus="Username_GotKeyboardFocus"/>
+        <PasswordBox x:Name="tbPassword" Grid.Row="4" Grid.Column="2" Style="{StaticResource NormalPasswordBox.Inverse}" GotKeyboardFocus="Password_GotKeyboardFocus"/>
+
+        <custom:TranslatedButton x:Name="btnLogin" TranslationKey="[$LOGIN]" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource NormalButton.Inverse}"  FontWeight ="Bold" FontSize="15" Click="btnLogin_Click" IsDefault="True"/>
     </Grid>
 </custom:TranslatedWindow>

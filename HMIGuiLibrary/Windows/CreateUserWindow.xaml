@@ -17,7 +17,7 @@
         </ResourceDictionary>
     </custom:TranslatedWindow.Resources>
 
-    <Grid Background="{StaticResource Brushes.DialogWindowsBackground}">
+    <Grid Background="{StaticResource Brushes.WindowsBackground}">
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
