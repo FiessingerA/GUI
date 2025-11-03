@@ -22,7 +22,7 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(IconHeightProperty, value); }
         }
 
-        public static readonly DependencyProperty IconSourceProperty = DependencyProperty.Register(nameof(IconSource), typeof(string), typeof(IconLabel), new PropertyMetadata(null));
+        public static readonly DependencyProperty IconSourceProperty = DependencyProperty.Register(nameof(IconSource), typeof(string), typeof(IconLabel), new PropertyMetadata(""));
         public static readonly DependencyProperty IconColorProperty = DependencyProperty.Register(nameof(IconColor), typeof(Brush), typeof(IconLabel), new PropertyMetadata(Brushes.Black));
         public static readonly DependencyProperty IconHeightProperty = DependencyProperty.Register(nameof(IconHeight), typeof(double), typeof(IconLabel), new PropertyMetadata(30.0));
     }
