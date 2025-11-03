@@ -30,8 +30,8 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         public string TranslationKey {
-            get { return (string)GetValue(DisplayNameKeyProperty); }
-            set { SetValue(DisplayNameKeyProperty, value); }
+            get { return (string)GetValue(TranslationKeyProperty); }
+            set { SetValue(TranslationKeyProperty, value); }
         }
 
         public string FormatString {
@@ -67,7 +67,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty IncrementProperty = DependencyProperty.Register("Increment", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnIncrementChanged));
         public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnMaximumChanged));
         public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register("Minimum", typeof(double?), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnMinimumChanged));
-        public static readonly DependencyProperty DisplayNameKeyProperty = DependencyProperty.Register("TranslationKeyDisplayName", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(""));
+        public static readonly DependencyProperty TranslationKeyProperty = DependencyProperty.Register("TranslationKey", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(""));
         public static readonly DependencyProperty FormatStringProperty = DependencyProperty.Register("FormatString", typeof(string), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnFormatChanged));
         public static readonly DependencyProperty ValueBackgroundProperty = DependencyProperty.Register("ValueBackground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueBackgroundChanged));
         public static readonly DependencyProperty ValueForegroundProperty = DependencyProperty.Register("ValueForeground", typeof(Brush), typeof(NumPadDoubleUpDownUC), new PropertyMetadata(OnValueForegroundChanged));

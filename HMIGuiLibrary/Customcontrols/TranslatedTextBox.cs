@@ -1,6 +1,5 @@
 ﻿using HMIUtilLibrary.Application;
 using System.Windows;
-using System.Windows.Controls;
 using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Customcontrols {
