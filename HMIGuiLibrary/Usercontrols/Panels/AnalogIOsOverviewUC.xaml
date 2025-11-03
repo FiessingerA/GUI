@@ -108,7 +108,8 @@
                             Value="{Binding AnalogValueTrigger}" 
                             IsEnabled="{Binding IsSwitchable}" 
                             IsSimulated="{Binding Simulated}" 
-                            IsOutput="{Binding IsOutput}" />
+                            IsOutput="{Binding IsOutput}"
+                            FormatString="F1"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

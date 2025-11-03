@@ -24,15 +24,42 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_ROLES]" IconSource="/Resources/Core/Icons/TabIconRoles.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Brushes.NormalListBox.Static.Background}" BorderBrush="{StaticResource Brushes.NormalListBox.Static.Border}" BorderThickness="1" SnapsToDevicePixels="True" CornerRadius="5">
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <Grid x:Name="gGrid" Margin="2"/>
-            </ScrollViewer>
+            <Grid Grid.IsSharedSizeScope="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid x:Name="gHeaderGrid" Grid.Row="0" Background="{StaticResource Brushes.NormalTabItem.Disabled.Background}"/>
+
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Grid.Row="1">
+                    <Grid x:Name="gEntryGrid"  Margin="2 0 2 2"/>
+                </ScrollViewer>
+            </Grid>
         </Border>
+
+        <Grid Grid.Row="2" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="125"/>
+                <ColumnDefinition Width="125"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+
+            <custom:IconButton x:Name="btnSave" Click="Save_Click" Grid.Column="1" TranslationKey="[$APPLY]" IconSource="/Resources/Core/Icons/ButtonIconSoloAplly.svg" IconHeight="25" />
+            <custom:IconButton x:Name="btnCancel" Click="Cancel_Click" Grid.Column="2" TranslationKey="[$CANCEL]" IconSource="/Resources/Core/Icons/ButtonIconSoloCancel.svg" IconHeight="25" />
+        </Grid>
     </Grid>
 
 </UserControl>
