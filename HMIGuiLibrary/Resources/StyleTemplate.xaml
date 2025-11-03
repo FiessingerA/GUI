@@ -6,7 +6,7 @@
     <Color x:Key="Colors.BavarianRobotik">#082444</Color>
 
     <Color x:Key="Colors.NormalLabel.Inverse.Static.Background">Transparent</Color>
-    <Color x:Key="Colors.NormalLabel.Inverse.Static.Foreground">white</Color>
+    <Color x:Key="Colors.NormalLabel.Inverse.Static.Foreground">White</Color>
     <Color x:Key="Colors.NormalLabel.Inverse.Static.Border">Transparent</Color>
     <Color x:Key="Colors.NormalLabel.Inverse.Disabled.Background">#1A2E4D</Color>
     <Color x:Key="Colors.NormalLabel.Inverse.Disabled.Foreground">#B0B0B0</Color>
@@ -150,7 +150,8 @@
     <Color x:Key="Colors.Deactivated">#A9A9A9</Color>
     <Color x:Key="Colors.Deactivated.Foreground">Black</Color>
 
-    <Color x:Key="Colors.DialogWindowsBackground">Lightgray</Color>
+    <Color x:Key="Colors.WindowsBackground.GradientStop1">#E6E0E0E0</Color>
+    <Color x:Key="Colors.WindowsBackground.GradientStop2">White</Color>
 
     <Color x:Key="Colors.NormalColoredControl.Background">White</Color>
     <Color x:Key="Colors.NormalColoredControl.Foreground">Black</Color>
@@ -286,7 +287,10 @@
     <SolidColorBrush x:Key="Brushes.Deactivated" Color="{StaticResource Colors.Deactivated}" />
     <SolidColorBrush x:Key="Brushes.Deactivated.Foreground" Color="{StaticResource Colors.Deactivated.Foreground}" />
 
-    <SolidColorBrush x:Key="Brushes.DialogWindowsBackground" Color="{StaticResource Colors.DialogWindowsBackground}" />
+    <LinearGradientBrush x:Key="Brushes.WindowsBackground" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="{StaticResource Colors.WindowsBackground.GradientStop1}" Offset="0"/>
+        <GradientStop Color="{StaticResource Colors.WindowsBackground.GradientStop2}" Offset="1"/>
+    </LinearGradientBrush>
 
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Background" Color="{StaticResource Colors.NormalColoredControl.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalColoredControl.Foreground" Color="{StaticResource Colors.NormalColoredControl.Foreground}" />
