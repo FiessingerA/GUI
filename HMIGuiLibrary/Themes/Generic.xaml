@@ -819,6 +819,36 @@
         <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
     </Style>
 
+    <Style x:Key="ReadOnlyCheckBoxTwoStatesVisual" TargetType="{x:Type local:ThemedCheckBox}" BasedOn="{StaticResource CheckBoxTemplateStyle}">
+        <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="StaticBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="StaticGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Checked}"/>
+        <Setter Property="StaticGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unchecked}"/>
+        <Setter Property="StaticGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="MouseOverBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="MouseOverForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="MouseOverBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="MouseOverGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Checked}"/>
+        <Setter Property="MouseOverGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unchecked}"/>
+        <Setter Property="MouseOverGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="PressedBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="PressedForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="PressedBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="PressedGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Checked}"/>
+        <Setter Property="PressedGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unchecked}"/>
+        <Setter Property="PressedGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="DisabledBackground" Value="{StaticResource Brushes.NormalOptionMark.Disabled.Background}"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
+        <Setter Property="DisabledBorder" Value="{StaticResource Brushes.NormalOptionMark.Static.Border}"/>
+        <Setter Property="DisabledGlyphChecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Checked}"/>
+        <Setter Property="DisabledGlyphUnchecked" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph.Unchecked}"/>
+        <Setter Property="DisabledGlyph" Value="{StaticResource Brushes.NormalOptionMark.Static.Glyph}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Normal}"/>
+        <Setter Property="FontWeight" Value="{StaticResource FontWeight.Normal}"/>
+        <Setter Property="IsEnabled" Value="false"/>
+    </Style>
+
     <Style x:Key="NormalCheckBoxOneStateVisual" TargetType="{x:Type local:ThemedCheckBox}" BasedOn="{StaticResource CheckBoxTemplateStyle}">
         <Setter Property="StaticBackground" Value="{StaticResource Brushes.NormalOptionMark.Static.Background}"/>
         <Setter Property="StaticForeground" Value="{StaticResource Brushes.NormalOptionMark.Static.Foreground}"/>
@@ -2305,7 +2335,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:NotificationCustomControl}">
-                    <Border Name="border" BorderThickness="1" BorderBrush="Transparent" Background="Transparent" Margin="2" CornerRadius="5">
+                    <Border Name="border" BorderThickness="1" BorderBrush="Transparent" Background="{StaticResource Brushes.NormalItemsControlElement.Static.Background}" Margin="2" CornerRadius="5">
                         <Grid x:Name="grid">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="150" />
@@ -2345,6 +2375,47 @@
                             <Setter Property="IconColor" TargetName="icon_severity" Value="{StaticResource Brushes.Pending.Foreground}"/>
                             <Setter Property="Foreground" TargetName="display_name" Value="{StaticResource Brushes.Pending.Foreground}"/>
                             <Setter Property="Foreground" TargetName="description" Value="{StaticResource Brushes.Pending.Foreground}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type local:RunConditionCustomControl}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:RunConditionCustomControl}">
+                    <Border Name="border" BorderThickness="1" BorderBrush="Transparent" Background="{StaticResource Brushes.NormalItemsControlElement.Static.Background}" Margin="2" CornerRadius="5">
+                        <Grid Height="35">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="30"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <local:ThemedCheckBox x:Name="condition_state" Grid.Column="0" Grid.Row="1" IsChecked="{TemplateBinding ConditionState}" Style="{StaticResource ReadOnlyCheckBoxTwoStatesVisual}"/>
+                            <local:TranslatedTextBlock x:Name="condition_path" Grid.Column="1" Grid.Row="1" TranslationKey="{TemplateBinding TranslationKey}" VerticalAlignment="Center" Style="{StaticResource NormalTextBlock}" HorizontalAlignment="Left"/>
+                            <TextBlock Grid.Column="2" Grid.Row="1" Text=": " Margin="0,2,0,2" Style="{StaticResource NormalTextBlock}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <local:TranslatedTextBlock x:Name="state_text" Grid.Column="3" Grid.Row="1" TranslationKey="" Margin="0,2,0,2" VerticalAlignment="Center" Style="{StaticResource NormalTextBlock}"/>
+                            <local:ThemedButton x:Name="button_path" Grid.Column="5" Grid.Row="1" Content="?" ToolTip="{TemplateBinding ConditionPath}" Style="{StaticResource NormalButton}"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ConditionState" Value="true">
+                            <Setter Property="TranslationKey" TargetName="state_text" Value="[$READY]"/>
+                        </Trigger>
+                        <Trigger Property="ConditionState" Value="false">
+                            <Setter Property="TranslationKey" TargetName="state_text" Value="[$HOLD]"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

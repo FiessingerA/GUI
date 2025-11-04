@@ -220,6 +220,8 @@
     <Color x:Key="Colors.NormalListBox.Disabled.Border">#D9D9D9</Color>
     <Color x:Key="Colors.NormalListBox.Disabled.Foreground">Black</Color>
 
+    <Color x:Key="Colors.NormalItemsControlElement.Static.Background">#F2F2F2</Color>
+
     <Color x:Key="Colors.NormalOptionMark.Static.Background">#FFFFFF</Color>
     <Color x:Key="Colors.NormalOptionMark.Static.Border">#707070</Color>
     <Color x:Key="Colors.NormalOptionMark.Static.Foreground">Black</Color>
@@ -358,6 +360,8 @@
     <SolidColorBrush x:Key="Brushes.NormalListBox.Disabled.Background" Color="{StaticResource Colors.NormalListBox.Disabled.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalListBox.Disabled.Border" Color="{StaticResource Colors.NormalListBox.Disabled.Border}" />
     <SolidColorBrush x:Key="Brushes.NormalListBox.Disabled.Foreground" Color="{StaticResource Colors.NormalListBox.Disabled.Foreground}" />
+
+    <SolidColorBrush x:Key="Brushes.NormalItemsControlElement.Static.Background" Color="{StaticResource Colors.NormalItemsControlElement.Static.Background}" />
 
     <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Background" Color="{StaticResource Colors.NormalOptionMark.Static.Background}" />
     <SolidColorBrush x:Key="Brushes.NormalOptionMark.Static.Foreground" Color="{StaticResource Colors.NormalOptionMark.Static.Foreground}" />
