@@ -99,7 +99,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ThemedLabel}">
                     <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
-                        <ContentPresenter x:Name="content" TextBlock.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" TextBlock.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="false">
@@ -166,7 +166,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <svgc:SvgIcon x:Name="icon" Grid.Column="0" Margin="0,5,0,5" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
-                        <ContentPresenter x:Name="content" Grid.Column="1" Margin="7,0,0,0" TextElement.FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Margin="7,0,0,0" TextElement.FontSize="{Binding FontSize, RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="false">
@@ -429,7 +429,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ThemedButton}">
                     <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
-                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsDefaulted" Value="true">
@@ -496,7 +496,7 @@
                     <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}">
                             <svgc:SvgIcon x:Name="icon" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" TextElement.FontSize="{StaticResource FontSize.Small}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" TextElement.FontSize="{StaticResource FontSize.Small}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -542,7 +542,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:ThemedRepeatButton}">
                     <Border x:Name="border" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding CornerRadius}">
-                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" TextElement.Foreground="{TemplateBinding StaticForeground}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Button.IsDefaulted" Value="true">
@@ -738,7 +738,7 @@
                                 <Rectangle x:Name="indet_mark" Fill="{TemplateBinding StaticGlyph}" Margin="4" Opacity="0"/>
                             </Grid>
                         </Border>
-                        <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasContent" Value="true">
@@ -873,7 +873,7 @@
                                 <Ellipse x:Name="mark" Fill="{TemplateBinding StaticGlyph}" Opacity="0"/>
                             </Grid>
                         </Border>
-                        <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="content" Grid.Column="1" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasContent" Value="true">
@@ -1404,7 +1404,7 @@
                         <Border x:Name="mainBorder" Background="{TemplateBinding StaticBackground}" BorderBrush="{TemplateBinding StaticBorder}" BorderThickness="1,1,1,0" Margin="0">
                             <Border x:Name="innerBorder" Background="{TemplateBinding SelectedBackground}" BorderBrush="{TemplateBinding SelectedBorder}" BorderThickness="1,1,1,0" Margin="-1" Opacity="0"/>
                         </Border>
-                        <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
+                        <ContentPresenter x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <MultiDataTrigger>
@@ -1652,7 +1652,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <svgc:SvgIcon x:Name="icon" Grid.Column="1" Margin="5,5,0,5" Height="{Binding IconHeight, RelativeSource={RelativeSource TemplatedParent}}" Stretch="Uniform" UriSource="{Binding IconSource, RelativeSource={RelativeSource TemplatedParent}}" Fill="{Binding IconColor, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <ContentPresenter x:Name="contentPresenter" Grid.Column="2"  ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
+                            <ContentPresenter x:Name="contentPresenter" Grid.Column="2"  ContentSource="Header" Focusable="False" HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{Binding VerticalContentAlignment, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -2142,7 +2142,7 @@
                                         <Rectangle x:Name="indet_mark" Fill="{TemplateBinding StaticGlyph}" Margin="4" Opacity="0"/>
                                     </Grid>
                                 </Border>
-                                <ContentPresenter x:Name="content" Grid.Column="2" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                <ContentPresenter x:Name="content" Grid.Column="2" Focusable="False" TextElement.Foreground="{TemplateBinding StaticForeground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                             </Grid>
                         </Border>
                     </Grid>
