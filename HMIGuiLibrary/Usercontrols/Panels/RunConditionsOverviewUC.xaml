@@ -28,7 +28,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_RUN_CONDITIONS]" IconSource="" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" TranslationKey="[$TAB_RUN_CONDITIONS]" IconSource="/Resources/Core/Icons/TabIconRunConditions2.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <custom:ThemedItemsControl Grid.Row="1" Grid.Column="0" x:Name="lbList" TranslationKeyEmptyList="[$NO_RUN_CONDITIONS]" Style="{StaticResource NormalItemsControl}">
             <custom:ThemedItemsControl.ItemTemplate>
@@ -36,7 +36,8 @@
                     <custom:RunConditionCustomControl 
                         TranslationKey="{Binding FullTranslationKey}"
                         ConditionPath="{Binding Path}"
-                        ConditionState="{Binding State}" />
+                        ConditionState="{Binding State}"
+                        Level="{Binding Level}"/>
                 </DataTemplate>
             </custom:ThemedItemsControl.ItemTemplate>
         </custom:ThemedItemsControl>

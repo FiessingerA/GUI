@@ -18,13 +18,41 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(ConditionPathProperty, value); }
         }
 
-        public bool ConditionState {
-            get { return (bool)GetValue(ConditionStateProperty); }
+        public bool? ConditionState {
+            get { return (bool?)GetValue(ConditionStateProperty); }
             set { SetValue(ConditionStateProperty, value); }
+        }
+
+        public int Level {
+            get { return (int)GetValue(LevelProperty); }
+            set { 
+                SetValue(LevelProperty, value);
+                SetValue(LevelWidthProperty, value * SingleLevelWidth);
+            }
+        }
+
+        public int SingleLevelWidth {
+            get { return (int)GetValue(SingleLevelWidthProperty); }
+            set {
+                SetValue(SingleLevelWidthProperty, value);
+                SetValue(LevelWidthProperty, Level * value);
+            }
+        }
+
+        public GridLength LevelWidth {
+            get { return (GridLength)GetValue(LevelWidthProperty); }
+            set { SetValue(LevelWidthProperty, value); }
         }
 
         public static readonly DependencyProperty TranslationKeyProperty = DependencyProperty.Register("TranslationKey", typeof(string), typeof(RunConditionCustomControl), new PropertyMetadata(""));
         public static readonly DependencyProperty ConditionPathProperty = DependencyProperty.Register("ConditionPath", typeof(string), typeof(RunConditionCustomControl), new PropertyMetadata(""));
-        public static readonly DependencyProperty ConditionStateProperty = DependencyProperty.Register("ConditionState", typeof(bool), typeof(RunConditionCustomControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty ConditionStateProperty = DependencyProperty.Register("ConditionState", typeof(bool?), typeof(RunConditionCustomControl), new PropertyMetadata(null));
+        public static readonly DependencyProperty LevelProperty = DependencyProperty.Register("Level", typeof(int), typeof(RunConditionCustomControl), new PropertyMetadata(0, LevelWidthChanged));
+        public static readonly DependencyProperty SingleLevelWidthProperty = DependencyProperty.Register("SingleLevelWidth", typeof(int), typeof(RunConditionCustomControl), new PropertyMetadata(30, LevelWidthChanged));
+        public static readonly DependencyProperty LevelWidthProperty = DependencyProperty.Register("LevelWidth", typeof(GridLength), typeof(RunConditionCustomControl), new PropertyMetadata(new GridLength(0, GridUnitType.Pixel)));
+
+        private static void LevelWidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
+            if (d is RunConditionCustomControl t) t.SetValue(LevelWidthProperty, new GridLength(t.Level * t.SingleLevelWidth, GridUnitType.Pixel));
+        }        
     }
 }
