@@ -8,15 +8,16 @@
         xmlns:hmi_panels="clr-namespace:HMIGuiLibrary.Usercontrols.Panels;assembly=HMIGuiLibrary"
         mc:Ignorable="d"
         Title="MainWindow" x:Name="wnWindow" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
-    <Grid>
-        <Grid.Background>
-            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                <GradientStop Color="Black" Offset="0"/>
-                <GradientStop Color="White" Offset="1"/>
-                <GradientStop Color="#FFCFCFCF" Offset="0"/>
-                <GradientStop Color="#e6e0e0e0" Offset="0.5"/>
-            </LinearGradientBrush>
-        </Grid.Background>
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource Brushes.WindowsBackground}">
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="5.2"/>
@@ -35,26 +36,17 @@
 
         <TabControl x:Name="tcTabs" TabStripPlacement="Left" Grid.Row="2" Grid.Column="1">
 
-            <TabItem x:Name="tiLicence" MinHeight="40" MaxWidth="200">
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[%TAB_LICENCE]" FontSize="16" TextWrapping="Wrap" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem x:Name="tiLicence" TranslationKey="[$TAB_LICENCE]" Style="{StaticResource NormalPanelTabItem}">
                 <hmi_panels:LicenceInfoUC x:Name="ucLicence"/>
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem x:Name="tiGeneralInfo" MinHeight="40" MaxWidth="200">
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[%TAB_GENERAL_INFO]" FontSize="16" TextWrapping="Wrap" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem x:Name="tiGeneralInfo" TranslationKey="[$TAB_GENERAL_INFO]" Style="{StaticResource NormalPanelTabItem}">
                 <hmi_panels:GeneralInfoUC x:Name="ucGeneralInfo"/>
-            </TabItem>
+            </custom:TranslatedTabItem>
 
-            <TabItem x:Name="tiLogs" MinHeight="40" MaxWidth="200">
-                <TabItem.Header>
-                    <custom:TranslatedTextBlock TranslationKey="[%TAB_LOGS]" FontSize="16" TextWrapping="Wrap" />
-                </TabItem.Header>
+            <custom:TranslatedTabItem x:Name="tiLogs" TranslationKey="[$TAB_LOGS]" Style="{StaticResource NormalPanelTabItem}">
                 <hmi_panels:LogsOverviewUC x:Name="ucLogs"/>
-            </TabItem>
+            </custom:TranslatedTabItem>
             
             <!--ToDo: Configure more tab items with panels.-->
         </TabControl>
