@@ -25,7 +25,7 @@ namespace HMIGuiLibrary.Customcontrols {
 
         public int Level {
             get { return (int)GetValue(LevelProperty); }
-            set { 
+            set {
                 SetValue(LevelProperty, value);
                 SetValue(LevelWidthProperty, value * SingleLevelWidth);
             }
@@ -53,6 +53,6 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private static void LevelWidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
             if (d is RunConditionCustomControl t) t.SetValue(LevelWidthProperty, new GridLength(t.Level * t.SingleLevelWidth, GridUnitType.Pixel));
-        }        
+        }
     }
 }

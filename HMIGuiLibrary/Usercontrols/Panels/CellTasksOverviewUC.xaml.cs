@@ -7,7 +7,6 @@ using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class CellTasksOverviewUC : UserControl {
@@ -15,6 +14,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public bool PlayAllowed { get; private set; } = false;
 
         private System.Timers.Timer running_timer;
+
+        private WindowStateWatcher? window_watcher;
 
         public CellTasksOverviewUC() {
             InitializeComponent();
@@ -27,9 +28,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
-            window_watcher.SubscribeToCellRunConditionChangedEvent(Update);
             window_watcher.SubscribeToCellTaskEndedEvent(OnTaskEnded);
             window_watcher.LinkListToCollection(lbList, CellSetup.CellTasks, true);
 
@@ -42,11 +42,21 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (lbList.SelectedItem is CellTask task) {
+                foreach (object? unselected in e.RemovedItems) {
+                    if (unselected is CellTask unselected_task) {
+                        window_watcher?.UnsubscribeFromRunConditionObserverStateChangedEvent(unselected_task.RunConditionObserverStartTask);
+                    }
+                }
+
+                window_watcher?.SubscribeToRunConditionObserverStateChangedEvent(task.RunConditionObserverStartTask, Update);
+            }
+
             Update();
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (lbList.SelectedItem is CellTask task && CellSetup.LicenceCheckLazy(true)) {
+            if (lbList.SelectedItem is CellTask task && CellSetup.LicenceCheckLazy(true) && task.StartRequirementsFulfilled()) {
                 lblResultInformation.Content = "";
                 task.StartExecution();
                 Update();
@@ -62,7 +72,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnTaskEnded(CellTaskEndedEventArgs args) {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 Update();
-                lblRunningTime.Content = Translate.Instance.Apply("[$LAST_TASK]") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
+                lblRunningTime.TranslationKey = "[$LAST_TASK] (" + args.Result.GetTranslationKey() + "): " + ToString(args.Duration);
                 lblResultInformation.Content = args.AdditionalInformation;
             }), DispatcherPriority.Normal);
         }
@@ -71,7 +81,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (CellSetup.CurrentTask != null) {
                 this.Dispatcher.InvokeAsync(new Action(() => {
                     if (CellSetup.CurrentTask != null && CellSetup.CurrentTask.StartTime != null) {
-                        lblRunningTime.Content = ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
+                        lblRunningTime.TranslationKey = "~" + ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
                     }
                 }), DispatcherPriority.Normal);
             } else {
@@ -90,7 +100,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             lbList.IsEnabled = CellSetup.CurrentTask == null;
-            btnPlay.IsEnabled = PlayAllowed && CellSetup.CellRunCondition.Evaluate() && lbList.SelectedItem != null && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
+            btnPlay.IsEnabled = PlayAllowed && lbList.SelectedItem is CellTask task && task.StartRequirementsFulfilled() && CellSetup.CurrentTask == null;
             btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
         }
 

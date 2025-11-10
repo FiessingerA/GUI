@@ -1,5 +1,6 @@
 ﻿using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Cell;
 using HMIUtilLibrary.Datatypes.Enums;
 using System.Globalization;
 using System.Timers;
@@ -21,6 +22,10 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         public static readonly DependencyProperty ProcessedPartsProperty = DependencyProperty.Register(nameof(ProcessedParts), typeof(int), typeof(BasicApplicationDetailsUC), new UIPropertyMetadata(0, PropertyChanged));
         public static readonly DependencyProperty RemainingPartsProperty = DependencyProperty.Register(nameof(RemainingParts), typeof(int), typeof(BasicApplicationDetailsUC), new UIPropertyMetadata(0, PropertyChanged));
         public static readonly DependencyProperty MaximumPartsProperty = DependencyProperty.Register(nameof(MaximumParts), typeof(int), typeof(BasicApplicationDetailsUC), new UIPropertyMetadata(0, PropertyChanged));
+
+        private WindowStateWatcher? window_watcher;
+
+        private CellTask? application_task = null;
 
         public bool CycleStopRequest {
             get { return (bool)GetValue(CycleStopRequestProperty); }
@@ -64,6 +69,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             set {
                 application_task_id = value;
+                SetTask(application_task_id);
                 Update();
             }
         }
@@ -81,13 +87,26 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
             window_watcher.SubscribeToCellTaskStartingEvent(Update);
             window_watcher.SubscribeToCellTaskEndedEvent(Update);
-            window_watcher.SubscribeToCellRunConditionChangedEvent(Update);
 
             Update();
+        }
+
+        private void SetTask(string? application_task_id) {
+            if (application_task != null) {
+                window_watcher?.UnsubscribeFromRunConditionObserverStateChangedEvent(application_task.RunConditionObserverStartTask);
+                application_task = null;
+            }
+
+            if (application_task_id != null) {
+                if (!string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId)) {
+                    application_task = CellSetup.GetCellTask(ApplicationTaskId);
+                    window_watcher?.SubscribeToRunConditionObserverStateChangedEvent(application_task.RunConditionObserverStartTask, Update);
+                }
+            }
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
@@ -96,8 +115,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (!string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.LicenceCheckLazy(true)) {
-                CellSetup.GetCellTask(ApplicationTaskId).StartExecution();
+            if (CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled() && CellSetup.LicenceCheckLazy(true)) {
+                application_task.StartExecution();
                 Update();
             }
         }
@@ -108,9 +127,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Timer_Tick(Object source, ElapsedEventArgs e) {
-            if (CellSetup.CurrentTask != null && CellSetup.CurrentTask != null) {
+            if (CellSetup.CurrentTask != null) {
                 this.Dispatcher.InvokeAsync(new Action(() => {
-                    if (CellSetup.CurrentTask != null && CellSetup.CurrentTask.Id.Equals(ApplicationTaskId) && CellSetup.CurrentTask.StartTime != null) {
+                    if (CellSetup.CurrentTask != null && CellSetup.CurrentTask == application_task && CellSetup.CurrentTask.StartTime != null) {
                         lblRunningTime.Content = ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
                     }
                 }), DispatcherPriority.Normal);
@@ -135,8 +154,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     running_timer.Start();
                 }
 
-                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && CellSetup.CellRunCondition.Evaluate() && !string.IsNullOrEmpty(ApplicationTaskId) && CellSetup.HasCellTask(ApplicationTaskId) && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
-                btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask.Id.Equals(ApplicationTaskId);
+                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled();
+                btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask == application_task;
                 btnCycleStop.TranslationKey = "[$CYCLE_STOP]" + (CycleStopRequest ? " ..." : "");
             }), DispatcherPriority.Normal);
         }

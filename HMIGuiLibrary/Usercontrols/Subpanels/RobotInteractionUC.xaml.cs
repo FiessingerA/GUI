@@ -15,6 +15,7 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
     public partial class RobotInteractionUC : UserControl {
 
+        private WindowStateWatcher? window_watcher;
         public bool MovingAllowed { get; private set; } = false;
 
         private GetMoveToPositionGoal? callback_get_move_to_position_goal = null;
@@ -40,12 +41,11 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
         }
 
         private void Load() {
-            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToWindowClosedEvent(OnWindowClosed);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
             window_watcher.SubscribeToCellTaskStartingEvent(SetMoveToButtonEnabled);
             window_watcher.SubscribeToCellTaskEndedEvent(SetMoveToButtonEnabled);
-            window_watcher.SubscribeToCellRunConditionChangedEvent(SetMoveToButtonEnabled);
             window_watcher.LinkListToCollection(cbRobotController, CellSetup.RobotControllers, false);
             rbMoveToPositionPtP.IsChecked = true;
             if (cbRobotController.Items.Count > 0) cbRobotController.SelectedIndex = 0;
@@ -99,6 +99,14 @@ namespace HMIGuiLibrary.Usercontrols.Subpanels {
 
         private void cmbRobotController_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (cbRobotController.SelectedItem is IRobotController controller) {
+                foreach (object? unselected in e.RemovedItems) {
+                    if (unselected is IRobotController unselected_controller) {
+                        window_watcher?.UnsubscribeFromRunConditionObserverStateChangedEvent(unselected_controller.RobotReadyObserver);
+                    }
+                }
+
+                window_watcher?.SubscribeToRunConditionObserverStateChangedEvent(controller.RobotReadyObserver, SetMoveToButtonEnabled);
+
                 BindingOperations.SetBinding(sldSpeed, Slider.ValueProperty, new Binding() { Source = controller, Path = new PropertyPath("SpeedScalePercent"), Mode = BindingMode.TwoWay });
             } else {
                 BindingOperations.ClearBinding(sldSpeed, Slider.ValueProperty);

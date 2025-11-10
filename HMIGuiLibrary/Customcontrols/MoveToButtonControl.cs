@@ -206,7 +206,7 @@ namespace HMIGuiLibrary.Customcontrols {
 
         public void SetMoveToButtonEnabled() {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RobotRunCondition.Evaluate() && MovingAllowed;
+                IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RobotRunCondition.Evaluate() == true && MovingAllowed;
             }), DispatcherPriority.Normal);
         }
     }
