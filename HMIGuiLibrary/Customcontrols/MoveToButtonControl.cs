@@ -207,8 +207,8 @@ namespace HMIGuiLibrary.Customcontrols {
 
         public void SetMoveToButtonEnabled() {
             this.Dispatcher.InvokeAsync(new Action(() => {
-                IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RobotRunCondition.Evaluate() == true && MovingAllowed;
-                TranslationKeyToolTip = (Controller != null && Controller.RobotReadyObserver != null) ? Controller.RobotReadyObserver.GetTranslationKeyPathsState() : "";
+                IsEnabled = MovingAllowed && CellSetup.CurrentTask == null && Controller != null && Controller.RobotReadyObserver.State;
+                TranslationKeyToolTip = Controller != null ? Controller.RobotReadyObserver.GetTranslationKeyPathsState() : "";
             }), DispatcherPriority.Normal);
         }
     }
