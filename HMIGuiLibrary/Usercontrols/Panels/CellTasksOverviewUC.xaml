@@ -55,7 +55,7 @@
 
         <custom:ThemedLabel x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}"/>
 
-        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="2" Style="{StaticResource ImportantButton}" Click="btnPlay_Click" />
+        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="2" ToolTipService.ShowOnDisabled="True" Style="{StaticResource ImportantButton}" Click="btnPlay_Click" />
         <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="7" Grid.Column="4" Style="{StaticResource ImportantButton}" Click="btnStop_Click" />
     </Grid>
 </UserControl>

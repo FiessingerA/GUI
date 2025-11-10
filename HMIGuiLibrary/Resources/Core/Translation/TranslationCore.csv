@@ -297,3 +297,4 @@
 "TASK_RESULT_ABORTED_BY_RUNCONDITION";"aborted by run condition";"abgebrochen durch Ausführungsbedingung"
 "TASK_RESULT_EXCEPTION";"exception";"Ausnahme"
 "TASK_RESULT_UNKNOWN";"unknown";"unbekannt"
+"RUN_CONDITIONS";"Run conditions";"Ausführungsbedingungen"

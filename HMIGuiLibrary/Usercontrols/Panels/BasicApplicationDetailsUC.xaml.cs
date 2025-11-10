@@ -155,6 +155,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
 
                 btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled();
+                btnPlay.TranslationKeyToolTip = (application_task != null && application_task.RunConditionObserverStartTask != null) ? application_task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
                 btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask == application_task;
                 btnCycleStop.TranslationKey = "[$CYCLE_STOP]" + (CycleStopRequest ? " ..." : "");
             }), DispatcherPriority.Normal);

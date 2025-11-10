@@ -6,10 +6,18 @@ namespace HMIGuiLibrary.Customcontrols {
     public class TranslatedButton : ThemedButton, IDisposable {
 
         public string TranslationKey {
-            get { return (string)GetValue(KeyProperty); }
+            get { return (string)GetValue(TranslationKeyProperty); }
             set {
-                SetValue(KeyProperty, value);
+                SetValue(TranslationKeyProperty, value);
                 SetValue(ContentProperty, GetTranslation());
+            }
+        }
+
+        public string TranslationKeyToolTip {
+            get { return (string)GetValue(TranslationKeyToolTipProperty); }
+            set {
+                SetValue(TranslationKeyToolTipProperty, value);
+                SetValue(ToolTipProperty, GetToolTipTranslation());
             }
         }
 
@@ -17,10 +25,15 @@ namespace HMIGuiLibrary.Customcontrols {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TranslatedButton), new FrameworkPropertyMetadata(typeof(TranslatedButton)));
         }
 
-        public static readonly DependencyProperty KeyProperty = DependencyProperty.Register("TranslationKey", typeof(string), typeof(TranslatedButton), new PropertyMetadata("", TranslationKeyChanged));
+        public static readonly DependencyProperty TranslationKeyProperty = DependencyProperty.Register("TranslationKey", typeof(string), typeof(TranslatedButton), new PropertyMetadata("", TranslationKeyChanged));
+        public static readonly DependencyProperty TranslationKeyToolTipProperty = DependencyProperty.Register("TranslationKeyToolTip", typeof(string), typeof(TranslatedButton), new PropertyMetadata("", TranslationKeyToolTipChanged));
 
         protected static void TranslationKeyChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is TranslatedButton t) t.SetValue(ContentProperty, t.GetTranslation());
+        }
+
+        protected static void TranslationKeyToolTipChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
+            if (obj is TranslatedButton t) t.SetValue(ToolTipProperty, t.GetToolTipTranslation());
         }
 
         public TranslatedButton() : base() {
@@ -49,10 +62,16 @@ namespace HMIGuiLibrary.Customcontrols {
 
         private void LoadTranslation() {
             SetValue(ContentProperty, GetTranslation());
+            SetValue(ToolTipProperty, GetToolTipTranslation());
         }
 
         private string GetTranslation() {
             return Translate.Instance.Apply(TranslationKey);
+        }
+
+        private string? GetToolTipTranslation() {
+            string s = Translate.Instance.Apply(TranslationKeyToolTip);
+            return string.IsNullOrEmpty(s) ? null : s;
         }
     }
 }

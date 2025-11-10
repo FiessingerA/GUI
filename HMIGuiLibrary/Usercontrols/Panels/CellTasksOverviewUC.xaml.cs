@@ -100,7 +100,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             lbList.IsEnabled = CellSetup.CurrentTask == null;
-            btnPlay.IsEnabled = PlayAllowed && lbList.SelectedItem is CellTask task && task.StartRequirementsFulfilled() && CellSetup.CurrentTask == null;
+            CellTask? task = lbList.SelectedItem as CellTask;
+            btnPlay.IsEnabled = PlayAllowed && task != null && task.StartRequirementsFulfilled() && CellSetup.CurrentTask == null;
+            btnPlay.TranslationKeyToolTip = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
             btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
         }
 

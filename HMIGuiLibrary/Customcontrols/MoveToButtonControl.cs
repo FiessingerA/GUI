@@ -3,6 +3,7 @@ using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Exceptions;
 using HMIUtilLibrary.Robots;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -207,6 +208,7 @@ namespace HMIGuiLibrary.Customcontrols {
         public void SetMoveToButtonEnabled() {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 IsEnabled = CellSetup.CurrentTask == null && Controller != null && Controller.RobotRunCondition.Evaluate() == true && MovingAllowed;
+                TranslationKeyToolTip = (Controller != null && Controller.RobotReadyObserver != null) ? Controller.RobotReadyObserver.GetTranslationKeyPathsState() : "";
             }), DispatcherPriority.Normal);
         }
     }
