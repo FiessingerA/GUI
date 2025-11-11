@@ -1,7 +1,6 @@
 ﻿using HMIGuiLibrary.Elements;
 using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using HMIUtilLibrary.Datatypes.Enums;
 using System.Globalization;
 using System.Timers;
 using System.Windows;
@@ -13,8 +12,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class BasicApplicationDetailsUC : UserControl {
 
         private System.Timers.Timer running_timer;
-
-        public bool PlayAllowed { get; private set; } = false;
 
         public static readonly DependencyProperty CycleStopRequestProperty = DependencyProperty.Register(nameof(CycleStopRequest), typeof(bool), typeof(BasicApplicationDetailsUC), new UIPropertyMetadata(false, PropertyChanged));
         public static readonly DependencyProperty RequestedPartsEnabledProperty = DependencyProperty.Register(nameof(RequestedPartsEnabled), typeof(bool), typeof(BasicApplicationDetailsUC), new UIPropertyMetadata(true, PropertyChanged));
@@ -110,12 +107,11 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            PlayAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.StartTasks);
             Update();
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled() && CellSetup.LicenceCheckLazy(true)) {
+            if (CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled()) {
                 application_task.StartExecution();
                 Update();
             }
@@ -154,9 +150,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                     running_timer.Start();
                 }
 
-                btnPlay.IsEnabled = PlayAllowed && CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled();
+                btnPlay.IsEnabled = CellSetup.CurrentTask == null && application_task != null && application_task.StartRequirementsFulfilled();
                 btnPlay.TranslationKeyToolTip = (application_task != null && application_task.RunConditionObserverStartTask != null) ? application_task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
-                btnCycleStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null && CellSetup.CurrentTask == application_task;
+                btnCycleStop.IsEnabled = CellSetup.StartTasksPermissionRunConditionObserver.State && CellSetup.CurrentTask != null && CellSetup.CurrentTask == application_task;
                 btnCycleStop.TranslationKey = "[$CYCLE_STOP]" + (CycleStopRequest ? " ..." : "");
             }), DispatcherPriority.Normal);
         }

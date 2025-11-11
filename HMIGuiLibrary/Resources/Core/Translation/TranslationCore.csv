@@ -302,3 +302,7 @@
 "CONTINUE_CONDITIONS";"Continue conditions";"Bedingungen zur Fortführung"
 "SELECTED_TASK";"Selected task";"Ausgewählte Aufgabe"
 "NO_TASK_SELECTED";"No task selected";"Keine Aufgabe ausgewählt"
+"START_TASKS_PERMISSION";"Start tasks permission";"Berechtigung Aufgaben zu starten"
+"RUN_COND_REASON_START_TASKS_PERMISSION";"The active in user doesn’t have the permission to start tasks.";"Der aktive Nutzer hat keine Berechtigung Audgaben zu starten."
+"LICENCE_VALID";"Licence is valid";"Gültige Lizenz"
+"RUN_COND_REASON_LICENCE_VALID";"The configured licence is not valid.";"Die konfigurierte Lizenz ist ungültig."

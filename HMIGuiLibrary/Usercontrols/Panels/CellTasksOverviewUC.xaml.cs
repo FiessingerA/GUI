@@ -11,8 +11,6 @@ using System.Windows.Threading;
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class CellTasksOverviewUC : UserControl {
 
-        public bool PlayAllowed { get; private set; } = false;
-
         private System.Timers.Timer running_timer;
 
         private WindowStateWatcher? window_watcher;
@@ -37,7 +35,6 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            PlayAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.StartTasks);
             Update();
         }
 
@@ -58,7 +55,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (lbList.SelectedItem is CellTask task && CellSetup.LicenceCheckLazy(true) && task.StartRequirementsFulfilled()) {
+            if (lbList.SelectedItem is CellTask task && task.StartRequirementsFulfilled()) {
                 lblResultInformation.Content = "";
                 task.StartExecution();
                 Update();
@@ -103,9 +100,9 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
             lbList.IsEnabled = CellSetup.CurrentTask == null;
             CellTask? task = lbList.SelectedItem as CellTask;
-            btnPlay.IsEnabled = PlayAllowed && task != null && task.StartRequirementsFulfilled() && CellSetup.CurrentTask == null;
+            btnPlay.IsEnabled = task != null && CellSetup.CurrentTask == null && task.StartRequirementsFulfilled();
             btnPlay.TranslationKeyToolTip = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
-            btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
+            btnStop.IsEnabled = CellSetup.StartTasksPermissionRunConditionObserver.State && CellSetup.CurrentTask != null;
 
             tbStartConditions.TranslationKey = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
             tbContinueConditions.TranslationKey = (task != null && task.RunConditionObserverContinueTask != null) ? task.RunConditionObserverContinueTask.GetTranslationKeyPathsState() : "";
