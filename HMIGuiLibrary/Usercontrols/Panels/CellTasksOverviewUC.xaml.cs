@@ -42,6 +42,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            lblSelectedTask.TranslationKey = "[$NO_TASK_SELECTED]";
             if (lbList.SelectedItem is CellTask task) {
                 foreach (object? unselected in e.RemovedItems) {
                     if (unselected is CellTask unselected_task) {
@@ -50,6 +51,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
                 }
 
                 window_watcher?.SubscribeToRunConditionObserverStateChangedEvent(task.RunConditionObserverStartTask, Update);
+                lblSelectedTask.TranslationKey = task.DisplayName.Key;
             }
 
             Update();
@@ -104,10 +106,17 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             btnPlay.IsEnabled = PlayAllowed && task != null && task.StartRequirementsFulfilled() && CellSetup.CurrentTask == null;
             btnPlay.TranslationKeyToolTip = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
             btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
+
+            tbStartConditions.TranslationKey = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
+            tbContinueConditions.TranslationKey = (task != null && task.RunConditionObserverContinueTask != null) ? task.RunConditionObserverContinueTask.GetTranslationKeyPathsState() : "";
         }
 
         private static string ToString(TimeSpan duration) {
             return duration.Hours + "h " + duration.Minutes + "m " + (duration.Seconds + duration.Milliseconds / 1000.0).ToString("0.0", CultureInfo.CreateSpecificCulture("en-US")) + "s";
+        }
+
+        private void Infos_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+
         }
     }
 }

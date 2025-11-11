@@ -3,7 +3,6 @@ using HMIUtilLibrary.Datatypes.Interfaces;
 using HMIUtilLibrary.Exceptions;
 using HMIUtilLibrary.Robots;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;

@@ -298,3 +298,7 @@
 "TASK_RESULT_EXCEPTION";"exception";"Ausnahme"
 "TASK_RESULT_UNKNOWN";"unknown";"unbekannt"
 "RUN_CONDITIONS";"Run conditions";"Ausführungsbedingungen"
+"START_CONDITIONS";"Start conditions";"Bedingungen zum Start"
+"CONTINUE_CONDITIONS";"Continue conditions";"Bedingungen zur Fortführung"
+"SELECTED_TASK";"Selected task";"Ausgewählte Aufgabe"
+"NO_TASK_SELECTED";"No task selected";"Keine Aufgabe ausgewählt"

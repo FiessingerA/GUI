@@ -7,7 +7,7 @@
              xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols"
              xmlns:hmi_util_datatypes="clr-namespace:HMIUtilLibrary.Datatypes.Cell;assembly=HMIUtilLibrary"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800" Margin="5">
+             d:DesignHeight="675" d:DesignWidth="1200" Margin="5">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -20,28 +20,20 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="30"/>
-            <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="100"/>
-            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_TASKS]" IconSource="/Resources/Core/Icons/TabIconTasks.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
-        <custom:ThemedListBox x:Name="lbList" Grid.Row="1" Grid.Column="0" Grid.RowSpan="8" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
+        <custom:ThemedListBox x:Name="lbList" Grid.Row="1" Grid.Column="0" Style="{StaticResource NormalListBox}" SelectionChanged="List_SelectionChanged" >
             <custom:ThemedListBox.Resources>
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:CellTask}">
                     <TextBlock Text="{Binding Path=DisplayName}"/>
@@ -49,13 +41,60 @@
             </custom:ThemedListBox.Resources>
         </custom:ThemedListBox>
 
-        <custom:TranslatedLabel TranslationKey="[$CURRENTLY_EXECUTED_TASK]:" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel x:Name="lblCurrentlyExecuted" TranslationKey="[$NO_TASK_RUNNING]" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
-        <custom:TranslatedLabel x:Name="lblRunningTime" TranslationKey="~0h 0m 0.0s" Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}"/>
+        <Grid Grid.Row="1" Grid.Column="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <custom:ThemedLabel x:Name="lblResultInformation" Content="" Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}"/>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="7" Grid.Column="2" ToolTipService.ShowOnDisabled="True" Style="{StaticResource ImportantButton}" Click="btnPlay_Click" />
-        <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="7" Grid.Column="4" Style="{StaticResource ImportantButton}" Click="btnStop_Click" />
+            <custom:TranslatedLabel TranslationKey="[$CURRENTLY_EXECUTED_TASK]:" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource NormalLabel}"/>
+            <custom:TranslatedLabel x:Name="lblCurrentlyExecuted" TranslationKey="[$NO_TASK_RUNNING]" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}"/>
+            <custom:TranslatedLabel x:Name="lblRunningTime" TranslationKey="~0h 0m 0.0s" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}"/>
+
+            <custom:ThemedLabel x:Name="lblResultInformation" Content="" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" Style="{StaticResource NormalLabel}"/>
+
+            <custom:TranslatedButton x:Name="btnPlay" TranslationKey="[$TASK_PLAY]" Grid.Row="5" Grid.Column="1" ToolTipService.ShowOnDisabled="True" Style="{StaticResource ImportantButton}" Click="btnPlay_Click" />
+            <custom:TranslatedButton x:Name="btnStop" TranslationKey="[$TASK_STOP]" Grid.Row="5" Grid.Column="3" Style="{StaticResource ImportantButton}" Click="btnStop_Click" />
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <custom:TranslatedLabel TranslationKey="[$SELECTED_TASK]:" Grid.Row="0" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
+            <custom:TranslatedLabel x:Name="lblSelectedTask" TranslationKey="[$NO_TASK_SELECTED]" Grid.Row="1" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
+
+            <TabControl Grid.Row="2" Style="{StaticResource NormalTabControl}">
+                <TabControl.Resources>
+                    <Style TargetType="{x:Type TabPanel}">
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                    </Style>
+                </TabControl.Resources>
+                
+                <custom:TranslatedTabItem TranslationKey="[$START_CONDITIONS]" Style="{StaticResource NormalTabItem}">
+                    <custom:TranslatedTextBox x:Name="tbStartConditions" IsReadOnly="True" Style="{StaticResource MultilineTextBox}" />
+                </custom:TranslatedTabItem>
+
+                <custom:TranslatedTabItem TranslationKey="[$CONTINUE_CONDITIONS]" Style="{StaticResource NormalTabItem}">
+                    <custom:TranslatedTextBox x:Name="tbContinueConditions" IsReadOnly="True" Style="{StaticResource MultilineTextBox}" />
+                </custom:TranslatedTabItem>
+            </TabControl>
+        </Grid>
     </Grid>
 </UserControl>
