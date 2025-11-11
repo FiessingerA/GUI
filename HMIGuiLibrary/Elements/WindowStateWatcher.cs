@@ -1,5 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,8 +30,8 @@ namespace HMIGuiLibrary.Elements {
         private EmptyCallback? task_starting_callback_without_params;
         private TaskEndedCallback? task_ended_callback_with_params;
         private EmptyCallback? task_ended_callback_without_params;
-        private IDictionary<RunConditionObserver, RunConditionObserverStateChangedCallback> run_condition_observers_with_params = new Dictionary<RunConditionObserver, RunConditionObserverStateChangedCallback>();
-        private IDictionary<RunConditionObserver, EmptyCallback> run_condition_observers_without_params = new Dictionary<RunConditionObserver, EmptyCallback>();
+        private IDictionary<RunConditionObserver, List<RunConditionObserverStateChangedCallback>> run_condition_observers_with_params = new Dictionary<RunConditionObserver, List<RunConditionObserverStateChangedCallback>>();
+        private IDictionary<RunConditionObserver, List<EmptyCallback>> run_condition_observers_without_params = new Dictionary<RunConditionObserver, List<EmptyCallback>>();
         private GridStructureModifiedCallback? grid_structure_modified_callback;
         private NotificationLevelChangedCallback? notfication_level_changed_callback;
 
@@ -98,14 +99,26 @@ namespace HMIGuiLibrary.Elements {
         public void SubscribeToRunConditionObserverStateChangedEvent(RunConditionObserver? observer, RunConditionObserverStateChangedCallback run_condition_changed_callback) {
             if (observer != null) {
                 observer.StateChanged += RunConditionObserver_StateChanged;
-                run_condition_observers_with_params.Add(observer, run_condition_changed_callback);
+                if (run_condition_observers_with_params.ContainsKey(observer)) {
+                    run_condition_observers_with_params[observer].Add(run_condition_changed_callback);
+                } else {
+                    List <RunConditionObserverStateChangedCallback> list = new List<RunConditionObserverStateChangedCallback>();
+                    list.Add(run_condition_changed_callback);
+                    run_condition_observers_with_params.Add(observer, list);
+                }
             }
         }
 
         public void SubscribeToRunConditionObserverStateChangedEvent(RunConditionObserver? observer, EmptyCallback run_condition_changed_callback) {
             if (observer != null) {
                 observer.StateChanged += RunConditionObserver_StateChanged;
-                run_condition_observers_without_params.Add(observer, run_condition_changed_callback);
+                if (run_condition_observers_without_params.ContainsKey(observer)) {
+                    run_condition_observers_without_params[observer].Add(run_condition_changed_callback);
+                } else {
+                    List<EmptyCallback> list = new List<EmptyCallback>();
+                    list.Add(run_condition_changed_callback);
+                    run_condition_observers_without_params.Add(observer, list);
+                }
             }
         }
 
@@ -163,11 +176,15 @@ namespace HMIGuiLibrary.Elements {
         private void RunConditionObserver_StateChanged(object? sender, RunConditionObserverStateChangedEventArgs e) {
 
             foreach (RunConditionObserver obs in run_condition_observers_with_params.Keys) {
-                run_condition_observers_with_params[obs].Invoke(e);
+                foreach (RunConditionObserverStateChangedCallback callback in run_condition_observers_with_params[obs]) {
+                    callback.Invoke(e);
+                }
             }
 
             foreach (RunConditionObserver obs in run_condition_observers_without_params.Keys) {
-                run_condition_observers_without_params[obs].Invoke();
+                foreach (EmptyCallback callback in run_condition_observers_without_params[obs]) {
+                    callback.Invoke();
+                }
             }
         }
 
@@ -202,10 +219,12 @@ namespace HMIGuiLibrary.Elements {
 
             foreach (RunConditionObserver obs in run_condition_observers_with_params.Keys) {
                 obs.StateChanged -= RunConditionObserver_StateChanged;
+                if(run_condition_observers_with_params.ContainsKey(obs)) run_condition_observers_with_params[obs].Clear();
             }
 
             foreach (RunConditionObserver obs in run_condition_observers_without_params.Keys) {
                 obs.StateChanged -= RunConditionObserver_StateChanged;
+                if (run_condition_observers_without_params.ContainsKey(obs)) run_condition_observers_without_params[obs].Clear();
             }
 
             run_condition_observers_with_params.Clear();

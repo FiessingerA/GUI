@@ -2418,7 +2418,7 @@
                             <local:TranslatedTextBlock x:Name="condition_path" Grid.Column="2" Grid.Row="1" TranslationKey="{TemplateBinding TranslationKey}" VerticalAlignment="Center" Style="{StaticResource NormalTextBlock}" HorizontalAlignment="Left"/>
                             <TextBlock Grid.Column="3" Grid.Row="1" Text=": " Margin="0,2,0,2" Style="{StaticResource NormalTextBlock}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                             <local:TranslatedTextBlock x:Name="state_text" Grid.Column="4" Grid.Row="1" TranslationKey="" Margin="0,2,0,2" VerticalAlignment="Center" Style="{StaticResource NormalTextBlock}"/>
-                            <local:ThemedButton x:Name="button_path" Grid.Column="6" Grid.Row="1" Content="?" ToolTip="{TemplateBinding ConditionPath}" Style="{StaticResource NormalButton}"/>
+                            <local:TranslatedButton x:Name="button_path" Grid.Column="6" Grid.Row="1" TranslationKey="~?" TranslationKeyToolTip="{TemplateBinding TranslationKeyAdditionalInfo}" Style="{StaticResource NormalButton}"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>

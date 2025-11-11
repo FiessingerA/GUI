@@ -35,6 +35,7 @@
                 <DataTemplate DataType="{x:Type hmi_util_datatypes:ElementaryRunCondition}">
                     <custom:RunConditionCustomControl 
                         TranslationKey="{Binding FullTranslationKey}"
+                        TranslationKeyReason="{Binding TranslationKeyReason}"
                         ConditionPath="{Binding Path}"
                         ConditionState="{Binding State}"
                         Level="{Binding Level}"/>

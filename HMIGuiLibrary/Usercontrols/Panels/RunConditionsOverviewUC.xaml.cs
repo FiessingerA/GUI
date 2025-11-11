@@ -14,7 +14,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void Load() {
             WindowStateWatcher window_watcher = new WindowStateWatcher(this);
             IList<RunCondition> run_conditions = new List<RunCondition>();
-            CellSetup.CellRunCondition.ListRunConditions(run_conditions);
+            CellSetup.RootRunCondition.ListRunConditions(run_conditions);
             window_watcher.LinkListToCollection(lbList, run_conditions, true);
         }
     }
