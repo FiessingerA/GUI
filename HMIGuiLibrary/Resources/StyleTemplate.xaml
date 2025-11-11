@@ -169,7 +169,7 @@
     <Color x:Key="Colors.NormalLabel.Static.Background">Transparent</Color>
     <Color x:Key="Colors.NormalLabel.Static.Foreground">Black</Color>
     <Color x:Key="Colors.NormalLabel.Static.Border">Transparent</Color>
-    <Color x:Key="Colors.NormalLabel.Disabled.Background">#F4F4F4</Color>
+    <Color x:Key="Colors.NormalLabel.Disabled.Background">Transparent</Color>
     <Color x:Key="Colors.NormalLabel.Disabled.Foreground">#838383</Color>
     <Color x:Key="Colors.NormalLabel.Disabled.Border">#ADB2B5</Color>
 
