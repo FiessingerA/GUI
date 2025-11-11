@@ -136,6 +136,10 @@ namespace HMIGuiLibrary.Customcontrols {
             set { SetValue(SimulatedBorderProperty, value); }
         }
 
+        public Brush DisabledForeground {
+            get { return (Brush)GetValue(DisabledForegroundProperty); }
+            set { SetValue(DisabledForegroundProperty, value); }
+        }
 
         public static readonly DependencyProperty IsSimulatedProperty = DependencyProperty.Register("IsSimulated", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
         public static readonly DependencyProperty IsOutputProperty = DependencyProperty.Register("IsOutput", typeof(bool), typeof(DigitalIOCustomControl), new PropertyMetadata(false));
@@ -166,6 +170,8 @@ namespace HMIGuiLibrary.Customcontrols {
         public static readonly DependencyProperty SimulatedBackgroundProperty = DependencyProperty.Register("SimulatedBackground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
         public static readonly DependencyProperty SimulatedForegroundProperty = DependencyProperty.Register("SimulatedForeground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
         public static readonly DependencyProperty SimulatedBorderProperty = DependencyProperty.Register("SimulatedBorder", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
+
+        public static readonly DependencyProperty DisabledForegroundProperty = DependencyProperty.Register("DisabledForeground", typeof(Brush), typeof(DigitalIOCustomControl), new PropertyMetadata());
 
         protected static void TranslationKeyDisplayNameChanged(DependencyObject obj, DependencyPropertyChangedEventArgs args) {
             if (obj is DigitalIOCustomControl t) t.SetValue(DisplayNameProperty, t.GetTranslationDisplayName());

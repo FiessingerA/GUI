@@ -103,8 +103,6 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Background" TargetName="border" Value="{Binding DisabledBackground, RelativeSource={RelativeSource TemplatedParent}}"/>
-                            <Setter Property="BorderBrush" TargetName="border" Value="{Binding DisabledBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="TextElement.Foreground" TargetName="content" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -1884,6 +1882,7 @@
         <Setter Property="SimulatedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Background}"/>
         <Setter Property="SimulatedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Foreground}"/>
         <Setter Property="SimulatedBorder" Value="Transparent"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalLabel.Disabled.Foreground}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:DigitalIOCustomControl}">
@@ -1939,6 +1938,10 @@
                             <Setter Property="Visibility" TargetName="sim" Value="Visible"/>
                             <Setter Property="Visibility" TargetName="sim_border" Value="Visible"/>
                         </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" TargetName="content_primary" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="content_secondary" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Stroke" TargetName="input" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
                             <Setter Property="Stroke" TargetName="output" Value="{Binding MouseOverBorder, RelativeSource={RelativeSource TemplatedParent}}"/>
@@ -1956,6 +1959,7 @@
         <Setter Property="SimulatedBackground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Background}"/>
         <Setter Property="SimulatedForeground" Value="{StaticResource Brushes.NormalDigitalIO.Simulated.Foreground}"/>
         <Setter Property="SimulatedBorder" Value="Transparent"/>
+        <Setter Property="DisabledForeground" Value="{StaticResource Brushes.NormalLabel.Disabled.Foreground}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:AnalogIOCustomControl}">
@@ -2035,6 +2039,10 @@
                                 <Setter Property="Grid.RowSpan" TargetName="content_grid" Value="2"/>
                             </MultiTrigger.Setters>
                         </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" TargetName="content_primary" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" TargetName="content_secondary" Value="{Binding DisabledForeground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
