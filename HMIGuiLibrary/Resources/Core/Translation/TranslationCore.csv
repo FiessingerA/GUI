@@ -93,6 +93,7 @@
 "PERMISSION_SEE_OWN_USER";"See own user";"Eigenen Nutzer einsehen"
 "PERMISSION_CHANGE_OWN_USERNAME";"Change own username";"Eigenen Benutzernamen ändern"
 "PERMISSION_CHANGE_OWN_PASSWORD";"Change own password";"Eigenes Passwort ändern"
+"PERMISSION_SEE_RUN_CONDITIONS";"See run conditions";"Ausführungsbedingungen einsehen"
 "SAVE_CHANGES";"Save changes";"Änderungen speichern"
 "CREATE";"Create";"Erstellen"
 "DELETE";"Delete";"Löschen"
