@@ -1,4 +1,6 @@
 ﻿using HMIGuiLibrary.Elements;
+using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Basic;
 using HMIUtilLibrary.Logging;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using System.IO.Compression;
@@ -35,6 +37,14 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
 
                 ZipFile.CreateFromDirectory(start_path, zip_path);
             }
+        }
+
+        private void btnCopyLogs_Click(object sender, RoutedEventArgs e) {
+            string str = "";
+            foreach (string s in lbLogs.Items) {
+                str += s + "\n";
+            }
+            Clipboard.SetText(str);
         }
     }
 }

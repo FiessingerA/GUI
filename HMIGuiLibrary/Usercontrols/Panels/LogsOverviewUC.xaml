@@ -22,6 +22,7 @@
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="200"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -30,14 +31,15 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TranslationKey="[$TAB_LOGS]" IconSource="/Resources/Core/Icons/TabIconLogs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
+        <custom:IconLabel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" TranslationKey="[$TAB_LOGS]" IconSource="/Resources/Core/Icons/TabIconLogs.svg" Style="{StaticResource MajorHeadingIconLabel}"/>
 
         <custom:TranslatedLabel TranslationKey="[$KEEP_LINES]:" Grid.Row="1" Grid.Column="0" Style="{StaticResource NormalLabel}"/>
 
         <custom:NumPadIntegerUpDownUC x:Name="iudKeepLogs" Grid.Row="1" Grid.Column="1" TranslationKey="[$KEEP_LINES]" Increment="100" Minimum="0" ValueChanged="iudKeepLogs_Changed" />
 
-        <custom:ThemedListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource SmallListBox}"/>
+        <custom:ThemedListBox x:Name="lbLogs" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" Style="{StaticResource SmallListBox}"/>
 
-        <custom:TranslatedButton TranslationKey="[$EXPORT_LOGS]" Grid.Row="1" Grid.Column="3" Style="{StaticResource NormalButton}" Click="btnExportLogs_Click"/>
+        <custom:TranslatedButton TranslationKey="[$COPY]" Grid.Row="1" Grid.Column="3" Style="{StaticResource NormalButton}" Click="btnCopyLogs_Click"/>
+        <custom:TranslatedButton TranslationKey="[$EXPORT_LOGS]" Grid.Row="1" Grid.Column="4" Style="{StaticResource NormalButton}" Click="btnExportLogs_Click"/>
     </Grid>
 </UserControl>
