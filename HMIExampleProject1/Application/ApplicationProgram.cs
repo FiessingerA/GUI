@@ -94,6 +94,8 @@ namespace HMIExampleProject1 {
             // robot_di_group.GetIO(0).ApplicationName.Key = "[%MY_INPUT]";
             // IOGroup robot_do_group = robot_ios.Database.GetIOGroup("DO");
             // robot_do_group.GetIO(0).ApplicationName.Key = "[%MY_OUTPUT]";
+
+            CellSetup.RootRunCondition.FinishConfiguration();
         }
 
         private void ExampleTask(CancellationToken cancel_token) {
