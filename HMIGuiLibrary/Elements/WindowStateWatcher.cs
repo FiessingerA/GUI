@@ -1,4 +1,6 @@
 ﻿using HMIUtilLibrary.Application;
+using HMIUtilLibrary.Datatypes.Cell;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,7 +11,7 @@ namespace HMIGuiLibrary.Elements {
     public delegate void UserRoleChangedChallback(UserRoleChangedEventArgs e);
     public delegate void TaskStartingCallback(CellTaskStartingEventArgs e);
     public delegate void TaskEndedCallback(CellTaskEndedEventArgs e);
-    public delegate void RunConditionChangedCallback(RunConditionsChangedEventArgs e);
+    public delegate void RunConditionObserverStateChangedCallback(RunConditionObserverStateChangedEventArgs e);
     public delegate void GridStructureModifiedCallback(GridStructureModifiedEventArgs e);
     public delegate void NotificationLevelChangedCallback(NotificationLevelChangedEventArgs e);
 
@@ -28,8 +30,8 @@ namespace HMIGuiLibrary.Elements {
         private EmptyCallback? task_starting_callback_without_params;
         private TaskEndedCallback? task_ended_callback_with_params;
         private EmptyCallback? task_ended_callback_without_params;
-        private RunConditionChangedCallback? run_condition_changed_callback_with_params;
-        private EmptyCallback? run_condition_changed_callback_without_params;
+        private IDictionary<RunConditionObserver, List<RunConditionObserverStateChangedCallback>> run_condition_observers_with_params = new Dictionary<RunConditionObserver, List<RunConditionObserverStateChangedCallback>>();
+        private IDictionary<RunConditionObserver, List<EmptyCallback>> run_condition_observers_without_params = new Dictionary<RunConditionObserver, List<EmptyCallback>>();
         private GridStructureModifiedCallback? grid_structure_modified_callback;
         private NotificationLevelChangedCallback? notfication_level_changed_callback;
 
@@ -94,14 +96,38 @@ namespace HMIGuiLibrary.Elements {
             CellSetup.CellTaskEndedEvent += CellSetup_CellTaskEndedEvent;
         }
 
-        public void SubscribeToCellRunConditionChangedEvent(RunConditionChangedCallback run_condition_changed_callback_) {
-            run_condition_changed_callback_with_params = run_condition_changed_callback_;
-            CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
+        public void SubscribeToRunConditionObserverStateChangedEvent(RunConditionObserver? observer, RunConditionObserverStateChangedCallback run_condition_changed_callback) {
+            if (observer != null) {
+                observer.StateChanged += RunConditionObserver_StateChanged;
+                if (run_condition_observers_with_params.ContainsKey(observer)) {
+                    run_condition_observers_with_params[observer].Add(run_condition_changed_callback);
+                } else {
+                    List <RunConditionObserverStateChangedCallback> list = new List<RunConditionObserverStateChangedCallback>();
+                    list.Add(run_condition_changed_callback);
+                    run_condition_observers_with_params.Add(observer, list);
+                }
+            }
         }
 
-        public void SubscribeToCellRunConditionChangedEvent(EmptyCallback run_condition_changed_callback_) {
-            run_condition_changed_callback_without_params = run_condition_changed_callback_;
-            CellSetup.CellRunConditionChanged += CellSetup_CellRunConditionChanged;
+        public void SubscribeToRunConditionObserverStateChangedEvent(RunConditionObserver? observer, EmptyCallback run_condition_changed_callback) {
+            if (observer != null) {
+                observer.StateChanged += RunConditionObserver_StateChanged;
+                if (run_condition_observers_without_params.ContainsKey(observer)) {
+                    run_condition_observers_without_params[observer].Add(run_condition_changed_callback);
+                } else {
+                    List<EmptyCallback> list = new List<EmptyCallback>();
+                    list.Add(run_condition_changed_callback);
+                    run_condition_observers_without_params.Add(observer, list);
+                }
+            }
+        }
+
+        public void UnsubscribeFromRunConditionObserverStateChangedEvent(RunConditionObserver? observer) {
+            if (observer != null) {
+                observer.StateChanged -= RunConditionObserver_StateChanged;
+                if (run_condition_observers_with_params.ContainsKey(observer)) run_condition_observers_with_params.Remove(observer);
+                if (run_condition_observers_without_params.ContainsKey(observer)) run_condition_observers_without_params.Remove(observer);
+            }
         }
 
         public void SubscribeToCellGridStructureModifiedEvent(GridStructureModifiedCallback grid_structure_modified_callback_) {
@@ -147,9 +173,19 @@ namespace HMIGuiLibrary.Elements {
             task_ended_callback_without_params?.Invoke();
         }
 
-        private void CellSetup_CellRunConditionChanged(object? sender, RunConditionsChangedEventArgs e) {
-            run_condition_changed_callback_with_params?.Invoke(e);
-            run_condition_changed_callback_without_params?.Invoke();
+        private void RunConditionObserver_StateChanged(object? sender, RunConditionObserverStateChangedEventArgs e) {
+
+            foreach (RunConditionObserver obs in run_condition_observers_with_params.Keys) {
+                foreach (RunConditionObserverStateChangedCallback callback in run_condition_observers_with_params[obs]) {
+                    callback.Invoke(e);
+                }
+            }
+
+            foreach (RunConditionObserver obs in run_condition_observers_without_params.Keys) {
+                foreach (EmptyCallback callback in run_condition_observers_without_params[obs]) {
+                    callback.Invoke();
+                }
+            }
         }
 
         private void CellSetup_CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {
@@ -181,9 +217,18 @@ namespace HMIGuiLibrary.Elements {
             task_ended_callback_with_params = null;
             task_ended_callback_without_params = null;
 
-            CellSetup.CellRunConditionChanged -= CellSetup_CellRunConditionChanged;
-            run_condition_changed_callback_with_params = null;
-            run_condition_changed_callback_without_params = null;
+            foreach (RunConditionObserver obs in run_condition_observers_with_params.Keys) {
+                obs.StateChanged -= RunConditionObserver_StateChanged;
+                if(run_condition_observers_with_params.ContainsKey(obs)) run_condition_observers_with_params[obs].Clear();
+            }
+
+            foreach (RunConditionObserver obs in run_condition_observers_without_params.Keys) {
+                obs.StateChanged -= RunConditionObserver_StateChanged;
+                if (run_condition_observers_without_params.ContainsKey(obs)) run_condition_observers_without_params[obs].Clear();
+            }
+
+            run_condition_observers_with_params.Clear();
+            run_condition_observers_without_params.Clear();
 
             CellSetup.CellGridStructureModified -= CellSetup_CellGridStructureModified;
             grid_structure_modified_callback = null;

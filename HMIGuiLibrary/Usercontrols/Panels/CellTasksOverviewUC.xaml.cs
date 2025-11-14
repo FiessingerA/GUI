@@ -7,14 +7,13 @@ using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Translate = HMIUtilLibrary.Application.CellTranslation;
 
 namespace HMIGuiLibrary.Usercontrols.Panels {
     public partial class CellTasksOverviewUC : UserControl {
 
-        public bool PlayAllowed { get; private set; } = false;
-
         private System.Timers.Timer running_timer;
+
+        private WindowStateWatcher? window_watcher;
 
         public CellTasksOverviewUC() {
             InitializeComponent();
@@ -27,9 +26,8 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void Load() {
-            WindowStateWatcher window_watcher = new WindowStateWatcher(this);
+            window_watcher = new WindowStateWatcher(this);
             window_watcher.SubscribeToCellUserRoleChangedEvent(OnUserRoleChanged);
-            window_watcher.SubscribeToCellRunConditionChangedEvent(Update);
             window_watcher.SubscribeToCellTaskEndedEvent(OnTaskEnded);
             window_watcher.LinkListToCollection(lbList, CellSetup.CellTasks, true);
 
@@ -37,16 +35,27 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         }
 
         private void OnUserRoleChanged(UserRoleChangedEventArgs e) {
-            PlayAllowed = CellSetup.CheckGranted(e.NewRole, EPermission.StartTasks);
             Update();
         }
 
         private void List_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            lblSelectedTask.TranslationKey = "[$NO_TASK_SELECTED]";
+            if (lbList.SelectedItem is CellTask task) {
+                foreach (object? unselected in e.RemovedItems) {
+                    if (unselected is CellTask unselected_task) {
+                        window_watcher?.UnsubscribeFromRunConditionObserverStateChangedEvent(unselected_task.RunConditionObserverStartTask);
+                    }
+                }
+
+                window_watcher?.SubscribeToRunConditionObserverStateChangedEvent(task.RunConditionObserverStartTask, Update);
+                lblSelectedTask.TranslationKey = task.DisplayName.Key;
+            }
+
             Update();
         }
 
         private void btnPlay_Click(object sender, RoutedEventArgs e) {
-            if (lbList.SelectedItem is CellTask task && CellSetup.LicenceCheckLazy(true)) {
+            if (lbList.SelectedItem is CellTask task && task.StartRequirementsFulfilled()) {
                 lblResultInformation.Content = "";
                 task.StartExecution();
                 Update();
@@ -62,7 +71,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
         private void OnTaskEnded(CellTaskEndedEventArgs args) {
             this.Dispatcher.InvokeAsync(new Action(() => {
                 Update();
-                lblRunningTime.Content = Translate.Instance.Apply("[$LAST_TASK]") + " (" + args.Result.ToString().ToLower() + "): " + ToString(args.Duration);
+                lblRunningTime.TranslationKey = "[$LAST_TASK] (" + args.Result.GetTranslationKey() + "): " + ToString(args.Duration);
                 lblResultInformation.Content = args.AdditionalInformation;
             }), DispatcherPriority.Normal);
         }
@@ -71,7 +80,7 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             if (CellSetup.CurrentTask != null) {
                 this.Dispatcher.InvokeAsync(new Action(() => {
                     if (CellSetup.CurrentTask != null && CellSetup.CurrentTask.StartTime != null) {
-                        lblRunningTime.Content = ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
+                        lblRunningTime.TranslationKey = "~" + ToString(DateTime.Now - (DateTime)CellSetup.CurrentTask.StartTime);
                     }
                 }), DispatcherPriority.Normal);
             } else {
@@ -90,12 +99,21 @@ namespace HMIGuiLibrary.Usercontrols.Panels {
             }
 
             lbList.IsEnabled = CellSetup.CurrentTask == null;
-            btnPlay.IsEnabled = PlayAllowed && CellSetup.CellRunCondition.Evaluate() && lbList.SelectedItem != null && CellSetup.CurrentTask == null && CellSetup.EvaluateNotificationsLimit(ENotificationSeverity.Alert);
-            btnStop.IsEnabled = PlayAllowed && CellSetup.CurrentTask != null;
+            CellTask? task = lbList.SelectedItem as CellTask;
+            btnPlay.IsEnabled = task != null && CellSetup.CurrentTask == null && task.StartRequirementsFulfilled();
+            btnPlay.TranslationKeyToolTip = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
+            btnStop.IsEnabled = CellSetup.StartTasksPermissionRunConditionObserver.State && CellSetup.CurrentTask != null;
+
+            tbStartConditions.TranslationKey = (task != null && task.RunConditionObserverStartTask != null) ? task.RunConditionObserverStartTask.GetTranslationKeyPathsState() : "";
+            tbContinueConditions.TranslationKey = (task != null && task.RunConditionObserverContinueTask != null) ? task.RunConditionObserverContinueTask.GetTranslationKeyPathsState() : "";
         }
 
         private static string ToString(TimeSpan duration) {
             return duration.Hours + "h " + duration.Minutes + "m " + (duration.Seconds + duration.Milliseconds / 1000.0).ToString("0.0", CultureInfo.CreateSpecificCulture("en-US")) + "s";
+        }
+
+        private void Infos_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+
         }
     }
 }
