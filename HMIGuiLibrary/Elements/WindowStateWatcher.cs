@@ -1,9 +1,9 @@
 ﻿using HMIUtilLibrary.Application;
 using HMIUtilLibrary.Datatypes.Cell;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace HMIGuiLibrary.Elements {
 
@@ -174,18 +174,19 @@ namespace HMIGuiLibrary.Elements {
         }
 
         private void RunConditionObserver_StateChanged(object? sender, RunConditionObserverStateChangedEventArgs e) {
-
-            foreach (RunConditionObserver obs in run_condition_observers_with_params.Keys) {
-                foreach (RunConditionObserverStateChangedCallback callback in run_condition_observers_with_params[obs]) {
-                    callback.Invoke(e);
+            Application.Current.Dispatcher.InvokeAsync(new Action(() => {
+                foreach (RunConditionObserver obs in run_condition_observers_with_params.Keys) {
+                    foreach (RunConditionObserverStateChangedCallback callback in run_condition_observers_with_params[obs]) {
+                        callback.Invoke(e);
+                    }
                 }
-            }
 
-            foreach (RunConditionObserver obs in run_condition_observers_without_params.Keys) {
-                foreach (EmptyCallback callback in run_condition_observers_without_params[obs]) {
-                    callback.Invoke();
+                foreach (RunConditionObserver obs in run_condition_observers_without_params.Keys) {
+                    foreach (EmptyCallback callback in run_condition_observers_without_params[obs]) {
+                        callback.Invoke();
+                    }
                 }
-            }
+            }), DispatcherPriority.Normal);
         }
 
         private void CellSetup_CellGridStructureModified(object? sender, GridStructureModifiedEventArgs e) {

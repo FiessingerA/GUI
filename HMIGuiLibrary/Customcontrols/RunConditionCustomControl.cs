@@ -78,7 +78,7 @@ namespace HMIGuiLibrary.Customcontrols {
         }
 
         private string UpdateTranslationKeyAdditionalInfo() {
-            return ((ConditionState == false) ? (ConditionPath + "\n" + TranslationKeyReason) : "~" + ConditionPath);
+            return ((ConditionState == false) ? ((TranslationKeyReason.Contains("[") ? "" : "~") + ConditionPath + "\n" + TranslationKeyReason) : "~" + ConditionPath);
         }
     }
 }
