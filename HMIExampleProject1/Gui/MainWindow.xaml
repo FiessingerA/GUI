@@ -1,0 +1,54 @@
+﻿<Window x:Class="HMIExampleProject1.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HMIExampleProject1.Windows"
+        xmlns:custom="clr-namespace:HMIGuiLibrary.Customcontrols;assembly=HMIGuiLibrary"
+        xmlns:hmi_panels="clr-namespace:HMIGuiLibrary.Usercontrols.Panels;assembly=HMIGuiLibrary"
+        mc:Ignorable="d"
+        Title="MainWindow" x:Name="wnWindow" Height="720" Width="1280" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HMIGuiLibrary;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource Brushes.WindowsBackground}">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5.2"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="5.2"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="4.5"/>
+        </Grid.RowDefinitions>
+
+        <hmi_panels:StatusBarUC x:Name="ucStatusBar" Grid.Row="1" Grid.Column="1" Margin="2"/>
+
+        <TabControl x:Name="tcTabs" TabStripPlacement="Left" Grid.Row="2" Grid.Column="1">
+
+            <custom:TranslatedTabItem x:Name="tiLicence" TranslationKey="[$TAB_LICENCE]" Style="{StaticResource NormalPanelTabItem}">
+                <hmi_panels:LicenceInfoUC x:Name="ucLicence"/>
+            </custom:TranslatedTabItem>
+
+            <custom:TranslatedTabItem x:Name="tiGeneralInfo" TranslationKey="[$TAB_GENERAL_INFO]" Style="{StaticResource NormalPanelTabItem}">
+                <hmi_panels:GeneralInfoUC x:Name="ucGeneralInfo"/>
+            </custom:TranslatedTabItem>
+
+            <custom:TranslatedTabItem x:Name="tiLogs" TranslationKey="[$TAB_LOGS]" Style="{StaticResource NormalPanelTabItem}">
+                <hmi_panels:LogsOverviewUC x:Name="ucLogs"/>
+            </custom:TranslatedTabItem>
+            
+            <!--ToDo: Configure more tab items with panels.-->
+        </TabControl>
+    </Grid>
+</Window>

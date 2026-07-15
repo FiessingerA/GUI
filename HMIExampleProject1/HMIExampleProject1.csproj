@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
+    <PackageReference Include="DeviceId" Version="6.9.0" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25104.5739" />
+	<PackageReference Include="GitVersion.MsBuild" Version="[5.12.0]">
+		<PrivateAssets>All</PrivateAssets>
+	</PackageReference>
+    <PackageReference Include="HelixToolkit.Wpf" Version="2.27.3" />
+    <PackageReference Include="Microsoft.WindowsAPICodePack.Shell" Version="1.1.0" />
+    <PackageReference Include="SharpVectors" Version="1.8.5" />
+    <PackageReference Include="SharpVectors.Wpf" Version="1.8.5" />
+    <PackageReference Include="System.Management" Version="9.0.8" />
+    <PackageReference Include="System.Text.Json" Version="9.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="HMIGuiLibrary">
+      <HintPath>..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\HMIGuiLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="HMIUtilLibrary">
+      <HintPath>..\..\HMIUtilLibrary\BvRRobotUtil\bin\Debug\net8.0\HMIUtilLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="LicencingLib">
+      <HintPath>..\..\LicencingLib\LicencingLib\bin\Debug\net8.0\LicencingLib.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ContentWithTargetPath Include="Resources\Icons\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Custom\Icons\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+
+    <ContentWithTargetPath Include="Resources\Translation\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Custom\Translation\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+
+    <ContentWithTargetPath Include="..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\Resources\Core\Icons\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Core\Icons\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+
+    <ContentWithTargetPath Include="..\..\HMIGuiLibrary\HMIGuiLibrary\bin\Debug\net8.0-windows\Resources\Core\Translation\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)\Resources\Core\Translation\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+  </ItemGroup>
+
+</Project>
