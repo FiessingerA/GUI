@@ -37,7 +37,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Label x:Name="lblBavarianRobotikTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="White" Content="Bavarian Robotik">
+        <Label x:Name="lblBavarianRobotikTitel" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="White" Content="">
             <Label.RenderTransform>
                 <TranslateTransform x:Name="translblBavarianRobotikTitel"/>
             </Label.RenderTransform>
@@ -53,7 +53,7 @@
             Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="8"
             HorizontalAlignment="Left" VerticalAlignment="Center"
             Height="50" Stretch="Uniform"
-            Source="{svgc:SvgImage Source=/Resources/Core/Icons/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}">
+            Source="/HMIGuiLibrary;component/Resources/Core/Icons/abb_neu.png">
             <Image.RenderTransform>
                 <TranslateTransform x:Name="transimgBavarianRobotikLogo" />
             </Image.RenderTransform>

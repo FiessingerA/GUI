@@ -32,8 +32,8 @@
             <ColumnDefinition Width="10"/>
         </Grid.ColumnDefinitions>
 
-        <Image Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Height="30" Stretch="Uniform" Source="{svgc:SvgImage Source=/Resources/Core/Icons/Bavarian_Robotik_Logo_Transparent.svg, AppName=HMIGuiLibrary}"/>
-        <custom:ThemedLabel Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource MajorHeadingLabel.Inverse}" Content="Bavarian Robotik"/>
+        <Image Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Height="30" Stretch="Uniform" Source="/HMIGuiLibrary;component/Resources/Core/Icons/abb_neu.png"/>
+        <custom:ThemedLabel Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource MajorHeadingLabel.Inverse}" Content=""/>
 
         <custom:TranslatedLabel TranslationKey="[$NOTIFICATION_LEVEL]:" Grid.Column="3" Style="{StaticResource NormalLabel.Inverse}"/>
         <custom:TranslatedLabel TranslationKey="[$RUNNING_TASK]:" Grid.Column="5" Style="{StaticResource NormalLabel.Inverse}"/>

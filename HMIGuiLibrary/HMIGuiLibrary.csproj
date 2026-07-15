@@ -15,21 +15,13 @@
 		<PrivateAssets>All</PrivateAssets>
 	</PackageReference>
     <PackageReference Include="HelixToolkit.Wpf" Version="2.27.3" />
+    <PackageReference Include="LicencingLib" Version="1.0.0" />
     <PackageReference Include="Microsoft.WindowsAPICodePack.Shell" Version="1.1.0" />
     <PackageReference Include="S7netplus" Version="0.20.0" />
     <PackageReference Include="SharpVectors" Version="1.8.5" />
     <PackageReference Include="SharpVectors.Wpf" Version="1.8.5" />
     <PackageReference Include="System.Management" Version="9.0.8" />
     <PackageReference Include="System.Text.Json" Version="9.0.8" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="HMIUtilLibrary">
-      <HintPath>..\..\HMIUtilLibrary\BvRRobotUtil\bin\Debug\net8.0\HMIUtilLibrary.dll</HintPath>
-    </Reference>
-    <Reference Include="LicencingLib">
-      <HintPath>..\..\LicencingLib\LicencingLib\bin\Debug\net8.0\LicencingLib.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
 	<ItemGroup>
@@ -44,10 +36,18 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Core\Icons\abb_neu.png" />
 	  <None Remove="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Reference Include="HMIUtilLibrary">
+	    <HintPath>..\..\..\HMIUtilLibrary\HMIUtilLibrary\HMIUtilLibrary\BvRRobotUtil\bin\Debug\net8.0\HMIUtilLibrary.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Resource Include="Resources\Core\Icons\abb_neu.png" />
 	  <Resource Include="Resources\Core\Icons\Bavarian_Robotik_Logo_Transparent.svg" />
 	</ItemGroup>
 </Project>
